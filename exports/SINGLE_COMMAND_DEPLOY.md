@@ -1,7 +1,7 @@
 # Single-Command Deploy (Zero External Files Needed!)
 
 ## Option A — Self-Contained Python Script (`jam2027_deploy.py`)
-- File size: **293.1 KB** (embeds compressed **733.4 KB** portal, SHA-256 `22589961ca169149…`)
+- File size: **304.2 KB** (embeds compressed **773.1 KB** portal, SHA-256 `f40b2cae61622dfc…`)
 - Works offline on Windows, macOS, and Linux with **Python 3 only** — zero `pip`, zero `npm`, zero extra folders!
 
 ```bash
@@ -14,7 +14,7 @@ Extra flags:
 - `python3 jam2027_deploy.py --self-test` → verify embedded SHA-256 checksum & exit
 
 ## Option B — Zero-File One-Liner Shell Script (`scripts/deploy_one_liner.sh`)
-- File size: **287.4 KB**
+- File size: **298.4 KB**
 - Contains the entire portal compressed right inside a single `python3 -c "..."` command — needs **zero other files**!
 
 ```bash

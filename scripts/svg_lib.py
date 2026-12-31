@@ -50,15 +50,15 @@ def chart_unit_weightage(modules):
     return svg_wrap(w, h, "".join(parts), "Official JAM PH weightage by module")
 
 def chart_cutoffs(cutoffs):
-    w, h = 680, 260
-    pad_l, pad_r, pad_t, pad_b = 52, 26, 42, 42
+    w, h = 680, 278
+    pad_l, pad_r, pad_t, pad_b = 52, 26, 64, 42
     pw, ph = w - pad_l - pad_r, h - pad_t - pad_b
     max_y = 30.0
     n = len(cutoffs)
     def sx(i): return pad_l + (i / (n - 1)) * pw
     def sy(v): return pad_t + ph - (v / max_y) * ph
     parts = [
-        f'<text x="20" y="22" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#1b2430">Official JAM Physics (PH) Qualifying Cutoffs (2019–2026, out of 100)</text>'
+        f'<text x="20" y="24" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#1b2430">Official JAM Physics (PH) Qualifying Cutoffs (2019–2026, out of 100)</text>'
     ]
     for yv in [0, 10, 20, 30]:
         yy = sy(yv)
@@ -75,12 +75,12 @@ def chart_cutoffs(cutoffs):
                 parts.append(f'<text x="{cx:.1f}" y="{cy-9:.1f}" text-anchor="middle" font-size="9.5" font-weight="700" fill="{col}" font-family="Inter,sans-serif">{c[key]:.2f}</text>')
     for i, c in enumerate(cutoffs):
         parts.append(f'<text x="{sx(i):.1f}" y="{h-pad_b+18}" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">{c["year"]}</text>')
-    # Legend on its own clean row below title
+    # Legend on its own dedicated row between title (y=24) and plot top (y=64)
     lx = 22
     for idx, (_, col, lbl) in enumerate(series):
-        xx = lx + idx * 108
-        parts.append(f'<line x1="{xx}" y1="40" x2="{xx+14}" y2="40" stroke="{col}" stroke-width="2.6"/>')
-        parts.append(f'<text x="{xx+18}" y="43.5" font-size="10" fill="#334155" font-family="Inter,sans-serif">{lbl}</text>')
+        xx = lx + idx * 124
+        parts.append(f'<line x1="{xx}" y1="43" x2="{xx+16}" y2="43" stroke="{col}" stroke-width="2.6"/>')
+        parts.append(f'<text x="{xx+21}" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">{lbl}</text>')
     parts.append(f'<text x="20" y="{h-8}" font-size="9.5" fill="#64748b" font-family="Inter,sans-serif">Note: Lower cutoff = tougher paper (2026 GEN cutoff hit 12.04). Qualifying ≠ IIT seat; target 55–70+ for Top 100.</text>')
     return svg_wrap(w, h, "".join(parts), "Official JAM PH cutoffs 2019-2026")
 

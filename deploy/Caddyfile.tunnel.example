@@ -36,10 +36,10 @@ http://:8080 {
             Cache-Control "public, max-age=86400"
         }
 
-        @html path / *.html
+        @html path / *.html *.css *.js
         header @html Cache-Control "public, max-age=300, must-revalidate"
 
-        @static path *.css *.js *.svg *.png *.ico *.json
+        @static path *.svg *.png *.ico *.json
         header @static Cache-Control "public, max-age=604800"
 
         file_server

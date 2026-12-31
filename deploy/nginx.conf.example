@@ -32,8 +32,12 @@ server {
         expires 1d;
     }
 
-    location ~* \.(css|js|svg|png|ico|json)$ {
+    location ~* \.(svg|png|ico|json)$ {
         expires 7d;
         add_header Cache-Control "public";
+    }
+
+    location ~* \.(html|css|js)$ {
+        add_header Cache-Control "public, max-age=300, must-revalidate";
     }
 }

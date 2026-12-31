@@ -134,12 +134,12 @@ ${DOMAIN} {
         Cache-Control "public, max-age=86400"
     }
 
-    # Short cache for HTML so updates show up quickly
-    @html path / *.html
+    # Short cache for HTML/CSS/JS so updates always stay in sync
+    @html path / *.html *.css *.js
     header @html Cache-Control "public, max-age=300, must-revalidate"
 
-    # Longer cache for static assets
-    @static path *.css *.js *.svg *.png *.ico *.json
+    # Longer cache for immutable-ish static assets
+    @static path *.svg *.png *.ico *.json
     header @static Cache-Control "public, max-age=604800"
 
     file_server
@@ -195,12 +195,12 @@ server {
         expires 1d;
     }
 
-    location ~* \.(css|js|svg|png|ico|json)$ {
+    location ~* \.(svg|png|ico|json)$ {
         expires 7d;
         add_header Cache-Control "public";
     }
 
-    location ~* \.html$ {
+    location ~* \.(html|css|js)$ {
         add_header Cache-Control "public, max-age=300, must-revalidate";
     }
 
@@ -284,9 +284,10 @@ fi
 deploy_repo() {
   if [[ -d "${APP_DIR}/.git" ]]; then
     log "Updating existing repository in ${APP_DIR} (branch: ${BRANCH})..."
+    git -C "$APP_DIR" config core.fileMode false
     git -C "$APP_DIR" remote set-url origin "$REPO_URL"
     git -C "$APP_DIR" fetch --depth=1 origin "$BRANCH"
-    git -C "$APP_DIR" checkout -B "$BRANCH" "origin/${BRANCH}"
+    git -C "$APP_DIR" checkout -f -B "$BRANCH" "origin/${BRANCH}"
     git -C "$APP_DIR" clean -fd
   else
     log "Cloning ${REPO_URL} (branch: ${BRANCH}) into ${APP_DIR}..."
@@ -294,6 +295,7 @@ deploy_repo() {
     tmp_dir="$(mktemp -d "${APP_DIR}.tmp.XXXXXX")"
     trap 'rm -rf "$tmp_dir"' RETURN
     git clone --depth=1 --branch "$BRANCH" "$REPO_URL" "$tmp_dir"
+    git -C "$tmp_dir" config core.fileMode false
     [[ -f "${tmp_dir}/portal/index.html" ]] || die "Cloned repo missing portal/index.html"
     [[ -f "${tmp_dir}/index.html" ]] || die "Cloned repo missing root index.html"
     mkdir -p "$(dirname "$APP_DIR")"
@@ -320,8 +322,9 @@ log "Installing /usr/local/bin/jam-update helper..."
 cat <<EOF > /usr/local/bin/jam-update
 #!/usr/bin/env bash
 set -euo pipefail
+git -C "${APP_DIR}" config core.fileMode false
 git -C "${APP_DIR}" fetch --depth=1 origin "${BRANCH}"
-git -C "${APP_DIR}" checkout -B "${BRANCH}" "origin/${BRANCH}"
+git -C "${APP_DIR}" checkout -f -B "${BRANCH}" "origin/${BRANCH}"
 git -C "${APP_DIR}" clean -fd
 chown -R root:${WEB_GROUP} "${APP_DIR}"
 find "${APP_DIR}" -type d -exec chmod 750 {} +

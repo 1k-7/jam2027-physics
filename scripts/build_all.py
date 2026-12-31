@@ -729,9 +729,12 @@ def build_portals_and_printable(meta, questions, svgs):
     }
     json_blob = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
-    # Multi-file portal
+    # Multi-file portal (with content-hash cache busting so CSS/JS always match HTML)
+    import hashlib
     (portal_dir / "styles.css").write_text(PORTAL_CSS, encoding="utf-8")
     (portal_dir / "app.js").write_text(PORTAL_JS, encoding="utf-8")
+    css_v = hashlib.sha256(PORTAL_CSS.encode("utf-8")).hexdigest()[:10]
+    js_v = hashlib.sha256(PORTAL_JS.encode("utf-8")).hexdigest()[:10]
     index_html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -741,12 +744,12 @@ def build_portals_and_printable(meta, questions, svgs):
 <meta name="description" content="Complete IIT JAM 2027 Physics preparation portal: official 9-year weightage analytics, deep Dual-Mode Notes Book, {len(questions)} ultra-detailed solved PYQs & expected problems, 10,000 verified drills, AIR Rank Estimator, Mistake Blackbook, and downloadable PDFs.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23f9fafb'%3E%CF%88%3C/text%3E%3C/svg%3E">
 <script>(function(){{try{{var t=localStorage.getItem("jam2027_theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}}catch(e){{}}}})();</script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={css_v}">
 </head>
 <body>
 {portal_body_html(meta, svgs, standalone=False)}
 <script>window.JAM_DATA = {json_blob};</script>
-<script src="app.js"></script>
+<script src="app.js?v={js_v}"></script>
 </body>
 </html>"""
     (portal_dir / "index.html").write_text(index_html, encoding="utf-8")

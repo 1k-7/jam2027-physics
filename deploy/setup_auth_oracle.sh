@@ -20,11 +20,12 @@ command -v python3 >/dev/null || { echo "python3 is required."; exit 1; }
 command -v caddy >/dev/null || { echo "caddy is required."; exit 1; }
 
 echo "[1/5] Updating ${APP_DIR} from origin/main..."
+git -C "$APP_DIR" config core.fileMode false
 if command -v jam-update >/dev/null 2>&1; then
   jam-update
 else
   git -C "$APP_DIR" fetch --depth=1 origin main
-  git -C "$APP_DIR" checkout -B main origin/main
+  git -C "$APP_DIR" checkout -f -B main origin/main
   git -C "$APP_DIR" clean -fd
   chown -R root:caddy "$APP_DIR"
   find "$APP_DIR" -type d -exec chmod 750 {} +
