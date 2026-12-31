@@ -129,3 +129,19 @@ echo | openssl s_client -servername physics.yourdomain.com -connect physics.your
 - **Cloud provider security group:** Make sure ports **80/TCP**, **443/TCP**, and **443/UDP** are open in your VPS provider's *cloud firewall* panel too (AWS Security Group, Oracle Cloud VCN Security List, GCP VPC Firewall, Hetzner/DigitalOcean Firewall).
 - **Certificate issuance failing:** Check `sudo journalctl -u caddy -n 50 --no-pager`. 99% of the time it's either DNS not pointing at the VPS yet, port 80 blocked by the cloud firewall, or Cloudflare SSL set to *Flexible*.
 - **Apex + `www` redirect:** Ensure BOTH `yourdomain.com` (`A`) and `www.yourdomain.com` (`CNAME` or `A`) point to your VPS before passing `--www`.
+
+---
+
+## Already Hosting Another Domain on the Same VPS?
+One VPS can easily host dozens of domains on the same IP — the reverse proxy routes traffic by the `Host` header (SNI for HTTPS). `vps_deploy.sh` is **multi-domain safe** by default:
+
+1. **Another site is already on Caddy:**
+   - The script **never overwrites** `/etc/caddy/Caddyfile`.
+   - It creates an isolated `/etc/caddy/sites/physics.yourdomain.com.caddy` and appends `import /etc/caddy/sites/*.caddy` (backing up your original `Caddyfile` first). If `caddy validate` fails, it deletes the new file and leaves your existing sites untouched.
+2. **Another site is already on Nginx:**
+   - With `--server auto` (default) or `--server nginx`, it detects Nginx, creates an isolated `/etc/nginx/sites-available/physics.yourdomain.com.conf`, runs `nginx -t` (auto-removes on failure), reloads gracefully, and runs `certbot --nginx` **only** for the new domain.
+3. **Another site is on Apache:**
+   - The script stops safely instead of fighting for port 80/443. Clone into `/srv/jam2027-physics` and add a `<VirtualHost *:80>` pointing `DocumentRoot /srv/jam2027-physics`, then run `sudo certbot --apache -d physics.yourdomain.com`.
+4. **Same existing domain on a subpath (e.g., `existing.com/jam/`):**
+   - Just add a `handle_path /jam/* { root * /srv/jam2027-physics; file_server }` block (Caddy) or `location /jam/ { alias /srv/jam2027-physics/; }` (Nginx) inside your existing site config — no extra DNS or TLS cert needed!
+
