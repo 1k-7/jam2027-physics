@@ -1,0 +1,21 @@
+# Caddyfile example for automatic HTTPS on a custom domain (VPS)
+# Replace physics.yourdomain.com with your actual domain, then run:
+#   caddy run --config deploy/Caddyfile.example
+
+physics.yourdomain.com {
+    root * /srv/jam2027-physics
+    encode zstd gzip
+    file_server
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    @exports path /exports/*.pdf /exports/*.zip
+    header @exports Content-Disposition attachment
+
+    @static path *.css *.js *.svg
+    header @static Cache-Control "public, max-age=604800"
+}

@@ -1,0 +1,29 @@
+/*
+  Cloudflare Pages / Netlify static headers for custom domain hosting
+  Place at site root when deploying portal/ or repo root.
+*/
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate
+
+/portal/*.css
+  Cache-Control: public, max-age=86400
+
+/portal/*.js
+  Cache-Control: public, max-age=86400
+
+/assets/svg/*.svg
+  Cache-Control: public, max-age=604800, immutable
+
+/exports/*.pdf
+  Cache-Control: public, max-age=86400
+  Content-Disposition: attachment
+
+/exports/*.zip
+  Cache-Control: public, max-age=86400
+  Content-Disposition: attachment

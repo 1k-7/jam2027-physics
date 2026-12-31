@@ -72,19 +72,15 @@
   function updateCountdown() {
     const target = new Date("2027-02-14T09:30:00+05:30").getTime();
     const diff = target - Date.now();
-    const el = document.getElementById("countdownChip");
-    if (!el) return;
-    if (diff <= 0) { el.textContent = "Exam Day / Post-Exam"; return; }
-    const days = Math.floor(diff / 86400000);
-    el.textContent = `JAM 2027: ${days} Days Left (Feb 14)`;
+    const text = diff <= 0 ? "Exam day" : `${Math.floor(diff / 86400000)} days`;
+    document.querySelectorAll("[data-countdown]").forEach(el => el.textContent = text);
   }
   function updateProgressChip() {
-    const el = document.getElementById("progressChip");
-    if (!el) return;
     const sc = Object.keys(state.solved).length;
-    const bc = Object.keys(state.bookmarked).length;
     const mc = Object.keys(state.blackbook).length;
-    el.textContent = `Mastered: ${sc}/${D.questions.length} · Saved: ${bc} · Errors: ${mc}`;
+    document.querySelectorAll("[data-progress]").forEach(el => el.textContent = `${sc}/${D.questions.length}`);
+    const bbNav = document.getElementById("navBbCount");
+    if (bbNav) bbNav.textContent = mc;
   }
 
   // Per-module mastery bars
@@ -99,22 +95,59 @@
       return `<div class="mastery-item">
         <div class="mastery-head"><span>#${m.num} ${esc(m.short)}</span><span>${done}/${qs.length} (${pct}%)</span></div>
         <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-        <div style="font-size:0.74rem;color:#64748b;margin-top:4px;">Weightage ${m.share_pct}% · ${esc(m.difficulty)}${errs ? ` · <span style="color:#b91c1c;font-weight:600">${errs} flagged</span>` : ""}</div>
+        <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:4px;">Weightage ${m.share_pct}% · ${esc(m.difficulty)}${errs ? ` · <span style="color:var(--bad);font-weight:600">${errs} flagged</span>` : ""}</div>
       </div>`;
     }).join("");
   }
 
-  // Tabs
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      const panel = document.getElementById("tab-" + btn.dataset.tab);
-      if (panel) panel.classList.add("active");
-      if (btn.dataset.tab === "blackbook") renderBlackbook();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  // Theme (persisted in localStorage, respects OS preference)
+  const THEME_KEY = "jam2027_theme";
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    const sunSvg = '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>';
+    const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
+      const label = btn.querySelector(".theme-lbl");
+      if (label) label.textContent = t === "dark" ? "Light" : "Dark";
+      const ic = btn.querySelector("svg");
+      if (ic) ic.innerHTML = t === "dark" ? sunSvg : moonSvg;
+      btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
     });
+  }
+  const initTheme = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(initTheme);
+  document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  });
+
+  // Tabs (synced across desktop sidebar & mobile horizontal bar)
+  const TAB_ORDER = ["overview", "qbank", "drills", "notes", "mock", "estimator", "blackbook", "vault"];
+  function switchTab(tabId) {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+    if (tabId === "blackbook") renderBlackbook();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Desktop keyboard shortcuts: '/' search, 't' theme, '1'-'8' tabs
+  document.addEventListener("keydown", e => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "/") {
+      const activeSearch = document.querySelector(".tab-panel.active input[type='search']");
+      if (activeSearch) { e.preventDefault(); activeSearch.focus(); }
+    } else if (e.key.toLowerCase() === "t") {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    } else if (e.key >= "1" && e.key <= "8") {
+      const tabId = TAB_ORDER[Number(e.key) - 1];
+      if (tabId) switchTab(tabId);
+    }
   });
 
   // ── Populate Overview ──────────────────────────────────────────────────────
@@ -127,7 +160,7 @@
       D.modules.forEach(m => {
         m.chapters.forEach(c => {
           const share = ((c.total / 540) * 100).toFixed(1);
-          rows += `<tr><td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem;color:#64748b">${esc(m.short)}</span></td>`;
+          rows += `<tr><td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem;color:var(--ink-muted)">${esc(m.short)}</span></td>`;
           c.years.forEach(v => {
             const cls = v === 0 ? "heat-0" : v === 1 ? "heat-1" : v === 2 ? "heat-2" : v === 3 ? "heat-3" : v === 4 ? "heat-4" : "heat-5";
             rows += `<td class="num ${cls}">${v === 0 ? "·" : v}</td>`;
@@ -184,13 +217,13 @@
           return `<button type="button" class="opt-btn" data-opt="${letter}">${fmtMath(opt)}</button>`;
         }).join("") +
         `</div>` +
-        (multi ? `<div class="nat-row"><button type="button" class="btn btn-primary btn-sm" data-check-msq="${q.id}">Check MSQ Answer</button><span style="font-size:0.78rem;color:#64748b">Select ALL correct options (no partial marks).</span></div>` : "") +
+        (multi ? `<div class="nat-row"><button type="button" class="btn btn-primary btn-sm" data-check-msq="${q.id}">Check MSQ Answer</button><span style="font-size:0.78rem;color:var(--ink-muted)">Select ALL correct options (no partial marks).</span></div>` : "") +
         `<div class="feedback" id="fb-${q.id}"></div>`;
     } else {
       interactionHtml = `<div class="nat-row">
         <input type="text" class="nat-input" id="nat-${q.id}" placeholder="Enter number..." aria-label="Numeric answer">
         <button type="button" class="btn btn-primary btn-sm" data-check-nat="${q.id}">Check NAT</button>
-        <span style="font-size:0.78rem;color:#64748b">No negative marking in Section C!</span>
+        <span style="font-size:0.78rem;color:var(--ink-muted)">No negative marking in Section C!</span>
       </div><div class="feedback" id="fb-${q.id}"></div>`;
     }
 
@@ -209,32 +242,32 @@
           <span class="badge ${diffCls}">${esc(q.difficulty)}</span>
           <span class="badge">${esc(q.qtype)} · ${q.marks}M</span>
         </div>
-        <span style="font-size:0.75rem;color:#64748b">Relevance: ${"★".repeat(q.relevance)}${"☆".repeat(5-q.relevance)}</span>
+        <span style="font-size:0.75rem;color:var(--ink-muted)">Relevance: ${"★".repeat(q.relevance)}${"☆".repeat(5-q.relevance)}</span>
       </div>
-      <div style="font-size:0.78rem;color:#475569;font-weight:600;margin-bottom:4px;">${fmtMath(q.subtopic)}</div>
+      <div style="font-size:0.78rem;color:var(--ink-muted);font-weight:600;margin-bottom:4px;">${fmtMath(q.subtopic)}</div>
       <div class="q-text">${fmtMath(q.question)}</div>
       ${svgHtml ? `<div class="sol-box" id="diag-${q.id}" style="border-top:none;padding-top:4px;margin-top:4px;">${svgHtml}</div>` : ""}
       ${interactionHtml}
       <div class="q-actions">
-        <button type="button" class="btn btn-sm" data-toggle-sol="${q.id}">Show Detailed Solution &amp; Reasoning</button>
-        ${svgHtml ? `<button type="button" class="btn btn-sm" data-toggle-diag="${q.id}">📐 Show Diagram</button>` : ""}
-        <button type="button" class="btn btn-sm ${isSolved ? 'btn-ok' : ''}" data-mark-solved="${q.id}">${isSolved ? "✓ Mastered" : "Mark Mastered"}</button>
-        <button type="button" class="btn btn-sm" data-bookmark="${q.id}">${isBook ? "★ Saved" : "☆ Save"}</button>
-        <button type="button" class="btn btn-sm ${state.blackbook[q.id] ? 'btn-danger' : ''}" data-bb="${q.id}">${state.blackbook[q.id] ? "⚑ In Blackbook" : "⚐ Log Mistake"}</button>
+        <button type="button" class="btn btn-sm" data-toggle-sol="${q.id}">Show solution</button>
+        ${svgHtml ? `<button type="button" class="btn btn-sm" data-toggle-diag="${q.id}">Show diagram</button>` : ""}
+        <button type="button" class="btn btn-sm ${isSolved ? 'btn-ok' : ''}" data-mark-solved="${q.id}">${isSolved ? "Mastered" : "Mark Mastered"}</button>
+        <button type="button" class="btn btn-sm" data-bookmark="${q.id}">${isBook ? "Saved" : "Save"}</button>
+        <button type="button" class="btn btn-sm ${state.blackbook[q.id] ? 'btn-danger' : ''}" data-bb="${q.id}">${state.blackbook[q.id] ? "Flagged" : "Log mistake"}</button>
       </div>
       <div class="sol-box" id="sol-${q.id}">
-        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:#0f172a;">Verified Answer: <span style="color:#059669">${fmtMath(q.answer)}</span></div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:var(--ink);">Verified Answer: <span style="color:var(--ok)">${fmtMath(q.answer)}</span></div>
         <div class="dual-grid">
-          <div class="box-simple"><span class="box-lbl">🟢 In Simple Terms (Plain Intuition)</span>${fmtMath(q.simple_exp || q.why_core)}</div>
-          <div class="box-std"><span class="box-lbl">🔵 Standard Terminology (Exam-Grade)</span>${fmtMath(q.standard_exp || q.why_core)}</div>
+          <div class="box-simple"><span class="box-lbl">Simple explanation</span>${fmtMath(q.simple_exp || q.why_core)}</div>
+          <div class="box-std"><span class="box-lbl">Standard formulation</span>${fmtMath(q.standard_exp || q.why_core)}</div>
         </div>
         ${svgHtml}
         <div style="margin-top:8px;font-size:0.86rem;"><strong>Step-by-Step Reasoning:</strong>
           <ol class="sol-steps">${q.steps.map(s => `<li>${fmtMath(s)}</li>`).join("")}</ol>
         </div>
         ${elimHtml}
-        <div class="box-trap"><span class="box-lbl">⚠ Exam Trap to Avoid</span>${fmtMath(q.trap)}</div>
-        <div class="box-short"><span class="box-lbl">⚡ AIR-1 Speed Shortcut</span>${fmtMath(q.shortcut)}</div>
+        <div class="box-trap"><span class="box-lbl">Common pitfall</span>${fmtMath(q.trap)}</div>
+        <div class="box-short"><span class="box-lbl">Shortcut</span>${fmtMath(q.shortcut)}</div>
       </div>
     </article>`;
   }
@@ -351,7 +384,7 @@
       btn.addEventListener("click", () => {
         const box = root.querySelector("#sol-" + btn.dataset.toggleSol);
         const open = box.classList.toggle("open");
-        btn.textContent = open ? "Hide Solution" : "Show Detailed Solution & Reasoning";
+        btn.textContent = open ? "Hide solution" : "Show Detailed Solution & Reasoning";
       });
     });
     root.querySelectorAll("[data-toggle-diag]").forEach(btn => {
@@ -359,7 +392,7 @@
         const box = root.querySelector("#diag-" + btn.dataset.toggleDiag);
         if (!box) return;
         const open = box.classList.toggle("open");
-        btn.textContent = open ? "Hide Diagram" : "📐 Show Diagram";
+        btn.textContent = open ? "Hide diagram" : "Show diagram";
       });
     });
     root.querySelectorAll("[data-mark-solved]").forEach(btn => {
@@ -369,7 +402,7 @@
         else state.solved[id] = 1;
         saveState();
         btn.classList.toggle("btn-ok", !!state.solved[id]);
-        btn.textContent = state.solved[id] ? "✓ Mastered" : "Mark Mastered";
+        btn.textContent = state.solved[id] ? "Mastered" : "Mark Mastered";
       });
     });
     root.querySelectorAll("[data-bookmark]").forEach(btn => {
@@ -378,7 +411,7 @@
         if (state.bookmarked[id]) delete state.bookmarked[id];
         else state.bookmarked[id] = 1;
         saveState();
-        btn.textContent = state.bookmarked[id] ? "★ Saved" : "☆ Save";
+        btn.textContent = state.bookmarked[id] ? "Saved" : "Save";
       });
     });
     root.querySelectorAll("[data-bb]").forEach(btn => {
@@ -388,11 +421,11 @@
           delete state.blackbook[id];
           saveState();
           btn.classList.remove("btn-danger");
-          btn.textContent = "⚐ Log Mistake";
+          btn.textContent = "Log mistake";
         } else {
           addToBlackbook(D.questions.find(x => x.id === id), "Formula Recall");
           btn.classList.add("btn-danger");
-          btn.textContent = "⚑ In Blackbook";
+          btn.textContent = "Flagged";
         }
         renderBlackbook();
       });
@@ -403,10 +436,10 @@
   let activeMod = D.modules[0].id;
   function renderNotesSidebar() {
     const sb = document.getElementById("notesSidebar");
-    sb.innerHTML = `<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:#64748b;padding:4px 10px 6px;">Priority Order (High → Low)</div>` +
+    sb.innerHTML = `<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);padding:4px 10px 6px;">Priority Order (High → Low)</div>` +
       D.modules.map(m =>
         `<button type="button" class="mod-nav-item ${m.id === activeMod ? 'active' : ''}" data-mod="${m.id}">
-          #${m.num} ${esc(m.short)}<br><span style="font-size:0.71rem;color:#64748b">${m.share_pct}% · ${esc(m.difficulty)}</span>
+          #${m.num} ${esc(m.short)}<br><span style="font-size:0.71rem;color:var(--ink-muted)">${m.share_pct}% · ${esc(m.difficulty)}</span>
         </button>`
       ).join("");
     sb.querySelectorAll(".mod-nav-item").forEach(b => {
@@ -420,7 +453,7 @@
   function renderNotesContent() {
     const n = D.notes.find(x => x.module_id === activeMod);
     const m = MOD_MAP[activeMod];
-    const mode = document.getElementById("notesMode").value;
+    const mode = window.__notesMode || (document.getElementById("notesMode") ? document.getElementById("notesMode").value : "both");
     const area = document.getElementById("notesContent");
     area.className = mode === "simple" ? "mode-simple-only" : mode === "standard" ? "mode-std-only" : "";
     const svgs = (n.svg_keys || []).map(k => D.svgs[k] || "").join("");
@@ -428,10 +461,10 @@
       <div class="card">
         <h3>${idx+1}. ${fmtMath(c.topic)}</h3>
         <div class="dual-grid">
-          <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>${fmtMath(c.simple)}</div>
-          <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>${fmtMath(c.standard)}</div>
+          <div class="box-simple"><span class="box-lbl">Simple explanation</span>${fmtMath(c.simple)}</div>
+          <div class="box-std"><span class="box-lbl">Standard formulation</span>${fmtMath(c.standard)}</div>
         </div>
-        <div class="box-trap"><span class="box-lbl">⚠ JAM Trap / Edge Case</span>${fmtMath(c.trap)}</div>
+        <div class="box-trap"><span class="box-lbl">Common pitfall</span>${fmtMath(c.trap)}</div>
       </div>`).join("");
     const tablesHtml = (n.tables || []).map(t => `
       <div class="card">
@@ -449,15 +482,15 @@
           <span class="badge">${esc(m.difficulty)}</span>
         </div>
         <h2>${esc(m.title)}</h2>
-        <p style="margin:6px 0 8px;color:#334155;">${fmtMath(n.summary)}</p>
-        <p style="margin:0;font-size:0.8rem;color:#64748b;"><strong>Official Syllabus:</strong> ${esc(m.syllabus)}</p>
-        <p style="margin:4px 0 0;font-size:0.8rem;color:#64748b;"><strong>Best Textbook:</strong> ${esc(m.recommended_book)}</p>
+        <p style="margin:6px 0 8px;color:var(--ink-2);">${fmtMath(n.summary)}</p>
+        <p style="margin:0;font-size:0.8rem;color:var(--ink-muted);"><strong>Official Syllabus:</strong> ${esc(m.syllabus)}</p>
+        <p style="margin:4px 0 0;font-size:0.8rem;color:var(--ink-muted);"><strong>Best Textbook:</strong> ${esc(m.recommended_book)}</p>
       </div>
       ${svgs ? `<div class="card"><h3>Visual Reference Diagrams</h3>${svgs}</div>` : ""}
       ${conceptsHtml}
       ${tablesHtml}
       <div class="card">
-        <h3>⚡ Formula Lock Card — ${esc(m.short)}</h3>
+        <h3>Formulas — ${esc(m.short)}</h3>
         <ul class="formula-list">${n.formula_card.map(f => `<li>${fmtMath(f)}</li>`).join("")}</ul>
       </div>`;
   }
@@ -671,10 +704,10 @@
         </div>
         <div class="feedback" id="dfb-${d.id}"></div>
         <div class="sol-box" id="dsol-${d.id}">
-          <div style="font-weight:700;color:#059669;margin-bottom:6px;">Answer: ${fmtMath(d.ans)}</div>
+          <div style="font-weight:700;color:var(--ok);margin-bottom:6px;">Answer: ${fmtMath(d.ans)}</div>
           <div class="dual-grid">
-            <div class="box-simple"><span class="box-lbl">🟢 In Simple Terms</span>${fmtMath((DRILL_DUAL_MAP[d.sub] || [])[0] || d.sol)}</div>
-            <div class="box-std"><span class="box-lbl">🔵 Standard Terminology &amp; Steps</span>${fmtMath((DRILL_DUAL_MAP[d.sub] || [])[1] ? DRILL_DUAL_MAP[d.sub][1] + " → " + d.sol : d.sol)}</div>
+            <div class="box-simple"><span class="box-lbl">Simple explanation</span>${fmtMath((DRILL_DUAL_MAP[d.sub] || [])[0] || d.sol)}</div>
+            <div class="box-std"><span class="box-lbl">Standard formulation</span>${fmtMath((DRILL_DUAL_MAP[d.sub] || [])[1] ? DRILL_DUAL_MAP[d.sub][1] + " → " + d.sol : d.sol)}</div>
           </div>
           ${DRILL_SVG_MAP[d.sub] && D.svgs[DRILL_SVG_MAP[d.sub]] ? D.svgs[DRILL_SVG_MAP[d.sub]] : ""}
         </div>
@@ -733,7 +766,7 @@
           <div class="q-text">${fmtMath(q.question)}</div>
           ${q.qtype === "NAT"
             ? `<input type="text" class="nat-input" data-mnat="${q.id}" placeholder="Numeric answer">`
-            : `<div class="opt-list">${q.options.map(o => `<label style="display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border:1px solid #dfdace;border-radius:6px;cursor:pointer;font-size:0.86rem;"><input type="${q.qtype==='MSQ'?'checkbox':'radio'}" name="m-${q.id}" value="${o.charAt(1)}"> ${fmtMath(o)}</label>`).join("")}</div>`}
+            : `<div class="opt-list">${q.options.map(o => `<label style="display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:0.86rem;"><input type="${q.qtype==='MSQ'?'checkbox':'radio'}" name="m-${q.id}" value="${o.charAt(1)}"> ${fmtMath(o)}</label>`).join("")}</div>`}
         </div>`).join("");
     document.getElementById("mockGradeBtn").addEventListener("click", gradeMock);
   }
@@ -762,7 +795,7 @@
       return `<tr><td>Q${i+1} (${q.id})</td><td>${q.qtype}</td><td>${esc(picked || "—")}</td><td>${esc(q.answer)}</td><td style="font-weight:700;color:${delta>0?'#059669':delta<0?'#dc2626':'#64748b'}">${delta>0?'+'+delta.toFixed(2):delta.toFixed(2)}</td></tr>`;
     }).join("");
     document.getElementById("mockScore").innerHTML = `
-      <div class="card" style="border-color:#93c5fd;background:#eff6ff;">
+      <div class="card" style="border-color:var(--accent);background:#eff6ff;">
         <h3>Mock Scorecard: ${score.toFixed(2)} / ${maxScore} marks (${((score/maxScore)*100).toFixed(1)}%)</h3>
         <p style="margin:4px 0 8px;font-size:0.86rem;">✓ Correct: <strong>${right}</strong> &nbsp;|&nbsp; ✗ Wrong: <strong>${wrong}</strong> (auto-logged to Blackbook) &nbsp;|&nbsp; ○ Skipped: <strong>${skip}</strong></p>
         <div class="table-wrap"><table><thead><tr><th>Q</th><th>Type</th><th>Yours</th><th>Key</th><th>Marks</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -796,10 +829,10 @@
     const el = document.getElementById("estResult");
     if (!el) return;
     el.innerHTML = `
-      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">Projected Net Score</div><div class="est-big">${net.toFixed(1)} / 100</div><div style="font-size:0.76rem;color:#94a3b8">${totalAtt}/60 attempted · −${negLoss.toFixed(1)} neg penalty</div></div>
-      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">If Easy Paper (like 2022)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:#93c5fd">${bandFor(net,[74,64,56,46,36])}</div></div>
-      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">If Moderate Paper (like 2024)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:#6ee7b7">${bandFor(net,[66,57,49,39,30])}</div></div>
-      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">If Hard Paper (like 2025/26)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:#fde68a">${bandFor(net,[56,47,39,30,22])}</div></div>`;
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:var(--ink-muted)">Projected Net Score</div><div class="est-big">${net.toFixed(1)} / 100</div><div style="font-size:0.76rem;color:var(--ink-muted)">${totalAtt}/60 attempted · −${negLoss.toFixed(1)} neg penalty</div></div>
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:var(--ink-muted)">If Easy Paper (like 2022)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:var(--accent)">${bandFor(net,[74,64,56,46,36])}</div></div>
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:var(--ink-muted)">If Moderate Paper (like 2024)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:var(--ok)">${bandFor(net,[66,57,49,39,30])}</div></div>
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:var(--ink-muted)">If Hard Paper (like 2025/26)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:var(--warn)">${bandFor(net,[56,47,39,30,22])}</div></div>`;
   }
 
   // ── Mistake Blackbook ──────────────────────────────────────────────────────
@@ -825,10 +858,10 @@
           <button type="button" class="btn btn-sm btn-danger" data-bb-del="${esc(qid)}">Remove</button>
         </div>
         <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">${fmtMath(info.subtopic || q.subtopic || "")} — ${esc(info.source || q.source || "")}</div>
-        <div style="font-size:0.88rem;margin-bottom:6px;color:#334155;font-family:Georgia,serif;">${fmtMath(q.question || "")}</div>
+        <div style="font-size:0.88rem;margin-bottom:6px;color:var(--ink-2);font-family:Georgia,serif;">${fmtMath(q.question || "")}</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem;">
           <label>Root Cause: <select data-bb-tag="${esc(qid)}">${BB_TAGS.map(t => `<option ${t===info.tag?'selected':''}>${esc(t)}</option>`).join("")}</select></label>
-          <span style="color:#059669;font-weight:600;">Key: ${fmtMath(q.answer || "")}</span>
+          <span style="color:var(--ok);font-weight:600;">Key: ${fmtMath(q.answer || "")}</span>
         </div>
         <textarea class="bb-note" rows="2" placeholder="Write your personal takeaway / rule so you never fall for this trap again..." data-bb-note="${esc(qid)}">${esc(info.note || "")}</textarea>
       </div>`;
@@ -862,7 +895,15 @@
   populateModSelect("mockMod", true);
   ["fMod","fDiff","fType","fSrc","fStatus"].forEach(id => document.getElementById(id).addEventListener("change", renderQBank));
   document.getElementById("fSearch").addEventListener("input", renderQBank);
-  document.getElementById("notesMode").addEventListener("change", renderNotesContent);
+  const nmSel = document.getElementById("notesMode");
+  if (nmSel) nmSel.addEventListener("change", () => { window.__notesMode = nmSel.value; renderNotesContent(); });
+  document.querySelectorAll("[data-notes-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      window.__notesMode = btn.dataset.notesMode;
+      document.querySelectorAll("[data-notes-mode]").forEach(b => b.classList.toggle("active", b === btn));
+      renderNotesContent();
+    });
+  });
   document.getElementById("dMod").addEventListener("change", () => { drillPage = 1; renderDrills(); });
   document.getElementById("dSearch").addEventListener("input", () => { drillPage = 1; renderDrills(); });
   document.getElementById("dPrev").addEventListener("click", () => { if (drillPage > 1) { drillPage--; renderDrills(); window.scrollTo({top:0,behavior:'smooth'}); } });

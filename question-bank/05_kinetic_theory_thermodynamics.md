@@ -13,9 +13,9 @@ A hot body with constant heat capacity C₁ = 800 J/K at T₁ = 925 K is dropped
 
 **Verified Answer:** `537.6`
 
-**🟢 In Simple Terms (Plain Intuition):** Hot metal cools down while cool water warms up until both meet at one middle temperature (T_f). Add the negative entropy change of the hot metal to the bigger positive entropy change of the water — the total is always positive!
+**Simple explanation (Plain Intuition):** Hot metal cools down while cool water warms up until both meet at one middle temperature (T_f). Add the negative entropy change of the hot metal to the bigger positive entropy change of the water — the total is always positive!
 
-**🔵 Standard Terminology (Exam-Grade):** Thermal equilibrium sets T_f = (C₁T₁ + C₂T₂)/(C₁ + C₂) = 400 K. Total entropy change of the isolated system is ΔS_univ = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) = +537.6 J/K > 0 (Clausius inequality).
+**Standard formulation (Exam-Grade):** Thermal equilibrium sets T_f = (C₁T₁ + C₂T₂)/(C₁ + C₂) = 400 K. Total entropy change of the isolated system is ΔS_univ = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) = +537.6 J/K > 0 (Clausius inequality).
 
 **Step-by-Step Reasoning:**
 1. Heat capacity of water: C₂ = m c = 1 × 4200 = 4200 J/K.
@@ -49,9 +49,9 @@ In a first-order phase transition at temperature T_c (g = specific Gibbs free en
 
 **Verified Answer:** `A,B,C`
 
-**🟢 In Simple Terms (Plain Intuition):** When ice melts or water boils, the Gibbs energy curve stays smooth (continuous), yet its slope (entropy & volume) suddenly jumps — that's why boiling absorbs latent heat at a steady temperature!
+**Simple explanation (Plain Intuition):** When ice melts or water boils, the Gibbs energy curve stays smooth (continuous), yet its slope (entropy & volume) suddenly jumps — that's why boiling absorbs latent heat at a steady temperature!
 
-**🔵 Standard Terminology (Exam-Grade):** In a first-order phase transition (Ehrenfest classification), specific Gibbs potential g(T, P) is continuous across the coexistence curve while its first derivatives s = −(∂g/∂T)_P and v = (∂g/∂P)_T exhibit finite jump discontinuities.
+**Standard formulation (Exam-Grade):** In a first-order phase transition (Ehrenfest classification), specific Gibbs potential g(T, P) is continuous across the coexistence curve while its first derivatives s = −(∂g/∂T)_P and v = (∂g/∂P)_T exhibit finite jump discontinuities.
 
 **Step-by-Step Reasoning:**
 1. At equilibrium across T_c, μ₁ = μ₂ ⇒ specific Gibbs energy g is continuous, with slope −s changing abruptly (kink!) ⇒ (A) TRUE.
@@ -85,9 +85,9 @@ Given volume expansivity β = (1/V)(∂V/∂T)_P and isothermal compressibility 
 
 **Verified Answer:** `C`
 
-**🟢 In Simple Terms (Plain Intuition):** Because volume only cares about current T and P (not the path you took), mixed second derivatives must match! Comparing the T-slope of κ with the P-slope of β locks them equal with a minus sign.
+**Simple explanation (Plain Intuition):** Because volume only cares about current T and P (not the path you took), mixed second derivatives must match! Comparing the T-slope of κ with the P-slope of β locks them equal with a minus sign.
 
-**🔵 Standard Terminology (Exam-Grade):** Exactness of state differential dV/V = β dT − κ dP requires equality of mixed partials: (∂β/∂P)_T = −(∂κ/∂T)_P.
+**Standard formulation (Exam-Grade):** Exactness of state differential dV/V = β dT − κ dP requires equality of mixed partials: (∂β/∂P)_T = −(∂κ/∂T)_P.
 
 **Step-by-Step Reasoning:**
 1. Total differential of ln V(T, P): d(ln V) = (∂ln V/∂T)_P dT + (∂ln V/∂P)_T dP.
@@ -122,9 +122,9 @@ A thermodynamic system has equation of state P = AT/V² + BT³/V (A, B constants
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** How heat capacity C_V changes with volume is controlled completely by the CURVATURE of pressure vs temperature! Differentiate P twice with respect to T and multiply by T — the AT term dies instantly!
+**Simple explanation (Plain Intuition):** How heat capacity C_V changes with volume is controlled completely by the CURVATURE of pressure vs temperature! Differentiate P twice with respect to T and multiply by T — the AT term dies instantly!
 
-**🔵 Standard Terminology (Exam-Grade):** Combining C_V = T(∂S/∂T)_V with Maxwell relation (∂S/∂V)_T = (∂P/∂T)_V gives (∂C_V/∂V)_T = T(∂²P/∂T²)_V = 6BT²/V ∝ T².
+**Standard formulation (Exam-Grade):** Combining C_V = T(∂S/∂T)_V with Maxwell relation (∂S/∂V)_T = (∂P/∂T)_V gives (∂C_V/∂V)_T = T(∂²P/∂T²)_V = 6BT²/V ∝ T².
 
 **Step-by-Step Reasoning:**
 1. Start from C_V = T(∂S/∂T)_V ⇒ (∂C_V/∂V)_T = T ∂²S/(∂V∂T) = T (∂/∂T)_V [(∂S/∂V)_T].
@@ -162,9 +162,9 @@ A Carnot engine operates between T_L = 100 K and T_H = 150 K. Each cycle lasts 0
 
 **Verified Answer:** `A,D`
 
-**🟢 In Simple Terms (Plain Intuition):** A Carnot engine is the best possible heat engine allowed by physics — its efficiency depends ONLY on the cold and hot Kelvin temperatures: 1 − T_L/T_H. Knowing its work per cycle gives Q_H and Q_L immediately!
+**Simple explanation (Plain Intuition):** A Carnot engine is the best possible heat engine allowed by physics — its efficiency depends ONLY on the cold and hot Kelvin temperatures: 1 − T_L/T_H. Knowing its work per cycle gives Q_H and Q_L immediately!
 
-**🔵 Standard Terminology (Exam-Grade):** For a reversible Carnot cycle, η = 1 − T_L/T_H = W/Q_H = 1/3 and ΔS_cycle = Q_H/T_H − Q_L/T_L = 0.
+**Standard formulation (Exam-Grade):** For a reversible Carnot cycle, η = 1 − T_L/T_H = W/Q_H = 1/3 and ΔS_cycle = Q_H/T_H − Q_L/T_L = 0.
 
 **Step-by-Step Reasoning:**
 1. Work done per cycle: W = 500 J/s × 0.5 s = 250 J.
@@ -202,9 +202,9 @@ Which statement about the viscosity η of a dilute ideal gas is correct?
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Weird but famous gas fact: making an ideal gas thicker (higher pressure) does NOT make it stickier! More molecules carry momentum, sure — but they bump into each other proportionally sooner, cancelling out completely!
+**Simple explanation (Plain Intuition):** Weird but famous gas fact: making an ideal gas thicker (higher pressure) does NOT make it stickier! More molecules carry momentum, sure — but they bump into each other proportionally sooner, cancelling out completely!
 
-**🔵 Standard Terminology (Exam-Grade):** Elementary kinetic theory yields η ≈ (1/3) ρ v̄ λ = (1/3)(m v̄)/(√2 σ), which is independent of pressure/density and scales as η ∝ √T (for hard spheres).
+**Standard formulation (Exam-Grade):** Elementary kinetic theory yields η ≈ (1/3) ρ v̄ λ = (1/3)(m v̄)/(√2 σ), which is independent of pressure/density and scales as η ∝ √T (for hard spheres).
 
 **Step-by-Step Reasoning:**
 1. Kinetic theory formula: η = (1/3) ρ v_avg λ.
@@ -241,9 +241,9 @@ For the Maxwell–Boltzmann speed distribution, the ratio of root-mean-square sp
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Remember the 1-2-3 speed ladder: most probable uses √2, average uses √(8/π), and rms uses √3! So the ratio v_rms : v_p is always √(3/2) ≈ 1.225!
+**Simple explanation (Plain Intuition):** Remember the 1-2-3 speed ladder: most probable uses √2, average uses √(8/π), and rms uses √3! So the ratio v_rms : v_p is always √(3/2) ≈ 1.225!
 
-**🔵 Standard Terminology (Exam-Grade):** From the Maxwell–Boltzmann speed distribution, v_p = √(2k_BT/m), v_avg = √(8k_BT/πm), and v_rms = √(3k_BT/m), giving v_rms/v_p = √(3/2).
+**Standard formulation (Exam-Grade):** From the Maxwell–Boltzmann speed distribution, v_p = √(2k_BT/m), v_avg = √(8k_BT/πm), and v_rms = √(3k_BT/m), giving v_rms/v_p = √(3/2).
 
 **Step-by-Step Reasoning:**
 1. v_rms = √(3k_BT/m).
@@ -274,9 +274,9 @@ Container 1 holds N He atoms in volume V (mean free path λ_He). Container 2 hol
 
 **Verified Answer:** `0.89`
 
-**🟢 In Simple Terms (Plain Intuition):** Mean free path asks how far a molecule flies between bumps. More room (bigger V) stretches the gap (∝ V), while fatter atoms (bigger radius r) bump WAY sooner (∝ 1/r²)!
+**Simple explanation (Plain Intuition):** Mean free path asks how far a molecule flies between bumps. More room (bigger V) stretches the gap (∝ V), while fatter atoms (bigger radius r) bump WAY sooner (∝ 1/r²)!
 
-**🔵 Standard Terminology (Exam-Grade):** Hard-sphere mean free path is λ = V / (√2 N π d²) ∝ V / r². At fixed N, λ_Ar/λ_He = (V_Ar/V_He)(r_He/r_Ar)² = 2 / 1.5² ≈ 0.89.
+**Standard formulation (Exam-Grade):** Hard-sphere mean free path is λ = V / (√2 N π d²) ∝ V / r². At fixed N, λ_Ar/λ_He = (V_Ar/V_He)(r_He/r_Ar)² = 2 / 1.5² ≈ 0.89.
 
 **Step-by-Step Reasoning:**
 1. Write λ = V / (4√2 π r² N) (since diameter d = 2r).
@@ -306,9 +306,9 @@ A classical gas of N non-interacting molecules is in equilibrium at temperature 
 
 **Verified Answer:** `C`
 
-**🟢 In Simple Terms (Plain Intuition):** At freezing cold, every molecule sits lazily on the bottom floor (energy −ε). At blazing hot, they split 50–50 between bottom and top (average energy 0). The smooth hyperbolic curve −ε tanh(ε/k_BT) bridges both extremes!
+**Simple explanation (Plain Intuition):** At freezing cold, every molecule sits lazily on the bottom floor (energy −ε). At blazing hot, they split 50–50 between bottom and top (average energy 0). The smooth hyperbolic curve −ε tanh(ε/k_BT) bridges both extremes!
 
-**🔵 Standard Terminology (Exam-Grade):** Canonical partition function Z₁ = e^{βε} + e^{−βε} = 2 cosh(βε) yields mean single-particle energy ⟨e⟩ = −∂(ln Z₁)/∂β = −ε tanh(ε/k_BT).
+**Standard formulation (Exam-Grade):** Canonical partition function Z₁ = e^{βε} + e^{−βε} = 2 cosh(βε) yields mean single-particle energy ⟨e⟩ = −∂(ln Z₁)/∂β = −ε tanh(ε/k_BT).
 
 **Step-by-Step Reasoning:**
 1. Single-molecule partition function: Z₁ = e^{+βε} + e^{−βε} = 2 cosh(βε), where β = 1/(k_BT).
@@ -344,9 +344,9 @@ A fixed number N of non-interacting particles occupy a container of volume V at 
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Fermions refuse to share a seat, so they push outward hardest (highest pressure!). Bosons love crowding into the same slow seat (lowest pressure!). Classical particles sit cleanly in the middle!
+**Simple explanation (Plain Intuition):** Fermions refuse to share a seat, so they push outward hardest (highest pressure!). Bosons love crowding into the same slow seat (lowest pressure!). Classical particles sit cleanly in the middle!
 
-**🔵 Standard Terminology (Exam-Grade):** Quantum exchange statistics induce effective repulsion for fermions (Pauli exclusion) and effective attraction for bosons relative to Maxwell–Boltzmann particles, enforcing P_FD > P_MB > P_BE at fixed (N, V, T).
+**Standard formulation (Exam-Grade):** Quantum exchange statistics induce effective repulsion for fermions (Pauli exclusion) and effective attraction for bosons relative to Maxwell–Boltzmann particles, enforcing P_FD > P_MB > P_BE at fixed (N, V, T).
 
 **Step-by-Step Reasoning:**
 1. For non-relativistic 3D ideal gases, P = (2/3)(U/V) for ALL three statistics.
@@ -379,9 +379,9 @@ At some temperature T, Planck's frequency energy density is ρ_T(ν) = 8×10⁻�
 
 **Verified Answer:** `24`
 
-**🟢 In Simple Terms (Plain Intuition):** Energy per unit frequency isn't the same number as energy per unit wavelength! Multiply by |dν/dλ| = c/λ² (= ν²/c) so the total energy in every color band stays exact!
+**Simple explanation (Plain Intuition):** Energy per unit frequency isn't the same number as energy per unit wavelength! Multiply by |dν/dλ| = c/λ² (= ν²/c) so the total energy in every color band stays exact!
 
-**🔵 Standard Terminology (Exam-Grade):** By conservation of spectral energy ρ_T(λ)|dλ| = ρ_T(ν)|dν| with ν = c/λ, the Jacobian transformation yields ρ_T(λ) = (ν²/c) ρ_T(ν) = 24 J/m⁴.
+**Standard formulation (Exam-Grade):** By conservation of spectral energy ρ_T(λ)|dλ| = ρ_T(ν)|dν| with ν = c/λ, the Jacobian transformation yields ρ_T(λ) = (ν²/c) ρ_T(ν) = 24 J/m⁴.
 
 **Step-by-Step Reasoning:**
 1. Jacobian rule for density transformation: ρ_T(λ) = ρ_T(ν) · |dν/dλ|.
@@ -408,9 +408,9 @@ Water boils at T = 373 K at P = 1 atm with latent heat L = 2.26×10⁶ J/kg. If 
 
 **Verified Answer:** `0.96`
 
-**🟢 In Simple Terms (Plain Intuition):** Squeezing water raises its boiling point because steam takes up way more room than liquid water! Clausius–Clapeyron simply links extra pressure ΔP straight to the temperature jump ΔT.
+**Simple explanation (Plain Intuition):** Squeezing water raises its boiling point because steam takes up way more room than liquid water! Clausius–Clapeyron simply links extra pressure ΔP straight to the temperature jump ΔT.
 
-**🔵 Standard Terminology (Exam-Grade):** The Clausius–Clapeyron equation dP/dT = L / (T Δv) gives ΔT ≈ (T Δv / L) ΔP = 0.96 K for the given pressure rise.
+**Standard formulation (Exam-Grade):** The Clausius–Clapeyron equation dP/dT = L / (T Δv) gives ΔT ≈ (T Δv / L) ΔP = 0.96 K for the given pressure rise.
 
 **Step-by-Step Reasoning:**
 1. Clausius–Clapeyron: ΔT / ΔP ≈ T (v_v − v_l) / L.
@@ -441,9 +441,9 @@ In a Carnot cycle A→B (isothermal expansion at T₁ from V₁ to V₂), B→C 
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** On a T–S graph, constant temperature is a flat horizontal line and constant entropy (adiabatic) is a straight vertical line — so an entire Carnot cycle is literally just a neat rectangle!
+**Simple explanation (Plain Intuition):** On a T–S graph, constant temperature is a flat horizontal line and constant entropy (adiabatic) is a straight vertical line — so an entire Carnot cycle is literally just a neat rectangle!
 
-**🔵 Standard Terminology (Exam-Grade):** A reversible Carnot cycle maps to a rectangle on the T–S plane bounded by isotherms T₁, T₂ and isentropes S_A, S_B; enclosed area equals net work W = (T₁ − T₂)(S_B − S_A).
+**Standard formulation (Exam-Grade):** A reversible Carnot cycle maps to a rectangle on the T–S plane bounded by isotherms T₁, T₂ and isentropes S_A, S_B; enclosed area equals net work W = (T₁ − T₂)(S_B − S_A).
 
 **Step-by-Step Reasoning:**
 1. Isothermal AB (T₁, ΔU = 0): W_on = −∫_{V₁}^{V₂} (nRT₁/V) dV = −nRT₁ ln(V₂/V₁) ⇒ (A) TRUE!
@@ -480,9 +480,9 @@ Consider an ideal gas with entropy S, constant molar heat capacity C_V, pressure
 
 **Verified Answer:** `A,B`
 
-**🟢 In Simple Terms (Plain Intuition):** For an ideal gas, internal energy U only cares about temperature T (never volume!), while entropy S grows logarithmically when you heat it up (ln T) or give it more room to spread out (ln V).
+**Simple explanation (Plain Intuition):** For an ideal gas, internal energy U only cares about temperature T (never volume!), while entropy S grows logarithmically when you heat it up (ln T) or give it more room to spread out (ln V).
 
-**🔵 Standard Terminology (Exam-Grade):** For a constant-C_V ideal gas, U(T) = nC_V T + const and S(T,V) = nC_V ln T + nR ln V + const; adiabatic reversible processes obey TV^{γ−1} = const (ΔS = 0).
+**Standard formulation (Exam-Grade):** For a constant-C_V ideal gas, U(T) = nC_V T + const and S(T,V) = nC_V ln T + nR ln V + const; adiabatic reversible processes obey TV^{γ−1} = const (ΔS = 0).
 
 **Step-by-Step Reasoning:**
 1. For an ideal gas (∂U/∂V)_T = T(∂P/∂T)_V − P = T(nR/V) − P = 0 ⇒ U = U(T) only ⇒ (A) TRUE, (D) FALSE.
@@ -512,9 +512,9 @@ One mole of an ideal gas expands reversibly and isothermally from V_i = 1.5×10�
 
 **Verified Answer:** `17.6`
 
-**🟢 In Simple Terms (Plain Intuition):** At steady temperature, an ideal gas has zero change in internal energy — so every joule of heat poured in turns straight into expansion work: Q = nRT ln(V_f/V_i)!
+**Simple explanation (Plain Intuition):** At steady temperature, an ideal gas has zero change in internal energy — so every joule of heat poured in turns straight into expansion work: Q = nRT ln(V_f/V_i)!
 
-**🔵 Standard Terminology (Exam-Grade):** Along a reversible isotherm (ΔU = 0), the first law gives Q = W = nRT ln(V_f/V_i) = (1)(8.314)(273) ln(1.6/1.5) ≈ 17.6 J.
+**Standard formulation (Exam-Grade):** Along a reversible isotherm (ΔU = 0), the first law gives Q = W = nRT ln(V_f/V_i) = (1)(8.314)(273) ln(1.6/1.5) ≈ 17.6 J.
 
 **Step-by-Step Reasoning:**
 1. Ratio: V_f / V_i = 1.6 / 1.5 = 16/15 = 1.06667.
@@ -540,9 +540,9 @@ Two systems separated by a diathermic wall have U₁ = (3/2) N₁ R T₁ and U�
 
 **Verified Answer:** `711`
 
-**🟢 In Simple Terms (Plain Intuition):** When two gases touch through a heat-conducting wall, they just share total energy according to their heat capacity size (3×3 = 9 parts vs 5×2 = 10 parts) — you don't even need to calculate T!
+**Simple explanation (Plain Intuition):** When two gases touch through a heat-conducting wall, they just share total energy according to their heat capacity size (3×3 = 9 parts vs 5×2 = 10 parts) — you don't even need to calculate T!
 
-**🔵 Standard Terminology (Exam-Grade):** Equipartition assigns constant heat capacities C₁ = (3/2)N₁R and C₂ = (5/2)N₂R. Thermal equilibrium equalizes T, partitioning energy proportionally: U₁ = U_tot [C₁/(C₁ + C₂)] = 1500 × (9/19) ≈ 711 J.
+**Standard formulation (Exam-Grade):** Equipartition assigns constant heat capacities C₁ = (3/2)N₁R and C₂ = (5/2)N₂R. Thermal equilibrium equalizes T, partitioning energy proportionally: U₁ = U_tot [C₁/(C₁ + C₂)] = 1500 × (9/19) ≈ 711 J.
 
 **Step-by-Step Reasoning:**
 1. C₁ = (3/2)(3) R = 4.5 R.
@@ -572,9 +572,9 @@ A system has N spins, each able to occupy 4 equally probable states. The entropy
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Each spin has 4 choices, so N spins have 4^N total patterns! Take the log of 4^N (= 2N ln 2) and multiply by k_B — ordered state only has 1 pattern (ln 1 = 0).
+**Simple explanation (Plain Intuition):** Each spin has 4 choices, so N spins have 4^N total patterns! Take the log of 4^N (= 2N ln 2) and multiply by k_B — ordered state only has 1 pattern (ln 1 = 0).
 
-**🔵 Standard Terminology (Exam-Grade):** By Boltzmann's entropy formula S = k_B ln Ω, Ω_dis = 4^N and Ω_ord = 1 yield ΔS = k_B ln(4^N) = 2N k_B ln 2.
+**Standard formulation (Exam-Grade):** By Boltzmann's entropy formula S = k_B ln Ω, Ω_dis = 4^N and Ω_ord = 1 yield ΔS = k_B ln(4^N) = 2N k_B ln 2.
 
 **Step-by-Step Reasoning:**
 1. Ordered state: all spins locked in 1 pattern ⇒ Ω_ord = 1 ⇒ S_ord = k_B ln 1 = 0.
@@ -608,9 +608,9 @@ Particles occupy three non-degenerate states: 0 meV, 1 meV, and 2 meV. At T = 30
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Notice room-temp thermal energy (25.8 meV) is HUGE compared to the tiny gaps (0, 1, 2 meV)! So all three shelves are almost equally crowded, putting average energy just a hair under 1.00 meV!
+**Simple explanation (Plain Intuition):** Notice room-temp thermal energy (25.8 meV) is HUGE compared to the tiny gaps (0, 1, 2 meV)! So all three shelves are almost equally crowded, putting average energy just a hair under 1.00 meV!
 
-**🔵 Standard Terminology (Exam-Grade):** Canonical expectation ⟨E⟩ = (∑ E_i e^{−βE_i})/(∑ e^{−βE_i}) with β⁻¹ = k_BT = 25.8 meV yields ⟨E⟩ ≈ 0.97 meV.
+**Standard formulation (Exam-Grade):** Canonical expectation ⟨E⟩ = (∑ E_i e^{−βE_i})/(∑ e^{−βE_i}) with β⁻¹ = k_BT = 25.8 meV yields ⟨E⟩ ≈ 0.97 meV.
 
 **Step-by-Step Reasoning:**
 1. Thermal energy: k_BT = 0.086 × 300 = 25.8 meV ⇒ β = 1/25.8 = 0.03876 meV⁻¹.
@@ -647,9 +647,9 @@ A blackbody's spectral energy density u_T(λ) peaks at λ_max. If its absolute t
 
 **Verified Answer:** `A,C`
 
-**🟢 In Simple Terms (Plain Intuition):** Double a glowing object's Kelvin temperature and its peak color shifts to HALF the wavelength (hotter = bluer!), while its total radiated power EXPLODES by 2⁴ = 16 times!
+**Simple explanation (Plain Intuition):** Double a glowing object's Kelvin temperature and its peak color shifts to HALF the wavelength (hotter = bluer!), while its total radiated power EXPLODES by 2⁴ = 16 times!
 
-**🔵 Standard Terminology (Exam-Grade):** By Wien's displacement law (λ_max T = b), T → 2T halves λ_max; by Stefan–Boltzmann's law (u = aT⁴), total energy density scales by 2⁴ = 16.
+**Standard formulation (Exam-Grade):** By Wien's displacement law (λ_max T = b), T → 2T halves λ_max; by Stefan–Boltzmann's law (u = aT⁴), total energy density scales by 2⁴ = 16.
 
 **Step-by-Step Reasoning:**
 1. Wien's displacement law: λ_max' = b / (2T) = λ_max / 2 ⇒ (A) TRUE, (B) FALSE.
@@ -678,9 +678,9 @@ An ideal gas cycle has two isotherms AB (T₁) and CD (T₂ < T₁) connected by
 
 **Verified Answer:** `2`
 
-**🟢 In Simple Terms (Plain Intuition):** In any Carnot rectangle, the two straight vertical adiabats connect the exact same pair of temperatures T₁ and T₂ — which forces the expansion ratio on the hot side to match the compression ratio on the cold side!
+**Simple explanation (Plain Intuition):** In any Carnot rectangle, the two straight vertical adiabats connect the exact same pair of temperatures T₁ and T₂ — which forces the expansion ratio on the hot side to match the compression ratio on the cold side!
 
-**🔵 Standard Terminology (Exam-Grade):** Along adiabats T₁V_B^{γ−1} = T₂V_C^{γ−1} and T₁V_A^{γ−1} = T₂V_D^{γ−1}; dividing yields V_B/V_A = V_C/V_D (and V_C/V_B = V_D/V_A = 2).
+**Standard formulation (Exam-Grade):** Along adiabats T₁V_B^{γ−1} = T₂V_C^{γ−1} and T₁V_A^{γ−1} = T₂V_D^{γ−1}; dividing yields V_B/V_A = V_C/V_D (and V_C/V_B = V_D/V_A = 2).
 
 **Step-by-Step Reasoning:**
 1. Adiabat BC: T₁ V_B^{γ−1} = T₂ V_C^{γ−1} ⇒ (V_C / V_B)^{γ−1} = T₁ / T₂.
@@ -711,9 +711,9 @@ An ideal gas expands isothermally at temperature T to twice its initial volume (
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Constant temperature means ΔU = 0! Spreading into double the room increases entropy by +nR ln 2, which automatically pulls Helmholtz free energy F = U − TS DOWN by −nRT ln 2!
+**Simple explanation (Plain Intuition):** Constant temperature means ΔU = 0! Spreading into double the room increases entropy by +nR ln 2, which automatically pulls Helmholtz free energy F = U − TS DOWN by −nRT ln 2!
 
-**🔵 Standard Terminology (Exam-Grade):** For an isothermal ideal-gas doubling (V → 2V): ΔU = 0, ΔS = nR ln 2 > 0, and ΔF = ΔU − TΔS = −nRT ln 2 < 0.
+**Standard formulation (Exam-Grade):** For an isothermal ideal-gas doubling (V → 2V): ΔU = 0, ΔS = nR ln 2 > 0, and ΔF = ΔU − TΔS = −nRT ln 2 < 0.
 
 **Step-by-Step Reasoning:**
 1. ΔU = nC_V ΔT = 0 (since ΔT = 0).
@@ -749,9 +749,9 @@ In a dilute gas, the number of molecules with free path ≥ x is N(x) = N₀ e^{
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** N(x)/N₀ is simply the fraction surviving at least distance x! So the fraction stopping BETWEEN λ and 2λ is just (survivors at λ) minus (survivors at 2λ) = e⁻¹ − e⁻²!
+**Simple explanation (Plain Intuition):** N(x)/N₀ is simply the fraction surviving at least distance x! So the fraction stopping BETWEEN λ and 2λ is just (survivors at λ) minus (survivors at 2λ) = e⁻¹ − e⁻²!
 
-**🔵 Standard Terminology (Exam-Grade):** For exponential survival distribution P(X ≥ x) = e^{−x/λ}, the probability in interval [λ, 2λ] is P(λ ≤ X ≤ 2λ) = e⁻¹ − e⁻².
+**Standard formulation (Exam-Grade):** For exponential survival distribution P(X ≥ x) = e^{−x/λ}, the probability in interval [λ, 2λ] is P(λ ≤ X ≤ 2λ) = e⁻¹ − e⁻².
 
 **Step-by-Step Reasoning:**
 1. Fraction ≥ λ: e^{−λ/λ} = e⁻¹.
@@ -787,9 +787,9 @@ An isolated ideal gas (P₁, V₁) undergoes Joule FREE expansion into vacuum to
 
 **Verified Answer:** `A,B`
 
-**🟢 In Simple Terms (Plain Intuition):** In free expansion into a vacuum, the gas pushes against nothing (zero work!) and no heat enters (isolated!) — so energy and temperature stay flat! Still, it's irreversible, so entropy shoots UP!
+**Simple explanation (Plain Intuition):** In free expansion into a vacuum, the gas pushes against nothing (zero work!) and no heat enters (isolated!) — so energy and temperature stay flat! Still, it's irreversible, so entropy shoots UP!
 
-**🔵 Standard Terminology (Exam-Grade):** Joule free expansion has Q = W = 0 ⇒ ΔU = 0 ⇒ ΔT = 0 for an ideal gas; because expansion into vacuum is irreversible, ΔS = nR ln(V₂/V₁) > 0.
+**Standard formulation (Exam-Grade):** Joule free expansion has Q = W = 0 ⇒ ΔU = 0 ⇒ ΔT = 0 for an ideal gas; because expansion into vacuum is irreversible, ΔS = nR ln(V₂/V₁) > 0.
 
 **Step-by-Step Reasoning:**
 1. Isolated container ⇒ Q = 0 (adiabatic!) ⇒ (A) TRUE.
@@ -825,9 +825,9 @@ An isolated ideal gas (P₁, V₁) undergoes Joule FREE expansion into vacuum to
 
 **Verified Answer:** `A,C`
 
-**🟢 In Simple Terms (Plain Intuition):** Never average γ directly! Convert each gas to its heat capacity C_V = R/(γ − 1), average those by moles, add 1R for C_P, then divide C_P/C_V to get the true mixture γ!
+**Simple explanation (Plain Intuition):** Never average γ directly! Convert each gas to its heat capacity C_V = R/(γ − 1), average those by moles, add 1R for C_P, then divide C_P/C_V to get the true mixture γ!
 
-**🔵 Standard Terminology (Exam-Grade):** Molar heat capacities add extensively: C_V,mix = (n₁C_V1 + n₂C_V2)/(n₁+n₂) = 2.083R, C_P,mix = C_V,mix + R = 3.083R, yielding γ_mix = C_P,mix/C_V,mix = 1.48.
+**Standard formulation (Exam-Grade):** Molar heat capacities add extensively: C_V,mix = (n₁C_V1 + n₂C_V2)/(n₁+n₂) = 2.083R, C_P,mix = C_V,mix + R = 3.083R, yielding γ_mix = C_P,mix/C_V,mix = 1.48.
 
 **Step-by-Step Reasoning:**
 1. Gas 1 (γ₁ = 1.6): C_V1 = R / (1.6 − 1) = R / 0.6 = 1.6667 R.
@@ -859,9 +859,9 @@ A body (constant heat capacity C_P) at temperature T is placed in contact with a
 
 **Verified Answer:** `0.19`
 
-**🟢 In Simple Terms (Plain Intuition):** The body warms smoothly from T to 2T (entropy +C_P ln 2), while the huge ocean stays at 2T and gives up heat C_P T (entropy −½C_P). Add them: +0.693 − 0.500 = +0.193 C_P!
+**Simple explanation (Plain Intuition):** The body warms smoothly from T to 2T (entropy +C_P ln 2), while the huge ocean stays at 2T and gives up heat C_P T (entropy −½C_P). Add them: +0.693 − 0.500 = +0.193 C_P!
 
-**🔵 Standard Terminology (Exam-Grade):** ΔS_body = ∫_T^{2T} (C_P/T') dT' = C_P ln 2 and ΔS_res = −Q/(2T) = −C_P/2; total universe entropy increase is ΔS_univ/C_P = ln 2 − 0.5 ≈ 0.19.
+**Standard formulation (Exam-Grade):** ΔS_body = ∫_T^{2T} (C_P/T') dT' = C_P ln 2 and ΔS_res = −Q/(2T) = −C_P/2; total universe entropy increase is ΔS_univ/C_P = ln 2 − 0.5 ≈ 0.19.
 
 **Step-by-Step Reasoning:**
 1. Body entropy change: ΔS_body = ∫_T^{2T} (C_P dT')/T' = C_P ln 2 = +0.6931 C_P.
@@ -888,9 +888,9 @@ A body (constant heat capacity C_P) at temperature T is placed in contact with a
 
 **Verified Answer:** `1.03`
 
-**🟢 In Simple Terms (Plain Intuition):** Heating water in two gentler steps (300→310→320 K) wastes way less entropy than dunking straight into 320 K! Compute water's total entropy gain minus each reservoir's loss at its own fixed Kelvin temperature.
+**Simple explanation (Plain Intuition):** Heating water in two gentler steps (300→310→320 K) wastes way less entropy than dunking straight into 320 K! Compute water's total entropy gain minus each reservoir's loss at its own fixed Kelvin temperature.
 
-**🔵 Standard Terminology (Exam-Grade):** Because entropy is a state function, ΔS_water = C ln(320/300) = +64.54 cal/K. Subtracting reservoir losses (10000/310 + 10000/320) yields ΔS_univ = +1.03 cal/K.
+**Standard formulation (Exam-Grade):** Because entropy is a state function, ΔS_water = C ln(320/300) = +64.54 cal/K. Subtracting reservoir losses (10000/310 + 10000/320) yields ΔS_univ = +1.03 cal/K.
 
 **Step-by-Step Reasoning:**
 1. ΔS_water = 1000 ln(320 / 300) = 1000 × 0.0645385 = +64.539 cal/K.
@@ -922,9 +922,9 @@ A thermodynamic system has internal energy U = PV and pressure P = c T² (c = co
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Smartest exam trick ever: entropy doubles if you double both energy AND volume! Check the four options — only √(UV) doubles when you double both U and V!
+**Simple explanation (Plain Intuition):** Smartest exam trick ever: entropy doubles if you double both energy AND volume! Check the four options — only √(UV) doubles when you double both U and V!
 
-**🔵 Standard Terminology (Exam-Grade):** Substituting U = PV and P = cT² into dS = (dU + PdV)/T yields the exact differential dS = √c d[2√(UV)] ⇒ S ∝ √(UV) (consistent with degree-1 extensivity).
+**Standard formulation (Exam-Grade):** Substituting U = PV and P = cT² into dS = (dU + PdV)/T yields the exact differential dS = √c d[2√(UV)] ⇒ S ∝ √(UV) (consistent with degree-1 extensivity).
 
 **Step-by-Step Reasoning:**
 1. Since U = PV and P = cT²: U = cT² V ⇒ T = √(U / (cV)).
@@ -961,9 +961,9 @@ For a van der Waals gas (P + a/v²)(v − b) = RT, the critical compressibility 
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** At the critical point of a real gas, the bumpy S-curve flattens out completely! Plug the famous trio v_c = 3b, P_c = a/(27b²), RT_c = 8a/(27b) into Z_c = P_c v_c/(RT_c) — every constant cancels to 3/8!
+**Simple explanation (Plain Intuition):** At the critical point of a real gas, the bumpy S-curve flattens out completely! Plug the famous trio v_c = 3b, P_c = a/(27b²), RT_c = 8a/(27b) into Z_c = P_c v_c/(RT_c) — every constant cancels to 3/8!
 
-**🔵 Standard Terminology (Exam-Grade):** Enforcing (∂P/∂v)_T = (∂²P/∂v²)_T = 0 on the van der Waals EOS gives universal critical compressibility factor Z_c = P_c v_c/(RT_c) = 3/8 = 0.375.
+**Standard formulation (Exam-Grade):** Enforcing (∂P/∂v)_T = (∂²P/∂v²)_T = 0 on the van der Waals EOS gives universal critical compressibility factor Z_c = P_c v_c/(RT_c) = 3/8 = 0.375.
 
 **Step-by-Step Reasoning:**
 1. v_c = 3b.

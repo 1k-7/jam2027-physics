@@ -13,9 +13,9 @@ A 1D quantum harmonic oscillator is in the normalized state ψ(x) = ∑_{n=0}^�
 
 **Verified Answer:** `0.75`
 
-**🟢 In Simple Terms (Plain Intuition):** The particle is a weighted cocktail of energy stairs: probability of stair n is simply its coefficient SQUARED! Compute the average stair number ⟨n⟩, then plug into (⟨n⟩ + ½)ℏω!
+**Simple explanation (Plain Intuition):** The particle is a weighted cocktail of energy stairs: probability of stair n is simply its coefficient SQUARED! Compute the average stair number ⟨n⟩, then plug into (⟨n⟩ + ½)ℏω!
 
-**🔵 Standard Terminology (Exam-Grade):** By Born's rule, P_n = |c_n|² = (1/2)^{n+1}, a geometric distribution with mean ⟨n⟩ = ∑ n (1/2)^{n+1} = 1. Thus ⟨E⟩ = (⟨n⟩ + ½)ℏω = (3/2)ℏω = 0.75 × (2ℏω).
+**Standard formulation (Exam-Grade):** By Born's rule, P_n = |c_n|² = (1/2)^{n+1}, a geometric distribution with mean ⟨n⟩ = ∑ n (1/2)^{n+1} = 1. Thus ⟨E⟩ = (⟨n⟩ + ½)ℏω = (3/2)ℏω = 0.75 × (2ℏω).
 
 **Step-by-Step Reasoning:**
 1. Coefficient c_n = (1/2)^{(n+1)/2} ⇒ probability p_n = |c_n|² = (1/2)^{n+1}.
@@ -49,9 +49,9 @@ A quantum harmonic oscillator potential is changed from V₁(x) = ½kx² to V₂
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Adding a linear tilt (+3ax) to a parabola bowl doesn't bend the bowl at all — it just slides the bowl sideways AND drops its bottom down by −(slope)²/(2k)!
+**Simple explanation (Plain Intuition):** Adding a linear tilt (+3ax) to a parabola bowl doesn't bend the bowl at all — it just slides the bowl sideways AND drops its bottom down by −(slope)²/(2k)!
 
-**🔵 Standard Terminology (Exam-Grade):** Completing the square on V₂(x) = ½kx² + cx = ½k(x + c/k)² − c²/(2k) leaves harmonic frequency ω unchanged and shifts every eigenvalue uniformly by ΔE_n = −c²/(2k) = −18.
+**Standard formulation (Exam-Grade):** Completing the square on V₂(x) = ½kx² + cx = ½k(x + c/k)² − c²/(2k) leaves harmonic frequency ω unchanged and shifts every eigenvalue uniformly by ΔE_n = −c²/(2k) = −18.
 
 **Step-by-Step Reasoning:**
 1. Complete the square for general ½kx² + cx = ½k(x + c/k)² − c²/(2k).
@@ -88,9 +88,9 @@ The ground-state energy of a particle in a 1D infinite well of width L₁ equals
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** In a 1D box, energy scales like n² / L²! So matching n = 1 in box 1 to n = 3 (second excited state!) in box 2 simply sets 1/L₁ = 3/L₂!
+**Simple explanation (Plain Intuition):** In a 1D box, energy scales like n² / L²! So matching n = 1 in box 1 to n = 3 (second excited state!) in box 2 simply sets 1/L₁ = 3/L₂!
 
-**🔵 Standard Terminology (Exam-Grade):** Infinite-well eigenvalues are E_n = n²π²ℏ²/(2mL²). Equating E₁(L₁) = E₃(L₂) gives 1/L₁² = 9/L₂² ⇒ L₂/L₁ = 3.
+**Standard formulation (Exam-Grade):** Infinite-well eigenvalues are E_n = n²π²ℏ²/(2mL²). Equating E₁(L₁) = E₃(L₂) gives 1/L₁² = 9/L₂² ⇒ L₂/L₁ = 3.
 
 **Step-by-Step Reasoning:**
 1. Ground state of well 1 (n₁ = 1): E = 1² π²ℏ² / (2m L₁²).
@@ -121,9 +121,9 @@ An electron (m = 9.1×10⁻³¹ kg) is trapped in a 1D infinite box of width L =
 
 **Verified Answer:** `1.1 (range 0.9–1.3)`
 
-**🟢 In Simple Terms (Plain Intuition):** Use the pocket shortcut E₁ ≈ 37.6 / L(Å)² eV for an electron! Jump n=2 → n=1 emits 3×E₁ eV — then divide 1242 eV·nm by ΔE to get the color wavelength!
+**Simple explanation (Plain Intuition):** Use the pocket shortcut E₁ ≈ 37.6 / L(Å)² eV for an electron! Jump n=2 → n=1 emits 3×E₁ eV — then divide 1242 eV·nm by ΔE to get the color wavelength!
 
-**🔵 Standard Terminology (Exam-Grade):** For L = 10 Å, ground energy E₁ = h²/(8mL²) ≈ 0.376 eV. Transition ΔE = (2² − 1²)E₁ = 1.128 eV yields photon wavelength λ = hc/ΔE ≈ 1100 nm (1.1 μm).
+**Standard formulation (Exam-Grade):** For L = 10 Å, ground energy E₁ = h²/(8mL²) ≈ 0.376 eV. Transition ΔE = (2² − 1²)E₁ = 1.128 eV yields photon wavelength λ = hc/ΔE ≈ 1100 nm (1.1 μm).
 
 **Step-by-Step Reasoning:**
 1. Width L = 10 Å = 10⁻⁹ m.
@@ -155,9 +155,9 @@ A particle is trapped in a 3D cubic infinite potential well of side a. The degen
 
 **Verified Answer:** `C`
 
-**🟢 In Simple Terms (Plain Intuition):** List triples of positive integers (n_x, n_y, n_z) sorted by sum of squares S = n_x² + n_y² + n_z²: 3, 6, 9, 11, 12, 14! The 5th excited state (6th rung) is S = 14 = 1² + 2² + 3² — 6 ways to shuffle!
+**Simple explanation (Plain Intuition):** List triples of positive integers (n_x, n_y, n_z) sorted by sum of squares S = n_x² + n_y² + n_z²: 3, 6, 9, 11, 12, 14! The 5th excited state (6th rung) is S = 14 = 1² + 2² + 3² — 6 ways to shuffle!
 
-**🔵 Standard Terminology (Exam-Grade):** 3D cubic-well energies E = (π²ℏ²/2ma²)(n_x² + n_y² + n_z²). Ordering S values (3, 6, 9, 11, 12, 14), the 5th excited level corresponds to distinct triplet {1, 2, 3}, whose permutation degeneracy is 3! = 6.
+**Standard formulation (Exam-Grade):** 3D cubic-well energies E = (π²ℏ²/2ma²)(n_x² + n_y² + n_z²). Ordering S values (3, 6, 9, 11, 12, 14), the 5th excited level corresponds to distinct triplet {1, 2, 3}, whose permutation degeneracy is 3! = 6.
 
 **Step-by-Step Reasoning:**
 1. 0th (Ground): (1,1,1) → S = 3 (deg = 1).
@@ -191,9 +191,9 @@ Neutrons of energy E = 8 MeV hit a potential step of height V₀ = 48 MeV. Using
 
 **Verified Answer:** `1.62`
 
-**🟢 In Simple Terms (Plain Intuition):** When a quantum particle hits a wall taller than its energy (E < V₀), it doesn't stop dead at the edge — its wave fades exponentially into the wall like a dying echo over distance 1/κ!
+**Simple explanation (Plain Intuition):** When a quantum particle hits a wall taller than its energy (E < V₀), it doesn't stop dead at the edge — its wave fades exponentially into the wall like a dying echo over distance 1/κ!
 
-**🔵 Standard Terminology (Exam-Grade):** In the classically forbidden region (V₀ > E), the stationary Schrödinger equation yields ψ(x) ∝ e^{−κx} with decay constant κ = √[2m(V₀ − E)]/ℏ = 1.62 fm⁻¹.
+**Standard formulation (Exam-Grade):** In the classically forbidden region (V₀ > E), the stationary Schrödinger equation yields ψ(x) ∝ e^{−κx} with decay constant κ = √[2m(V₀ − E)]/ℏ = 1.62 fm⁻¹.
 
 **Step-by-Step Reasoning:**
 1. Decay constant κ = √[2m(V₀ − E)] / ℏ = √[2(mc²)(V₀ − E)] / (ℏc).
@@ -221,9 +221,9 @@ An electron of energy E moves toward a finite potential step of height U₀ with
 
 **Verified Answer:** `16`
 
-**🟢 In Simple Terms (Plain Intuition):** Even when a quantum particle has MORE energy than a step cliff (E > V₀), its wave still partially bounces back — just like light partially reflecting off a flat pane of glass!
+**Simple explanation (Plain Intuition):** Even when a quantum particle has MORE energy than a step cliff (E > V₀), its wave still partially bounces back — just like light partially reflecting off a flat pane of glass!
 
-**🔵 Standard Terminology (Exam-Grade):** Step reflection coefficient R = [(k₁ − k₂)/(k₁ + k₂)]² = [(1 − √(1 − U₀/E))/(1 + √(1 − U₀/E))]². Setting R = 0.04 and solving directly yields E/U₀.
+**Standard formulation (Exam-Grade):** Step reflection coefficient R = [(k₁ − k₂)/(k₁ + k₂)]² = [(1 − √(1 − U₀/E))/(1 + √(1 − U₀/E))]². Setting R = 0.04 and solving directly yields E/U₀.
 
 **Step-by-Step Reasoning:**
 1. Momenta: p₁ = √(2mE), p₂ = √[2m(E − U₀)] = p₁ √(1 − ε), where ε = U₀/E ≪ 1.
@@ -256,9 +256,9 @@ A 1D harmonic oscillator is in Ψ = (1/√3)ψ₀ − (1/√6)ψ₁ + (1/√2)ψ
 
 **Verified Answer:** `A,C`
 
-**🟢 In Simple Terms (Plain Intuition):** Square each number sitting in front of ψ₀, ψ₁, ψ₂ to get the probability of measuring that energy! Check that the probabilities add to 1, then take their weighted average for ⟨E⟩.
+**Simple explanation (Plain Intuition):** Square each number sitting in front of ψ₀, ψ₁, ψ₂ to get the probability of measuring that energy! Check that the probabilities add to 1, then take their weighted average for ⟨E⟩.
 
-**🔵 Standard Terminology (Exam-Grade):** Probabilities are P₀ = 1/3, P₁ = 1/6, P₂ = 1/2 (summing to 1). Expectation energy ⟨H⟩ = ∑ P_n (n + ½)ℏω = (1/3)(0.5) + (1/6)(1.5) + (1/2)(2.5) = (5/3)ℏω.
+**Standard formulation (Exam-Grade):** Probabilities are P₀ = 1/3, P₁ = 1/6, P₂ = 1/2 (summing to 1). Expectation energy ⟨H⟩ = ∑ P_n (n + ½)ℏω = (1/3)(0.5) + (1/6)(1.5) + (1/2)(2.5) = (5/3)ℏω.
 
 **Step-by-Step Reasoning:**
 1. Probabilities: P₀ = 1/3, P₁ = 1/6, P₂ = 1/2 (check sum = 2/6 + 1/6 + 3/6 = 1 ✓!).
@@ -289,9 +289,9 @@ Muons have proper lifetime τ₀ = 2.2×10⁻⁶ s. To travel a ground-frame dis
 
 **Verified Answer:** `0.994 (range 0.992–0.997)`
 
-**🟢 In Simple Terms (Plain Intuition):** Muons die so fast they shouldn't make it past 660 m — yet moving near light speed slows their onboard clock by factor γ, stretching their trip distance to γβcτ₀!
+**Simple explanation (Plain Intuition):** Muons die so fast they shouldn't make it past 660 m — yet moving near light speed slows their onboard clock by factor γ, stretching their trip distance to γβcτ₀!
 
-**🔵 Standard Terminology (Exam-Grade):** Relativistic time dilation gives lab survival distance d = γvτ₀ = (β/√(1 − β²))cτ₀. Setting k = d/(cτ₀) gives β = k/√(1 + k²) ≈ 0.994.
+**Standard formulation (Exam-Grade):** Relativistic time dilation gives lab survival distance d = γvτ₀ = (β/√(1 − β²))cτ₀. Setting k = d/(cτ₀) gives β = k/√(1 + k²) ≈ 0.994.
 
 **Step-by-Step Reasoning:**
 1. Compute cτ₀ = (3×10⁸)(2.2×10⁻⁶) = 660 m.
@@ -318,9 +318,9 @@ A fission device at rest explodes into two fragments of rest masses m and 0.5m m
 
 **Verified Answer:** `1.62 (range 1.60–1.64)`
 
-**🟢 In Simple Terms (Plain Intuition):** Special relativity turns kinetic energy into real mass! Just add the relativistic energies (γmc²) of both flying fragments and divide by c² to get the original bomb's rest mass!
+**Simple explanation (Plain Intuition):** Special relativity turns kinetic energy into real mass! Just add the relativistic energies (γmc²) of both flying fragments and divide by c² to get the original bomb's rest mass!
 
-**🔵 Standard Terminology (Exam-Grade):** By conservation of total relativistic energy in the rest frame, M₀c² = γ₁m₁c² + γ₂m₂c² ⇒ M₀ = m/√(1 − 1/9) + 0.5m/√(1 − 1/4) ≈ 1.62m.
+**Standard formulation (Exam-Grade):** By conservation of total relativistic energy in the rest frame, M₀c² = γ₁m₁c² + γ₂m₂c² ⇒ M₀ = m/√(1 − 1/9) + 0.5m/√(1 − 1/4) ≈ 1.62m.
 
 **Step-by-Step Reasoning:**
 1. Fragment 1 (m, β₁ = 1/3): γ₁ = 1 / √(1 − 1/9) = 3 / (2√2) ≈ 1.06066.
@@ -345,9 +345,9 @@ Light of λ = 500 nm hits Na metal whose threshold wavelength is λ₀ = 600 nm.
 
 **Verified Answer:** `0.41 (range 0.38–0.44)`
 
-**🟢 In Simple Terms (Plain Intuition):** Use the golden rule hc = 1242 eV·nm: energy of incoming light minus the minimum escape energy (work function) equals the electron's max leftover speed energy!
+**Simple explanation (Plain Intuition):** Use the golden rule hc = 1242 eV·nm: energy of incoming light minus the minimum escape energy (work function) equals the electron's max leftover speed energy!
 
-**🔵 Standard Terminology (Exam-Grade):** Einstein's photoelectric equation gives K_max = hc(1/λ − 1/λ₀) = 1242(1/500 − 1/600) ≈ 0.414 eV.
+**Standard formulation (Exam-Grade):** Einstein's photoelectric equation gives K_max = hc(1/λ − 1/λ₀) = 1242(1/500 − 1/600) ≈ 0.414 eV.
 
 **Step-by-Step Reasoning:**
 1. Compute hc/e = (6.625×10⁻³⁴ × 3×10⁸) / (1.6×10⁻¹⁹) = 1.2422×10⁻⁶ eV·m = 1242.2 eV·nm.
@@ -379,9 +379,9 @@ In the decay chain A → B → C with half-lives (T₁/₂)_B < (T₁/₂)_A (de
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** When parent A decays MUCH slower than child B, the child can't build up forever — it climbs to a peak where birth rate equals death rate, then calmly decays alongside the parent!
+**Simple explanation (Plain Intuition):** When parent A decays MUCH slower than child B, the child can't build up forever — it climbs to a peak where birth rate equals death rate, then calmly decays alongside the parent!
 
-**🔵 Standard Terminology (Exam-Grade):** In secular/transient equilibrium of the Bateman chain A → B → C with λ_B > λ_A, dN_B/dt = λ_A N_A − λ_B N_B = 0 defines maximum daughter population at t_max = ln(λ_B/λ_A)/(λ_B − λ_A).
+**Standard formulation (Exam-Grade):** In secular/transient equilibrium of the Bateman chain A → B → C with λ_B > λ_A, dN_B/dt = λ_A N_A − λ_B N_B = 0 defines maximum daughter population at t_max = ln(λ_B/λ_A)/(λ_B − λ_A).
 
 **Step-by-Step Reasoning:**
 1. Recall N_A(t) = N_A(0) e^{−λ_At}.
@@ -418,9 +418,9 @@ A particle in 0 ≤ x ≤ 2 has normalized wavefunction ψ(x) = (1/√5)[cos(2π
 
 **Verified Answer:** `C`
 
-**🟢 In Simple Terms (Plain Intuition):** For the total probability of finding the particle anywhere in [0, 2] to equal exactly 1, the messy cross term cos·sin MUST cancel cleanly to zero over the interval — picking p = 4!
+**Simple explanation (Plain Intuition):** For the total probability of finding the particle anywhere in [0, 2] to equal exactly 1, the messy cross term cos·sin MUST cancel cleanly to zero over the interval — picking p = 4!
 
-**🔵 Standard Terminology (Exam-Grade):** Normalization ∫₀² |ψ(x)|² dx = 1 expands to average value 5/2 plus cross term ∫₀² 2 sin(4πx/p) dx, which vanishes iff 8π/p = 2πk ⇒ p = 4/k (uniquely p = 4 for p > 2).
+**Standard formulation (Exam-Grade):** Normalization ∫₀² |ψ(x)|² dx = 1 expands to average value 5/2 plus cross term ∫₀² 2 sin(4πx/p) dx, which vanishes iff 8π/p = 2πk ⇒ p = 4/k (uniquely p = 4 for p > 2).
 
 **Step-by-Step Reasoning:**
 1. Expand integrand: I(p) = ∫₀² [cos²(2πx/p) + 4 sin²(2πx/p) + 2 sin(4πx/p)] dx.
@@ -457,9 +457,9 @@ A harmonic oscillator is in ψ = c₀φ₀ + c₁φ₁, where c₀ and c₁ are 
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** If both c₀ and c₁ are pure imaginary, their product c₀*c₁ is pure REAL — just like two real numbers! That kills the momentum cross term (⟨p̂⟩ = 0) and leaves ⟨x̂ + ip̂⟩ purely real!
+**Simple explanation (Plain Intuition):** If both c₀ and c₁ are pure imaginary, their product c₀*c₁ is pure REAL — just like two real numbers! That kills the momentum cross term (⟨p̂⟩ = 0) and leaves ⟨x̂ + ip̂⟩ purely real!
 
-**🔵 Standard Terminology (Exam-Grade):** Because x̂ is real-symmetric and p̂ is imaginary-antisymmetric in the energy eigenbasis, same-phase coefficients (c₀*c₁ ∈ ℝ) force ⟨p̂⟩ = 0 while ⟨x̂⟩ ∈ ℝ, making ⟨x̂ + ip̂⟩ purely real.
+**Standard formulation (Exam-Grade):** Because x̂ is real-symmetric and p̂ is imaginary-antisymmetric in the energy eigenbasis, same-phase coefficients (c₀*c₁ ∈ ℝ) force ⟨p̂⟩ = 0 while ⟨x̂⟩ ∈ ℝ, making ⟨x̂ + ip̂⟩ purely real.
 
 **Step-by-Step Reasoning:**
 1. Since c₀ = ia, c₁ = ib (a, b real): c₀* c₁ = ab (REAL) and c₁* c₀ = ab (REAL).
@@ -497,9 +497,9 @@ Events are given as (ct, x, y, z). Recall Δs² = (cΔt)² − (Δx² + Δy² + 
 
 **Verified Answer:** `A,B`
 
-**🟢 In Simple Terms (Plain Intuition):** Compute (time step)² minus (space distance)². Any two events happening at the exact same clock time (Δct = 0) at different spots are ALWAYS 'space-like' (no light beam could connect them)!
+**Simple explanation (Plain Intuition):** Compute (time step)² minus (space distance)². Any two events happening at the exact same clock time (Δct = 0) at different spots are ALWAYS 'space-like' (no light beam could connect them)!
 
-**🔵 Standard Terminology (Exam-Grade):** Using the Minkowski metric signature (+, −, −, −), Δs² = (cΔt)² − |Δr|² classifies pairs as time-like (>0), light-like (=0), or space-like (<0).
+**Standard formulation (Exam-Grade):** Using the Minkowski metric signature (+, −, −, −), Δs² = (cΔt)² − |Δr|² classifies pairs as time-like (>0), light-like (=0), or space-like (<0).
 
 **Step-by-Step Reasoning:**
 1. (A) Δ = (0, 1, −1, −2) ⇒ Δs² = 0 − (1 + 1 + 4) = −6 < 0 ⇒ SPACE-LIKE ✓!
@@ -533,9 +533,9 @@ A particle of mass m = 10⁻²⁰ kg is confined within Δx = 1 nm in 1D. Using 
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Squeezing a particle into a tiny 1 nm box forces its momentum to spread out by at least ℏ/(2Δx)! Divide that minimum jitter in momentum by mass m to get minimum speed jitter!
+**Simple explanation (Plain Intuition):** Squeezing a particle into a tiny 1 nm box forces its momentum to spread out by at least ℏ/(2Δx)! Divide that minimum jitter in momentum by mass m to get minimum speed jitter!
 
-**🔵 Standard Terminology (Exam-Grade):** By the Heisenberg uncertainty principle Δx Δp_x ≥ ℏ/2, minimum velocity uncertainty is Δv_min = ℏ/(2mΔx).
+**Standard formulation (Exam-Grade):** By the Heisenberg uncertainty principle Δx Δp_x ≥ ℏ/2, minimum velocity uncertainty is Δv_min = ℏ/(2mΔx).
 
 **Step-by-Step Reasoning:**
 1. Reduced Planck constant: ℏ = h / (2π) = 6.64×10⁻³⁴ / (2π) = 1.0568×10⁻³⁴ J·s.
@@ -564,9 +564,9 @@ A particle (m = 10⁻²⁰ kg) orbits in a circle of radius r = 1 nm with speed 
 
 **Verified Answer:** `6`
 
-**🟢 In Simple Terms (Plain Intuition):** Match the particle's circling speed to average thermal energy (½mv² = 3/2 k_BT), multiply by radius r and mass m to get angular momentum, then divide by ℏ to get the Bohr quantum number n!
+**Simple explanation (Plain Intuition):** Match the particle's circling speed to average thermal energy (½mv² = 3/2 k_BT), multiply by radius r and mass m to get angular momentum, then divide by ℏ to get the Bohr quantum number n!
 
-**🔵 Standard Terminology (Exam-Grade):** Combining thermal speed v = √(3k_BT/m) with Bohr quantization L = mvr = nℏ yields n = r√(3mk_BT)/ℏ ≈ 6.
+**Standard formulation (Exam-Grade):** Combining thermal speed v = √(3k_BT/m) with Bohr quantization L = mvr = nℏ yields n = r√(3mk_BT)/ℏ ≈ 6.
 
 **Step-by-Step Reasoning:**
 1. p = √(3 m k_B T) = √(3 × 10⁻²⁰ × 1.38×10⁻²³ × 10⁻⁶) = √(4.14×10⁻⁴⁹) = 6.434×10⁻²⁵ kg·m/s.
@@ -593,9 +593,9 @@ An electron accelerated through V = 200 V passes normally through a slit of widt
 
 **Verified Answer:** `7`
 
-**🟢 In Simple Terms (Plain Intuition):** A narrow slit squeezes the electron sideways (uncertainty Δx), giving it a sideways momentum kick Δp_x = ℏ/(2Δx). Compare that sideways kick to its forward speed to grab the tiny spreading angle!
+**Simple explanation (Plain Intuition):** A narrow slit squeezes the electron sideways (uncertainty Δx), giving it a sideways momentum kick Δp_x = ℏ/(2Δx). Compare that sideways kick to its forward speed to grab the tiny spreading angle!
 
-**🔵 Standard Terminology (Exam-Grade):** Forward momentum p = √(2meV); transverse diffraction spread Δp_x ≈ ℏ/(2Δx) yields angular divergence θ ≈ Δp_x / p.
+**Standard formulation (Exam-Grade):** Forward momentum p = √(2meV); transverse diffraction spread Δp_x ≈ ℏ/(2Δx) yields angular divergence θ ≈ Δp_x / p.
 
 **Step-by-Step Reasoning:**
 1. Forward momentum: p = √(2 m e V) = √(2 × 9.11×10⁻³¹ × 1.6×10⁻¹⁹ × 200) = √(5.83×10⁻⁴⁷) = 7.636×10⁻²⁴ kg·m/s.
@@ -624,9 +624,9 @@ For a non-relativistic free particle, the ratio of phase velocity to group veloc
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** For any slow non-relativistic particle, its wave ripple moves at HALF the particle's actual speed! Because group speed equals real particle speed, v_p / v_g is always ½!
+**Simple explanation (Plain Intuition):** For any slow non-relativistic particle, its wave ripple moves at HALF the particle's actual speed! Because group speed equals real particle speed, v_p / v_g is always ½!
 
-**🔵 Standard Terminology (Exam-Grade):** From de Broglie relations E = p²/(2m) = ℏω and p = ℏk, v_p = ω/k = p/(2m) while v_g = dω/dk = p/m, giving exact ratio v_p/v_g = 1/2.
+**Standard formulation (Exam-Grade):** From de Broglie relations E = p²/(2m) = ℏω and p = ℏk, v_p = ω/k = p/(2m) while v_g = dω/dk = p/m, giving exact ratio v_p/v_g = 1/2.
 
 **Step-by-Step Reasoning:**
 1. ω(k) = E/ℏ = ℏk² / (2m).
@@ -663,9 +663,9 @@ A relativistic particle (rest mass 2m, speed v = βc along +x) collides head-on 
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** When two relativistic balls smash and fuse into one blob, BOTH total momentum and total energy (including rest mass!) are conserved — compute E² − p²c² to pull out the new blob's rest mass!
+**Simple explanation (Plain Intuition):** When two relativistic balls smash and fuse into one blob, BOTH total momentum and total energy (including rest mass!) are conserved — compute E² − p²c² to pull out the new blob's rest mass!
 
-**🔵 Standard Terminology (Exam-Grade):** Invariant mass squared of the coalesced system satisfies M²c⁴ = E_tot² − p_tot²c² = [(2m + m)γc²]² − [(2m − m)γvc]², yielding M = m√(9γ² − γ²β²).
+**Standard formulation (Exam-Grade):** Invariant mass squared of the coalesced system satisfies M²c⁴ = E_tot² − p_tot²c² = [(2m + m)γc²]² − [(2m − m)γvc]², yielding M = m√(9γ² − γ²β²).
 
 **Step-by-Step Reasoning:**
 1. Total energy: E_tot = γ(2m)c² + γ(m)c² = 3γ m c².
@@ -702,9 +702,9 @@ A particle of mass m has wavefunction ψ(x,t) = α x² e^{−βx} e^{−iγt/ℏ
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** The spinning time clock e^{−iγt/ℏ} immediately shouts out the energy E = +γ! You don't even have to take a spatial derivative to read E straight off the exponent!
+**Simple explanation (Plain Intuition):** The spinning time clock e^{−iγt/ℏ} immediately shouts out the energy E = +γ! You don't even have to take a spatial derivative to read E straight off the exponent!
 
-**🔵 Standard Terminology (Exam-Grade):** Comparing ψ(x,t) = φ(x) e^{−iγt/ℏ} with stationary state evolution φ(x) e^{−iEt/ℏ} directly identifies energy eigenvalue E = γ (and V(x) follows from −(ℏ²/2m)φ''/φ + E).
+**Standard formulation (Exam-Grade):** Comparing ψ(x,t) = φ(x) e^{−iγt/ℏ} with stationary state evolution φ(x) e^{−iEt/ℏ} directly identifies energy eigenvalue E = γ (and V(x) follows from −(ℏ²/2m)φ''/φ + E).
 
 **Step-by-Step Reasoning:**
 1. Note: if ψ ∝ e^{+iγt/ℏ}, then E = iℏ(∂ψ/∂t)/ψ = −γ; for e^{−iγt/ℏ}, E = +γ.
@@ -742,9 +742,9 @@ Using SEMF B(A, Z) = a₁A − a₂A^{2/3} − a₃Z²/A^{1/3} − a₄(A−2Z)�
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Mirror nuclei simply swap protons and neutrons (same total A, symmetric volume/surface/asymmetry terms!). So EVERY term cancels when you subtract them — leaving ONLY the electrostatic proton repulsion difference!
+**Simple explanation (Plain Intuition):** Mirror nuclei simply swap protons and neutrons (same total A, symmetric volume/surface/asymmetry terms!). So EVERY term cancels when you subtract them — leaving ONLY the electrostatic proton repulsion difference!
 
-**🔵 Standard Terminology (Exam-Grade):** For mirror pair (A, Z) and (A, Z' = A − Z), volume, surface, and asymmetry terms are identical; thus B(A, Z) − B(A, Z') = a_c (Z'² − Z²)/A^{1/3}.
+**Standard formulation (Exam-Grade):** For mirror pair (A, Z) and (A, Z' = A − Z), volume, surface, and asymmetry terms are identical; thus B(A, Z) − B(A, Z') = a_c (Z'² − Z²)/A^{1/3}.
 
 **Step-by-Step Reasoning:**
 1. Volume (a₁A) and surface (−a₂A^{2/3}) cancel.
@@ -775,9 +775,9 @@ Frames F₁ moves at c/2 w.r.t. F₀, F₂ moves at c/2 w.r.t. F₁, and a parti
 
 **Verified Answer:** `0.93`
 
-**🟢 In Simple Terms (Plain Intuition):** Never just add c/2 + c/2 + c/2 = 1.5c — nothing beats light! Apply Einstein's velocity-addition formula (u + v)/(1 + uv/c²) twice to land safely below c at 0.93c!
+**Simple explanation (Plain Intuition):** Never just add c/2 + c/2 + c/2 = 1.5c — nothing beats light! Apply Einstein's velocity-addition formula (u + v)/(1 + uv/c²) twice to land safely below c at 0.93c!
 
-**🔵 Standard Terminology (Exam-Grade):** Applying Lorentz velocity composition u' = (u + v)/(1 + uv/c²) iteratively: first v₂₀ = (0.5 + 0.5)/(1 + 0.25) = 0.8c, then v₃₀ = (0.8 + 0.5)/(1 + 0.4) = 13/14 c ≈ 0.93c.
+**Standard formulation (Exam-Grade):** Applying Lorentz velocity composition u' = (u + v)/(1 + uv/c²) iteratively: first v₂₀ = (0.5 + 0.5)/(1 + 0.25) = 0.8c, then v₃₀ = (0.8 + 0.5)/(1 + 0.4) = 13/14 c ≈ 0.93c.
 
 **Step-by-Step Reasoning:**
 1. Step 1 (F₂ → F₁): u₁ = (0.5 + 0.5) / (1 + 0.5×0.5) c = 1.0 / 1.25 c = 0.80 c = (4/5)c.
@@ -803,9 +803,9 @@ Frames F₁ moves at c/2 w.r.t. F₀, F₂ moves at c/2 w.r.t. F₁, and a parti
 
 **Verified Answer:** `0.73`
 
-**🟢 In Simple Terms (Plain Intuition):** Find how many thorium atoms sit in 1 gram, multiply by the decay rate λ (= ln 2 / T₁/₂) to get true decays/sec, then divide measured counts (3000) by true decays to get detector efficiency!
+**Simple explanation (Plain Intuition):** Find how many thorium atoms sit in 1 gram, multiply by the decay rate λ (= ln 2 / T₁/₂) to get true decays/sec, then divide measured counts (3000) by true decays to get detector efficiency!
 
-**🔵 Standard Terminology (Exam-Grade):** True activity A_true = λN = (ln 2 / T₁/₂)(m N_A / M). Detection efficiency is η = A_measured / A_true ≈ 0.73.
+**Standard formulation (Exam-Grade):** True activity A_true = λN = (ln 2 / T₁/₂)(m N_A / M). Detection efficiency is η = A_measured / A_true ≈ 0.73.
 
 **Step-by-Step Reasoning:**
 1. Number of nuclei: N = (1 / 232) × 6.023×10²³ = 2.596×10²¹.
@@ -837,9 +837,9 @@ Five non-interacting spin-½ electrons sit in a 1D infinite well of width a at T
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Electrons follow Pauli's rule: max TWO per floor (one spin-up, one spin-down). Pack 5 electrons from the bottom up: 2 on floor 1, 2 on floor 2, last 1 on floor 3 → highest energy is 3²E₁ = 9E₁!
+**Simple explanation (Plain Intuition):** Electrons follow Pauli's rule: max TWO per floor (one spin-up, one spin-down). Pack 5 electrons from the bottom up: 2 on floor 1, 2 on floor 2, last 1 on floor 3 → highest energy is 3²E₁ = 9E₁!
 
-**🔵 Standard Terminology (Exam-Grade):** At T = 0 K, spin-½ fermions fill 1D infinite-well levels doubly (g_s = 2): n = 1 (2), n = 2 (2), n = 3 (1), placing Fermi energy at E_F = 9E₁.
+**Standard formulation (Exam-Grade):** At T = 0 K, spin-½ fermions fill 1D infinite-well levels doubly (g_s = 2): n = 1 (2), n = 2 (2), n = 3 (1), placing Fermi energy at E_F = 9E₁.
 
 **Step-by-Step Reasoning:**
 1. Level n = 1 (E₁): 2 electrons (↑, ↓). Total = 2.
@@ -871,9 +871,9 @@ Twenty (20) non-interacting spin-½ particles sit in a 3D isotropic harmonic osc
 
 **Verified Answer:** `60`
 
-**🟢 In Simple Terms (Plain Intuition):** Count seats per floor in a 3D harmonic bowl (with spin ×2): floor 0 holds 2, floor 1 holds 6, floor 2 holds 12 — total 2 + 6 + 12 = 20 electrons! Add (N + 3/2)ℏω for every electron to get 60ℏω!
+**Simple explanation (Plain Intuition):** Count seats per floor in a 3D harmonic bowl (with spin ×2): floor 0 holds 2, floor 1 holds 6, floor 2 holds 12 — total 2 + 6 + 12 = 20 electrons! Add (N + 3/2)ℏω for every electron to get 60ℏω!
 
-**🔵 Standard Terminology (Exam-Grade):** 3D isotropic SHO shell degeneracy (including spin-½) is g_N = (N + 1)(N + 2): N = 0 (2), N = 1 (6), N = 2 (12), summing to 20 fermions and E_tot = [2(1.5) + 6(2.5) + 12(3.5)]ℏω = 60ℏω.
+**Standard formulation (Exam-Grade):** 3D isotropic SHO shell degeneracy (including spin-½) is g_N = (N + 1)(N + 2): N = 0 (2), N = 1 (6), N = 2 (12), summing to 20 fermions and E_tot = [2(1.5) + 6(2.5) + 12(3.5)]ℏω = 60ℏω.
 
 **Step-by-Step Reasoning:**
 1. Shell N = 0: E = 1.5 ℏω, capacity = (1)(2) = 2 particles ⇒ 2 × 1.5 = 3 ℏω.
@@ -905,9 +905,9 @@ In Compton scattering of incident photons of wavelength λ off stationary electr
 
 **Verified Answer:** `B,D`
 
-**🟢 In Simple Terms (Plain Intuition):** When an X-ray bounces off a resting electron like a billiard ball, it loses energy and stretches in wavelength by 0.0243 Å × (1 − cos φ) — zero stretch straight ahead, maximum stretch bouncing straight back (180°)!
+**Simple explanation (Plain Intuition):** When an X-ray bounces off a resting electron like a billiard ball, it loses energy and stretches in wavelength by 0.0243 Å × (1 − cos φ) — zero stretch straight ahead, maximum stretch bouncing straight back (180°)!
 
-**🔵 Standard Terminology (Exam-Grade):** Compton shift Δλ = λ_C(1 − cos φ) with λ_C = h/(m_e c) ≈ 0.02426 Å gives fractional shift Δλ/λ = (λ_C/λ)(1 − cos φ), maximized at backscattering φ = π.
+**Standard formulation (Exam-Grade):** Compton shift Δλ = λ_C(1 − cos φ) with λ_C = h/(m_e c) ≈ 0.02426 Å gives fractional shift Δλ/λ = (λ_C/λ)(1 − cos φ), maximized at backscattering φ = π.
 
 **Step-by-Step Reasoning:**
 1. Δλ = λ_c(1 − cos θ) ⇒ Δλ / λ = (λ_c / λ)(1 − cos θ).
@@ -937,9 +937,9 @@ Calculate the wavelength of characteristic K_α X-ray photons emitted by Molybde
 
 **Verified Answer:** `0.73`
 
-**🟢 In Simple Terms (Plain Intuition):** When an electron drops from L-shell (n=2) to K-shell (n=1), one remaining inner electron blocks 1 unit of nuclear charge — so just use (Z − 1)² instead of Z² in the Rydberg formula!
+**Simple explanation (Plain Intuition):** When an electron drops from L-shell (n=2) to K-shell (n=1), one remaining inner electron blocks 1 unit of nuclear charge — so just use (Z − 1)² instead of Z² in the Rydberg formula!
 
-**🔵 Standard Terminology (Exam-Grade):** Moseley's law for K_α radiation (screening σ = 1) states 1/λ = (3/4) R_∞ (Z − 1)². For Mo (Z = 42), λ ≈ 0.73 Å.
+**Standard formulation (Exam-Grade):** Moseley's law for K_α radiation (screening σ = 1) states 1/λ = (3/4) R_∞ (Z − 1)². For Mo (Z = 42), λ ≈ 0.73 Å.
 
 **Step-by-Step Reasoning:**
 1. Moseley's formula: 1 / λ = R (Z − 1)² (1/1² − 1/2²) = (3/4) R (Z − 1)².

@@ -17,7 +17,7 @@
     <line x1="179" y1="118" x2="179" y2="64" stroke="#1d4ed8" stroke-width="2.3" marker-end="url(#ahB)"/>
     <text x="186" y="88" class="eq">v_P</text>
     <line x1="147" y1="62.6" x2="100" y2="35.6" stroke="#dc2626" stroke-width="2.3" marker-end="url(#ahR)"/>
-    <text x="90" y="34" class="sm" style="fill:#dc2626;font-weight:700">v_Q</text>
+    <text x="72" y="42" class="sm" style="fill:#dc2626;font-weight:700">v_Q</text>
     <!-- Right: Tail-to-tail triangle -->
     <text x="345" y="18" text-anchor="middle" class="lbl">Tail-to-Tail Vector Triangle</text>
     <line x1="350" y1="168" x2="350" y2="68" stroke="#1d4ed8" stroke-width="2.3" marker-end="url(#ahB)"/>
@@ -26,7 +26,7 @@
     <path d="M350,140 A28,28 0 0,0 326,154" fill="none" stroke="#b45309" stroke-width="1.8"/>
     <text x="328" y="142" class="sm" style="fill:#b45309;font-weight:700">θ</text>
     <text x="360" y="122" class="eq">v_P (v)</text>
-    <text x="275" y="156" class="sm" style="fill:#dc2626;font-weight:700">v_Q (v)</text>
-    <text x="266" y="84" class="sm" style="fill:#059669;font-weight:700">Δv = v_Q − v_P</text>
+    <text x="274" y="158" class="sm" style="fill:#dc2626;font-weight:700">v_Q (v)</text>
+    <text x="236" y="75" class="sm" style="fill:#059669;font-weight:700">Δv = v_Q − v_P</text>
     <text x="345" y="196" text-anchor="middle" class="eq">|Δv| = 2v sin(θ/2)</text>
     </svg>

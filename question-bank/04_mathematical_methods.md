@@ -13,9 +13,9 @@ In a simple pendulum experiment, the time for 100 oscillations is measured as t 
 
 **Verified Answer:** `5`
 
-**🟢 In Simple Terms (Plain Intuition):** Since length goes like time SQUARED (l ∝ t²), every 1% slip in timing hits length TWICE (2%)! Add the % error in g to double the % error in time to get the worst-case total.
+**Simple explanation (Plain Intuition):** Since length goes like time SQUARED (l ∝ t²), every 1% slip in timing hits length TWICE (2%)! Add the % error in g to double the % error in time to get the worst-case total.
 
-**🔵 Standard Terminology (Exam-Grade):** From T = 2π√(l/g) with T = t/N, l = gt²/(4π²N²). Maximum relative uncertainty adds linearly: (δl/l)_max = δg/g + 2(δt/t) = 2.5% + 2(1/80×100%) = 5.0%.
+**Standard formulation (Exam-Grade):** From T = 2π√(l/g) with T = t/N, l = gt²/(4π²N²). Maximum relative uncertainty adds linearly: (δl/l)_max = δg/g + 2(δt/t) = 2.5% + 2(1/80×100%) = 5.0%.
 
 **Step-by-Step Reasoning:**
 1. Pendulum formula: T = 2π√(l/g) ⇒ l = gT²/(4π²).
@@ -47,9 +47,9 @@ Consider a volume V enclosed by a closed surface S with outward unit normal n̂.
 
 **Verified Answer:** `C`
 
-**🟢 In Simple Terms (Plain Intuition):** The position arrow r points straight outward everywhere like spokes on a 3D ball. Its total 'outwardness' (divergence) is simply 1 + 1 + 1 = 3 — multiply by the ball's volume to get total flux!
+**Simple explanation (Plain Intuition):** The position arrow r points straight outward everywhere like spokes on a 3D ball. Its total 'outwardness' (divergence) is simply 1 + 1 + 1 = 3 — multiply by the ball's volume to get total flux!
 
-**🔵 Standard Terminology (Exam-Grade):** By Gauss's divergence theorem, ∬_S r·n̂ dS = ∭_V (∇·r) dV. Since ∇·r = ∂x/∂x + ∂y/∂y + ∂z/∂z = 3, the closed surface flux equals 3V.
+**Standard formulation (Exam-Grade):** By Gauss's divergence theorem, ∬_S r·n̂ dS = ∭_V (∇·r) dV. Since ∇·r = ∂x/∂x + ∂y/∂y + ∂z/∂z = 3, the closed surface flux equals 3V.
 
 **Step-by-Step Reasoning:**
 1. Apply Gauss's Divergence Theorem: ∯_S r · n̂ dS = ∭_V (∇ · r) dV.
@@ -84,9 +84,9 @@ A 2×2 matrix A has det(A) = −1 and Tr(A) = 1. The eigenvalues of A are:
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Two eigenvalues always ADD up to the trace (1) and MULTIPLY to the determinant (−1)! Just solve λ² − λ − 1 = 0 to grab the famous golden ratio pair.
+**Simple explanation (Plain Intuition):** Two eigenvalues always ADD up to the trace (1) and MULTIPLY to the determinant (−1)! Just solve λ² − λ − 1 = 0 to grab the famous golden ratio pair.
 
-**🔵 Standard Terminology (Exam-Grade):** The characteristic polynomial of a 2×2 matrix is λ² − Tr(A)λ + det(A) = 0. Substituting Tr = 1, det = −1 gives λ² − λ − 1 = 0 ⇒ λ = (1 ± √5)/2.
+**Standard formulation (Exam-Grade):** The characteristic polynomial of a 2×2 matrix is λ² − Tr(A)λ + det(A) = 0. Substituting Tr = 1, det = −1 gives λ² − λ − 1 = 0 ⇒ λ = (1 ± √5)/2.
 
 **Step-by-Step Reasoning:**
 1. Write λ² − Tr(A)λ + det(A) = 0 ⇒ λ² − λ − 1 = 0.
@@ -115,9 +115,9 @@ Let A = [[2, 1], [−0.5, 0.5]]. The sum of the eigenvalues (λ₁ + λ₂) of t
 
 **Verified Answer:** `7.75`
 
-**🟢 In Simple Terms (Plain Intuition):** Never actually multiply the whole matrix out to find eigenvalues of I + A + A²! Just apply the exact same formula to the sum of eigenvalues using Trace (sum) and Determinant (product) — 10× faster!
+**Simple explanation (Plain Intuition):** Never actually multiply the whole matrix out to find eigenvalues of I + A + A²! Just apply the exact same formula to the sum of eigenvalues using Trace (sum) and Determinant (product) — 10× faster!
 
-**🔵 Standard Terminology (Exam-Grade):** Using similarity invariance, Tr(I + A + A²) = n + Tr(A) + Tr(A²). Since Tr(A²) = Tr(A)² − 2 det(A) for 2×2 matrices, Tr(B) = 2 + 2.5 + (6.25 − 3) = 7.75.
+**Standard formulation (Exam-Grade):** Using similarity invariance, Tr(I + A + A²) = n + Tr(A) + Tr(A²). Since Tr(A²) = Tr(A)² − 2 det(A) for 2×2 matrices, Tr(B) = 2 + 2.5 + (6.25 − 3) = 7.75.
 
 **Step-by-Step Reasoning:**
 1. Tr(A) = 2 + 0.5 = 2.5; det(A) = (2)(0.5) − (1)(−0.5) = 1.0 + 0.5 = 1.5.
@@ -143,9 +143,9 @@ The value of (1 − i√3)³ is ____. (Integer)
 
 **Verified Answer:** `-8`
 
-**🟢 In Simple Terms (Plain Intuition):** Write the complex number as a length (2) times a clock angle (−60°). Cubing simply cubes the length (2³ = 8) and triples the clock angle (−180° = straight left on the number line = −8)!
+**Simple explanation (Plain Intuition):** Write the complex number as a length (2) times a clock angle (−60°). Cubing simply cubes the length (2³ = 8) and triples the clock angle (−180° = straight left on the number line = −8)!
 
-**🔵 Standard Terminology (Exam-Grade):** In polar form, 1 − i√3 = 2 e^{−iπ/3}. By De Moivre's theorem, (1 − i√3)³ = 2³ e^{−iπ} = 8(−1) = −8.
+**Standard formulation (Exam-Grade):** In polar form, 1 − i√3 = 2 e^{−iπ/3}. By De Moivre's theorem, (1 − i√3)³ = 2³ e^{−iπ} = 8(−1) = −8.
 
 **Step-by-Step Reasoning:**
 1. Convert z = 1 − i√3 to polar form: r = √(1² + (−√3)²) = √4 = 2.
@@ -174,9 +174,9 @@ If P and Q are Hermitian matrices (P† = P, Q† = Q), which of the following i
 
 **Verified Answer:** `A,B`
 
-**🟢 In Simple Terms (Plain Intuition):** Flipping a product reverses its order: (PQ)† = Q†P† = QP. So PQ stays symmetric ONLY when P and Q commute — while P + Q and the anticommutator PQ + QP always stay safely Hermitian!
+**Simple explanation (Plain Intuition):** Flipping a product reverses its order: (PQ)† = Q†P† = QP. So PQ stays symmetric ONLY when P and Q commute — while P + Q and the anticommutator PQ + QP always stay safely Hermitian!
 
-**🔵 Standard Terminology (Exam-Grade):** Given P† = P and Q† = Q: (P + Q)† = P + Q and (PQ + QP)† = QP + PQ are always Hermitian; (PQ)† = QP = PQ iff [P, Q] = 0, and i[P, Q] is Hermitian while [P, Q] is anti-Hermitian.
+**Standard formulation (Exam-Grade):** Given P† = P and Q† = Q: (P + Q)† = P + Q and (PQ + QP)† = QP + PQ are always Hermitian; (PQ)† = QP = PQ iff [P, Q] = 0, and i[P, Q] is Hermitian while [P, Q] is anti-Hermitian.
 
 **Step-by-Step Reasoning:**
 1. Check (A): (PQ + QP)† = Q†P† + P†Q† = QP + PQ = PQ + QP ⇒ ALWAYS Hermitian ✓.
@@ -212,9 +212,9 @@ For the vector field V = xyz k̂, the resultant vector ∇ × (∇ × V) lies in
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Use the vector identity 'div minus Lap' instead of taking two giant curls! Wait — for V = xyz k̂, each term is easy enough to compute explicitly without missing a sign.
+**Simple explanation (Plain Intuition):** Use the vector identity 'div minus Lap' instead of taking two giant curls! Wait — for V = xyz k̂, each term is easy enough to compute explicitly without missing a sign.
 
-**🔵 Standard Terminology (Exam-Grade):** Applying ∇ × (∇ × V) = ∇(∇·V) − ∇²V: since ∇²(xyz) = 0, it reduces cleanly to ∇(∂(xyz)/∂z) = ∇(xy) = y î + x ĵ, lying strictly in the xy-plane.
+**Standard formulation (Exam-Grade):** Applying ∇ × (∇ × V) = ∇(∇·V) − ∇²V: since ∇²(xyz) = 0, it reduces cleanly to ∇(∂(xyz)/∂z) = ∇(xy) = y î + x ĵ, lying strictly in the xy-plane.
 
 **Step-by-Step Reasoning:**
 1. Use identity: ∇ × (∇ × V) = ∇(∇ · V) − ∇²V.
@@ -251,9 +251,9 @@ The periodic function f(x) = x² for −π < x < π is expanded in a Fourier ser
 
 **Verified Answer:** `A,B,C`
 
-**🟢 In Simple Terms (Plain Intuition):** Since x² looks identical mirrored left-to-right (even function!), ALL sine waves automatically disappear (bₙ = 0). Only the flat average (a₀) and symmetric cosine waves (aₙ) survive!
+**Simple explanation (Plain Intuition):** Since x² looks identical mirrored left-to-right (even function!), ALL sine waves automatically disappear (bₙ = 0). Only the flat average (a₀) and symmetric cosine waves (aₙ) survive!
 
-**🔵 Standard Terminology (Exam-Grade):** Because f(x) = x² is even on [−π, π], Fourier sine coefficients vanish identically (bₙ = 0). Cosine coefficients are a₀ = 2π²/3 and aₙ = 4(−1)ⁿ/n².
+**Standard formulation (Exam-Grade):** Because f(x) = x² is even on [−π, π], Fourier sine coefficients vanish identically (bₙ = 0). Cosine coefficients are a₀ = 2π²/3 and aₙ = 4(−1)ⁿ/n².
 
 **Step-by-Step Reasoning:**
 1. Parity: f(−x) = (−x)² = x² = f(x) (even) ⇒ all bₙ = 0 ⇒ (A) TRUE, (D) FALSE.
@@ -283,9 +283,9 @@ For F = (1/π)[−sin y î + x(1 − cos y) ĵ], the anticlockwise line integr
 
 **Verified Answer:** `1`
 
-**🟢 In Simple Terms (Plain Intuition):** Never integrate around a circle line-by-line when Green's theorem lets you turn it into a super-simple flat area integral! Subtract ∂P/∂y from ∂Q/∂x — all the messy trig terms cancel cleanly!
+**Simple explanation (Plain Intuition):** Never integrate around a circle line-by-line when Green's theorem lets you turn it into a super-simple flat area integral! Subtract ∂P/∂y from ∂Q/∂x — all the messy trig terms cancel cleanly!
 
-**🔵 Standard Terminology (Exam-Grade):** By Green's theorem, ∮(P dx + Q dy) = ∬(∂Q/∂x − ∂P/∂y) dA. Here ∂Q/∂x − ∂P/∂y = (1/π)[(1 − cos y) − (−cos y)] = 1/π, so the integral equals (1/π)(π·1²) = 1.
+**Standard formulation (Exam-Grade):** By Green's theorem, ∮(P dx + Q dy) = ∬(∂Q/∂x − ∂P/∂y) dA. Here ∂Q/∂x − ∂P/∂y = (1/π)[(1 − cos y) − (−cos y)] = 1/π, so the integral equals (1/π)(π·1²) = 1.
 
 **Step-by-Step Reasoning:**
 1. Identify P = −(1/π) sin y, Q = (1/π) x(1 − cos y).
@@ -313,9 +313,9 @@ Given y'' + 4y' + 5y = 0 with y(0) = 0 and y'(0) = 1, the value of y(π/2) is __
 
 **Verified Answer:** `0.043`
 
-**🟢 In Simple Terms (Plain Intuition):** That's the exact equation of a damped spring! Solve its characteristic quadratic (−2 ± i) to get a shrinking sine wave e^{−2x} sin x, then plug in π/2!
+**Simple explanation (Plain Intuition):** That's the exact equation of a damped spring! Solve its characteristic quadratic (−2 ± i) to get a shrinking sine wave e^{−2x} sin x, then plug in π/2!
 
-**🔵 Standard Terminology (Exam-Grade):** Characteristic equation r² + 4r + 5 = 0 yields roots r = −2 ± i, giving general solution y(x) = e^{−2x}(A cos x + B sin x). Initial conditions y(0) = 0, y'(0) = 1 give y(x) = e^{−2x} sin x ⇒ y(π/2) = e^{−π} ≈ 0.043.
+**Standard formulation (Exam-Grade):** Characteristic equation r² + 4r + 5 = 0 yields roots r = −2 ± i, giving general solution y(x) = e^{−2x}(A cos x + B sin x). Initial conditions y(0) = 0, y'(0) = 1 give y(x) = e^{−2x} sin x ⇒ y(π/2) = e^{−π} ≈ 0.043.
 
 **Step-by-Step Reasoning:**
 1. Auxiliary equation: r² + 4r + 5 = 0 ⇒ (r + 2)² + 1 = 0 ⇒ r = −2 ± i.
@@ -346,9 +346,9 @@ Given u = ½(x² − y²) and v = xy, the Jacobian determinant |∂(u,v) / ∂(r
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Use the chain rule for area scaling (Jacobians multiply!): first go from (u, v) to (x, y) getting r², then go from (x, y) to polar (r, θ) getting r — multiply them to get r³!
+**Simple explanation (Plain Intuition):** Use the chain rule for area scaling (Jacobians multiply!): first go from (u, v) to (x, y) getting r², then go from (x, y) to polar (r, θ) getting r — multiply them to get r³!
 
-**🔵 Standard Terminology (Exam-Grade):** By the Jacobian chain rule, ∂(u,v)/∂(r,θ) = [∂(u,v)/∂(x,y)][∂(x,y)/∂(r,θ)] = (x² + y²)(r) = r³.
+**Standard formulation (Exam-Grade):** By the Jacobian chain rule, ∂(u,v)/∂(r,θ) = [∂(u,v)/∂(x,y)][∂(x,y)/∂(r,θ)] = (x² + y²)(r) = r³.
 
 **Step-by-Step Reasoning:**
 1. Method 1 (Chain Rule): ∂(u,v)/∂(x,y) = det[[x, −y], [y, x]] = x² + y² = r².
@@ -384,9 +384,9 @@ For the cyclic permutation matrix A = [[0, 1, 1], [0, 0, 1], [1, 0, 0]], the val
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Flipping a matrix turns its determinant upside down: det(A⁻¹) = 1 / det(A). So just compute the tiny determinant of A once and take its reciprocal!
+**Simple explanation (Plain Intuition):** Flipping a matrix turns its determinant upside down: det(A⁻¹) = 1 / det(A). So just compute the tiny determinant of A once and take its reciprocal!
 
-**🔵 Standard Terminology (Exam-Grade):** Using the multiplicative property det(A A⁻¹) = det(I) = 1, det(A⁻¹) = 1/det(A). Expanding A yields det(A) = 1 ⇒ det(A⁻¹) = 1 (verify row expansion).
+**Standard formulation (Exam-Grade):** Using the multiplicative property det(A A⁻¹) = det(I) = 1, det(A⁻¹) = 1/det(A). Expanding A yields det(A) = 1 ⇒ det(A⁻¹) = 1 (verify row expansion).
 
 **Step-by-Step Reasoning:**
 1. Expand det(A) along Row 3 = [1, 0, 0] (two zeros!).
@@ -423,9 +423,9 @@ Consider d²y/dt² + ω²y = 0 (ω > 0) with y(0) = 1/2 and y'(0) = 1. What is y
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** This is pure simple harmonic motion (A cos ωt + B sin ωt). At a quarter period (ωt = π/2), cosine dies to zero and sine hits 1 — so only B (= y'(0)/ω) survives!
+**Simple explanation (Plain Intuition):** This is pure simple harmonic motion (A cos ωt + B sin ωt). At a quarter period (ωt = π/2), cosine dies to zero and sine hits 1 — so only B (= y'(0)/ω) survives!
 
-**🔵 Standard Terminology (Exam-Grade):** Solution of y'' + ω²y = 0 is y(t) = A cos(ωt) + B sin(ωt) with A = y(0) = 1/2 and B = y'(0)/ω = 1/ω. Evaluating at t = π/(2ω) yields y = B = 1/ω.
+**Standard formulation (Exam-Grade):** Solution of y'' + ω²y = 0 is y(t) = A cos(ωt) + B sin(ωt) with A = y(0) = 1/2 and B = y'(0)/ω = 1/ω. Evaluating at t = π/(2ω) yields y = B = 1/ω.
 
 **Step-by-Step Reasoning:**
 1. y(t) = A cos(ωt) + B sin(ωt).
@@ -460,9 +460,9 @@ Expand f(x) = x³ − 8 as a Taylor polynomial up to second order around x₀ = 
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Careful with the wording! First write the Taylor formula centered at x₀ = 1 using (x − 1) and (x − 1)². Then expand the brackets — the plain x term is 3 − 6 = −3, NOT +3!
+**Simple explanation (Plain Intuition):** Careful with the wording! First write the Taylor formula centered at x₀ = 1 using (x − 1) and (x − 1)². Then expand the brackets — the plain x term is 3 − 6 = −3, NOT +3!
 
-**🔵 Standard Terminology (Exam-Grade):** Second-order Taylor polynomial of f(x) = x³ − 8 around x₀ = 1 is P₂(x) = f(1) + f'(1)(x−1) + ½f''(1)(x−1)² = −7 + 3(x−1) + 3(x−1)² = 3x² − 3x − 7, whose linear x-coefficient is −3.
+**Standard formulation (Exam-Grade):** Second-order Taylor polynomial of f(x) = x³ − 8 around x₀ = 1 is P₂(x) = f(1) + f'(1)(x−1) + ½f''(1)(x−1)² = −7 + 3(x−1) + 3(x−1)² = 3x² − 3x − 7, whose linear x-coefficient is −3.
 
 **Step-by-Step Reasoning:**
 1. For f(x) = x³ − 8 around x₀ = 1: f(1) = −7, f'(1) = 3(1)² = 3, f''(1) = 6(1) = 6.
@@ -497,9 +497,9 @@ Given f(x, y) = (x/a) e^y + (y/b) e^x with x = at and y = bt (a, b non-zero cons
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Don't waste time with scary partial derivatives! Plug x = at and y = bt straight in FIRST — both a and b vanish instantly leaving t(e^{bt} + e^{at}), whose slope at 0 is just 1 + 1 = 2!
+**Simple explanation (Plain Intuition):** Don't waste time with scary partial derivatives! Plug x = at and y = bt straight in FIRST — both a and b vanish instantly leaving t(e^{bt} + e^{at}), whose slope at 0 is just 1 + 1 = 2!
 
-**🔵 Standard Terminology (Exam-Grade):** Direct substitution reduces f(x(t), y(t)) = t(e^{bt} + e^{at}). Applying the product rule gives df/dt = e^{bt} + e^{at} + t(be^{bt} + ae^{at}), evaluating to 2 at t = 0.
+**Standard formulation (Exam-Grade):** Direct substitution reduces f(x(t), y(t)) = t(e^{bt} + e^{at}). Applying the product rule gives df/dt = e^{bt} + e^{at} + t(be^{bt} + ae^{at}), evaluating to 2 at t = 0.
 
 **Step-by-Step Reasoning:**
 1. Substitute x = at, y = bt: f(t) = t e^{bt} + t e^{at} = t (e^{bt} + e^{at}).
@@ -533,9 +533,9 @@ The homogeneous linear system x + my + az = 0, 2x + ay + mz = 0, ax + 2y − z =
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** For a system equal to zero to have a sneaky non-zero answer, its determinant MUST equal zero! Set det(A) = 0 to get m² − a² = −3, then double-check with a = 2, m = 1 (two columns become identical!).
+**Simple explanation (Plain Intuition):** For a system equal to zero to have a sneaky non-zero answer, its determinant MUST equal zero! Set det(A) = 0 to get m² − a² = −3, then double-check with a = 2, m = 1 (two columns become identical!).
 
-**🔵 Standard Terminology (Exam-Grade):** A homogeneous linear system Ax = 0 admits non-trivial solutions iff det(A) = 0. Expanding det = a(3 + m² − a²) = 0 with a ≠ 0 requires m² − a² = −3.
+**Standard formulation (Exam-Grade):** A homogeneous linear system Ax = 0 admits non-trivial solutions iff det(A) = 0. Expanding det = a(3 + m² − a²) = 0 with a ≠ 0 requires m² − a² = −3.
 
 **Step-by-Step Reasoning:**
 1. det([[1, m, a], [2, a, m], [a, 2, −1]]) = 1(−a − 2m) − m(−2 − am) + a(4 − a²).
@@ -572,9 +572,9 @@ If [(1 − i) / (1 + i)]^{n/2} = −1, one possible value of n is:
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** First simplify the fraction (1−i)/(1+i) by multiplying top and bottom by (1−i): it shrinks all the way down to just −i! Now just count how many quarter-turns reach −1!
+**Simple explanation (Plain Intuition):** First simplify the fraction (1−i)/(1+i) by multiplying top and bottom by (1−i): it shrinks all the way down to just −i! Now just count how many quarter-turns reach −1!
 
-**🔵 Standard Terminology (Exam-Grade):** Rationalizing yields (1 − i)/(1 + i) = −i = e^{−iπ/2}. Raising to power n/2 gives e^{−inπ/4} = −1 = e^{−i(2k+1)π} ⇒ n = 4(2k + 1) (e.g., n = 4).
+**Standard formulation (Exam-Grade):** Rationalizing yields (1 − i)/(1 + i) = −i = e^{−iπ/2}. Raising to power n/2 gives e^{−inπ/4} = −1 = e^{−i(2k+1)π} ⇒ n = 4(2k + 1) (e.g., n = 4).
 
 **Step-by-Step Reasoning:**
 1. (1 − i)/(1 + i) = (1 − i)² / [(1+i)(1−i)] = (1 − 2i − 1) / 2 = −i.
@@ -611,9 +611,9 @@ The equation z² + z̄² = 4 in the complex plane represents a/an:
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Plug in z = x + iy and watch the imaginary parts cancel! You're left with 2(x² − y²) = 4, or x² − y² = 2 — the textbook equation of a hyperbola!
+**Simple explanation (Plain Intuition):** Plug in z = x + iy and watch the imaginary parts cancel! You're left with 2(x² − y²) = 4, or x² − y² = 2 — the textbook equation of a hyperbola!
 
-**🔵 Standard Terminology (Exam-Grade):** Writing z = x + iy, z² + z̄² = 2 Re(z²) = 2(x² − y²) = 4 ⇒ x²/2 − y²/2 = 1, defining a rectangular hyperbola in the Argand plane.
+**Standard formulation (Exam-Grade):** Writing z = x + iy, z² + z̄² = 2 Re(z²) = 2(x² − y²) = 4 ⇒ x²/2 − y²/2 = 1, defining a rectangular hyperbola in the Argand plane.
 
 **Step-by-Step Reasoning:**
 1. z² = x² − y² + 2ixy; z̄² = x² − y² − 2ixy.
@@ -649,9 +649,9 @@ A 2D force field is F(x,y) = (5x² + ay² + bxy)x̂ + (4x² + 4xy + y²)ŷ. If 
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** A flat 2D force field is conservative (zero loop work) when its x-part changes with y at the exact same rate its y-part changes with x! Match the coefficients one-by-one.
+**Simple explanation (Plain Intuition):** A flat 2D force field is conservative (zero loop work) when its x-part changes with y at the exact same rate its y-part changes with x! Match the coefficients one-by-one.
 
-**🔵 Standard Terminology (Exam-Grade):** Exactness (irrotational condition ∇ × F = 0) in 2D requires ∂F_x/∂y = ∂F_y/∂x ⇒ 2ay + bx = 8x + 4y. Equating like terms yields a = 2, b = 8.
+**Standard formulation (Exam-Grade):** Exactness (irrotational condition ∇ × F = 0) in 2D requires ∂F_x/∂y = ∂F_y/∂x ⇒ 2ay + bx = 8x + 4y. Equating like terms yields a = 2, b = 8.
 
 **Step-by-Step Reasoning:**
 1. ∂F_x / ∂y = 2ay + bx.
@@ -685,9 +685,9 @@ When f(x) = e^{cos x} is Taylor expanded about x = 0, the coefficient of x² is:
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Plug cos x ≈ 1 − x²/2 into e^{cos x} = e · e^{−x²/2} ≈ e(1 − x²/2)! The number sitting in front of x² pops straight out as −e/2.
+**Simple explanation (Plain Intuition):** Plug cos x ≈ 1 − x²/2 into e^{cos x} = e · e^{−x²/2} ≈ e(1 − x²/2)! The number sitting in front of x² pops straight out as −e/2.
 
-**🔵 Standard Terminology (Exam-Grade):** Using Maclaurin series cos x = 1 − x²/2 + O(x⁴), e^{cos x} = e · exp(−x²/2 + O(x⁴)) = e[1 − x²/2 + O(x⁴)], so the x² coefficient is −e/2.
+**Standard formulation (Exam-Grade):** Using Maclaurin series cos x = 1 − x²/2 + O(x⁴), e^{cos x} = e · exp(−x²/2 + O(x⁴)) = e[1 − x²/2 + O(x⁴)], so the x² coefficient is −e/2.
 
 **Step-by-Step Reasoning:**
 1. cos x = 1 − x²/2 + x⁴/24 − …
@@ -721,9 +721,9 @@ A 2×2 matrix M has Tr(M) = 6 and det(M) = 8. Its eigenvalues are:
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Guess two quick numbers that ADD to 6 (trace) and MULTIPLY to 8 (determinant): 2 and 4! No quadratic formula even needed!
+**Simple explanation (Plain Intuition):** Guess two quick numbers that ADD to 6 (trace) and MULTIPLY to 8 (determinant): 2 and 4! No quadratic formula even needed!
 
-**🔵 Standard Terminology (Exam-Grade):** Eigenvalues satisfy λ² − Tr(M)λ + det(M) = λ² − 6λ + 8 = (λ − 2)(λ − 4) = 0 ⇒ λ = 2, 4.
+**Standard formulation (Exam-Grade):** Eigenvalues satisfy λ² − Tr(M)λ + det(M) = λ² − 6λ + 8 = (λ − 2)(λ − 4) = 0 ⇒ λ = 2, 4.
 
 **Step-by-Step Reasoning:**
 1. λ₁ + λ₂ = Tr(M) = 6.
@@ -759,9 +759,9 @@ In the Fourier series on [−T/2, T/2] of f₁(t) = 4t² + 3 and f₂(t) = 6t³ 
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Symmetric (even) curves only build from cosines; flip-symmetric (odd) curves only build from sines! f₁ has only even powers (cosines only) and f₂ has only odd powers (sines only).
+**Simple explanation (Plain Intuition):** Symmetric (even) curves only build from cosines; flip-symmetric (odd) curves only build from sines! f₁ has only even powers (cosines only) and f₂ has only odd powers (sines only).
 
-**🔵 Standard Terminology (Exam-Grade):** By parity orthogonality on symmetric interval [−T/2, T/2]: f₁(−t) = f₁(t) implies bₙ = 0 (cosine series), while f₂(−t) = −f₂(t) implies a₀ = aₙ = 0 (sine series).
+**Standard formulation (Exam-Grade):** By parity orthogonality on symmetric interval [−T/2, T/2]: f₁(−t) = f₁(t) implies bₙ = 0 (cosine series), while f₂(−t) = −f₂(t) implies a₀ = aₙ = 0 (sine series).
 
 **Step-by-Step Reasoning:**
 1. Check parity of f₁(−t) = 4t² + 3 = f₁(t) (even) ⇒ all sine coeffs bₙ = 0, cosine coeffs aₙ ≠ 0.
@@ -796,9 +796,9 @@ For F = −y î + z ĵ + x² k̂, evaluate the flux ∬_S (∇ × F) · n̂ dS
 
 **Verified Answer:** `A`
 
-**🟢 In Simple Terms (Plain Intuition):** Instead of integrating over a whole curved dome, Stokes' theorem lets you just walk around the flat bottom rim circle! Even better: swap the dome for its flat circular lid and use area πR²!
+**Simple explanation (Plain Intuition):** Instead of integrating over a whole curved dome, Stokes' theorem lets you just walk around the flat bottom rim circle! Even better: swap the dome for its flat circular lid and use area πR²!
 
-**🔵 Standard Terminology (Exam-Grade):** By Stokes' theorem, ∬_S (∇ × F)·n̂ dS = ∮_∂S F·dr depends only on the equatorial boundary circle z = 0, x² + y² = R². Using ∂F_y/∂x − ∂F_x/∂y = 1 on the flat disc yields πR².
+**Standard formulation (Exam-Grade):** By Stokes' theorem, ∬_S (∇ × F)·n̂ dS = ∮_∂S F·dr depends only on the equatorial boundary circle z = 0, x² + y² = R². Using ∂F_y/∂x − ∂F_x/∂y = 1 on the flat disc yields πR².
 
 **Step-by-Step Reasoning:**
 1. Compute (∇ × F)_z = ∂F_y/∂x − ∂F_x/∂y = ∂(z)/∂x − ∂(−y)/∂y = 0 − (−1) = +1!
@@ -832,9 +832,9 @@ Which function has a discontinuity in its SECOND derivative at x = 0 (x real)?
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** A sharp V-corner like |x| breaks the 1st derivative; a smoother bend like x|x| has a smooth slope (2|x|), so its 1st derivative passes fine — it's the 2nd derivative (curvature) that suddenly jumps!
+**Simple explanation (Plain Intuition):** A sharp V-corner like |x| breaks the 1st derivative; a smoother bend like x|x| has a smooth slope (2|x|), so its 1st derivative passes fine — it's the 2nd derivative (curvature) that suddenly jumps!
 
-**🔵 Standard Terminology (Exam-Grade):** For f(x) = x|x|, f'(x) = 2|x| is continuous at x = 0, whereas f''(x) = 2 sgn(x) has a jump discontinuity from −2 to +2 at x = 0 (unlike smooth polynomials or cos|x| = cos x).
+**Standard formulation (Exam-Grade):** For f(x) = x|x|, f'(x) = 2|x| is continuous at x = 0, whereas f''(x) = 2 sgn(x) has a jump discontinuity from −2 to +2 at x = 0 (unlike smooth polynomials or cos|x| = cos x).
 
 **Step-by-Step Reasoning:**
 1. x|x| = +x² (x ≥ 0) and −x² (x < 0).
@@ -869,9 +869,9 @@ The value of lim_{x→0⁺} x^x is:
 
 **Verified Answer:** `D`
 
-**🟢 In Simple Terms (Plain Intuition):** Even though 0^0 looks scary, take the log: x ln x shrinks right down to 0 as x approaches 0+ — and e^0 is simply 1!
+**Simple explanation (Plain Intuition):** Even though 0^0 looks scary, take the log: x ln x shrinks right down to 0 as x approaches 0+ — and e^0 is simply 1!
 
-**🔵 Standard Terminology (Exam-Grade):** Writing L = exp[lim_{x→0⁺} x ln x], apply L'Hôpital's rule to (ln x)/(1/x): lim (−1/x)/(−1/x²) = lim (−x) = 0 ⇒ L = e⁰ = 1.
+**Standard formulation (Exam-Grade):** Writing L = exp[lim_{x→0⁺} x ln x], apply L'Hôpital's rule to (ln x)/(1/x): lim (−1/x)/(−1/x²) = lim (−x) = 0 ⇒ L = e⁰ = 1.
 
 **Step-by-Step Reasoning:**
 1. Let L = lim_{x→0⁺} x^x ⇒ ln L = lim_{x→0⁺} x ln x = lim_{x→0⁺} (ln x) / (1/x) [−∞/∞].
@@ -905,9 +905,9 @@ The inverse of A = [[1, 1, 0], [2, 3, 0], [1, 0, 1]] is:
 
 **Verified Answer:** `B`
 
-**🟢 In Simple Terms (Plain Intuition):** Don't waste 3 minutes computing cofactors! Just multiply A by the option matrix — the correct inverse pops out the identity matrix (1s on diagonal, 0s everywhere else) instantly!
+**Simple explanation (Plain Intuition):** Don't waste 3 minutes computing cofactors! Just multiply A by the option matrix — the correct inverse pops out the identity matrix (1s on diagonal, 0s everywhere else) instantly!
 
-**🔵 Standard Terminology (Exam-Grade):** Since det(A) = 1, A⁻¹ = adj(A) has integer entries; verify directly via AA⁻¹ = I.
+**Standard formulation (Exam-Grade):** Since det(A) = 1, A⁻¹ = adj(A) has integer entries; verify directly via AA⁻¹ = I.
 
 **Step-by-Step Reasoning:**
 1. Notice top-left 2×2 block M = [[1, 1], [2, 3]] has det = 3−2 = 1, so M⁻¹ = [[3, −1], [−2, 1]]!
@@ -938,9 +938,9 @@ A unit vector normal to the equipotential surface V(x,y,z) = 4x² + y + z² at p
 
 **Verified Answer:** `0.12`
 
-**🟢 In Simple Terms (Plain Intuition):** The gradient arrow ∇V ALWAYS points straight perpendicular out of any level surface (just like straight uphill on a contour map!). Plug in the point and divide by the arrow's length to make it length 1.
+**Simple explanation (Plain Intuition):** The gradient arrow ∇V ALWAYS points straight perpendicular out of any level surface (just like straight uphill on a contour map!). Plug in the point and divide by the arrow's length to make it length 1.
 
-**🔵 Standard Terminology (Exam-Grade):** Unit normal to level surface V(x,y,z) = const is n̂ = ∇V / |∇V|. Evaluating ∇V = (8x, 1, 2z) at (1, 2, 1) gives (8, 1, 2), normalized by √69.
+**Standard formulation (Exam-Grade):** Unit normal to level surface V(x,y,z) = const is n̂ = ∇V / |∇V|. Evaluating ∇V = (8x, 1, 2z) at (1, 2, 1) gives (8, 1, 2), normalized by √69.
 
 **Step-by-Step Reasoning:**
 1. Gradient: ∇V = (8x) î + (1) ĵ + (2z) k̂.
@@ -972,9 +972,9 @@ A student measures a resistor 5 times: {10.0, 10.2, 9.8, 10.1, 9.9} Ω. Which st
 
 **Verified Answer:** `A,B,C`
 
-**🟢 In Simple Terms (Plain Intuition):** Average gives the best estimate (10.0 Ω), spread measures how tightly clustered your readings are, and dividing standard deviation by √N tells you how trustworthy the average itself is!
+**Simple explanation (Plain Intuition):** Average gives the best estimate (10.0 Ω), spread measures how tightly clustered your readings are, and dividing standard deviation by √N tells you how trustworthy the average itself is!
 
-**🔵 Standard Terminology (Exam-Grade):** For N measurements {x_i}, sample mean x̄ = (1/N)∑x_i, sample standard deviation s = √[∑(x_i − x̄)²/(N−1)], and standard error of the mean σ_mean = s/√N.
+**Standard formulation (Exam-Grade):** For N measurements {x_i}, sample mean x̄ = (1/N)∑x_i, sample standard deviation s = √[∑(x_i − x̄)²/(N−1)], and standard error of the mean σ_mean = s/√N.
 
 **Step-by-Step Reasoning:**
 1. 0.00361 has 3 leading zeros (placeholders only) → digits 3, 6, 1 = 3 sig figs ⇒ (A) TRUE.

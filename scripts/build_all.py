@@ -256,7 +256,7 @@ def build_markdown(questions, svgs):
             ml += [
                 f"## {i}. {c['topic']}",
                 "",
-                f"- **🟢 Ultra-Simple Intuition:** {c['simple']}",
+                f"- **Simple explanation:** {c['simple']}",
                 f"- **🔵 Standard Exam Explanation:** {c['standard']}",
                 f"- **⚠️ JAM Trap / Edge Case:** {c['trap']}",
                 "",
@@ -268,7 +268,7 @@ def build_markdown(questions, svgs):
             for row in t["rows"]:
                 ml.append("| " + " | ".join(row) + " |")
             ml.append("")
-        ml += ["## ⚡ Formula Lock Card", ""]
+        ml += ["## Formula Reference", ""]
         for f in n["formula_card"]:
             ml.append(f"- `{f}`")
         ml += ["", "---", f"→ Practice solved questions for this module: [{m['short']} Question Bank](../question-bank/{m['slug']}.md) | [1,250 Verified Drills](../drills-md/{m['slug']}_drills.md)"]
@@ -302,7 +302,7 @@ def build_markdown(questions, svgs):
                 "",
                 f"**Verified Answer:** `{q['answer']}`",
                 "",
-                f"**🟢 In Simple Terms (Plain Intuition):** {q.get('simple_exp', q['why_core'])}", "", f"**🔵 Standard Terminology (Exam-Grade):** {q.get('standard_exp', q['why_core'])}",
+                f"**Simple explanation (Plain Intuition):** {q.get('simple_exp', q['why_core'])}", "", f"**Standard formulation (Exam-Grade):** {q.get('standard_exp', q['why_core'])}",
                 "",
                 "**Step-by-Step Reasoning:**",
             ]
@@ -391,245 +391,317 @@ def build_markdown(questions, svgs):
     (BASE / "README.md").write_text("\n".join(rm), encoding="utf-8")
     print(f"  [3/5] Wrote README, analytics, 8 Deep Notes, 8 Core QBanks ({len(questions)} Q) & 8×1,250 Drills ({total_drills:,}) MD files.")
 
+def _nav_items_html(total_core):
+    icons = {
+        "overview": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+        "qbank": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        "drills": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+        "notes": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        "mock": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>',
+        "estimator": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        "blackbook": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+        "vault": '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+    }
+    return f"""
+      <button type="button" class="nav-btn active" data-tab="overview">{icons['overview']}<span>Overview</span></button>
+      <button type="button" class="nav-btn" data-tab="qbank">{icons['qbank']}<span>Question Bank</span><span class="nav-count">{total_core}</span></button>
+      <button type="button" class="nav-btn" data-tab="drills">{icons['drills']}<span>Practice Drills</span><span class="nav-count">10k</span></button>
+      <button type="button" class="nav-btn" data-tab="notes">{icons['notes']}<span>Study Notes</span><span class="nav-count">8</span></button>
+      <button type="button" class="nav-btn" data-tab="mock">{icons['mock']}<span>Timed Mock</span></button>
+      <button type="button" class="nav-btn" data-tab="estimator">{icons['estimator']}<span>Rank Estimator</span></button>
+      <button type="button" class="nav-btn" data-tab="blackbook">{icons['blackbook']}<span>Error Log</span><span class="nav-count" id="navBbCount">0</span></button>
+      <button type="button" class="nav-btn" data-tab="vault">{icons['vault']}<span>Formula Sheet</span></button>
+    """
+
 def portal_body_html(meta, svgs, standalone=False):
     pyq_cnt = sum(1 for q in ALL_QUESTIONS if "official pyq" in q["source"].lower())
     total_core = len(ALL_QUESTIONS)
     total_svgs = len(svgs)
+    nav_html = _nav_items_html(total_core)
+    theme_svg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    print_svg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
     dl_html = (
-        """<div class="dl-grid">
-          <a class="dl-card" href="../exports/JAM2027_Physics_Notes_Book_DualMode.pdf" download><div class="dl-title">📘 Dual-Mode Notes Book (PDF)</div><div class="dl-meta">All 8 deep modules · Simple + Standard + SVGs</div></a>
-          <a class="dl-card" href="../exports/JAM2027_Physics_Core_QBank_224_Solved.pdf" download><div class="dl-title">🎯 Core QBank — 224 Solved (PDF)</div><div class="dl-meta">PYQs 2020–26 + Expected · Full reasoning</div></a>
-          <a class="dl-card" href="../exports/JAM2027_Physics_Formula_Vault.pdf" download><div class="dl-title">⚡ Formula Lock Vault (PDF)</div><div class="dl-meta">Final-48-hour compact revision sheet</div></a>
-          <a class="dl-card" href="../exports/JAM2027_Physics_Study_Pack.zip" download><div class="dl-title">📦 Full Study Pack (ZIP)</div><div class="dl-meta">Everything offline: PDFs + MD + 10k JSON + Portal</div></a>
+        f"""<div class="dl-grid">
+          <a class="dl-card" href="../exports/JAM2027_Physics_Notes_Book_DualMode.pdf" download><div class="dl-title">Study Notes (PDF)</div><div class="dl-meta">8 modules, simple + standard wording, 59 diagrams</div></a>
+          <a class="dl-card" href="../exports/JAM2027_Physics_Core_QBank_224_Solved.pdf" download><div class="dl-title">Question Bank — {total_core} Solved (PDF)</div><div class="dl-meta">2020–26 PYQs &amp; expected set with full solutions</div></a>
+          <a class="dl-card" href="../exports/JAM2027_Physics_Formula_Vault.pdf" download><div class="dl-title">Formula Sheet (PDF)</div><div class="dl-meta">Compact revision reference across all modules</div></a>
+          <a class="dl-card" href="../exports/JAM2027_Physics_Study_Pack.zip" download><div class="dl-title">Full Offline Archive (ZIP)</div><div class="dl-meta">PDFs, Markdown, JSON drills, SVGs &amp; web portal</div></a>
         </div>"""
         if not standalone
         else """<div class="dl-grid">
-          <div class="dl-card" onclick="window.print()" style="cursor:pointer;"><div class="dl-title">🖨 Save Current Portal / Tab as PDF</div><div class="dl-meta">Instant browser PDF print (zero server needed)</div></div>
-          <div class="dl-card"><div class="dl-title">📘 Notes PDF · 224-Q PDF · Formula PDF</div><div class="dl-meta">Pre-compiled in <code>exports/</code> &amp; bundled inside <code>JAM2027_Physics_Study_Pack.zip</code></div></div>
-          <div class="dl-card"><div class="dl-title">🚀 Single-Command Deploy</div><div class="dl-meta">Run <code>python3 scripts/jam2027_deploy.py</code> (zero external files required!)</div></div>
+          <div class="dl-card" onclick="window.print()" style="cursor:pointer;"><div class="dl-title">Print / Export Current View</div><div class="dl-meta">Uses browser print-to-PDF cleanly offline</div></div>
+          <div class="dl-card"><div class="dl-title">Notes &amp; Question Bank PDFs</div><div class="dl-meta">Available in <code>exports/</code> and inside <code>JAM2027_Physics_Study_Pack.zip</code></div></div>
+          <div class="dl-card"><div class="dl-title">Self-Contained Launcher</div><div class="dl-meta">Run <code>python3 scripts/jam2027_deploy.py</code> locally</div></div>
+          <div class="dl-card"><div class="dl-title">Keyboard Navigation</div><div class="dl-meta">Press <code>1–8</code> tabs, <code>/</code> search, <code>T</code> theme</div></div>
         </div>"""
     )
     return f"""
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-title">IIT JAM 2027 Physics (PH) — Deep Master Study System</div>
-      <div class="brand-sub">IIT Kharagpur · Feb 14, 2027 · {total_svgs} SVGs · {total_core} Core Q + 10,000 Verified Drills</div>
+<div class="app-shell">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar no-print" aria-label="Primary navigation">
+    <div class="sb-brand">
+      <div class="sb-title">JAM 2027 Physics</div>
+      <div class="sb-sub">PH · IIT Kharagpur · Feb 14, 2027</div>
     </div>
-    <div class="topbar-right">
-      <span class="countdown-chip" id="countdownChip">JAM 2027: Feb 14</span>
-      <span class="progress-chip" id="progressChip">Mastered: 0/{total_core}</span>
-      <button type="button" class="btn btn-sm no-print" onclick="window.print()" style="background:#334155;color:#fff;border-color:#475569;">🖨 Print / Save PDF</button>
+    <div class="sb-section-lbl">Workspace</div>
+    <nav class="nav-list">{nav_html}</nav>
+    <div class="sb-footer">
+      <div class="sb-stat"><span>Exam countdown</span><strong data-countdown>—</strong></div>
+      <div class="sb-stat"><span>Mastered</span><strong data-progress>0/{total_core}</strong></div>
+      <div class="sb-actions">
+        <button type="button" class="btn btn-sm" data-theme-toggle>{theme_svg}<span class="theme-lbl">Dark</span></button>
+        <button type="button" class="btn btn-sm" onclick="window.print()">{print_svg}<span>Print</span></button>
+      </div>
+      <div class="sb-stat" style="font-size:0.7rem;margin-top:2px;"><span>Shortcuts</span><span><span class="kbd">/</span> <span class="kbd">T</span> <span class="kbd">1-8</span></span></div>
     </div>
-  </div>
-</header>
+  </aside>
 
-<nav class="nav-bar" aria-label="Study portal sections">
-  <div class="nav-inner">
-    <button type="button" class="nav-btn active" data-tab="overview">Overview &amp; Downloads</button>
-    <button type="button" class="nav-btn" data-tab="qbank">Core QBank ({total_core} Q)</button>
-    <button type="button" class="nav-btn" data-tab="drills">10,000 Drills (1,250/Mod)</button>
-    <button type="button" class="nav-btn" data-tab="notes">Dual-Mode Notes</button>
-    <button type="button" class="nav-btn" data-tab="mock">Timed Mock</button>
-    <button type="button" class="nav-btn" data-tab="estimator">AIR Rank Estimator</button>
-    <button type="button" class="nav-btn" data-tab="blackbook">Mistake Blackbook</button>
-    <button type="button" class="nav-btn" data-tab="vault">Formula Vault</button>
-  </div>
-</nav>
-
-<main class="container">
-  <!-- TAB 1: OVERVIEW -->
-  <section id="tab-overview" class="tab-panel active">
-    <h1>AIR-Focused Deep Preparation Blueprint — JAM 2027 Physics</h1>
-    <p class="lead">Built from official 2018–2026 JAM PH weightage data (<strong>540 real questions</strong>), authentic 2020–2026 PYQ papers, {total_svgs} scientific SVG visuals, and 10,000 Python/JS-verified parametric drills. Exam day: <strong>Sunday, February 14, 2027</strong> (Organizing Institute: <strong>IIT Kharagpur</strong>).</p>
-
-    <div class="notice-honest">
-      <strong>Transparent Scope &amp; Sourcing:</strong> The <strong>Core QBank ({total_core} bespoke questions — 28 per module)</strong> combines <strong>{pyq_cnt} verified authentic Official PYQs (2020–2026)</strong> with targeted JAM 2027 Expected problems — each with full step-by-step reasoning, distractor elimination, exam traps, shortcuts, and SVG visuals. The <strong>Drill Bank (10,000 unique problems — 1,250 per module)</strong> uses verified parametric templates clearly separated from official PYQs.
-    </div>
-
-    <div class="card no-print">
-      <h2 style="margin-bottom:4px;">Downloadable PDFs, Study Pack &amp; Offline Exports</h2>
-      {dl_html}
-    </div>
-
-    <div class="grid-4" style="margin-bottom:16px;">
-      <div class="kpi"><div class="kpi-lbl">Exam Format</div><div class="kpi-val">60 Q / 100 M</div><div class="kpi-sub">3 hrs CBT · Virtual Calculator</div></div>
-      <div class="kpi"><div class="kpi-lbl">Total Bank</div><div class="kpi-val">{10000 + total_core:,}</div><div class="kpi-sub">{total_core} Core + 10,000 Verified Drills</div></div>
-      <div class="kpi"><div class="kpi-lbl">Scientific Visuals</div><div class="kpi-val">{total_svgs} SVGs</div><div class="kpi-sub">Plots, circuits, crystals &amp; waves</div></div>
-      <div class="kpi"><div class="kpi-lbl">AIR &lt; 50 Target</div><div class="kpi-val">57 – 66 M</div><div class="kpi-sub">Hard–Mod paper (Safe: 70+)</div></div>
-    </div>
-
-    <div class="card">
-      <h2>Live Module Mastery Progress (Auto-Saved Locally)</h2>
-      <div class="mastery-grid" id="masteryGrid"></div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">{svgs["chart_weightage"]}</div>
-      <div class="card">{svgs["chart_cutoffs"]}</div>
-    </div>
-
-    <div class="card">
-      <h2>Exam Pattern &amp; Section Strategy (Official JAM 2027)</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Marks</th><th>Negative</th><th>AIR-1 Strategy</th></tr></thead>
-        <tbody>
-          {"".join(f"<tr><td><strong>{s['section']}</strong></td><td>{esc(s['type'])}</td><td>{esc(s['questions'])}</td><td class='num'>{s['marks']}</td><td>{esc(s['negative'])}</td><td>{esc(s['strategy'])}</td></tr>" for s in EXAM_INFO['sections'])}
-        </tbody>
-      </table></div>
-      <p style="font-size:0.82rem;color:#92400e;margin:8px 0 0;"><strong>New Syllabus Reminder:</strong> {esc(EXAM_INFO['note_on_2026_syllabus'])}</p>
-    </div>
-
-    <div class="card">
-      <h2>Target Marks vs Expected AIR (Out of 100)</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Rank Band</th><th class="num">Easy Paper</th><th class="num">Moderate Paper</th><th class="num">Tough Paper</th><th>Typical Outcome</th></tr></thead>
-        <tbody id="airBody"></tbody>
-      </table></div>
-    </div>
-
-    <div class="card">
-      <h2>45-Day High-Yield Sprint Plan (Jan 1 – Feb 14, 2027)</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Timeline</th><th>Phase</th><th>Modules</th><th>High-Yield Focus</th><th>Daily Target</th></tr></thead>
-        <tbody id="sprintBody"></tbody>
-      </table></div>
-    </div>
-
-    <div class="card">
-      <h2>29-Chapter Year-by-Year Heatmap (Official 2018–2026, n = 540 Q)</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Chapter</th>{"".join(f"<th class='num'>{y}</th>" for y in YEARS)}<th class="num">Total</th><th class="num">Share</th></tr></thead>
-        <tbody id="heatmapBody"></tbody>
-      </table></div>
-    </div>
-  </section>
-
-  <!-- TAB 2: CORE QBANK -->
-  <section id="tab-qbank" class="tab-panel">
-    <h1>Core Verified Question Bank ({total_core} Bespoke Solved Questions)</h1>
-    <p class="lead">Filter by module, weightage tier, difficulty, question type (MCQ/MSQ/NAT), or source. Wrong attempts auto-log to your Mistake Blackbook so you never repeat a trap twice.</p>
-    <div class="filter-bar">
-      <select id="fMod" aria-label="Filter by module"></select>
-      <select id="fDiff" aria-label="Filter by difficulty">
-        <option value="all">All Difficulties</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
-      </select>
-      <select id="fType" aria-label="Filter by type">
-        <option value="all">All Types (MCQ/MSQ/NAT)</option><option value="MCQ">MCQ</option><option value="MSQ">MSQ</option><option value="NAT">NAT</option>
-      </select>
-      <select id="fSrc" aria-label="Filter by source">
-        <option value="all">PYQs + Expected</option><option value="pyq">Official PYQs Only</option><option value="exp">JAM 2027 Expected Only</option>
-      </select>
-      <select id="fStatus" aria-label="Filter by status">
-        <option value="all">All Progress</option><option value="unsolved">Unsolved Only</option><option value="solved">Mastered Only</option><option value="saved">Saved/Bookmarked</option><option value="blackbook">In Mistake Blackbook</option>
-      </select>
-      <input type="search" id="fSearch" placeholder="Search topic, year, concept...">
-    </div>
-    <div style="font-size:0.82rem;color:#475569;font-weight:600;margin-bottom:10px;" id="qCount"></div>
-    <div id="qList"></div>
-  </section>
-
-  <!-- TAB 3: 10,000 DRILLS -->
-  <section id="tab-drills" class="tab-panel">
-    <h1>10,000 Verified Mastery Drills (1,250 Unique Problems per Module)</h1>
-    <p class="lead">Includes new syllabus-gap templates: Coriolis force, Doppler shift, grating resolving power, RL transients, error quadrature, van der Waals critical point, nuclear radius, BJT saturation, and Moseley's Law. Cleanly separated from Official PYQs.</p>
-    <div class="filter-bar">
-      <select id="dMod" aria-label="Select drill module"></select>
-      <input type="search" id="dSearch" placeholder="Filter by subtopic or keyword...">
-    </div>
-    <div style="font-size:0.82rem;color:#475569;font-weight:600;margin-bottom:10px;" id="dCount"></div>
-    <div id="dList"></div>
-    <div class="pagination">
-      <button type="button" class="btn" id="dPrev">← Previous 20</button>
-      <span id="dPageInfo" style="font-size:0.85rem;font-weight:600;"></span>
-      <button type="button" class="btn" id="dNext">Next 20 →</button>
-    </div>
-  </section>
-
-  <!-- TAB 4: DUAL-MODE NOTES -->
-  <section id="tab-notes" class="tab-panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+  <!-- Mobile / Tablet Header -->
+  <header class="mobile-header no-print">
+    <div class="mobile-top">
       <div>
-        <h1 style="margin-bottom:2px;">Deep Dual-Mode Physics Notes Book</h1>
-        <p class="lead" style="margin-bottom:0;">All 8 modules ordered by weightage &amp; priority, enriched with {total_svgs} visual diagrams &amp; deep addenda. Switch modes instantly!</p>
+        <div class="sb-title">JAM 2027 Physics</div>
+        <div class="sb-sub"><span data-countdown>—</span> · <span data-progress>0/{total_core}</span></div>
       </div>
-      <div class="no-print">
-        <label for="notesMode" style="font-size:0.8rem;font-weight:600;margin-right:6px;">Explanation Mode:</label>
-        <select id="notesMode" style="padding:6px 10px;border-radius:6px;border:1px solid #c8c1b0;font-weight:600;">
-          <option value="both">Both (Side-by-Side)</option>
-          <option value="simple">🟢 Ultra-Simple Only</option>
-          <option value="standard">🔵 Standard Exam Only</option>
-        </select>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-sm" data-theme-toggle>{theme_svg}<span class="theme-lbl">Dark</span></button>
+        <button type="button" class="btn btn-sm" onclick="window.print()" aria-label="Print">{print_svg}</button>
       </div>
     </div>
-    <div class="notes-layout">
-      <aside class="notes-sidebar" id="notesSidebar"></aside>
-      <div id="notesContent"></div>
-    </div>
-  </section>
+    <nav class="mobile-nav" aria-label="Mobile navigation">{nav_html}</nav>
+  </header>
 
-  <!-- TAB 5: TIMED MOCK -->
-  <section id="tab-mock" class="tab-panel">
-    <h1>Timed JAM Scoring Simulator</h1>
-    <p class="lead">Uses the exact IIT JAM marking scheme: <strong>MCQ</strong> −1/3 (1M) or −2/3 (2M) wrong penalty · <strong>MSQ</strong> all-or-nothing, zero negative · <strong>NAT</strong> zero negative. Pace = 3 min/question (60 Q in 180 min).</p>
-    <div class="filter-bar">
-      <select id="mockLen">
-        <option value="10">10-Q Quick Sprint (30 min)</option>
-        <option value="20" selected>20-Q Sectional Test (60 min)</option>
-        <option value="30">30-Q Half Paper (90 min)</option>
-        <option value="60">60-Q Full Paper (180 min)</option>
-      </select>
-      <select id="mockMod"></select>
-      <button type="button" class="btn btn-primary" id="startMockBtn">Start Timed Test</button>
-    </div>
-    <div id="mockArea"><div class="card">Choose length &amp; scope above, then hit <strong>Start Timed Test</strong>!</div></div>
-  </section>
+  <!-- Main Content Pane -->
+  <div class="main-pane">
+    <main class="container">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="page-head">
+          <div>
+            <h1>Overview &amp; Preparation Plan</h1>
+            <p class="lead">Built from official 2018–2026 JAM Physics papers (540 questions), 2020–2026 PYQs, {total_svgs} vector diagrams, and 10,000 verified practice drills.</p>
+          </div>
+        </div>
 
-  <!-- TAB 6: AIR RANK ESTIMATOR -->
-  <section id="tab-estimator" class="tab-panel">
-    <h1>Interactive JAM 2027 AIR Rank &amp; Score Estimator</h1>
-    <p class="lead">Dial in your attempted count and accuracy per section to see your exact net score (with real −1/3 and −2/3 MCQ penalties) and projected AIR band across Easy, Moderate, and Hard papers (calibrated against official 2019–2026 cutoffs).</p>
-    <div class="card">
-      <div class="est-row" style="font-weight:700;border-bottom:2px solid #dfdace;">
-        <span>Section</span><span>Attempted</span><span>Count</span><span>Accuracy %</span><span>Acc</span>
-      </div>
-      <div class="est-row"><strong>Sec A: MCQ (1M)</strong><input type="range" id="e_m1a" min="0" max="10" value="9"><span id="v_m1a">9</span><input type="range" id="e_m1p" min="0" max="100" value="85"><span id="v_m1p">85%</span></div>
-      <div class="est-row"><strong>Sec A: MCQ (2M)</strong><input type="range" id="e_m2a" min="0" max="20" value="16"><span id="v_m2a">16</span><input type="range" id="e_m2p" min="0" max="100" value="80"><span id="v_m2p">80%</span></div>
-      <div class="est-row"><strong>Sec B: MSQ (2M)</strong><input type="range" id="e_msa" min="0" max="10" value="8"><span id="v_msa">8</span><input type="range" id="e_msp" min="0" max="100" value="65"><span id="v_msp">65%</span></div>
-      <div class="est-row"><strong>Sec C: NAT (1M)</strong><input type="range" id="e_n1a" min="0" max="10" value="9"><span id="v_n1a">9</span><input type="range" id="e_n1p" min="0" max="100" value="85"><span id="v_n1p">85%</span></div>
-      <div class="est-row"><strong>Sec C: NAT (2M)</strong><input type="range" id="e_n2a" min="0" max="10" value="8"><span id="v_n2a">8</span><input type="range" id="e_n2p" min="0" max="100" value="70"><span id="v_n2p">70%</span></div>
-      <div id="estResult" class="est-result"></div>
-    </div>
-  </section>
+        <div class="grid-4">
+          <div class="kpi"><div class="kpi-lbl">Exam Format</div><div class="kpi-val">60 Q / 100 M</div><div class="kpi-sub">3 hrs CBT · Virtual calculator</div></div>
+          <div class="kpi"><div class="kpi-lbl">Question Pool</div><div class="kpi-val">{10000 + total_core:,}</div><div class="kpi-sub">{total_core} core + 10,000 drills</div></div>
+          <div class="kpi"><div class="kpi-lbl">Vector Diagrams</div><div class="kpi-val">{total_svgs}</div><div class="kpi-sub">Plots, circuits, crystals &amp; waves</div></div>
+          <div class="kpi"><div class="kpi-lbl">Target (Top 50)</div><div class="kpi-val">57–66 M</div><div class="kpi-sub">Tough to moderate paper</div></div>
+        </div>
 
-  <!-- TAB 7: MISTAKE BLACKBOOK -->
-  <section id="tab-blackbook" class="tab-panel">
-    <h1>Mistake Blackbook (Auto-Tracked Error Log)</h1>
-    <p class="lead">Every wrong attempt in the Core QBank or Timed Mock is automatically logged here. Tag the root cause, write a 1-line personal rule, and export your JSON backup anytime.</p>
-    <div class="filter-bar">
-      <select id="bbTagFilter">
-        <option value="all">All Root Causes</option>
-        <option value="Formula Recall">Formula Recall</option>
-        <option value="Algebra / Unit Error">Algebra / Unit Error</option>
-        <option value="Sign / Unit Error">Sign / Unit Error</option>
-        <option value="Conceptual Gap">Conceptual Gap</option>
-        <option value="Misread / Trap">Misread / Trap</option>
-        <option value="Mock Error">Mock Error</option>
-      </select>
-      <button type="button" class="btn" id="bbExportBtn">Export JSON Backup</button>
-      <button type="button" class="btn btn-danger" id="bbClearBtn">Clear Blackbook</button>
-    </div>
-    <div id="bbCount" style="font-size:0.82rem;color:#475569;font-weight:600;margin-bottom:10px;"></div>
-    <div id="bbList"></div>
-  </section>
+        <div class="notice-honest">
+          <strong>Content provenance:</strong> The <strong>Core Question Bank ({total_core} items, 28/module)</strong> contains <strong>{pyq_cnt} official PYQs (2020–2026)</strong> plus targeted expected problems, each with simple and standard explanations, step-by-step reasoning, pitfalls, and shortcuts. The <strong>Practice Drills (10,000 unique items, 1,250/module)</strong> are parametrically generated and mathematically verified — kept strictly separate from official PYQs.
+        </div>
 
-  <!-- TAB 8: FORMULA VAULT -->
-  <section id="tab-vault" class="tab-panel">
-    <h1>One-Page Formula Lock Vault (All 8 Modules)</h1>
-    <p class="lead">Your final-48-hour calm review sheet. Also available as a ready-to-download PDF inside <code>exports/JAM2027_Physics_Formula_Vault.pdf</code>!</p>
-    <div class="grid-2" id="vaultGrid"></div>
-  </section>
-</main>
+        <div class="card no-print">
+          <h2>Downloads &amp; Exports</h2>
+          {dl_html}
+        </div>
+
+        <div class="card">
+          <h2>Module Progress</h2>
+          <div class="mastery-grid" id="masteryGrid"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">{svgs["chart_weightage"]}</div>
+          <div class="card">{svgs["chart_cutoffs"]}</div>
+        </div>
+
+        <div class="card">
+          <h2>Exam Pattern &amp; Section Strategy</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Section</th><th>Type</th><th>Questions</th><th class="num">Marks</th><th>Negative</th><th>Strategy</th></tr></thead>
+            <tbody>
+              {"".join(f"<tr><td><strong>{s['section']}</strong></td><td>{esc(s['type'])}</td><td>{esc(s['questions'])}</td><td class='num'>{s['marks']}</td><td>{esc(s['negative'])}</td><td>{esc(s['strategy'])}</td></tr>" for s in EXAM_INFO['sections'])}
+            </tbody>
+          </table></div>
+          <p class="muted" style="margin:10px 0 0;"><strong>Syllabus note:</strong> {esc(EXAM_INFO['note_on_2026_syllabus'])}</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Score Targets vs Expected Rank</h2>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Rank Band</th><th class="num">Easy</th><th class="num">Moderate</th><th class="num">Tough</th><th>Outcome</th></tr></thead>
+              <tbody id="airBody"></tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <h2>45-Day Study Schedule</h2>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Dates</th><th>Phase</th><th>Modules</th><th>Focus</th><th>Daily</th></tr></thead>
+              <tbody id="sprintBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Chapter Weightage Matrix (2018–2026, n = 540)</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Chapter</th>{"".join(f"<th class='num'>{y}</th>" for y in YEARS)}<th class="num">Total</th><th class="num">Share</th></tr></thead>
+            <tbody id="heatmapBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CORE QBANK -->
+      <section id="tab-qbank" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Question Bank</h1>
+            <p class="lead">{total_core} solved questions (official 2020–2026 PYQs and expected problems). Wrong attempts are logged automatically to the Error Log.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="fMod" aria-label="Filter by module"></select>
+          <select id="fDiff" aria-label="Filter by difficulty">
+            <option value="all">All difficulties</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
+          </select>
+          <select id="fType" aria-label="Filter by type">
+            <option value="all">All types</option><option value="MCQ">MCQ</option><option value="MSQ">MSQ</option><option value="NAT">NAT</option>
+          </select>
+          <select id="fSrc" aria-label="Filter by source">
+            <option value="all">All sources</option><option value="pyq">Official PYQs</option><option value="exp">Expected</option>
+          </select>
+          <select id="fStatus" aria-label="Filter by status">
+            <option value="all">All status</option><option value="unsolved">Unsolved</option><option value="solved">Mastered</option><option value="saved">Saved</option><option value="blackbook">Flagged</option>
+          </select>
+          <input type="search" id="fSearch" placeholder="Search topic, year, concept...  (/)">
+        </div>
+        <div class="muted" style="font-weight:500;margin-bottom:10px;" id="qCount"></div>
+        <div id="qList"></div>
+      </section>
+
+      <!-- TAB 3: 10,000 DRILLS -->
+      <section id="tab-drills" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Practice Drills</h1>
+            <p class="lead">10,000 unique verified numerical problems (1,250 per module) with dual-mode explanations and diagrams. Kept separate from official PYQs.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="dMod" aria-label="Select drill module"></select>
+          <input type="search" id="dSearch" placeholder="Filter by subtopic or keyword...  (/)">
+        </div>
+        <div class="muted" style="font-weight:500;margin-bottom:10px;" id="dCount"></div>
+        <div id="dList"></div>
+        <div class="pagination">
+          <button type="button" class="btn" id="dPrev">Previous 20</button>
+          <span id="dPageInfo" class="muted" style="font-weight:600;"></span>
+          <button type="button" class="btn" id="dNext">Next 20</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: DUAL-MODE NOTES -->
+      <section id="tab-notes" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Study Notes</h1>
+            <p class="lead">All 8 syllabus modules ordered by official weightage. Toggle between plain intuition, formal exam wording, or side-by-side.</p>
+          </div>
+          <div class="no-print">
+            <div class="seg-group" role="tablist" aria-label="Explanation mode">
+              <button type="button" class="seg-btn active" data-notes-mode="both">Both</button>
+              <button type="button" class="seg-btn" data-notes-mode="simple">Simple</button>
+              <button type="button" class="seg-btn" data-notes-mode="standard">Standard</button>
+            </div>
+            <select id="notesMode" style="display:none;" aria-hidden="true">
+              <option value="both">Both</option>
+              <option value="simple">Simple</option>
+              <option value="standard">Standard</option>
+            </select>
+          </div>
+        </div>
+        <div class="notes-layout">
+          <aside class="notes-sidebar" id="notesSidebar"></aside>
+          <div id="notesContent"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TIMED MOCK -->
+      <section id="tab-mock" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Timed Mock Test</h1>
+            <p class="lead">Exact JAM marking scheme: MCQ carries −1/3 (1M) or −2/3 (2M) penalty; MSQ and NAT carry zero negative marking. Pace is 3 min/question.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="mockLen">
+            <option value="10">10 questions (30 min)</option>
+            <option value="20" selected>20 questions (60 min)</option>
+            <option value="30">30 questions (90 min)</option>
+            <option value="60">60 questions (180 min)</option>
+          </select>
+          <select id="mockMod"></select>
+          <button type="button" class="btn btn-primary" id="startMockBtn">Start Test</button>
+        </div>
+        <div id="mockArea"><div class="card muted">Select length and scope above, then click <strong>Start Test</strong>.</div></div>
+      </section>
+
+      <!-- TAB 6: AIR RANK ESTIMATOR -->
+      <section id="tab-estimator" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Rank Estimator</h1>
+            <p class="lead">Model your section-wise attempts and accuracy against official 2019–2026 difficulty bands (with exact MCQ negative marking).</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="est-row" style="font-weight:600;border-bottom:1px solid var(--border-strong);color:var(--ink-muted);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.04em;">
+            <span>Section</span><span>Attempted</span><span>Count</span><span>Accuracy</span><span>Pct</span>
+          </div>
+          <div class="est-row"><strong>Sec A · MCQ (1M)</strong><input type="range" id="e_m1a" min="0" max="10" value="9"><span id="v_m1a">9</span><input type="range" id="e_m1p" min="0" max="100" value="85"><span id="v_m1p">85%</span></div>
+          <div class="est-row"><strong>Sec A · MCQ (2M)</strong><input type="range" id="e_m2a" min="0" max="20" value="16"><span id="v_m2a">16</span><input type="range" id="e_m2p" min="0" max="100" value="80"><span id="v_m2p">80%</span></div>
+          <div class="est-row"><strong>Sec B · MSQ (2M)</strong><input type="range" id="e_msa" min="0" max="10" value="8"><span id="v_msa">8</span><input type="range" id="e_msp" min="0" max="100" value="65"><span id="v_msp">65%</span></div>
+          <div class="est-row"><strong>Sec C · NAT (1M)</strong><input type="range" id="e_n1a" min="0" max="10" value="9"><span id="v_n1a">9</span><input type="range" id="e_n1p" min="0" max="100" value="85"><span id="v_n1p">85%</span></div>
+          <div class="est-row" style="border-bottom:none;"><strong>Sec C · NAT (2M)</strong><input type="range" id="e_n2a" min="0" max="10" value="8"><span id="v_n2a">8</span><input type="range" id="e_n2p" min="0" max="100" value="70"><span id="v_n2p">70%</span></div>
+          <div id="estResult" class="est-result"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: ERROR LOG -->
+      <section id="tab-blackbook" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Error Log</h1>
+            <p class="lead">Every incorrect attempt in Question Bank or Timed Mock is captured here locally. Tag root causes, save personal rules, and export JSON backups.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="bbTagFilter">
+            <option value="all">All root causes</option>
+            <option value="Formula Recall">Formula Recall</option>
+            <option value="Algebra / Unit Error">Algebra / Unit Error</option>
+            <option value="Sign / Unit Error">Sign / Unit Error</option>
+            <option value="Conceptual Gap">Conceptual Gap</option>
+            <option value="Misread / Trap">Misread / Trap</option>
+            <option value="Mock Error">Mock Error</option>
+          </select>
+          <button type="button" class="btn" id="bbExportBtn">Export JSON</button>
+          <button type="button" class="btn btn-danger" id="bbClearBtn">Clear All</button>
+        </div>
+        <div id="bbCount" class="muted" style="font-weight:500;margin-bottom:10px;"></div>
+        <div id="bbList"></div>
+      </section>
+
+      <!-- TAB 8: FORMULA SHEET -->
+      <section id="tab-vault" class="tab-panel">
+        <div class="page-head">
+          <div>
+            <h1>Formula Sheet</h1>
+            <p class="lead">Consolidated final-revision reference covering all 8 priority-ordered modules. Also exported as <code>exports/JAM2027_Physics_Formula_Vault.pdf</code>.</p>
+          </div>
+          <button type="button" class="btn no-print" onclick="window.print()">Print Sheet</button>
+        </div>
+        <div class="grid-2" id="vaultGrid"></div>
+      </section>
+    </main>
+  </div>
+</div>
 """
 
 def build_portals_and_printable(meta, questions, svgs):
@@ -656,8 +728,10 @@ def build_portals_and_printable(meta, questions, svgs):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IIT JAM 2027 Physics (PH) — Deep Master Study System</title>
+<title>JAM 2027 Physics — Study System &amp; Question Bank</title>
 <meta name="description" content="Complete IIT JAM 2027 Physics preparation portal: official 9-year weightage analytics, deep Dual-Mode Notes Book, {len(questions)} ultra-detailed solved PYQs & expected problems, 10,000 verified drills, AIR Rank Estimator, Mistake Blackbook, and downloadable PDFs.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23f9fafb'%3E%CF%88%3C/text%3E%3C/svg%3E">
+<script>(function(){{try{{var t=localStorage.getItem("jam2027_theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -675,7 +749,9 @@ def build_portals_and_printable(meta, questions, svgs):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IIT JAM 2027 Physics (PH) — Deep Master Study System</title>
+<title>JAM 2027 Physics — Study System &amp; Question Bank</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23f9fafb'%3E%CF%88%3C/text%3E%3C/svg%3E">
+<script>(function(){{try{{var t=localStorage.getItem("jam2027_theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}}catch(e){{}}}})();</script>
 <style>{PORTAL_CSS}</style>
 </head>
 <body>
@@ -696,10 +772,10 @@ def build_portals_and_printable(meta, questions, svgs):
           <div class="card">
             <h3>{i}. {esc(c['topic'])}</h3>
             <div class="dual-grid">
-              <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>{fmt_math_html(c['simple'])}</div>
-              <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>{fmt_math_html(c['standard'])}</div>
+              <div class="box-simple"><span class="box-lbl">Simple explanation</span>{fmt_math_html(c['simple'])}</div>
+              <div class="box-std"><span class="box-lbl">Standard formulation</span>{fmt_math_html(c['standard'])}</div>
             </div>
-            <div class="box-trap"><span class="box-lbl">⚠ Trap</span>{fmt_math_html(c['trap'])}</div>
+            <div class="box-trap"><span class="box-lbl">Common pitfall</span>{fmt_math_html(c['trap'])}</div>
           </div>""" for i, c in enumerate(n["concepts"], 1))
         t_html = "".join(f"""<div class="card"><h3>{esc(t['caption'])}</h3><table><thead><tr>{"".join(f"<th>{esc(h)}</th>" for h in t['headers'])}</tr></thead><tbody>{"".join("<tr>"+"".join(f"<td>{fmt_math_html(v)}</td>" for v in r)+"</tr>" for r in t['rows'])}</tbody></table></div>""" for t in n.get("tables", []))
         f_html = "".join(f"<li>{fmt_math_html(f)}</li>" for f in n["formula_card"])
@@ -707,11 +783,11 @@ def build_portals_and_printable(meta, questions, svgs):
           <h2>Priority #{m['num']}: {esc(m['title'])} ({m['share_pct']}% · {esc(m['difficulty'])})</h2>
           <p class="lead">{esc(n['summary'])}</p>
           {svg_html}{c_html}{t_html}
-          <div class="card"><h3>⚡ Formula Lock Card</h3><ul class="formula-list">{f_html}</ul></div>
+          <div class="card"><h3>Formula Reference</h3><ul class="formula-list">{f_html}</ul></div>
         </section>""")
     notes_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Deep Dual-Mode Notes Book</title><style>{PORTAL_CSS} .sol-box{{display:block!important;}} body{{background:#fff;}}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
       <h1>IIT JAM 2027 Physics (PH) — Deep Dual-Mode Notes Book</h1>
       <p class="lead">All 8 modules ordered by official 9-year weightage &amp; priority. Every concept in BOTH Ultra-Simple Intuition and Standard Exam Wording, with {len(svgs)} scientific SVG diagrams.</p>
       {svgs['chart_weightage']}{svgs['chart_cutoffs']}{"".join(n_blocks)}
@@ -734,7 +810,7 @@ def build_portals_and_printable(meta, questions, svgs):
               {f'<ul>{opts}</ul>' if opts else ''}
               {svg_h}
               <p><strong>Answer:</strong> <span style="color:#059669;font-weight:700">{esc(q['answer'])}</span></p>
-              <div class="dual-grid"><div class="box-simple"><span class="box-lbl">🟢 In Simple Terms</span>{fmt_math_html(q.get('simple_exp', q['why_core']))}</div><div class="box-std"><span class="box-lbl">🔵 Standard Terminology</span>{fmt_math_html(q.get('standard_exp', q['why_core']))}</div></div>
+              <div class="dual-grid"><div class="box-simple"><span class="box-lbl">Simple explanation</span>{fmt_math_html(q.get('simple_exp', q['why_core']))}</div><div class="box-std"><span class="box-lbl">Standard formulation</span>{fmt_math_html(q.get('standard_exp', q['why_core']))}</div></div>
               <ol class="sol-steps">{steps}</ol>
               {f'<ul style="font-size:0.84rem;">{elim}</ul>' if elim else ''}
               <div class="box-trap"><span class="box-lbl">Trap</span>{fmt_math_html(q['trap'])}</div>
@@ -743,7 +819,7 @@ def build_portals_and_printable(meta, questions, svgs):
         q_blocks.append(f'<section style="page-break-before:always;"><h2>#{m["num"]} {esc(m["title"])} ({len(qs)} Core Questions)</h2>{"".join(items)}</section>')
     qbank_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Core Question Bank ({len(questions)} Solved)</title><style>{PORTAL_CSS} body{{background:#fff;}}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
       <h1>IIT JAM 2027 Physics (PH) — Core Solved Question Bank ({len(questions)} Q)</h1>
       <p class="lead">{len(questions)} ultra-detailed solved questions (Official PYQs 2020–2026 + JAM 2027 Expected). Includes diagrams, reasoning, distractor elimination, traps &amp; shortcuts.</p>
       {"".join(q_blocks)}
@@ -757,7 +833,7 @@ def build_portals_and_printable(meta, questions, svgs):
     </div>""" for n in NOTES_DEEP)
     vault_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Formula Lock Vault</title><style>{PORTAL_CSS} body{{background:#fff;font-size:9.5pt;}} .formula-list li{{padding:4px 8px;font-size:0.78rem;}}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:12px;"><button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+      <div class="no-print" style="margin-bottom:12px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
       <h1>IIT JAM 2027 Physics (PH) — Formula Lock Vault</h1>
       <p class="lead">Final-48-hour rapid revision sheet across all 8 priority-ordered modules. Organizing Institute: IIT Kharagpur · Exam: Sunday, Feb 14, 2027.</p>
       <div class="grid-2">{v_blocks}</div>

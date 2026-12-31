@@ -1,0 +1,30 @@
+# Nginx example for hosting IIT JAM 2027 Physics on a VPS + custom domain
+# Copy to /etc/nginx/sites-available/jam2027-physics and enable with certbot for HTTPS.
+
+server {
+    listen 80;
+    server_name physics.yourdomain.com;
+    root /var/www/jam2027-physics;
+    index index.html;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~* \.(pdf|zip)$ {
+        add_header Content-Disposition "attachment";
+        expires 1d;
+    }
+
+    location ~* \.(css|js|svg)$ {
+        expires 7d;
+        add_header Cache-Control "public";
+    }
+}
