@@ -1,0 +1,33 @@
+[Unit]
+Description=IIT JAM 2027 Physics — Multi-User Auth & Progress Sync API
+After=network.target
+
+[Service]
+Type=simple
+User=jamauth
+Group=jamauth
+WorkingDirectory=/var/lib/jam2027
+Environment=JAM_HOST=127.0.0.1
+Environment=JAM_PORT=8787
+Environment=JAM_DATA_DIR=/var/lib/jam2027
+Environment=JAM_COOKIE_SECURE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/local/lib/jam2027/jam_auth_server.py
+Restart=on-failure
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/jam2027
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target

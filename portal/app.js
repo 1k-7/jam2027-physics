@@ -14,10 +14,12 @@
       state = { solved: parsed.solved || {}, bookmarked: parsed.bookmarked || {}, blackbook: parsed.blackbook || {} };
     }
   } catch (e) {}
+  let scheduleCloudSync = function() {};
   function saveState() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
     updateProgressChip();
     renderMasteryBars();
+    scheduleCloudSync();
   }
   function addToBlackbook(q, reasonTag) {
     if (!q) return;
@@ -120,14 +122,27 @@
   document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
     btn.addEventListener("click", () => {
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      scheduleCloudSync();
     });
   });
 
   // Tabs (synced across desktop sidebar & mobile horizontal bar)
   const TAB_ORDER = ["overview", "qbank", "drills", "notes", "mock", "estimator", "blackbook", "vault"];
+  const TAB_TITLES = {
+    overview: "Overview",
+    qbank: "Question Bank",
+    drills: "Practice Drills",
+    notes: "Study Notes",
+    mock: "Timed Mock",
+    estimator: "Rank Estimator",
+    blackbook: "Error Log",
+    vault: "Formula Sheet"
+  };
   function switchTab(tabId) {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+    const tbTitle = document.getElementById("topBarTitle");
+    if (tbTitle) tbTitle.textContent = TAB_TITLES[tabId] || "JAM 2027 Physics";
     if (tabId === "blackbook") renderBlackbook();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -137,6 +152,11 @@
 
   // Desktop keyboard shortcuts: '/' search, 't' theme, '1'-'8' tabs
   document.addEventListener("keydown", e => {
+    const authModalEl = document.getElementById("authModal");
+    if (authModalEl && !authModalEl.hidden) {
+      if (e.key === "Escape" && typeof window.__closeAuthModal === "function") window.__closeAuthModal();
+      return;
+    }
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") {
@@ -144,6 +164,7 @@
       if (activeSearch) { e.preventDefault(); activeSearch.focus(); }
     } else if (e.key.toLowerCase() === "t") {
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      scheduleCloudSync();
     } else if (e.key >= "1" && e.key <= "8") {
       const tabId = TAB_ORDER[Number(e.key) - 1];
       if (tabId) switchTab(tabId);
@@ -933,4 +954,652 @@
   renderVault();
   updateEstimator();
   renderBlackbook();
+
+  // ── Multi-User 16-Digit Account, PFP & Cloud Progress Sync ────────────────
+  const USER_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const authModal = document.getElementById("authModal");
+  const syncChip = document.getElementById("syncChip");
+
+  let authUser = null;
+  let apiAvailable = location.protocol === "http:" || location.protocol === "https:";
+  let authTab = "login";          // "login" | "signup"
+  let pendingNewId = null;        // { raw, formatted, saved: false }
+  let pendingSignupAvatar = null; // resized data_url before signup
+  let pendingGuestMerge = null;   // guest progress captured prior to login
+  let authMsg = null;             // { type: "err"|"ok"|"info", text }
+  let syncTimer = null;
+  let syncBusy = false;
+  let suppressSync = false;
+
+  function initialsOf(name, last4) {
+    const clean = String(name || "").trim();
+    if (!clean) return last4 ? "#" : "U";
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return clean.slice(0, 2).toUpperCase();
+  }
+
+  function formatIdInput(val) {
+    const d = String(val || "").replace(/\D+/g, "").slice(0, 16);
+    return d.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+  }
+
+  function setSyncStatus(mode, label) {
+    if (!syncChip) return;
+    if (!authUser) { syncChip.hidden = true; return; }
+    syncChip.hidden = false;
+    syncChip.className = "sync-chip" + (mode === "saving" ? " saving" : mode === "err" ? " err" : "");
+    syncChip.textContent = label;
+  }
+
+  function updateAuthTriggers() {
+    document.querySelectorAll("[data-auth-trigger]").forEach(btn => {
+      if (authUser) {
+        btn.classList.add("is-user");
+        const label = authUser.display_name || ("ID •••• " + authUser.id_last4);
+        btn.setAttribute("title", label);
+        btn.setAttribute("aria-label", "Account: " + label);
+        if (authUser.avatar_url) {
+          btn.innerHTML = `<img src="${esc(authUser.avatar_url)}" alt="${esc(label)}">`;
+        } else {
+          btn.textContent = initialsOf(authUser.display_name, authUser.id_last4);
+        }
+      } else {
+        btn.classList.remove("is-user");
+        btn.setAttribute("title", "Sign in");
+        btn.setAttribute("aria-label", "Sign in");
+        btn.innerHTML = USER_ICON_SVG + '<span class="auth-trigger-lbl">Sign in</span>';
+      }
+    });
+    if (!authUser) setSyncStatus("", "");
+  }
+
+  async function apiFetch(path, opts) {
+    const o = Object.assign({ credentials: "same-origin" }, opts || {});
+    const headers = Object.assign({}, o.headers || {});
+    const method = (o.method || "GET").toUpperCase();
+    if (method !== "GET" && method !== "HEAD") {
+      headers["X-Requested-With"] = "jam2027";
+    }
+    if (o.json !== undefined) {
+      headers["Content-Type"] = "application/json";
+      o.body = JSON.stringify(o.json);
+      delete o.json;
+    }
+    o.headers = headers;
+    const res = await fetch(path, o);
+    let data = {};
+    const ct = res.headers.get("Content-Type") || "";
+    if (ct.includes("application/json")) {
+      try { data = await res.json(); } catch (e) {}
+    }
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  function applyCloudProgress(prog) {
+    if (!prog || typeof prog !== "object") return;
+    suppressSync = true;
+    state = {
+      solved: prog.solved && typeof prog.solved === "object" ? prog.solved : {},
+      bookmarked: prog.bookmarked && typeof prog.bookmarked === "object" ? prog.bookmarked : {},
+      blackbook: prog.blackbook && typeof prog.blackbook === "object" ? prog.blackbook : {},
+    };
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    if (prog.theme === "light" || prog.theme === "dark") {
+      applyTheme(prog.theme);
+    }
+    updateProgressChip();
+    renderMasteryBars();
+    renderQBank();
+    renderBlackbook();
+    suppressSync = false;
+  }
+
+  function countItems(p) {
+    if (!p) return 0;
+    return Object.keys(p.solved || {}).length + Object.keys(p.bookmarked || {}).length + Object.keys(p.blackbook || {}).length;
+  }
+
+  async function pushProgressNow() {
+    if (!authUser || !apiAvailable || suppressSync) return;
+    syncBusy = true;
+    setSyncStatus("saving", "Saving...");
+    try {
+      const payload = {
+        solved: state.solved || {},
+        bookmarked: state.bookmarked || {},
+        blackbook: state.blackbook || {},
+        theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+      };
+      const r = await apiFetch("/api/progress", { method: "PUT", json: payload });
+      if (r.status === 401) {
+        authUser = null;
+        updateAuthTriggers();
+        return;
+      }
+      if (!r.ok) throw new Error("Sync failed");
+      setSyncStatus("ok", "Synced");
+    } catch (e) {
+      setSyncStatus("err", "Offline");
+    } finally {
+      syncBusy = false;
+    }
+  }
+
+  scheduleCloudSync = function() {
+    if (!authUser || !apiAvailable || suppressSync) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    setSyncStatus("saving", "Saving...");
+    syncTimer = setTimeout(() => { syncTimer = null; pushProgressNow(); }, 450);
+  };
+
+  function resizeImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
+        return reject(new Error("Please choose a PNG, JPEG, or WebP image."));
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        return reject(new Error("Image file is too large (max 10 MB before resize)."));
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Could not read image file."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Could not decode image."));
+        img.onload = () => {
+          const size = 256;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const s = Math.min(img.width, img.height);
+          const sx = (img.width - s) / 2;
+          const sy = (img.height - s) / 2;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
+          resolve(canvas.toDataURL("image/jpeg", 0.86));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function exportFullBackup() {
+    const payload = {
+      app: "jam2027-physics",
+      version: 1,
+      exported_at: new Date().toISOString(),
+      theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+      solved: state.solved || {},
+      bookmarked: state.bookmarked || {},
+      blackbook: state.blackbook || {},
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "jam2027_full_backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function importFullBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!parsed || typeof parsed !== "object") throw new Error("Invalid backup file.");
+        const mergedSolved = Object.assign({}, state.solved, parsed.solved && typeof parsed.solved === "object" ? parsed.solved : {});
+        const mergedBook = Object.assign({}, state.bookmarked, parsed.bookmarked && typeof parsed.bookmarked === "object" ? parsed.bookmarked : {});
+        const mergedBB = Object.assign({}, state.blackbook, parsed.blackbook && typeof parsed.blackbook === "object" ? parsed.blackbook : {});
+        state = { solved: mergedSolved, bookmarked: mergedBook, blackbook: mergedBB };
+        if (parsed.theme === "light" || parsed.theme === "dark") applyTheme(parsed.theme);
+        saveState();
+        renderQBank();
+        renderBlackbook();
+        authMsg = { type: "ok", text: "Backup imported and merged." };
+        renderAuthModal();
+      } catch (e) {
+        authMsg = { type: "err", text: "Invalid JSON backup file." };
+        renderAuthModal();
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function openAuthModal() {
+    if (!authModal) return;
+    authMsg = null;
+    authModal.hidden = false;
+    renderAuthModal();
+  }
+
+  function closeAuthModal(force) {
+    if (!authModal) return;
+    if (!force && pendingNewId && !pendingNewId.saved) {
+      authMsg = { type: "err", text: "Save your 16-digit ID and check the confirmation box first." };
+      renderAuthModal();
+      return;
+    }
+    pendingNewId = null;
+    pendingSignupAvatar = null;
+    authMsg = null;
+    authModal.hidden = true;
+  }
+  window.__closeAuthModal = () => closeAuthModal(false);
+
+  function renderAuthModal() {
+    if (!authModal || authModal.hidden) return;
+    const msgHtml = authMsg ? `<div class="auth-msg ${esc(authMsg.type)}">${esc(authMsg.text)}</div>` : "";
+    let bodyHtml = "";
+    let titleText = "Account";
+
+    if (pendingNewId) {
+      titleText = "Save Your Login ID";
+      bodyHtml = `
+        ${msgHtml}
+        <p class="auth-hint" style="margin-top:0;">This random 16-digit number is your only login credential. There is no password or email recovery, so copy it somewhere safe.</p>
+        <div class="id-reveal">
+          <div class="id-reveal-code" id="newIdCode">${esc(pendingNewId.formatted)}</div>
+          <button type="button" class="btn btn-sm" id="copyNewIdBtn">Copy 16-digit ID</button>
+        </div>
+        <label class="auth-check">
+          <input type="checkbox" id="confirmIdSaved" ${pendingNewId.saved ? "checked" : ""}>
+          <span>I have saved my 16-digit ID and understand it cannot be recovered if lost.</span>
+        </label>
+        <button type="button" class="btn btn-primary auth-btn-full" id="finishSignupBtn" ${pendingNewId.saved ? "" : "disabled"}>Continue to Portal</button>
+      `;
+    } else if (authUser) {
+      titleText = "Profile & Sync";
+      const avInner = authUser.avatar_url
+        ? `<img src="${esc(authUser.avatar_url)}" alt="Profile photo">`
+        : esc(initialsOf(authUser.display_name, authUser.id_last4));
+      const mergeCount = pendingGuestMerge ? countItems(pendingGuestMerge) : 0;
+      const mergeHtml = mergeCount > 0 ? `
+        <div class="auth-msg info" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span>${mergeCount} local item(s) found on this device.</span>
+          <button type="button" class="btn btn-sm btn-primary" id="mergeGuestBtn">Merge</button>
+        </div>` : "";
+      bodyHtml = `
+        ${msgHtml}
+        ${mergeHtml}
+        <div class="auth-pfp-row">
+          <div class="auth-pfp-preview">${avInner}</div>
+          <div class="auth-pfp-actions">
+            <label class="btn btn-sm" style="cursor:pointer;">
+              Upload photo
+              <input type="file" id="profileAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            ${authUser.avatar_url ? '<button type="button" class="btn btn-sm" id="removeAvatarBtn">Remove</button>' : ""}
+            <span class="auth-hint" style="width:100%;margin-top:2px;">PNG, JPEG, or WebP · cropped square</span>
+          </div>
+        </div>
+        <form id="profileNameForm">
+          <div class="auth-field">
+            <label class="auth-label" for="profileNameInput">Display name</label>
+            <div style="display:flex;gap:8px;">
+              <input class="auth-input" id="profileNameInput" type="text" maxlength="40" placeholder="Your name" value="${esc(authUser.display_name || "")}">
+              <button type="submit" class="btn btn-primary" style="flex-shrink:0;">Save</button>
+            </div>
+          </div>
+        </form>
+        <div class="auth-row-between" style="margin-top:8px;">
+          <span>Login ID</span>
+          <span class="auth-meta-id">•••• •••• •••• ${esc(authUser.id_last4)}</span>
+        </div>
+        <div class="auth-row-between" style="margin-top:6px;">
+          <span>Mastered Qs</span>
+          <strong style="color:var(--ink);">${Object.keys(state.solved).length}/${D.questions.length}</strong>
+        </div>
+        <hr class="auth-divider">
+        <div class="auth-backup-row">
+          <button type="button" class="btn btn-sm" id="fullExportBtn" style="justify-content:center;">Export backup</button>
+          <label class="btn btn-sm" style="justify-content:center;cursor:pointer;">
+            Import backup
+            <input type="file" id="fullImportFile" accept="application/json" hidden>
+          </label>
+        </div>
+        <hr class="auth-divider">
+        <button type="button" class="btn btn-danger auth-btn-full" id="logoutBtn">Sign out</button>
+      `;
+    } else if (!apiAvailable) {
+      titleText = "Account Sync";
+      bodyHtml = `
+        <div class="auth-msg info">Account sign-in requires the live VPS backend (<code>/api/auth/*</code>). In offline / static mode, progress saves locally in this browser.</div>
+        <div class="auth-backup-row" style="margin-top:12px;">
+          <button type="button" class="btn btn-sm" id="fullExportBtn" style="justify-content:center;">Export backup</button>
+          <label class="btn btn-sm" style="justify-content:center;cursor:pointer;">
+            Import backup
+            <input type="file" id="fullImportFile" accept="application/json" hidden>
+          </label>
+        </div>
+      `;
+    } else {
+      titleText = authTab === "signup" ? "Create Account" : "Sign In";
+      const tabsHtml = `
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab ${authTab === "login" ? "active" : ""}" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab ${authTab === "signup" ? "active" : ""}" data-auth-tab="signup">Create account</button>
+        </div>`;
+      if (authTab === "login") {
+        bodyHtml = `
+          ${tabsHtml}
+          ${msgHtml}
+          <form id="loginForm">
+            <div class="auth-field">
+              <label class="auth-label" for="loginIdInput">16-digit account ID</label>
+              <input class="auth-input id-input" id="loginIdInput" type="text" inputmode="numeric" autocomplete="username" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            <button type="submit" class="btn btn-primary auth-btn-full">Sign in</button>
+          </form>
+          <p class="auth-hint">Don't have an ID yet? Switch to <strong>Create account</strong> to generate one instantly.</p>
+          <hr class="auth-divider">
+          <div class="auth-backup-row">
+            <button type="button" class="btn btn-sm" id="fullExportBtn" style="justify-content:center;">Export local</button>
+            <label class="btn btn-sm" style="justify-content:center;cursor:pointer;">
+              Import backup
+              <input type="file" id="fullImportFile" accept="application/json" hidden>
+            </label>
+          </div>
+        `;
+      } else {
+        const avPrev = pendingSignupAvatar
+          ? `<img src="${esc(pendingSignupAvatar)}" alt="Preview">`
+          : "U";
+        bodyHtml = `
+          ${tabsHtml}
+          ${msgHtml}
+          <form id="signupForm">
+            <div class="auth-pfp-row">
+              <div class="auth-pfp-preview" id="signupPfpPreview">${avPrev}</div>
+              <div class="auth-pfp-actions">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  Add photo
+                  <input type="file" id="signupAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+                </label>
+                ${pendingSignupAvatar ? '<button type="button" class="btn btn-sm" id="clearSignupAvatarBtn">Clear</button>' : ""}
+                <span class="auth-hint" style="width:100%;margin-top:2px;">Optional · shown top right</span>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="signupNameInput">Display name (optional)</label>
+              <input class="auth-input" id="signupNameInput" type="text" maxlength="40" placeholder="e.g. Aarav Sharma">
+            </div>
+            <button type="submit" class="btn btn-primary auth-btn-full">Generate 16-digit ID &amp; Create</button>
+          </form>
+          <p class="auth-hint">No email or password needed. Any progress currently saved in this browser will copy into your new account automatically.</p>
+        `;
+      }
+    }
+
+    authModal.innerHTML = `
+      <div class="auth-modal">
+        <div class="auth-head">
+          <h2 id="authModalTitle">${esc(titleText)}</h2>
+          <button type="button" class="auth-close" id="authCloseBtn" aria-label="Close">×</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+    wireAuthModalEvents();
+  }
+
+  function wireAuthModalEvents() {
+    const closeBtn = document.getElementById("authCloseBtn");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeAuthModal(false));
+
+    authModal.querySelectorAll("[data-auth-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        authTab = btn.dataset.authTab;
+        authMsg = null;
+        renderAuthModal();
+      });
+    });
+
+    const fullExp = document.getElementById("fullExportBtn");
+    if (fullExp) fullExp.addEventListener("click", exportFullBackup);
+    const fullImp = document.getElementById("fullImportFile");
+    if (fullImp) fullImp.addEventListener("change", () => importFullBackup(fullImp.files[0]));
+
+    const loginInput = document.getElementById("loginIdInput");
+    if (loginInput) {
+      loginInput.addEventListener("input", () => { loginInput.value = formatIdInput(loginInput.value); });
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm) {
+      loginForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const raw = loginInput.value.replace(/\D+/g, "");
+        if (raw.length !== 16) {
+          authMsg = { type: "err", text: "Please enter all 16 digits." };
+          renderAuthModal();
+          return;
+        }
+        const guestSnapshot = countItems(state) > 0 ? JSON.parse(JSON.stringify(state)) : null;
+        const btn = loginForm.querySelector("button[type=submit]");
+        if (btn) { btn.disabled = true; btn.textContent = "Signing in..."; }
+        try {
+          const r = await apiFetch("/api/auth/login", { method: "POST", json: { account_id: raw } });
+          if (!r.ok) {
+            authMsg = { type: "err", text: r.data.error || "Sign in failed." };
+            renderAuthModal();
+            return;
+          }
+          authUser = r.data.user;
+          pendingGuestMerge = guestSnapshot;
+          applyCloudProgress(r.data.progress);
+          updateAuthTriggers();
+          setSyncStatus("ok", "Synced");
+          authMsg = null;
+          renderAuthModal();
+        } catch (err) {
+          authMsg = { type: "err", text: "Could not reach server." };
+          renderAuthModal();
+        }
+      });
+    }
+
+    const signupAvFile = document.getElementById("signupAvatarFile");
+    if (signupAvFile) {
+      signupAvFile.addEventListener("change", async () => {
+        try {
+          pendingSignupAvatar = await resizeImageToDataUrl(signupAvFile.files[0]);
+          authMsg = null;
+        } catch (err) {
+          authMsg = { type: "err", text: err.message || "Invalid image." };
+        }
+        renderAuthModal();
+      });
+    }
+    const clearSignupAv = document.getElementById("clearSignupAvatarBtn");
+    if (clearSignupAv) {
+      clearSignupAv.addEventListener("click", () => { pendingSignupAvatar = null; renderAuthModal(); });
+    }
+
+    const signupForm = document.getElementById("signupForm");
+    if (signupForm) {
+      signupForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = (document.getElementById("signupNameInput").value || "").trim();
+        const btn = signupForm.querySelector("button[type=submit]");
+        if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
+        try {
+          const r = await apiFetch("/api/auth/signup", {
+            method: "POST",
+            json: {
+              display_name: name,
+              avatar_data_url: pendingSignupAvatar || undefined,
+              solved: state.solved || {},
+              bookmarked: state.bookmarked || {},
+              blackbook: state.blackbook || {},
+              theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+            }
+          });
+          if (!r.ok) {
+            authMsg = { type: "err", text: r.data.error || "Could not create account." };
+            renderAuthModal();
+            return;
+          }
+          authUser = r.data.user;
+          pendingSignupAvatar = null;
+          pendingNewId = { raw: r.data.account_id, formatted: r.data.account_id_formatted, saved: false };
+          updateAuthTriggers();
+          setSyncStatus("ok", "Synced");
+          authMsg = null;
+          renderAuthModal();
+        } catch (err) {
+          authMsg = { type: "err", text: "Could not reach server." };
+          renderAuthModal();
+        }
+      });
+    }
+
+    const copyBtn = document.getElementById("copyNewIdBtn");
+    if (copyBtn && pendingNewId) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pendingNewId.formatted);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = pendingNewId.formatted;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e2) {}
+          document.body.removeChild(ta);
+        }
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { if (copyBtn) copyBtn.textContent = "Copy 16-digit ID"; }, 1800);
+      });
+    }
+    const confirmChk = document.getElementById("confirmIdSaved");
+    const finishBtn = document.getElementById("finishSignupBtn");
+    if (confirmChk && finishBtn && pendingNewId) {
+      confirmChk.addEventListener("change", () => {
+        pendingNewId.saved = confirmChk.checked;
+        finishBtn.disabled = !pendingNewId.saved;
+      });
+      finishBtn.addEventListener("click", () => closeAuthModal(true));
+    }
+
+    const profileAvFile = document.getElementById("profileAvatarFile");
+    if (profileAvFile) {
+      profileAvFile.addEventListener("change", async () => {
+        try {
+          const dataUrl = await resizeImageToDataUrl(profileAvFile.files[0]);
+          const r = await apiFetch("/api/profile/avatar", { method: "POST", json: { data_url: dataUrl } });
+          if (!r.ok) {
+            authMsg = { type: "err", text: r.data.error || "Upload failed." };
+          } else {
+            authUser = r.data.user;
+            updateAuthTriggers();
+            authMsg = { type: "ok", text: "Profile photo updated." };
+          }
+        } catch (err) {
+          authMsg = { type: "err", text: err.message || "Upload failed." };
+        }
+        renderAuthModal();
+      });
+    }
+    const removeAvBtn = document.getElementById("removeAvatarBtn");
+    if (removeAvBtn) {
+      removeAvBtn.addEventListener("click", async () => {
+        const r = await apiFetch("/api/profile/avatar", { method: "DELETE" });
+        if (r.ok) {
+          authUser = r.data.user;
+          updateAuthTriggers();
+          authMsg = { type: "ok", text: "Profile photo removed." };
+        } else {
+          authMsg = { type: "err", text: r.data.error || "Could not remove photo." };
+        }
+        renderAuthModal();
+      });
+    }
+
+    const profileNameForm = document.getElementById("profileNameForm");
+    if (profileNameForm) {
+      profileNameForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = (document.getElementById("profileNameInput").value || "").trim();
+        const r = await apiFetch("/api/profile", { method: "PATCH", json: { display_name: name } });
+        if (r.ok) {
+          authUser = r.data.user;
+          updateAuthTriggers();
+          authMsg = { type: "ok", text: "Display name saved." };
+        } else {
+          authMsg = { type: "err", text: r.data.error || "Could not save name." };
+        }
+        renderAuthModal();
+      });
+    }
+
+    const mergeBtn = document.getElementById("mergeGuestBtn");
+    if (mergeBtn && pendingGuestMerge) {
+      mergeBtn.addEventListener("click", async () => {
+        state = {
+          solved: Object.assign({}, pendingGuestMerge.solved || {}, state.solved),
+          bookmarked: Object.assign({}, pendingGuestMerge.bookmarked || {}, state.bookmarked),
+          blackbook: Object.assign({}, pendingGuestMerge.blackbook || {}, state.blackbook),
+        };
+        pendingGuestMerge = null;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+        updateProgressChip();
+        renderMasteryBars();
+        renderQBank();
+        renderBlackbook();
+        await pushProgressNow();
+        authMsg = { type: "ok", text: "Local progress merged and synced." };
+        renderAuthModal();
+      });
+    }
+
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async () => {
+        if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; await pushProgressNow(); }
+        try { await apiFetch("/api/auth/logout", { method: "POST" }); } catch (e) {}
+        authUser = null;
+        pendingGuestMerge = null;
+        suppressSync = true;
+        state = { solved: {}, bookmarked: {}, blackbook: {} };
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        updateProgressChip();
+        renderMasteryBars();
+        renderQBank();
+        renderBlackbook();
+        suppressSync = false;
+        updateAuthTriggers();
+        closeAuthModal(true);
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-auth-trigger]").forEach(btn => {
+    btn.addEventListener("click", openAuthModal);
+  });
+  if (authModal) {
+    authModal.addEventListener("click", e => {
+      if (e.target === authModal) closeAuthModal(false);
+    });
+  }
+
+  async function initAuthSession() {
+    updateAuthTriggers();
+    if (!apiAvailable) return;
+    try {
+      const r = await apiFetch("/api/auth/me");
+      if (!r.ok || !r.data || typeof r.data.authenticated !== "boolean") { apiAvailable = false; return; }
+      if (r.data.authenticated && r.data.user) {
+        authUser = r.data.user;
+        applyCloudProgress(r.data.progress);
+        updateAuthTriggers();
+        setSyncStatus("ok", "Synced");
+      }
+    } catch (e) {
+      apiAvailable = false;
+    }
+  }
+  initAuthSession();
 })();

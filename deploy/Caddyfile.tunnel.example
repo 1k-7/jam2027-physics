@@ -1,0 +1,47 @@
+{
+    auto_https off
+    admin off
+}
+
+http://:8080 {
+    bind 127.0.0.1
+    root * /srv/jam2027-physics
+    encode zstd gzip
+
+    # Block dotfiles (.git, .env, etc.) and internal scripts/configs/server code
+    @blocked {
+        path /.* /.*/* /scripts/* /deploy/* /server/* /_headers
+    }
+    respond @blocked 404
+
+    # Security headers (applied to static files; API sets its own)
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+
+    # Multi-user auth, profile, avatar & progress sync API (localhost only)
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8787
+    }
+
+    # Static portal & exports
+    handle {
+        @exports path /exports/*.pdf /exports/*.zip
+        header @exports {
+            Content-Disposition "attachment"
+            Cache-Control "public, max-age=86400"
+        }
+
+        @html path / *.html
+        header @html Cache-Control "public, max-age=300, must-revalidate"
+
+        @static path *.css *.js *.svg *.png *.ico *.json
+        header @static Cache-Control "public, max-age=604800"
+
+        file_server
+    }
+}

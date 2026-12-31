@@ -663,6 +663,286 @@ sub { bottom: -0.22em; }
 .m-sqrt-sym { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05em; line-height: 1.1; margin-right: 0.05em; }
 .m-sqrt-body { border-top: 1.3px solid currentColor; padding: 0 0.14em; line-height: 1.18; }
 
+/* ── Top Bar & Account / PFP UI ───────────────────────────────────────────── */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 32px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.top-bar-left {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sync-chip {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.sync-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.sync-chip.saving::before { background: var(--warn); }
+.sync-chip.err::before { background: var(--bad); }
+
+.auth-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.auth-trigger:hover { background: var(--surface-2); border-color: var(--ink-subtle); }
+.auth-trigger svg { width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
+.auth-trigger.is-user {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  overflow: hidden;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.auth-trigger.is-user:hover { opacity: 0.9; }
+.auth-trigger.is-user img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(17, 24, 39, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+.auth-backdrop[hidden] { display: none !important; }
+.auth-modal {
+  width: 100%;
+  max-width: 410px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  padding: 20px 22px 22px;
+  color: var(--ink);
+}
+.auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.auth-head h2 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+.auth-close {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.auth-close:hover { background: var(--surface-2); color: var(--ink); }
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 16px;
+}
+.auth-tab {
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.auth-field { margin-bottom: 12px; }
+.auth-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 5px;
+}
+.auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+.auth-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.auth-input.id-input {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.auth-pfp-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.auth-pfp-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--ink);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.auth-pfp-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.auth-pfp-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.auth-msg {
+  font-size: 0.8rem;
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+}
+.auth-msg.err { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-border); }
+.auth-msg.ok  { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+.auth-msg.info { background: var(--surface-2); color: var(--ink-2); border-color: var(--border); }
+.id-reveal {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+  margin: 12px 0;
+}
+.id-reveal-code {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  user-select: all;
+  margin-bottom: 10px;
+}
+.auth-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  margin: 12px 0 14px;
+  cursor: pointer;
+}
+.auth-check input { margin-top: 2px; }
+.auth-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+.auth-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.auth-meta-id {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.auth-btn-full { width: 100%; justify-content: center; height: 38px; }
+.auth-hint { font-size: 0.75rem; color: var(--ink-muted); line-height: 1.45; margin: 6px 0 0; }
+.auth-backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
 /* ── Responsive Breakpoints ───────────────────────────────────────────────── */
 @media (max-width: 1180px) {
   .mastery-grid, .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -670,7 +950,7 @@ sub { bottom: -0.22em; }
 }
 @media (max-width: 1023px) {
   .app-shell { flex-direction: column; }
-  .sidebar { display: none; }
+  .sidebar, .top-bar { display: none; }
   .mobile-header { display: block; }
   .container { padding: 18px 16px 56px; }
   .notes-layout { grid-template-columns: 1fr; }
@@ -681,6 +961,10 @@ sub { bottom: -0.22em; }
   .grid-2, .grid-4, .dual-grid, .opt-list, .mastery-grid, .dl-grid, .est-result { grid-template-columns: 1fr; }
   .est-row { grid-template-columns: 1fr 1fr; gap: 6px; }
   .page-head { margin-bottom: 16px; }
+}
+@media (max-width: 480px) {
+  .auth-trigger:not(.is-user) .auth-trigger-lbl { display: none; }
+  .auth-trigger:not(.is-user) { padding: 0 9px; }
 }
 
 /* ── Print Styles ─────────────────────────────────────────────────────────── */
@@ -712,10 +996,12 @@ PORTAL_JS = r"""
       state = { solved: parsed.solved || {}, bookmarked: parsed.bookmarked || {}, blackbook: parsed.blackbook || {} };
     }
   } catch (e) {}
+  let scheduleCloudSync = function() {};
   function saveState() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
     updateProgressChip();
     renderMasteryBars();
+    scheduleCloudSync();
   }
   function addToBlackbook(q, reasonTag) {
     if (!q) return;
@@ -818,14 +1104,27 @@ PORTAL_JS = r"""
   document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
     btn.addEventListener("click", () => {
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      scheduleCloudSync();
     });
   });
 
   // Tabs (synced across desktop sidebar & mobile horizontal bar)
   const TAB_ORDER = ["overview", "qbank", "drills", "notes", "mock", "estimator", "blackbook", "vault"];
+  const TAB_TITLES = {
+    overview: "Overview",
+    qbank: "Question Bank",
+    drills: "Practice Drills",
+    notes: "Study Notes",
+    mock: "Timed Mock",
+    estimator: "Rank Estimator",
+    blackbook: "Error Log",
+    vault: "Formula Sheet"
+  };
   function switchTab(tabId) {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+    const tbTitle = document.getElementById("topBarTitle");
+    if (tbTitle) tbTitle.textContent = TAB_TITLES[tabId] || "JAM 2027 Physics";
     if (tabId === "blackbook") renderBlackbook();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -835,6 +1134,11 @@ PORTAL_JS = r"""
 
   // Desktop keyboard shortcuts: '/' search, 't' theme, '1'-'8' tabs
   document.addEventListener("keydown", e => {
+    const authModalEl = document.getElementById("authModal");
+    if (authModalEl && !authModalEl.hidden) {
+      if (e.key === "Escape" && typeof window.__closeAuthModal === "function") window.__closeAuthModal();
+      return;
+    }
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") {
@@ -842,6 +1146,7 @@ PORTAL_JS = r"""
       if (activeSearch) { e.preventDefault(); activeSearch.focus(); }
     } else if (e.key.toLowerCase() === "t") {
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      scheduleCloudSync();
     } else if (e.key >= "1" && e.key <= "8") {
       const tabId = TAB_ORDER[Number(e.key) - 1];
       if (tabId) switchTab(tabId);
@@ -1631,5 +1936,653 @@ PORTAL_JS = r"""
   renderVault();
   updateEstimator();
   renderBlackbook();
+
+  // ── Multi-User 16-Digit Account, PFP & Cloud Progress Sync ────────────────
+  const USER_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const authModal = document.getElementById("authModal");
+  const syncChip = document.getElementById("syncChip");
+
+  let authUser = null;
+  let apiAvailable = location.protocol === "http:" || location.protocol === "https:";
+  let authTab = "login";          // "login" | "signup"
+  let pendingNewId = null;        // { raw, formatted, saved: false }
+  let pendingSignupAvatar = null; // resized data_url before signup
+  let pendingGuestMerge = null;   // guest progress captured prior to login
+  let authMsg = null;             // { type: "err"|"ok"|"info", text }
+  let syncTimer = null;
+  let syncBusy = false;
+  let suppressSync = false;
+
+  function initialsOf(name, last4) {
+    const clean = String(name || "").trim();
+    if (!clean) return last4 ? "#" : "U";
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return clean.slice(0, 2).toUpperCase();
+  }
+
+  function formatIdInput(val) {
+    const d = String(val || "").replace(/\D+/g, "").slice(0, 16);
+    return d.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+  }
+
+  function setSyncStatus(mode, label) {
+    if (!syncChip) return;
+    if (!authUser) { syncChip.hidden = true; return; }
+    syncChip.hidden = false;
+    syncChip.className = "sync-chip" + (mode === "saving" ? " saving" : mode === "err" ? " err" : "");
+    syncChip.textContent = label;
+  }
+
+  function updateAuthTriggers() {
+    document.querySelectorAll("[data-auth-trigger]").forEach(btn => {
+      if (authUser) {
+        btn.classList.add("is-user");
+        const label = authUser.display_name || ("ID •••• " + authUser.id_last4);
+        btn.setAttribute("title", label);
+        btn.setAttribute("aria-label", "Account: " + label);
+        if (authUser.avatar_url) {
+          btn.innerHTML = `<img src="${esc(authUser.avatar_url)}" alt="${esc(label)}">`;
+        } else {
+          btn.textContent = initialsOf(authUser.display_name, authUser.id_last4);
+        }
+      } else {
+        btn.classList.remove("is-user");
+        btn.setAttribute("title", "Sign in");
+        btn.setAttribute("aria-label", "Sign in");
+        btn.innerHTML = USER_ICON_SVG + '<span class="auth-trigger-lbl">Sign in</span>';
+      }
+    });
+    if (!authUser) setSyncStatus("", "");
+  }
+
+  async function apiFetch(path, opts) {
+    const o = Object.assign({ credentials: "same-origin" }, opts || {});
+    const headers = Object.assign({}, o.headers || {});
+    const method = (o.method || "GET").toUpperCase();
+    if (method !== "GET" && method !== "HEAD") {
+      headers["X-Requested-With"] = "jam2027";
+    }
+    if (o.json !== undefined) {
+      headers["Content-Type"] = "application/json";
+      o.body = JSON.stringify(o.json);
+      delete o.json;
+    }
+    o.headers = headers;
+    const res = await fetch(path, o);
+    let data = {};
+    const ct = res.headers.get("Content-Type") || "";
+    if (ct.includes("application/json")) {
+      try { data = await res.json(); } catch (e) {}
+    }
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  function applyCloudProgress(prog) {
+    if (!prog || typeof prog !== "object") return;
+    suppressSync = true;
+    state = {
+      solved: prog.solved && typeof prog.solved === "object" ? prog.solved : {},
+      bookmarked: prog.bookmarked && typeof prog.bookmarked === "object" ? prog.bookmarked : {},
+      blackbook: prog.blackbook && typeof prog.blackbook === "object" ? prog.blackbook : {},
+    };
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    if (prog.theme === "light" || prog.theme === "dark") {
+      applyTheme(prog.theme);
+    }
+    updateProgressChip();
+    renderMasteryBars();
+    renderQBank();
+    renderBlackbook();
+    suppressSync = false;
+  }
+
+  function countItems(p) {
+    if (!p) return 0;
+    return Object.keys(p.solved || {}).length + Object.keys(p.bookmarked || {}).length + Object.keys(p.blackbook || {}).length;
+  }
+
+  async function pushProgressNow() {
+    if (!authUser || !apiAvailable || suppressSync) return;
+    syncBusy = true;
+    setSyncStatus("saving", "Saving...");
+    try {
+      const payload = {
+        solved: state.solved || {},
+        bookmarked: state.bookmarked || {},
+        blackbook: state.blackbook || {},
+        theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+      };
+      const r = await apiFetch("/api/progress", { method: "PUT", json: payload });
+      if (r.status === 401) {
+        authUser = null;
+        updateAuthTriggers();
+        return;
+      }
+      if (!r.ok) throw new Error("Sync failed");
+      setSyncStatus("ok", "Synced");
+    } catch (e) {
+      setSyncStatus("err", "Offline");
+    } finally {
+      syncBusy = false;
+    }
+  }
+
+  scheduleCloudSync = function() {
+    if (!authUser || !apiAvailable || suppressSync) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    setSyncStatus("saving", "Saving...");
+    syncTimer = setTimeout(() => { syncTimer = null; pushProgressNow(); }, 450);
+  };
+
+  function resizeImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
+        return reject(new Error("Please choose a PNG, JPEG, or WebP image."));
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        return reject(new Error("Image file is too large (max 10 MB before resize)."));
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Could not read image file."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Could not decode image."));
+        img.onload = () => {
+          const size = 256;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const s = Math.min(img.width, img.height);
+          const sx = (img.width - s) / 2;
+          const sy = (img.height - s) / 2;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
+          resolve(canvas.toDataURL("image/jpeg", 0.86));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function exportFullBackup() {
+    const payload = {
+      app: "jam2027-physics",
+      version: 1,
+      exported_at: new Date().toISOString(),
+      theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+      solved: state.solved || {},
+      bookmarked: state.bookmarked || {},
+      blackbook: state.blackbook || {},
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "jam2027_full_backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function importFullBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!parsed || typeof parsed !== "object") throw new Error("Invalid backup file.");
+        const mergedSolved = Object.assign({}, state.solved, parsed.solved && typeof parsed.solved === "object" ? parsed.solved : {});
+        const mergedBook = Object.assign({}, state.bookmarked, parsed.bookmarked && typeof parsed.bookmarked === "object" ? parsed.bookmarked : {});
+        const mergedBB = Object.assign({}, state.blackbook, parsed.blackbook && typeof parsed.blackbook === "object" ? parsed.blackbook : {});
+        state = { solved: mergedSolved, bookmarked: mergedBook, blackbook: mergedBB };
+        if (parsed.theme === "light" || parsed.theme === "dark") applyTheme(parsed.theme);
+        saveState();
+        renderQBank();
+        renderBlackbook();
+        authMsg = { type: "ok", text: "Backup imported and merged." };
+        renderAuthModal();
+      } catch (e) {
+        authMsg = { type: "err", text: "Invalid JSON backup file." };
+        renderAuthModal();
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function openAuthModal() {
+    if (!authModal) return;
+    authMsg = null;
+    authModal.hidden = false;
+    renderAuthModal();
+  }
+
+  function closeAuthModal(force) {
+    if (!authModal) return;
+    if (!force && pendingNewId && !pendingNewId.saved) {
+      authMsg = { type: "err", text: "Save your 16-digit ID and check the confirmation box first." };
+      renderAuthModal();
+      return;
+    }
+    pendingNewId = null;
+    pendingSignupAvatar = null;
+    authMsg = null;
+    authModal.hidden = true;
+  }
+  window.__closeAuthModal = () => closeAuthModal(false);
+
+  function renderAuthModal() {
+    if (!authModal || authModal.hidden) return;
+    const msgHtml = authMsg ? `<div class="auth-msg ${esc(authMsg.type)}">${esc(authMsg.text)}</div>` : "";
+    let bodyHtml = "";
+    let titleText = "Account";
+
+    if (pendingNewId) {
+      titleText = "Save Your Login ID";
+      bodyHtml = `
+        ${msgHtml}
+        <p class="auth-hint" style="margin-top:0;">This random 16-digit number is your only login credential. There is no password or email recovery, so copy it somewhere safe.</p>
+        <div class="id-reveal">
+          <div class="id-reveal-code" id="newIdCode">${esc(pendingNewId.formatted)}</div>
+          <button type="button" class="btn btn-sm" id="copyNewIdBtn">Copy 16-digit ID</button>
+        </div>
+        <label class="auth-check">
+          <input type="checkbox" id="confirmIdSaved" ${pendingNewId.saved ? "checked" : ""}>
+          <span>I have saved my 16-digit ID and understand it cannot be recovered if lost.</span>
+        </label>
+        <button type="button" class="btn btn-primary auth-btn-full" id="finishSignupBtn" ${pendingNewId.saved ? "" : "disabled"}>Continue to Portal</button>
+      `;
+    } else if (authUser) {
+      titleText = "Profile & Sync";
+      const avInner = authUser.avatar_url
+        ? `<img src="${esc(authUser.avatar_url)}" alt="Profile photo">`
+        : esc(initialsOf(authUser.display_name, authUser.id_last4));
+      const mergeCount = pendingGuestMerge ? countItems(pendingGuestMerge) : 0;
+      const mergeHtml = mergeCount > 0 ? `
+        <div class="auth-msg info" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span>${mergeCount} local item(s) found on this device.</span>
+          <button type="button" class="btn btn-sm btn-primary" id="mergeGuestBtn">Merge</button>
+        </div>` : "";
+      bodyHtml = `
+        ${msgHtml}
+        ${mergeHtml}
+        <div class="auth-pfp-row">
+          <div class="auth-pfp-preview">${avInner}</div>
+          <div class="auth-pfp-actions">
+            <label class="btn btn-sm" style="cursor:pointer;">
+              Upload photo
+              <input type="file" id="profileAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            ${authUser.avatar_url ? '<button type="button" class="btn btn-sm" id="removeAvatarBtn">Remove</button>' : ""}
+            <span class="auth-hint" style="width:100%;margin-top:2px;">PNG, JPEG, or WebP · cropped square</span>
+          </div>
+        </div>
+        <form id="profileNameForm">
+          <div class="auth-field">
+            <label class="auth-label" for="profileNameInput">Display name</label>
+            <div style="display:flex;gap:8px;">
+              <input class="auth-input" id="profileNameInput" type="text" maxlength="40" placeholder="Your name" value="${esc(authUser.display_name || "")}">
+              <button type="submit" class="btn btn-primary" style="flex-shrink:0;">Save</button>
+            </div>
+          </div>
+        </form>
+        <div class="auth-row-between" style="margin-top:8px;">
+          <span>Login ID</span>
+          <span class="auth-meta-id">•••• •••• •••• ${esc(authUser.id_last4)}</span>
+        </div>
+        <div class="auth-row-between" style="margin-top:6px;">
+          <span>Mastered Qs</span>
+          <strong style="color:var(--ink);">${Object.keys(state.solved).length}/${D.questions.length}</strong>
+        </div>
+        <hr class="auth-divider">
+        <div class="auth-backup-row">
+          <button type="button" class="btn btn-sm" id="fullExportBtn" style="justify-content:center;">Export backup</button>
+          <label class="btn btn-sm" style="justify-content:center;cursor:pointer;">
+            Import backup
+            <input type="file" id="fullImportFile" accept="application/json" hidden>
+          </label>
+        </div>
+        <hr class="auth-divider">
+        <button type="button" class="btn btn-danger auth-btn-full" id="logoutBtn">Sign out</button>
+      `;
+    } else if (!apiAvailable) {
+      titleText = "Account Sync";
+      bodyHtml = `
+        <div class="auth-msg info">Account sign-in requires the live VPS backend (<code>/api/auth/*</code>). In offline / static mode, progress saves locally in this browser.</div>
+        <div class="auth-backup-row" style="margin-top:12px;">
+          <button type="button" class="btn btn-sm" id="fullExportBtn" style="justify-content:center;">Export backup</button>
+          <label class="btn btn-sm" style="justify-content:center;cursor:pointer;">
+            Import backup
+            <input type="file" id="fullImportFile" accept="application/json" hidden>
+          </label>
+        </div>
+      `;
+    } else {
+      titleText = authTab === "signup" ? "Create Account" : "Sign In";
+      const tabsHtml = `
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab ${authTab === "login" ? "active" : ""}" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab ${authTab === "signup" ? "active" : ""}" data-auth-tab="signup">Create account</button>
+        </div>`;
+      if (authTab === "login") {
+        bodyHtml = `
+          ${tabsHtml}
+          ${msgHtml}
+          <form id="loginForm">
+            <div class="auth-field">
+              <label class="auth-label" for="loginIdInput">16-digit account ID</label>
+              <input class="auth-input id-input" id="loginIdInput" type="text" inputmode="numeric" autocomplete="username" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            <button type="submit" class="btn btn-primary auth-btn-full">Sign in</button>
+          </form>
+          <p class="auth-hint">Don't have an ID yet? Switch to <strong>Create account</strong> to generate one instantly.</p>
+          <hr class="auth-divider">
+          <div class="auth-backup-row">
+            <button type="button" class="btn btn-sm" id="fullExportBtn" style="justify-content:center;">Export local</button>
+            <label class="btn btn-sm" style="justify-content:center;cursor:pointer;">
+              Import backup
+              <input type="file" id="fullImportFile" accept="application/json" hidden>
+            </label>
+          </div>
+        `;
+      } else {
+        const avPrev = pendingSignupAvatar
+          ? `<img src="${esc(pendingSignupAvatar)}" alt="Preview">`
+          : "U";
+        bodyHtml = `
+          ${tabsHtml}
+          ${msgHtml}
+          <form id="signupForm">
+            <div class="auth-pfp-row">
+              <div class="auth-pfp-preview" id="signupPfpPreview">${avPrev}</div>
+              <div class="auth-pfp-actions">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  Add photo
+                  <input type="file" id="signupAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+                </label>
+                ${pendingSignupAvatar ? '<button type="button" class="btn btn-sm" id="clearSignupAvatarBtn">Clear</button>' : ""}
+                <span class="auth-hint" style="width:100%;margin-top:2px;">Optional · shown top right</span>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label" for="signupNameInput">Display name (optional)</label>
+              <input class="auth-input" id="signupNameInput" type="text" maxlength="40" placeholder="e.g. Aarav Sharma">
+            </div>
+            <button type="submit" class="btn btn-primary auth-btn-full">Generate 16-digit ID &amp; Create</button>
+          </form>
+          <p class="auth-hint">No email or password needed. Any progress currently saved in this browser will copy into your new account automatically.</p>
+        `;
+      }
+    }
+
+    authModal.innerHTML = `
+      <div class="auth-modal">
+        <div class="auth-head">
+          <h2 id="authModalTitle">${esc(titleText)}</h2>
+          <button type="button" class="auth-close" id="authCloseBtn" aria-label="Close">×</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+    wireAuthModalEvents();
+  }
+
+  function wireAuthModalEvents() {
+    const closeBtn = document.getElementById("authCloseBtn");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeAuthModal(false));
+
+    authModal.querySelectorAll("[data-auth-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        authTab = btn.dataset.authTab;
+        authMsg = null;
+        renderAuthModal();
+      });
+    });
+
+    const fullExp = document.getElementById("fullExportBtn");
+    if (fullExp) fullExp.addEventListener("click", exportFullBackup);
+    const fullImp = document.getElementById("fullImportFile");
+    if (fullImp) fullImp.addEventListener("change", () => importFullBackup(fullImp.files[0]));
+
+    const loginInput = document.getElementById("loginIdInput");
+    if (loginInput) {
+      loginInput.addEventListener("input", () => { loginInput.value = formatIdInput(loginInput.value); });
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm) {
+      loginForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const raw = loginInput.value.replace(/\D+/g, "");
+        if (raw.length !== 16) {
+          authMsg = { type: "err", text: "Please enter all 16 digits." };
+          renderAuthModal();
+          return;
+        }
+        const guestSnapshot = countItems(state) > 0 ? JSON.parse(JSON.stringify(state)) : null;
+        const btn = loginForm.querySelector("button[type=submit]");
+        if (btn) { btn.disabled = true; btn.textContent = "Signing in..."; }
+        try {
+          const r = await apiFetch("/api/auth/login", { method: "POST", json: { account_id: raw } });
+          if (!r.ok) {
+            authMsg = { type: "err", text: r.data.error || "Sign in failed." };
+            renderAuthModal();
+            return;
+          }
+          authUser = r.data.user;
+          pendingGuestMerge = guestSnapshot;
+          applyCloudProgress(r.data.progress);
+          updateAuthTriggers();
+          setSyncStatus("ok", "Synced");
+          authMsg = null;
+          renderAuthModal();
+        } catch (err) {
+          authMsg = { type: "err", text: "Could not reach server." };
+          renderAuthModal();
+        }
+      });
+    }
+
+    const signupAvFile = document.getElementById("signupAvatarFile");
+    if (signupAvFile) {
+      signupAvFile.addEventListener("change", async () => {
+        try {
+          pendingSignupAvatar = await resizeImageToDataUrl(signupAvFile.files[0]);
+          authMsg = null;
+        } catch (err) {
+          authMsg = { type: "err", text: err.message || "Invalid image." };
+        }
+        renderAuthModal();
+      });
+    }
+    const clearSignupAv = document.getElementById("clearSignupAvatarBtn");
+    if (clearSignupAv) {
+      clearSignupAv.addEventListener("click", () => { pendingSignupAvatar = null; renderAuthModal(); });
+    }
+
+    const signupForm = document.getElementById("signupForm");
+    if (signupForm) {
+      signupForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = (document.getElementById("signupNameInput").value || "").trim();
+        const btn = signupForm.querySelector("button[type=submit]");
+        if (btn) { btn.disabled = true; btn.textContent = "Creating..."; }
+        try {
+          const r = await apiFetch("/api/auth/signup", {
+            method: "POST",
+            json: {
+              display_name: name,
+              avatar_data_url: pendingSignupAvatar || undefined,
+              solved: state.solved || {},
+              bookmarked: state.bookmarked || {},
+              blackbook: state.blackbook || {},
+              theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+            }
+          });
+          if (!r.ok) {
+            authMsg = { type: "err", text: r.data.error || "Could not create account." };
+            renderAuthModal();
+            return;
+          }
+          authUser = r.data.user;
+          pendingSignupAvatar = null;
+          pendingNewId = { raw: r.data.account_id, formatted: r.data.account_id_formatted, saved: false };
+          updateAuthTriggers();
+          setSyncStatus("ok", "Synced");
+          authMsg = null;
+          renderAuthModal();
+        } catch (err) {
+          authMsg = { type: "err", text: "Could not reach server." };
+          renderAuthModal();
+        }
+      });
+    }
+
+    const copyBtn = document.getElementById("copyNewIdBtn");
+    if (copyBtn && pendingNewId) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pendingNewId.formatted);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = pendingNewId.formatted;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e2) {}
+          document.body.removeChild(ta);
+        }
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { if (copyBtn) copyBtn.textContent = "Copy 16-digit ID"; }, 1800);
+      });
+    }
+    const confirmChk = document.getElementById("confirmIdSaved");
+    const finishBtn = document.getElementById("finishSignupBtn");
+    if (confirmChk && finishBtn && pendingNewId) {
+      confirmChk.addEventListener("change", () => {
+        pendingNewId.saved = confirmChk.checked;
+        finishBtn.disabled = !pendingNewId.saved;
+      });
+      finishBtn.addEventListener("click", () => closeAuthModal(true));
+    }
+
+    const profileAvFile = document.getElementById("profileAvatarFile");
+    if (profileAvFile) {
+      profileAvFile.addEventListener("change", async () => {
+        try {
+          const dataUrl = await resizeImageToDataUrl(profileAvFile.files[0]);
+          const r = await apiFetch("/api/profile/avatar", { method: "POST", json: { data_url: dataUrl } });
+          if (!r.ok) {
+            authMsg = { type: "err", text: r.data.error || "Upload failed." };
+          } else {
+            authUser = r.data.user;
+            updateAuthTriggers();
+            authMsg = { type: "ok", text: "Profile photo updated." };
+          }
+        } catch (err) {
+          authMsg = { type: "err", text: err.message || "Upload failed." };
+        }
+        renderAuthModal();
+      });
+    }
+    const removeAvBtn = document.getElementById("removeAvatarBtn");
+    if (removeAvBtn) {
+      removeAvBtn.addEventListener("click", async () => {
+        const r = await apiFetch("/api/profile/avatar", { method: "DELETE" });
+        if (r.ok) {
+          authUser = r.data.user;
+          updateAuthTriggers();
+          authMsg = { type: "ok", text: "Profile photo removed." };
+        } else {
+          authMsg = { type: "err", text: r.data.error || "Could not remove photo." };
+        }
+        renderAuthModal();
+      });
+    }
+
+    const profileNameForm = document.getElementById("profileNameForm");
+    if (profileNameForm) {
+      profileNameForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = (document.getElementById("profileNameInput").value || "").trim();
+        const r = await apiFetch("/api/profile", { method: "PATCH", json: { display_name: name } });
+        if (r.ok) {
+          authUser = r.data.user;
+          updateAuthTriggers();
+          authMsg = { type: "ok", text: "Display name saved." };
+        } else {
+          authMsg = { type: "err", text: r.data.error || "Could not save name." };
+        }
+        renderAuthModal();
+      });
+    }
+
+    const mergeBtn = document.getElementById("mergeGuestBtn");
+    if (mergeBtn && pendingGuestMerge) {
+      mergeBtn.addEventListener("click", async () => {
+        state = {
+          solved: Object.assign({}, pendingGuestMerge.solved || {}, state.solved),
+          bookmarked: Object.assign({}, pendingGuestMerge.bookmarked || {}, state.bookmarked),
+          blackbook: Object.assign({}, pendingGuestMerge.blackbook || {}, state.blackbook),
+        };
+        pendingGuestMerge = null;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+        updateProgressChip();
+        renderMasteryBars();
+        renderQBank();
+        renderBlackbook();
+        await pushProgressNow();
+        authMsg = { type: "ok", text: "Local progress merged and synced." };
+        renderAuthModal();
+      });
+    }
+
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async () => {
+        if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; await pushProgressNow(); }
+        try { await apiFetch("/api/auth/logout", { method: "POST" }); } catch (e) {}
+        authUser = null;
+        pendingGuestMerge = null;
+        suppressSync = true;
+        state = { solved: {}, bookmarked: {}, blackbook: {} };
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        updateProgressChip();
+        renderMasteryBars();
+        renderQBank();
+        renderBlackbook();
+        suppressSync = false;
+        updateAuthTriggers();
+        closeAuthModal(true);
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-auth-trigger]").forEach(btn => {
+    btn.addEventListener("click", openAuthModal);
+  });
+  if (authModal) {
+    authModal.addEventListener("click", e => {
+      if (e.target === authModal) closeAuthModal(false);
+    });
+  }
+
+  async function initAuthSession() {
+    updateAuthTriggers();
+    if (!apiAvailable) return;
+    try {
+      const r = await apiFetch("/api/auth/me");
+      if (!r.ok || !r.data || typeof r.data.authenticated !== "boolean") { apiAvailable = false; return; }
+      if (r.data.authenticated && r.data.user) {
+        authUser = r.data.user;
+        applyCloudProgress(r.data.progress);
+        updateAuthTriggers();
+        setSyncStatus("ok", "Synced");
+      }
+    } catch (e) {
+      apiAvailable = false;
+    }
+  }
+  initAuthSession();
 })();
 """

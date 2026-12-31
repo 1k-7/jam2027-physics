@@ -435,6 +435,7 @@ def portal_body_html(meta, svgs, standalone=False):
           <div class="dl-card"><div class="dl-title">Keyboard Navigation</div><div class="dl-meta">Press <code>1–8</code> tabs, <code>/</code> search, <code>T</code> theme</div></div>
         </div>"""
     )
+    user_svg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
     return f"""
 <div class="app-shell">
   <!-- Desktop Sidebar -->
@@ -463,9 +464,10 @@ def portal_body_html(meta, svgs, standalone=False):
         <div class="sb-title">JAM 2027 Physics</div>
         <div class="sb-sub"><span data-countdown>—</span> · <span data-progress>0/{total_core}</span></div>
       </div>
-      <div style="display:flex;gap:6px;">
+      <div class="mobile-actions">
         <button type="button" class="btn btn-sm" data-theme-toggle>{theme_svg}<span class="theme-lbl">Dark</span></button>
         <button type="button" class="btn btn-sm" onclick="window.print()" aria-label="Print">{print_svg}</button>
+        <button type="button" class="auth-trigger" data-auth-trigger aria-label="Account" title="Sign in">{user_svg}<span class="auth-trigger-lbl">Sign in</span></button>
       </div>
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation">{nav_html}</nav>
@@ -473,6 +475,13 @@ def portal_body_html(meta, svgs, standalone=False):
 
   <!-- Main Content Pane -->
   <div class="main-pane">
+    <div class="top-bar no-print">
+      <div class="top-bar-left"><span id="topBarTitle">Overview</span></div>
+      <div class="top-bar-right">
+        <span id="syncChip" class="sync-chip" hidden></span>
+        <button type="button" class="auth-trigger" data-auth-trigger aria-label="Account" title="Sign in">{user_svg}<span class="auth-trigger-lbl">Sign in</span></button>
+      </div>
+    </div>
     <main class="container">
       <!-- TAB 1: OVERVIEW -->
       <section id="tab-overview" class="tab-panel active">
@@ -702,6 +711,7 @@ def portal_body_html(meta, svgs, standalone=False):
     </main>
   </div>
 </div>
+<div id="authModal" class="auth-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden></div>
 """
 
 def build_portals_and_printable(meta, questions, svgs):
