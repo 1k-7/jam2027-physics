@@ -18,7 +18,9 @@ A charge Q is uniformly distributed on a sphere of radius R inside a concentric 
 
 **Verified Answer:** `A,C`
 
-**🟢 Core Intuition (Why This Works):** Inside a conductor, E = 0 always — so a Gaussian sphere inside the outer shell wall encloses zero NET charge (hence −Q sits on the inner wall). Earthing forces V(2R) = 0, draining all charge off the outer wall to ground!
+**🟢 In Simple Terms (Plain Intuition):** Think of a grounded metal shell as an electrical shield connected to Earth: the inner charge pulls an exact opposite −Q onto the inside wall, and the shell happily drains any extra charge away so outside feels zero field!
+
+**🔵 Standard Terminology (Exam-Grade):** By Gauss's law inside a conductor (E = 0), induced charge on the inner surface is −Q. Grounding enforces V = 0 on the outer shell, forcing outer surface charge q_out = 0 so E = 0 for all r > b.
 
 **Step-by-Step Reasoning:**
 1. Gaussian surface inside outer conductor wall: E = 0 ⇒ Φ = 0 ⇒ Q_enc = Q + q_inner = 0 ⇒ q_inner = −Q ⇒ (A) TRUE, (B) FALSE!
@@ -53,7 +55,9 @@ The plane z = 0 separates two linear dielectrics with εᵣ₁ = 4 and εᵣ₂ 
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Across a charge-free dielectric boundary at z = 0, tangential E (x, y parts) stays continuous and normal D (z part) stays continuous!
+**🟢 In Simple Terms (Plain Intuition):** Crossing a flat border between two materials: the sideways part of E stays identical (continuous!), while the straight-through part gets divided by the dielectric constant so εE matches on both sides.
+
+**🔵 Standard Terminology (Exam-Grade):** At a charge-free interface (σ_f = 0), Maxwell's boundary conditions enforce continuity of tangential E (E₁∥ = E₂∥) and normal displacement D (εᵣ₁ E₁⊥ = εᵣ₂ E₂⊥).
 
 **Step-by-Step Reasoning:**
 1. Tangential E continuity: E₂x = E₁x = 3, E₂y = E₁y = 2.
@@ -85,7 +89,9 @@ A charge q is uniformly distributed over the volume of a dielectric sphere of ra
 
 **Verified Answer:** `0.1`
 
-**🟢 Core Intuition (Why This Works):** For a vacuum sphere, U_in / U_out = 1/5 = 0.2. Inside a linear dielectric (ε = ε₀εᵣ), energy density is ½ D·E = D²/(2ε₀εᵣ) — reduced by factor εᵣ = 2!
+**🟢 In Simple Terms (Plain Intuition):** Outside the charged ball, the material doesn't matter — the field is identical to vacuum. Inside the ball, the dielectric softens E by 1/εᵣ, dropping the stored energy inside by that same factor!
+
+**🔵 Standard Terminology (Exam-Grade):** Using electrostatic energy density u = ½ D·E = ½ ε₀εᵣ E², integrating inside (r < a, E ∝ r/εᵣ) gives U_in = q²/(40πε₀εᵣ a) and outside (r > a) gives U_out = q²/(8πε₀a), yielding U_in/U_out = 1/(5εᵣ).
 
 **Step-by-Step Reasoning:**
 1. By Gauss's law for D (depends only on free charge q): D_in = qr/(4πa³), D_out = q/(4πr²).
@@ -110,7 +116,9 @@ A uniform electric field E = 70 V/m makes an angle of 60° with the +x-axis (in 
 
 **Verified Answer:** `35.0`
 
-**🟢 Core Intuition (Why This Works):** For ANY uniform E field, ΔV = −E · Δr! Along the x-axis, only the x-component E_x = E cos 60° = 35 V/m contributes.
+**🟢 In Simple Terms (Plain Intuition):** In a flat uniform electric field, moving along the field drops your voltage by E × (distance along E). Moving sideways changes nothing — just take the dot product E · d!
+
+**🔵 Standard Terminology (Exam-Grade):** Potential difference in a uniform electrostatic field is |ΔV| = |∫ E·dr| = |E · Δr| = E Δr cos θ = 70(1) cos 60° = 35.0 V.
 
 **Step-by-Step Reasoning:**
 1. Write E in components: E = 70(cos 60° î + sin 60° ĵ) = 35 î + 35√3 ĵ V/m.
@@ -137,7 +145,9 @@ A 10 mW laser beam is focused onto a circular spot of area 10⁻¹⁰ m². Using
 
 **Verified Answer:** `274.4 (range 273.0–276.0)`
 
-**🟢 Core Intuition (Why This Works):** Intensity I = Power / Area equals the time-averaged Poynting vector ⟨S⟩ = ½ c ε₀ E₀². Solve for E₀ = √(2I / (cε₀)).
+**🟢 In Simple Terms (Plain Intuition):** First find brightness (power ÷ tiny spot area = intensity I). Then turn intensity directly into peak electric field using the standard light formula I = ½ cε₀ E₀²!
+
+**🔵 Standard Terminology (Exam-Grade):** Time-averaged Poynting magnitude (intensity) is I = P/A = ½ cε₀ E₀². Solving gives E₀ = √[2I / (cε₀)] ≈ 274.4 kV/m.
 
 **Step-by-Step Reasoning:**
 1. Compute intensity: I = P / A = (10×10⁻³ W) / (10⁻¹⁰ m²) = 10⁸ W/m².
@@ -169,7 +179,9 @@ A series LCR circuit has L = 175 mH, C = 62.5 μF, R = 40 Ω, driven by E₀ = 5
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** In a series circuit, the SAME current I₀ flows through R, L, and C! So comparing peak voltages is literally just comparing X_L, X_C, and R!
+**🟢 In Simple Terms (Plain Intuition):** An inductor fights fast changes (X_L = ωL) and a capacitor fights slow changes (X_C = 1/ωC). Subtract the two to see who wins, then combine with R via Pythagoras to get total resistance Z!
+
+**🔵 Standard Terminology (Exam-Grade):** Series RLC complex impedance is Z = R + j(ωL − 1/ωC), with magnitude |Z| = √[R² + (X_L − X_C)²], phase tan φ = (X_L − X_C)/R, and resonance at ω₀ = 1/√(LC).
 
 **Step-by-Step Reasoning:**
 1. Inductive reactance: X_L = ωL = 400 × 0.175 = 70 Ω.
@@ -204,7 +216,9 @@ Two small coaxial copper loops P (radius R₁) and Q (radius R₂) are separated
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** A small current loop acts as a magnetic dipole: its far-field drops as 1/s³. By Faraday's law, differentiating 1/s³ with respect to t brings down −3/s⁴ × (ds/dt) = −3v/s⁴!
+**🟢 In Simple Terms (Plain Intuition):** Loop Q acts like a tiny bar magnet whose field weakens like 1/s³ far away. As its current changes, the magnetic flux threading loop P changes — generating an induced voltage proportional to dI/dt!
+
+**🔵 Standard Terminology (Exam-Grade):** Far-field on-axis dipole field is B(s) = μ₀ m/(2πs³) = μ₀ I R₂²/(2s³). Mutual flux Φ_P = B(s)(πR₁²) gives induced EMF |ε| = M|dI/dt| = [μ₀π R₁² R₂²/(2s³)]|dI/dt|.
 
 **Step-by-Step Reasoning:**
 1. On-axis field of small loop Q (dipole moment μ_m = IπR₂²) at s ≫ R₂: B ≈ (μ₀ μ_m)/(2π s³) ∝ 1/s³ ⇒ (A) FALSE.
@@ -240,7 +254,9 @@ In a dielectric medium with relative permittivity εᵣ = 5, the amplitudes of d
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Conduction current density is J_c = σE; displacement current density is J_d = ε ∂E/∂t = jωεE. Equate their amplitudes: σ = ωε = 2πf ε₀ εᵣ!
+**🟢 In Simple Terms (Plain Intuition):** A real material behaves like a leaky capacitor: ordinary current leaks through (σE) while charging field shifts displace charge (ωεE). They tie equally when σ = ωε₀εᵣ!
+
+**🔵 Standard Terminology (Exam-Grade):** Comparing conduction current density J_c = σE and harmonic displacement current density |J_d| = ωε₀εᵣ E, equality |J_c| = |J_d| occurs at crossover angular frequency ω = σ/(ε₀εᵣ).
 
 **Step-by-Step Reasoning:**
 1. Set |J_c| = |J_d|: σ E₀ = ω ε₀ εᵣ E₀ ⇒ σ = 2π f ε₀ εᵣ.
@@ -271,7 +287,9 @@ The magnetic fields (in Tesla) in two regions separated by z = 0 are B₁ = 3x̂
 
 **Verified Answer:** `2.87`
 
-**🟢 Core Intuition (Why This Works):** Across a current sheet at z = 0, B_z (normal) is continuous (5 = 5 ✓), while the jump in tangential B gives the surface current density: K = (1/μ₀) n̂ × (B₂ − B₁)!
+**🟢 In Simple Terms (Plain Intuition):** Only the sideways jump in the magnetic field across a flat sheet tells you how much surface current flows there! Take the sideways difference (B₂ − B₁), divide by μ₀, and spin it 90° with the normal vector.
+
+**🔵 Standard Terminology (Exam-Grade):** Ampère's boundary condition across a current sheet is n̂ × (B₂ − B₁) = μ₀ K. The normal component B_z is continuous while the tangential jump yields |K| = |ΔB∥|/μ₀.
 
 **Step-by-Step Reasoning:**
 1. Normal check: B₁z = B₂z = 5 T (continuous ✓ — confirms no magnetic monopoles).
@@ -298,7 +316,9 @@ A uniform conducting wire AB of length L = 1 m and resistance R = 1.6 Ω is conn
 
 **Verified Answer:** `0.031`
 
-**🟢 Core Intuition (Why This Works):** Energy enters a resistor radially from the surrounding EM field! By Poynting's theorem, total electromagnetic power flowing INTO any surface enclosing a length ℓ of the wire equals EXACTLY the Joule heat I² R_enclosed dissipated inside it!
+**🟢 In Simple Terms (Plain Intuition):** Surprise! The battery's electrical energy actually pours IN through the empty air right outside the wire's surface and turns into heat inside! Inside a virtual sphere catching length D of the wire, you catch fraction D/L of total power V²/R.
+
+**🔵 Standard Terminology (Exam-Grade):** By Poynting's theorem, energy flows radially inward across the wire surface with flux equal to local Joule dissipation: ∮ S·dA = I²R_seg = (D/L)(V²/R) = 0.03125 W.
 
 **Step-by-Step Reasoning:**
 1. Current in wire: I = V / R = 0.5 / 1.6 = 0.3125 A.
@@ -328,7 +348,9 @@ A thin ring of mass m and radius R carries a total uniform charge Q and rotates 
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** ANY rigid body with uniform charge-to-mass ratio rotating about an axis has gyromagnetic ratio μ/L = Q/(2m) — completely independent of shape or ω!
+**🟢 In Simple Terms (Plain Intuition):** Any spinning uniformly charged object has a magic fixed ratio between its magnet strength (μ) and its spin amount (L): always Q/(2m) — the radius and spin speed cancel completely!
+
+**🔵 Standard Terminology (Exam-Grade):** For a rotating ring (or any body with identical charge and mass density profiles), magnetic moment μ = IA = (Qω/2π)(πR²) = ½QωR² and angular momentum L = mR²ω, giving gyromagnetic ratio μ/L = Q/(2m).
 
 **Step-by-Step Reasoning:**
 1. Equivalent current: I = Q / T = Qω / (2π).
@@ -363,7 +385,9 @@ A slowly charging parallel-plate capacitor has circular plates of area A and ele
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** No conduction current crosses the air gap, so Ampère–Maxwell says the changing electric flux creates a displacement current I_d = ε₀ dΦ_E/dt, wrapping B in circles around the axis!
+**🟢 In Simple Terms (Plain Intuition):** Between two charging capacitor plates there's no wire, yet a changing electric field still creates swirling circles of magnetic field right in the air gap — just like a real wire would!
+
+**🔵 Standard Terminology (Exam-Grade):** Ampère–Maxwell's law ∮ B·dl = μ₀ε₀ dΦ_E/dt on a circular contour of radius r < R yields B(r,t) = ½ μ₀ε₀ r (dE/dt), linearly growing with r and proportional to cos(ωt).
 
 **Step-by-Step Reasoning:**
 1. Radius of circular plate: A = πR² ⇒ R = √(A/π).
@@ -399,7 +423,9 @@ An LC oscillator has C = 4.0 μF, peak capacitor voltage V₀ = 2.0 V, and peak 
 
 **Verified Answer:** `A,C,D`
 
-**🟢 Core Intuition (Why This Works):** In an ideal LC tank, energy ping-pongs cleanly between C and L: ½CV₀² = ½LI₀²! And peak voltages across C and L are identical (since there is no resistor!).
+**🟢 In Simple Terms (Plain Intuition):** An LC circuit is just a playground swing between electric energy in the capacitor (½CV₀²) and magnetic energy in the coil (½LI₀²). Setting those two peaks equal immediately unlocks L and the oscillation speed!
+
+**🔵 Standard Terminology (Exam-Grade):** Conservation of electromagnetic energy requires ½CV₀² = ½LI₀² ⇒ L = C(V₀/I₀)² = 2.5 mH, with angular frequency ω = 1/√(LC) = 10⁴ rad/s and total energy U = ½CV₀² = 8 μJ.
 
 **Step-by-Step Reasoning:**
 1. Energy conservation: L = C (V₀/I₀)² = (4×10⁻⁶)(2 / 0.08)² = (4×10⁻⁶)(625) = 2.5×10⁻³ H = 2.5 mH ⇒ (A) TRUE!
@@ -434,7 +460,9 @@ A point charge q sits at the center of the flat square base of a square pyramid.
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** Glue an identical upside-down pyramid underneath the base! Now q sits right at the center of a completely symmetric 8-faced octahedron — so total flux q/ε₀ splits equally across 8 faces!
+**🟢 In Simple Terms (Plain Intuition):** Glue two identical pyramids base-to-base to trap the charge right at the dead center of a closed octahedron! Total flux leaving all 8 triangular walls is q/ε₀ — so half leaves one pyramid: q/(2ε₀)!
+
+**🔵 Standard Terminology (Exam-Grade):** By Gauss's law and mirror symmetry, placing an identical pyramid underneath encloses q in a closed volume with net flux q/ε₀; thus flux through the upper four sloping faces equals q/(2ε₀).
 
 **Step-by-Step Reasoning:**
 1. By symmetry, complete the pyramid with a mirror pyramid below its square base.
@@ -469,7 +497,9 @@ A parallel-plate capacitor (plates at x = 0 and x = d, both grounded V(0) = V(d)
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** 1D Poisson d²V/dx² = −ρ(x)/ε₀ = −(ρ₀/ε₀)e^{−x}. Just differentiate the options twice! The right one gives −(ρ₀/ε₀)e^{−x} AND vanishes at x = 0 and x = d!
+**🟢 In Simple Terms (Plain Intuition):** Positive charge packed between two grounded walls pushes the voltage UP into a smooth hill peaking in the middle. Just check which option equals 0 at both walls and curves downward (−d²V/dx² = ρ/ε₀ > 0)!
+
+**🔵 Standard Terminology (Exam-Grade):** Solving the 1D Poisson equation d²V/dx² = −ρ(x)/ε₀ subject to Dirichlet boundary conditions V(0) = V(d) = 0 yields the unique electrostatic potential profile.
 
 **Step-by-Step Reasoning:**
 1. 1D Poisson equation: d²V/dx² = −(ρ₀/ε₀) e^{−x}.
@@ -507,7 +537,9 @@ An EM wave has electric field E = E₀ e^{−i[a(x+y) − ωt]} k̂. The corresp
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Use the right-hand triad (k̂, Ê, B̂): B = (1/c)(k̂ × E)!
+**🟢 In Simple Terms (Plain Intuition):** Light's E arrow, B arrow, and travel direction k always form a clean 3D right-hand corner! Reject any option not at 90° to k, then confirm E × B points forward along +k!
+
+**🔵 Standard Terminology (Exam-Grade):** From Faraday's law for a plane wave, B = (1/c)(k̂ × E). With k̂ = (î + ĵ)/√2 and Ê = ẑ, cross product yields B = (E₀/c√2)(î − ĵ), verified by E × B ∝ +k̂.
 
 **Step-by-Step Reasoning:**
 1. Propagation direction from phase a(x+y) − ωt: k ∝ î + ĵ ⇒ k̂ = (î + ĵ) / √2.
@@ -542,7 +574,9 @@ A magnetic vector potential is A = (ax² + by²) î (a, b constants). The corre
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** DON'T blindly write J = −∇²A/μ₀ — that ONLY holds in Coulomb gauge (∇·A = 0)! Here ∇·A = 2ax ≠ 0! Compute B = ∇×A and then J = (1/μ₀)∇×B directly!
+**🟢 In Simple Terms (Plain Intuition):** To go from magnetic potential A to real current density J, just take two curls: first B = ∇ × A, then J = (∇ × B)/μ₀. Since A only depends on x² and y², only simple constants survive!
+
+**🔵 Standard Terminology (Exam-Grade):** Because ∇·A = 2ax ≠ 0 (not Coulomb gauge), compute explicitly: B = ∇ × A = −2by k̂, then J = (∇ × B)/μ₀ = −(2b/μ₀) î.
 
 **Step-by-Step Reasoning:**
 1. Compute B = ∇ × A: only A_x exists, so B_z = −∂A_x/∂y = −2by ⇒ B = −2by ẑ.
@@ -578,7 +612,9 @@ A uniformly charged sphere (total charge Q, mean radius R) pulsates radially by 
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Outside a spherically symmetric charge Q (r > 1.1R), the sphere acts like a stationary point charge Q at the origin — flux, E, AND V are ALL strictly constant! Inside (r = 0.5R), E = Qr/(4πε₀R(t)³) DOES oscillate with R(t)!
+**🟢 In Simple Terms (Plain Intuition):** Stand outside a breathing charged balloon — as long as its total charge doesn't change and it stays perfectly round, Gauss's law says the outside electric field never notices it breathing at all (zero ripples, zero light radiated)!
+
+**🔵 Standard Terminology (Exam-Grade):** By spherical symmetry and Gauss's law, E(r > R_max) = Q/(4πε₀r²) is strictly time-independent. Consequently B = 0 and Poynting flux S = 0 outside — a spherically pulsating charge emits zero EM radiation.
 
 **Step-by-Step Reasoning:**
 1. At r = 2R (> 1.1R), enclosed charge is ALWAYS Q ⇒ Φ = Q/ε₀ (constant) ⇒ (B) TRUE, (A) FALSE.
@@ -614,7 +650,9 @@ If the electric field of a plane EM wave in free space is E = (4x̂ + 3ŷ) e^{i
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** In free space, EM waves are strictly transverse: k · E = 0!
+**🟢 In Simple Terms (Plain Intuition):** Light waves in empty space NEVER vibrate forward-and-backward — only sideways! So the travel arrow k and field arrow E must be strictly perpendicular (dot product k · E = 0).
+
+**🔵 Standard Terminology (Exam-Grade):** Gauss's law in source-free space (∇·E = 0) reduces for plane waves to ik · E = 0 ⇒ k · E = 0. Substituting k = (a, −600, 0) and E ∝ (4, 3, 0) yields 4a − 1800 = 0 ⇒ a = 450 m⁻¹.
 
 **Step-by-Step Reasoning:**
 1. From phase ωt − (ax − 600y) = ωt − k·r ⇒ k = a x̂ − 600 ŷ.
@@ -648,7 +686,9 @@ A vector field in cylindrical coordinates is F = (A/s) ŝ + (B/s) ẑ. If F rep
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Every electrostatic field MUST be curl-free (∇ × F = 0)! Check the φ-component of curl: −∂F_z/∂s = +B/s² = 0 ⇒ B = 0!
+**🟢 In Simple Terms (Plain Intuition):** A genuine static electric field can NEVER swirl around in a closed loop (you'd get free infinite energy going in a circle!). Setting its swirl (curl) to zero kills the bad B term immediately!
+
+**🔵 Standard Terminology (Exam-Grade):** Electrostatic fields are conservative and irrotational: ∇ × F = 0. In cylindrical coordinates, (∇ × F)_φ = −∂F_z/∂s = B/s² = 0 requires B = 0.
 
 **Step-by-Step Reasoning:**
 1. For F = F_s ŝ + F_z ẑ (independent of φ and z), cylindrical curl is simply (∇×F)_φ = −∂F_z/∂s.
@@ -685,7 +725,9 @@ A series LC circuit has L = 25 mH and C = 4 μF. Which statement(s) is/are true?
 
 **Verified Answer:** `A,C`
 
-**🟢 Core Intuition (Why This Works):** Below resonance (f < f₀), X_C > X_L so the circuit acts CAPACITIVE (voltage LAGS current!). Above resonance (f > f₀), X_L > X_C so it acts INDUCTIVE (voltage LEADS current!).
+**🟢 In Simple Terms (Plain Intuition):** At the magic resonant speed ω₀ = 1/√(LC), the coil's resistance and capacitor's resistance cancel each other cleanly — letting maximum current zoom through the loop!
+
+**🔵 Standard Terminology (Exam-Grade):** Resonance in a series LC circuit occurs when X_L = X_C ⇒ ω₀ = 1/√(LC) = 1/√(10⁻⁷) = 3162 rad/s (f₀ ≈ 503 Hz), where net reactive impedance vanishes.
 
 **Step-by-Step Reasoning:**
 1. Resonance: f₀ = 1 / [2π√(25×10⁻³ × 4×10⁻⁶)] = 1 / [2π × 3.162×10⁻⁴] = 503.3 Hz ⇒ (A) TRUE!
@@ -721,7 +763,9 @@ A spherical dielectric shell (inner radius a, outer radius b) has frozen polariz
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Remember the golden spherical divergence identity: ∇·(r̂/r²) = 0 for all r > 0! So volume bound charge ρ_b = 0 everywhere inside the shell, leaving ONLY surface charges σ_b = P·n̂!
+**🟢 In Simple Terms (Plain Intuition):** Frozen polarization inside a shell pulls bound charge to both surfaces (+ on one, − on the other). Because the arrows spread as 1/r², the bulk inside stays completely neutral — total bound charge always adds up to zero!
+
+**🔵 Standard Terminology (Exam-Grade):** Bound volume charge ρ_b = −∇·P = −(1/r²)∂(r² P_r)/∂r = 0 for P = (k/r²)r̂. Surface bound charges σ_b = P·n̂ give +k/b² at r = b and −k/a² at r = a, summing to zero net bound charge.
 
 **Step-by-Step Reasoning:**
 1. Volume bound charge (a < r < b): ρ_b = −∇·P = −(1/r²) ∂/∂r[r² · (k/r²)] = −(1/r²) ∂k/∂r = 0!
@@ -753,7 +797,9 @@ A series LCR circuit (R = 150 Ω, L = 0.2 H, C = 30 μF) is connected to a 220 V
 
 **Verified Answer:** `298.1`
 
-**🟢 Core Intuition (Why This Works):** Only R dissipates power! Compute Z = √[R² + (X_L − X_C)²], get I_rms = V_rms / Z, then P = I_rms² R!
+**🟢 In Simple Terms (Plain Intuition):** Only the plain resistor R burns real heat power — coils and capacitors just bounce energy back and forth! Find total impedance Z first, get rms current I = V/Z, then compute P = I²R.
+
+**🔵 Standard Terminology (Exam-Grade):** At 50 Hz (ω = 100π rad/s), X_L = ωL, X_C = 1/(ωC), and |Z| = √[R² + (X_L − X_C)²]. True average power dissipated is P_avg = V_rms I_rms cos φ = I_rms² R = 298.1 W.
 
 **Step-by-Step Reasoning:**
 1. ω = 2πf = 100π = 314.16 rad/s.
@@ -786,7 +832,9 @@ A series RL circuit (L = 1 mH, R = 1 kΩ, ε = 1 V) starts with i(0) = 0. At t =
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Time constant τ = L/R = 1 mH / 1 kΩ = 1 μs! So t = 1 μs is literally ONE time constant τ: i(τ) = I_max(1 − e⁻¹)!
+**🟢 In Simple Terms (Plain Intuition):** A coil acts like heavy inertia for electric current — when you flip the switch, current ramps up smoothly instead of jumping! After one time constant τ = L/R, it reaches 63.2% of its final steady value.
+
+**🔵 Standard Terminology (Exam-Grade):** Solving L di/dt + Ri = ε with i(0) = 0 yields i(t) = (ε/R)(1 − e^{−t/τ}), where τ = L/R = 1 μs. At t = τ, i = 1 mA × (1 − e⁻¹) ≈ 0.632 mA.
 
 **Step-by-Step Reasoning:**
 1. Steady-state current: I_max = ε / R = 1 V / 1 kΩ = 1 mA.
@@ -820,7 +868,9 @@ A thin annular sheet (inner radius R₁, outer R₂, uniform surface charge dens
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Slice the annulus into concentric rings of radius r and width dr. Each ring carries charge dQ = σ(2πr dr), rotates at frequency ω₀/(2π) giving current dI = σω₀r dr, and encloses area πr²!
+**🟢 In Simple Terms (Plain Intuition):** Slice the spinning ring-sheet into paper-thin circular hoops. Each hoop is a tiny current loop whose magnet strength is (loop current × loop area) — add all the hoops from R₁ to R₂!
+
+**🔵 Standard Terminology (Exam-Grade):** A concentric ring of width dr carries charge dQ = 2πσr dr and current dI = dQ(ω₀/2π) = σω₀r dr. Integrating magnetic dipole moment dμ = dI(πr²) from R₁ to R₂ yields μ = (π/4)σω₀(R₂⁴ − R₁⁴).
 
 **Step-by-Step Reasoning:**
 1. Ring charge: dQ = σ (2πr dr). Ring current: dI = dQ / T = dQ · (ω₀ / 2π) = σ ω₀ r dr (units: A).
@@ -855,7 +905,9 @@ A uniform field B = B₀ ẑ exists. A charge +q (mass m) is launched from the o
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Lorentz force F = q v × B! Cross ŷ × ẑ = +x̂, while ẑ × ẑ = 0!
+**🟢 In Simple Terms (Plain Intuition):** Magnetic force NEVER pushes along the velocity or along B — it kicks sideways at 90° to both! Since v lies in the yz-plane and B points along z, the initial kick MUST shoot straight along x!
+
+**🔵 Standard Terminology (Exam-Grade):** Lorentz force F = q(v × B). With v = (v/√2)(ŷ + ẑ) and B = B₀ ẑ, F = (qvB₀/√2)(ŷ × ẑ) = (qvB₀/√2)x̂, giving initial acceleration a = [qvB₀/(√2 m)]x̂ (and helical motion).
 
 **Step-by-Step Reasoning:**
 1. Velocity in yz-plane at 45° to ẑ: v = v(sin 45° ŷ + cos 45° ẑ) = (v/√2)(ŷ + ẑ).
@@ -887,7 +939,9 @@ A metallic sphere (radius R) is held at potential V inside a concentric thin met
 
 **Verified Answer:** `1.67`
 
-**🟢 Core Intuition (Why This Works):** Between the shells there is NO charge, so Laplace's equation gives V(r) = A/r + B! Plug boundary values at r = R and r = 2R!
+**🟢 In Simple Terms (Plain Intuition):** Careful — in 3D space between two shells, voltage curves as 1/r, NOT a straight line! Fit A/r + B to the inner and outer walls, then plug in 3R/2 to get 5V/3 (1.67V), slightly higher than 1.5V.
+
+**🔵 Standard Terminology (Exam-Grade):** In the charge-free annular region, spherical Laplace equation ∇²V = 0 yields V(r) = A/r + B. Applying V(R) = V and V(2R) = 2V gives A = −2VR, B = 3V, so V(3R/2) = 5V/3 ≈ 1.67 V.
 
 **Step-by-Step Reasoning:**
 1. Spherical Laplace solution: V(r) = A/r + B.
@@ -919,7 +973,9 @@ A point charge q is held at distance d above an infinite grounded conducting pla
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Replace the plane with image charge −q at −d. The FORCE on q matches the real pair (−q²/(16πε₀d²)), and integrating force from ∞ to d gives energy −q²/(16πε₀d) — HALF of the two-charge dipole energy!
+**🟢 In Simple Terms (Plain Intuition):** Replace the flat metal mirror with an imaginary twin charge −q at distance d behind the glass. Because the field only actually exists on YOUR side (not behind the mirror), the stored energy is HALF of a normal pair!
+
+**🔵 Standard Terminology (Exam-Grade):** By the method of images, the real charge +q experiences attractive force F(z) = −q²/(16πε₀z²) from image −q at −z. Integrating work from ∞ to d yields electrostatic energy U = −q²/(16πε₀d).
 
 **Step-by-Step Reasoning:**
 1. Separation between real charge +q and image charge −q is 2d.

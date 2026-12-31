@@ -18,7 +18,9 @@ A particle moves along a circular path with uniform speed v. While moving from p
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Even though the SPEED stays constant, the velocity ARROW rotates by angle θ. Subtracting two equal vectors separated by angle θ always gives the base of an isosceles triangle: 2v sin(θ/2).
+**🟢 In Simple Terms (Plain Intuition):** Your speedometer stays steady, so speed doesn't change — but your steering arrow turns by angle θ! Drawing the start and end arrows tail-to-tail makes an equal-sided triangle whose base is 2v sin(θ/2).
+
+**🔵 Standard Terminology (Exam-Grade):** Uniform circular motion has constant |v| = v while the tangential velocity vector rotates through θ. By the law of cosines on v₁ and v₂, |Δv| = |v₂ − v₁| = √(2v² − 2v² cos θ) = 2v sin(θ/2).
 
 **Step-by-Step Reasoning:**
 1. Set initial velocity v₁ = v î along the x-axis (why: choosing convenient axes never changes a magnitude!).
@@ -56,7 +58,9 @@ A particle of mass m in a rotating frame has force written as F = (F₁ + F₂) 
 
 **Verified Answer:** `A,C`
 
-**🟢 Core Intuition (Why This Works):** In polar coordinates the unit vectors rotate with θ(t). The terms coming purely from differentiating the basis vectors (centripetal −mrθ̇² and Coriolis 2mṙθ̇) act as inertial/fictitious-origin terms when writing dynamics in a rotating frame.
+**🟢 In Simple Terms (Plain Intuition):** When you sit on a spinning merry-go-round, your 'forward' and 'outward' directions keep turning around you. Those extra push-pull terms (−mrθ̇² outward and 2mṙθ̇ sideways) feel like mystery pushes only because your frame is spinning!
+
+**🔵 Standard Terminology (Exam-Grade):** In plane polar coordinates, the rotating orthonormal basis {r̂, θ̂} satisfies r̂̇ = θ̇ θ̂ and θ̂̇ = −θ̇ r̂. The acceleration a = (r̈ − rθ̇²)r̂ + (rθ̈ + 2ṙθ̇)θ̂ yields inertial (fictitious) centrifugal (−mrθ̇² r̂) and Coriolis (2mṙθ̇ θ̂) terms.
 
 **Step-by-Step Reasoning:**
 1. Recall dr̂/dθ = θ̂ and dθ̂/dθ = −r̂. Because both depend on θ(t), r̂ and θ̂ are NOT constant vectors ⇒ (A) is TRUE.
@@ -87,7 +91,9 @@ A particle moves in a plane with constant angular velocity θ̇ = 2 rad/s. Its r
 
 **Verified Answer:** `1`
 
-**🟢 Core Intuition (Why This Works):** Radial acceleration in polar coordinates is a_r = r̈ − rθ̇². For an exponential r(t), each time derivative just pulls down a factor of the exponent rate (2β).
+**🟢 In Simple Terms (Plain Intuition):** If a spiraling bug's straight-outward speed-up exactly cancels the sideways fling trying to throw it out, its net pull toward the center is zero. Matching those two rates fixes β straight away.
+
+**🔵 Standard Terminology (Exam-Grade):** For radial motion r(t) = r₀ e^{2βt} with constant angular velocity θ̇, radial acceleration a_r = r̈ − rθ̇² = [(2β)² − θ̇²]r = 0 yields 2β = θ̇, giving β = θ̇/2 = 1 rad/s.
 
 **Step-by-Step Reasoning:**
 1. Given r(t) = r₀ e^{2βt} and θ̇ = 2 rad/s.
@@ -115,7 +121,9 @@ A planet orbits a star in an ellipse with the star at one focus. The distance fr
 
 **Verified Answer:** `3`
 
-**🟢 Core Intuition (Why This Works):** Angular momentum L = mrv is conserved everywhere in a central-force orbit, and at both perihelion and aphelion velocity is purely perpendicular to r. So v_p / v_a = r_a / r_p!
+**🟢 In Simple Terms (Plain Intuition):** A planet whips fastest when closest to the star and slows down when farthest out, like a figure skater pulling arms in and out. Eccentricity tells you how stretched the oval is — plugging it straight into (1+e)/(1−e) gives the speed ratio.
+
+**🔵 Standard Terminology (Exam-Grade):** By conservation of angular momentum in a central inverse-square field, L = mr_p v_p = mr_a v_a. With periapsis r_p = a(1 − e) and apoapsis r_a = a(1 + e), the speed ratio is v_p/v_a = r_a/r_p = (1 + e)/(1 − e).
 
 **Step-by-Step Reasoning:**
 1. Distance from center to focus = ae = a/2 ⇒ eccentricity e = 1/2 = 0.5.
@@ -143,7 +151,9 @@ A spacecraft is in a circular orbit 200 km above Earth (R = 6400 km, M = 6×10²
 
 **Verified Answer:** `3.2 (range 3.0–3.5)`
 
-**🟢 Core Intuition (Why This Works):** A parabolic orbit has total energy E = 0, which happens at escape speed v_esc = √2 × v_circ! So the boost is just (√2 − 1) times the current circular speed.
+**🟢 In Simple Terms (Plain Intuition):** A satellite in a circle is moving just fast enough to keep falling around Earth forever. To break completely free instead of looping back, it only needs about 41% extra speed (×√2) — subtract its current speed to get the boost!
+
+**🔵 Standard Terminology (Exam-Grade):** Circular orbital speed is v_c = √(GM/r) and parabolic escape speed is v_e = √(2GM/r) = √2 v_c. The minimum tangential delta-v required for zero total mechanical energy (E = 0) is Δv = (√2 − 1)v_c.
 
 **Step-by-Step Reasoning:**
 1. Orbit radius: r = R + h = 6400 + 200 = 6600 km = 6.6×10⁶ m.
@@ -173,7 +183,9 @@ One end of a long uniform chain (mass per unit length ρ) is lifted vertically f
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Your hand must do TWO things simultaneously: hold up the weight of the lifted chain (ρgH), AND impart upward momentum to new chain bits leaving the floor at rate (dm/dt)v = (ρv)v = ρv²!
+**🟢 In Simple Terms (Plain Intuition):** Your hand has to do TWO jobs at once: hold up the weight of the chain already hanging in the air (ρgH), AND suddenly yank each new resting link from 0 speed up to v (ρv²). Add both pushes together.
+
+**🔵 Standard Terminology (Exam-Grade):** For a variable-mass system lifted at constant velocity v, Newton's second law F = dp/dt = d(mv)/dt gives F = m_lifted g + v(dm/dt) = ρgH + v(ρv) = ρ(gH + v²).
 
 **Step-by-Step Reasoning:**
 1. At height H, lifted mass m = ρH, so downward weight is mg = ρgH.
@@ -210,7 +222,9 @@ A horizontal rod of mass M, length L, and non-uniform linear density λ(x) = 3Mx
 
 **Verified Answer:** `A,C`
 
-**🟢 Core Intuition (Why This Works):** Because mass is piled heavily near the far end (x²), BOTH the center of mass (3L/4 > L/2) and the moment of inertia (3/5 ML² > 1/3 ML²) shift larger than a uniform rod!
+**🟢 In Simple Terms (Plain Intuition):** This rod is heavier near its far tip than near the hinge, so gravity pulls harder on the far end and it swings differently from a normal uniform stick. Find its exact balance point and heaviness first, then apply standard tipping physics.
+
+**🔵 Standard Terminology (Exam-Grade):** For a non-uniform pivoted rigid lamina with linear density λ(x), compute center of mass x_cm = (1/M)∫ x λ(x) dx and moment of inertia I = ∫ x² λ(x) dx; initial angular acceleration is α = τ/I = Mgx_cm/I and angular speed follows from rotational work–energy ½Iω² = MgΔy_cm.
 
 **Step-by-Step Reasoning:**
 1. Sanity check total mass: ∫₀ᴸ (3Mx²/L³)dx = [Mx³/L³]₀ᴸ = M ✓.
@@ -247,7 +261,9 @@ Water exits a tank bottom hole at speed v₀ = 5 m/s, falls vertically h = 0.1 m
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** As the jet falls 0.1 m it speeds up. When it hits the plate and turns sideways, ALL its downward momentum is wiped out at rate F = (dm/dt)v = (ρAv)v = ρAv², so pressure = ρv²!
+**🟢 In Simple Terms (Plain Intuition):** Gravity speeds up the falling water jet just like a dropped ball before it splashes flat onto the plate. Once the water hits and spreads sideways, all its downward punch turns into a steady pressure push (ρv²) on the plate.
+
+**🔵 Standard Terminology (Exam-Grade):** By Bernoulli's theorem (free-fall kinematics), jet speed at the plate is v = √(v₀² + 2gh). Normal impact where vertical momentum drops to zero exerts momentum-flux pressure P = F/A = ρv² = ρ(v₀² + 2gh).
 
 **Step-by-Step Reasoning:**
 1. Impact speed squared after falling h = 0.1 m: v² = v₀² + 2gh = 25 + 2(9.8)(0.1) = 25 + 1.96 = 26.96 m²/s².
@@ -284,7 +300,9 @@ A mass m is attached to a massless spring (k) fixed to a wall on a frictionless 
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Split into TWO separate stages: (1) During the sticky collision, MOMENTUM is conserved (energy is lost!). (2) After sticking together, the combined 3m block compresses the spring — now MECHANICAL ENERGY is conserved!
+**🟢 In Simple Terms (Plain Intuition):** Two blocks smash and move together into the spring, so first check how much speed survives the bump (momentum stays constant, even if some energy turns into heat/sound). Whatever kinetic energy is left squeezes the spring completely at the end!
+
+**🔵 Standard Terminology (Exam-Grade):** In a perfectly inelastic collision, linear momentum p_i = p_f is conserved while kinetic energy decreases. The post-collision kinetic energy K_f = p_i² / [2(m₁ + m₂)] then converts entirely into elastic potential energy ½kx_max².
 
 **Step-by-Step Reasoning:**
 1. Before collision: mass 2m has K₁ = E ⇒ p₁ = √(2·(2m)·E) = √(4mE).
@@ -321,7 +339,9 @@ A tank on the ground holds water up to height h. A small hole is punched at heig
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** Exit speed depends on the depth of water ABOVE the hole (h − h₁), while fall time depends on the height BELOW the hole (h₁). Their product peaks right in the middle at h₁ = h/2, giving D_max = h!
+**🟢 In Simple Terms (Plain Intuition):** A hole too near the top gives fast fall time but weak push; a hole too near the bottom gives strong push but hits the ground instantly! Just like shooting a ball at 45°, the middle height (h/2) hits the sweet spot for maximum splash distance.
+
+**🔵 Standard Terminology (Exam-Grade):** Torricelli's theorem gives efflux speed v = √[2g(h − h₁)], while vertical free-fall time is t = √(2h₁/g). Horizontal range D = vt = 2√[h₁(h − h₁)], which is maximized at h₁ = h/2 with D_max = h.
 
 **Step-by-Step Reasoning:**
 1. By Torricelli's theorem, exit speed v = √(2g(h − h₁)) ⇒ (A) is FALSE.
@@ -354,7 +374,9 @@ A rigid body's inertia tensor (in kg·m²) about the origin is I = [[5, −2, 0]
 
 **Verified Answer:** `8`
 
-**🟢 Core Intuition (Why This Works):** Principal moments of inertia are simply the eigenvalues of the 3×3 inertia tensor matrix! Because it is block-diagonal, the z-axis is already a principal axis with eigenvalue 8, and the xy-block gives 5 ± 2 = 3 and 7.
+**🟢 In Simple Terms (Plain Intuition):** The off-diagonal numbers (−2) just mean your x and y axes are tilted slightly away from the body's natural spin axes. Straighten them out (find the eigenvalues): the z-axis is already clean at 8, and the tilted pair splits into 5±2 = 7 and 3!
+
+**🔵 Standard Terminology (Exam-Grade):** Principal moments of inertia are the eigenvalues of the symmetric inertia tensor I. Because I_xz = I_yz = 0, I_zz = 8 is decoupled; the 2×2 xy-block [[5, −2], [−2, 5]] has eigenvalues 5 ± 2 = {7, 3}, so I_max = 8 kg·m².
 
 **Step-by-Step Reasoning:**
 1. Write characteristic equation det(I − λE) = 0.
@@ -387,7 +409,9 @@ A particle of mass m and angular momentum L moves in the central potential U(r) 
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** In a circular orbit, the inward central force −dU/dr must EXACTLY balance the required centripetal force mv²/r = L²/(mr³).
+**🟢 In Simple Terms (Plain Intuition):** A circular orbit sits at the exact bottom of a bowl made by adding the inward spring pull (kr²) and the outward spinning fling (L²/2mr²). Set the bowl's slope to zero to find where the marble settles!
+
+**🔵 Standard Terminology (Exam-Grade):** The effective radial potential is U_eff(r) = U(r) + L²/(2mr²) = kr² + L²/(2mr²). Equilibrium circular orbit satisfies dU_eff/dr = 0 ⇒ 2kr − L²/(mr³) = 0 ⇒ r₀ = [L²/(2mk)]^{1/4}.
 
 **Step-by-Step Reasoning:**
 1. Write effective potential: U_eff(r) = kr² + L²/(2mr²).
@@ -419,7 +443,9 @@ A 1D particle of mass m undergoes periodic motion with total conserved energy E 
 
 **Verified Answer:** `4`
 
-**🟢 Core Intuition (Why This Works):** For any potential V(x) = c|x|^α, turning point amplitude scales as x_m ∝ E^{1/α} and typical speed scales as v ∝ E^{1/2}. Time = Distance / Speed gives T ∝ E^{1/α − 1/2}!
+**🟢 In Simple Terms (Plain Intuition):** A normal spring (x²) swings in the same time whether you pull it a little or a lot. This steeper bowl (x⁴) slaps the particle back harder at bigger stretches — so higher energy actually makes each swing faster (T ∝ E^{−1/4})!
+
+**🔵 Standard Terminology (Exam-Grade):** By dimensional scaling for a homogeneous potential U(x) = c|x|^n, turning point x_m ∝ E^{1/n} and characteristic speed v ∝ E^{1/2}. Thus period T ∼ x_m/v ∝ E^{(1/n) − (1/2)}; for n = 4, T ∝ E^{−1/4}.
 
 **Step-by-Step Reasoning:**
 1. Here V(x) = ¼kx⁴, so exponent α = 4.
@@ -452,7 +478,9 @@ A particle of mass m moves in the potential V(x,y,z) = −ky / (x² + y² + z²)
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** A force is central ONLY if V depends strictly on radial distance r alone (no angle or y!). The extra factor of y breaks spherical symmetry — so torque τ = r × F ≠ 0 and angular momentum L is NOT conserved!
+**🟢 In Simple Terms (Plain Intuition):** The formula has 'y' sitting alone on top, so pulling left vs right or up vs down doesn't feel the same — it's NOT symmetric around the center! Still, because it doesn't change with time, total energy stays safe.
+
+**🔵 Standard Terminology (Exam-Grade):** A central potential depends solely on radial distance r. Since V(x,y,z) = −ky/r² = −k sin θ / r depends on polar/azimuthal orientation (y), torque τ = −r × ∇V ≠ 0 and L is not conserved; however ∂V/∂t = 0 guarantees conservation of total mechanical energy E.
 
 **Step-by-Step Reasoning:**
 1. Check symmetry: V = −k y / r² = −k sin θ / r (in spherical coords, depends on θ/y as well as r) ⇒ NOT central ⇒ (A) FALSE.
@@ -487,7 +515,9 @@ The speed of an object of mass m = 20 kg increases from 2 m/s to 6 m/s in t = 10
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** No force profile is needed — by work-energy theorem, total work equals ΔK = ½m(v² − u²), and average power is just ΔK / t!
+**🟢 In Simple Terms (Plain Intuition):** Average power simply asks: 'How much kinetic energy did the object gain, divided by how many seconds it took?' Compute final KE minus initial KE, then divide by 10 seconds!
+
+**🔵 Standard Terminology (Exam-Grade):** By the work–energy theorem, net work done equals W = ΔK = ½m(v_f² − v_i²). Average power delivered over time interval Δt is P_avg = W / Δt = ½(20)(6² − 2²)/10 = 32 W.
 
 **Step-by-Step Reasoning:**
 1. Change in kinetic energy: ΔK = ½(20)(6² − 2²) = 10(36 − 4) = 10 × 32 = 320 J.
@@ -520,7 +550,9 @@ Three equal masses M sit at the vertices of an equilateral triangle of side d, i
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Each mass feels gravitational pulls from the other TWO masses at 60° apart — their inward resultant along the median provides the exact centripetal force Mω²r_cm!
+**🟢 In Simple Terms (Plain Intuition):** Every star feels the exact same tug from the other two stars, pulling straight toward the triangle's center! Set that total inward gravity pull equal to the circular spinning force (Mω²R) to find the spin speed ω.
+
+**🔵 Standard Terminology (Exam-Grade):** By C₃ symmetry, each vertex mass orbits the centroid at radius R = d/√3. The net gravitational force toward the centroid is F_net = 2(GM²/d²) cos 30° = √3 GM²/d² = Mω²R, yielding ω = √(3GM/d³).
 
 **Step-by-Step Reasoning:**
 1. Gravitational force from one neighbor: F₁ = GM²/d².
@@ -555,7 +587,9 @@ Masses M₁ and M₂ are joined by a massless spring (k) on a frictionless floor
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** M₁ detaches from the wall at the EXACT instant the spring returns to natural length (x_spring = 0)! At that moment, M₁ has speed 0 while M₂ holds ALL the spring energy ½kx²!
+**🟢 In Simple Terms (Plain Intuition):** The moment M₁ leaves the wall, nobody outside is pushing the pair horizontally anymore — so the center of mass starts drifting forward smoothly at a steady speed equal to (total momentum ÷ total mass)!
+
+**🔵 Standard Terminology (Exam-Grade):** After M₁ loses contact with the rigid wall, zero net external horizontal force acts on the two-mass system. By conservation of linear momentum, the center-of-mass velocity stays constant at v_cm = (M₂ v₀) / (M₁ + M₂).
 
 **Step-by-Step Reasoning:**
 1. At detachment (spring unstretched): all initial spring PE (½kx²) is in M₂'s KE: ½M₂v₂² = ½kx² ⇒ v₂ = √(k/M₂) x.
@@ -587,7 +621,9 @@ Two solid cylinders of identical density have the same moment of inertia about t
 
 **Verified Answer:** `2`
 
-**🟢 Core Intuition (Why This Works):** Write I = ½MR² in terms of density ρ, length L, and radius R: since M = ρπR²L, I ∝ L · R⁴! To keep L·R⁴ constant when L jumps 16×, R shrinks by 16^{1/4} = 2×!
+**🟢 In Simple Terms (Plain Intuition):** Two solid cylinders made of the same stuff have the same spin resistance (I ∝ length × radius⁴!). If one gets much shorter, it doesn't have to get nearly as wide to keep the same fourth-power radius kick.
+
+**🔵 Standard Terminology (Exam-Grade):** For a uniform solid cylinder of density ρ, length L, and radius R, mass M = ρπR²L and axial moment of inertia I = ½MR² = ½ρπLR⁴. Equating I₁ = I₂ gives (R₂/R₁)⁴ = L₁/L₂, so R₂/R₁ = (L₁/L₂)^{1/4}.
 
 **Step-by-Step Reasoning:**
 1. Solid cylinder: M = ρπR²L ⇒ I = ½MR² = ½ρπ L R⁴.
@@ -618,7 +654,9 @@ Particle 1 (mass m, speed v) collides elastically with identical stationary part
 
 **Verified Answer:** `A,B,C`
 
-**🟢 Core Intuition (Why This Works):** Equal-mass 2D elastic collision with stationary target ALWAYS forms a right triangle of velocities (v₁' ⊥ v₂') with hypotenuse v!
+**🟢 In Simple Terms (Plain Intuition):** Whenever a moving billiard ball smacks a resting twin cleanly off-center (no energy lost), the two balls always split apart at a neat 90° right angle! Knowing one ball went at 30° instantly locks the other at 60°.
+
+**🔵 Standard Terminology (Exam-Grade):** For a 2D elastic collision between equal masses with one initially at rest, vector momentum p₀ = p₁ + p₂ combined with kinetic energy p₀² = p₁² + p₂² forces p₁ · p₂ = 0, hence θ₁ + θ₂ = 90° (π/2 rad) and v₁ = v cos θ₁, v₂ = v sin θ₁.
 
 **Step-by-Step Reasoning:**
 1. Momentum: v = v₁' + v₂'; Energy: v² = v₁'² + v₂'² ⇒ v₁'·v₂' = 0 ⇒ angle = 90° ⇒ (C) TRUE.
@@ -653,7 +691,9 @@ For a particle moving in ANY general central force field F(r) = f(r)r̂, which s
 
 **Verified Answer:** `A,B,C`
 
-**🟢 Core Intuition (Why This Works):** ANY central force has zero torque (r × f(r)r̂ = 0), locking vector L = const! That alone forces planar motion AND equal areal velocity — but Kepler's 3rd law requires the specific 1/r² gravity law!
+**🟢 In Simple Terms (Plain Intuition):** A central force ONLY pulls straight in or pushes straight out along the rope connecting you to the center — so it can never twist you! That keeps your spin (angular momentum) locked, traps your motion in one flat sheet, and keeps energy constant.
+
+**🔵 Standard Terminology (Exam-Grade):** For any central force F(r) = f(r)r̂: (i) torque τ = r × F = 0 ⇒ L is strictly conserved; (ii) r · L = 0 ⇒ trajectory is confined to a fixed plane; (iii) ∇ × F = 0 ⇒ force is conservative, conserving total mechanical energy E.
 
 **Step-by-Step Reasoning:**
 1. τ = r × F = 0 ⇒ dL/dt = 0 ⇒ L is constant ⇒ (A) TRUE.
@@ -683,7 +723,9 @@ A particle moves in polar coordinates. At angle θ = 215°, what is the magnitud
 
 **Verified Answer:** `0.25`
 
-**🟢 Core Intuition (Why This Works):** Write r̂ = cos θ î + sin θ ĵ and θ̂ = −sin θ î + cos θ ĵ. Add their x-components directly: cos 215° − sin 215°!
+**🟢 In Simple Terms (Plain Intuition):** Just read the sideways (x) part of both unit arrows: the outward arrow has cos θ sideways, and the sideways-turn arrow has −sin θ sideways. Plug in 215° and add them up!
+
+**🔵 Standard Terminology (Exam-Grade):** In plane polar coordinates, r̂ = cos θ î + sin θ ĵ and θ̂ = −sin θ î + cos θ ĵ. The sum of their x-components is |cos θ − sin θ| = √2 |cos(θ + 45°)|; at θ = 215°, |cos 260°| × √2 ≈ 0.25.
 
 **Step-by-Step Reasoning:**
 1. r̂_x = cos 215° = −0.81915.
@@ -715,7 +757,9 @@ Let r̂ and θ̂ be plane polar unit vectors. Which of the following identities 
 
 **Verified Answer:** `A,C`
 
-**🟢 Core Intuition (Why This Works):** Rotating a unit vector by 90° counterclockwise gives its θ-derivative! Moving straight outward along r doesn't rotate either arrow, so both r-derivatives are zero!
+**🟢 In Simple Terms (Plain Intuition):** Stepping straight outward along a ruler doesn't turn the arrows at all (r-derivatives = 0). Turning around the circle rotates the outward arrow into the sideways arrow, and the sideways arrow backward into −outward!
+
+**🔵 Standard Terminology (Exam-Grade):** Differentiating r̂ = cos θ î + sin θ ĵ and θ̂ = −sin θ î + cos θ ĵ gives ∂r̂/∂θ = θ̂, ∂θ̂/∂θ = −r̂, and ∂r̂/∂r = ∂θ̂/∂r = 0 (since unit vectors depend solely on azimuthal angle θ).
 
 **Step-by-Step Reasoning:**
 1. r̂ = cos θ î + sin θ ĵ ⇒ dr̂/dθ = −sin θ î + cos θ ĵ = θ̂ ⇒ (A) TRUE.
@@ -751,7 +795,9 @@ A square sheet of side a and total mass M lies from x = 0 to x = a (and y = −a
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** First express total mass M in terms of σ₀ by integrating σ(x) a dx. Then integrate x² σ(x) a dx and take the ratio!
+**🟢 In Simple Terms (Plain Intuition):** Think of slicing the square sheet into thin vertical strips parallel to the y-axis. Each strip sits at the exact same distance x from the hinge, so just weigh each strip and multiply by x²!
+
+**🔵 Standard Terminology (Exam-Grade):** For a planar lamina of surface density σ(x), the moment of inertia about the y-axis is I_y = ∬ x² σ(x) dx dy, normalized by total mass M = ∬ σ(x) dx dy.
 
 **Step-by-Step Reasoning:**
 1. Total mass: M = ∫₀ᵃ σ₀(1 − x/a) a dx = σ₀ a (a − a/2) = ½ σ₀ a² ⇒ σ₀ a² = 2M.
@@ -787,7 +833,9 @@ A planet (mass m ≪ M_Sun) orbits the Sun in an ellipse with maximum distance R
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** At perigee & apogee, velocity is perpendicular to radius so E = ½mv² − GMm/r = L²/(2mr²) − GMm/r. Equate E(r) = E(R) and solve for L in 2 lines!
+**🟢 In Simple Terms (Plain Intuition):** If you know both the closest distance r and farthest distance R of a planet, energy and spin lock together cleanly! Combining both conservation laws gives one neat shortcut formula for angular momentum L.
+
+**🔵 Standard Terminology (Exam-Grade):** Equating total energy E = L²/(2mr²) − GMm/r = L²/(2mR²) − GMm/R and solving directly for L² cancels the semi-major axis to yield L = m√[2GMrR / (r + R)].
 
 **Step-by-Step Reasoning:**
 1. Equate total energy at r and R: L²/(2mr²) − GMm/r = L²/(2mR²) − GMm/R.
@@ -817,7 +865,9 @@ A vehicle of mass m = 600 kg starts from rest with constant engine power P and c
 
 **Verified Answer:** `1.125`
 
-**🟢 Core Intuition (Why This Works):** Constant power means KE grows linearly with time: ½mv² = Pt ⇒ v = dx/dt = √(2Pt/m). Integrate once from 0 to t!
+**🟢 In Simple Terms (Plain Intuition):** Constant engine power means energy grows steadily like a ticking meter (KE = Pt). So speed grows as √t — NOT linearly! Integrating √t gives the exact distance formula so you can solve straight for P.
+
+**🔵 Standard Terminology (Exam-Grade):** With constant power P from rest, ½mv² = Pt ⇒ v(t) = √(2Pt/m). Integrating dx/dt gives x(t) = (2/3)√(2P/m) t^{3/2}, which rearranges to P = 9mx² / (8t³).
 
 **Step-by-Step Reasoning:**
 1. Energy: ½mv² = Pt ⇒ v = √(2P/m) t^{1/2}.
@@ -849,7 +899,9 @@ A thin circular disc (radius R) in the xy-plane has surface mass density σ(r) =
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Use thin concentric rings of area dA = 2πr dr and distance r from the z-axis: I_z = ∫₀ᴿ r² σ(r) (2πr dr)!
+**🟢 In Simple Terms (Plain Intuition):** This disc is thick in the middle and thins to zero at the rim — so more of its mass hugs the center than a normal disc! That means its spin resistance (I/MR²) MUST be smaller than a uniform disc's 0.5.
+
+**🔵 Standard Terminology (Exam-Grade):** Integrating radially over concentric rings of area 2πr dr with σ(r) = σ₀(1 − r²/R²): M = ∫₀^R σ₀(1 − r²/R²) 2πr dr = ½πσ₀R² and I = ∫₀^R r² σ(r) 2πr dr = (1/6)πσ₀R⁴ ⇒ I = (1/3)MR².
 
 **Step-by-Step Reasoning:**
 1. Set up ring integral: I_z = ∫₀ᴿ r² · σ₀(1 − r²/R²) · 2πr dr = 2πσ₀ ∫₀ᴿ (r³ − r⁵/R²) dr.
@@ -879,7 +931,9 @@ A satellite orbits Earth (R_E = 6500 km) with perigee altitude 2500 km and apoge
 
 **Verified Answer:** `0.1`
 
-**🟢 Core Intuition (Why This Works):** Always measure r_p and r_a from Earth's CENTER (add R_E = 6500 km!), then e = (r_a − r_p)/(r_a + r_p)!
+**🟢 In Simple Terms (Plain Intuition):** Don't forget to add Earth's radius to both altitudes! Once you have true distances from Earth's center (r_p and r_a), eccentricity is simply (difference) ÷ (sum).
+
+**🔵 Standard Terminology (Exam-Grade):** Measuring from Earth's center gives r_p = R_E + h_p = 9000 km and r_a = R_E + h_a = 11000 km. Orbital eccentricity is e = (r_a − r_p)/(r_a + r_p) = 2000/20000 = 0.10.
 
 **Step-by-Step Reasoning:**
 1. Perigee radius: r_p = 6500 + 2500 = 9000 km.
@@ -905,7 +959,9 @@ A particle's angular momentum varies as L(t) = (4 x̂ + a t² ŷ) kg·m²/s, wh
 
 **Verified Answer:** `2`
 
-**🟢 Core Intuition (Why This Works):** Torque is τ = dL/dt = 2t ŷ (purely along +ŷ!). For L = 4x̂ + t²ŷ to sit at 45° to the y-axis, its x and y components must be equal: t² = 4!
+**🟢 In Simple Terms (Plain Intuition):** Torque is just how fast the spin arrow L is changing with time (dL/dt). Take the derivative of L to get torque, then set the angle between L and torque to 45° (equal x and y components) to grab t!
+
+**🔵 Standard Terminology (Exam-Grade):** Torque equals τ = dL/dt = 2at ŷ. The angle α between L = 4x̂ + at²ŷ and τ (purely along +ŷ) satisfies tan α = L_x / L_y = 4/(at²); setting α = 45° gives at² = 4 ⇒ t = 2 s.
 
 **Step-by-Step Reasoning:**
 1. Compute torque: τ = dL/dt = 2a t ŷ = 2t ŷ (points strictly along +ŷ!).

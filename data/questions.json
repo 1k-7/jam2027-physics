@@ -33,7 +33,9 @@
     },
     "trap": "Confusing 'change in speed' (0) with 'magnitude of change in velocity' (|Δv| ≠ 0).",
     "shortcut": "Plug θ = 180° (π): reversing v to −v gives |Δv| = 2v. Only (C) gives 2v sin(90°) = 2v!",
-    "svg_key": "circ_vel_dv"
+    "svg_key": "circ_vel_dv",
+    "simple_exp": "Your speedometer stays steady, so speed doesn't change — but your steering arrow turns by angle θ! Drawing the start and end arrows tail-to-tail makes an equal-sided triangle whose base is 2v sin(θ/2).",
+    "standard_exp": "Uniform circular motion has constant |v| = v while the tangential velocity vector rotates through θ. By the law of cosines on v₁ and v₂, |Δv| = |v₂ − v₁| = √(2v² − 2v² cos θ) = 2v sin(θ/2)."
   },
   {
     "id": "PH-MECH-002",
@@ -67,7 +69,9 @@
     },
     "trap": "Check every MSQ option independently — testing 'uniform circular motion' kills (D) in 3 seconds.",
     "shortcut": "Whenever r = const, ṙ = r̈ = 0, so ONLY F₂ = −mrθ̇² survives in uniform circular motion.",
-    "svg_key": "polar"
+    "svg_key": "polar",
+    "simple_exp": "When you sit on a spinning merry-go-round, your 'forward' and 'outward' directions keep turning around you. Those extra push-pull terms (−mrθ̇² outward and 2mṙθ̇ sideways) feel like mystery pushes only because your frame is spinning!",
+    "standard_exp": "In plane polar coordinates, the rotating orthonormal basis {r̂, θ̂} satisfies r̂̇ = θ̇ θ̂ and θ̂̇ = −θ̇ r̂. The acceleration a = (r̈ − rθ̇²)r̂ + (rθ̈ + 2ṙθ̇)θ̂ yields inertial (fictitious) centrifugal (−mrθ̇² r̂) and Coriolis (2mṙθ̇ θ̂) terms."
   },
   {
     "id": "PH-MECH-003",
@@ -94,7 +98,9 @@
     "eliminations": {},
     "trap": "Forgetting the factor of 2 in e^{2βt} (writing r̈ = β²r instead of 4β²r gives β = 2, WRONG!).",
     "shortcut": "For r ∝ e^{λt}, a_r = 0 immediately gives λ = θ̇ ⇒ 2β = 2 ⇒ β = 1.",
-    "svg_key": "polar"
+    "svg_key": "polar",
+    "simple_exp": "If a spiraling bug's straight-outward speed-up exactly cancels the sideways fling trying to throw it out, its net pull toward the center is zero. Matching those two rates fixes β straight away.",
+    "standard_exp": "For radial motion r(t) = r₀ e^{2βt} with constant angular velocity θ̇, radial acceleration a_r = r̈ − rθ̇² = [(2β)² − θ̇²]r = 0 yields 2β = θ̇, giving β = θ̇/2 = 1 rad/s."
   },
   {
     "id": "PH-MECH-004",
@@ -121,7 +127,9 @@
     "eliminations": {},
     "trap": "Confusing the distance from the focus to the center (ae) with the perihelion distance (a − ae).",
     "shortcut": "Memorize: v_p / v_a = (1 + e)/(1 − e) = (3/2)/(1/2) = 3!",
-    "svg_key": "kepler_ellipse"
+    "svg_key": "kepler_ellipse",
+    "simple_exp": "A planet whips fastest when closest to the star and slows down when farthest out, like a figure skater pulling arms in and out. Eccentricity tells you how stretched the oval is — plugging it straight into (1+e)/(1−e) gives the speed ratio.",
+    "standard_exp": "By conservation of angular momentum in a central inverse-square field, L = mr_p v_p = mr_a v_a. With periapsis r_p = a(1 − e) and apoapsis r_a = a(1 + e), the speed ratio is v_p/v_a = r_a/r_p = (1 + e)/(1 − e)."
   },
   {
     "id": "PH-MECH-005",
@@ -147,7 +155,9 @@
     "eliminations": {},
     "trap": "Using R = 6400 km instead of r = R + h = 6600 km (or forgetting to subtract v_c!).",
     "shortcut": "Δv = 0.4142 × √(GM/r). Check GM = 4.002×10¹⁴ m³/s² ⇒ v_c ≈ 7.79 km/s ⇒ Δv ≈ 3.2 km/s.",
-    "svg_key": "eff_potential"
+    "svg_key": "eff_potential",
+    "simple_exp": "A satellite in a circle is moving just fast enough to keep falling around Earth forever. To break completely free instead of looping back, it only needs about 41% extra speed (×√2) — subtract its current speed to get the boost!",
+    "standard_exp": "Circular orbital speed is v_c = √(GM/r) and parabolic escape speed is v_e = √(2GM/r) = √2 v_c. The minimum tangential delta-v required for zero total mechanical energy (E = 0) is Δv = (√2 − 1)v_c."
   },
   {
     "id": "PH-MECH-006",
@@ -181,7 +191,9 @@
       "D": "Confuses force with kinetic energy density ½ρv²!"
     },
     "trap": "Trying to use work-energy theorem directly with ½mv² fails here because the sudden pickup from v = 0 to v is an INELASTIC process that dissipates ½ρv²·dH as heat!",
-    "shortcut": "Force = Static Weight (ρgH) + Momentum Flux (ρv²). Always use F = dP/dt for chain pickup!"
+    "shortcut": "Force = Static Weight (ρgH) + Momentum Flux (ρv²). Always use F = dP/dt for chain pickup!",
+    "simple_exp": "Your hand has to do TWO jobs at once: hold up the weight of the chain already hanging in the air (ρgH), AND suddenly yank each new resting link from 0 speed up to v (ρv²). Add both pushes together.",
+    "standard_exp": "For a variable-mass system lifted at constant velocity v, Newton's second law F = dp/dt = d(mv)/dt gives F = m_lifted g + v(dm/dt) = ρgH + v(ρv) = ρ(gH + v²)."
   },
   {
     "id": "PH-MECH-007",
@@ -216,7 +228,9 @@
     },
     "trap": "Memorizing 2L/3 blindly! Center of percussion is always x_p = I/(M x_cm).",
     "shortcut": "x_p = (3/5)/(3/4) L = 4L/5 instantly checks (D)!",
-    "svg_key": "moi_shapes"
+    "svg_key": "moi_shapes",
+    "simple_exp": "This rod is heavier near its far tip than near the hinge, so gravity pulls harder on the far end and it swings differently from a normal uniform stick. Find its exact balance point and heaviness first, then apply standard tipping physics.",
+    "standard_exp": "For a non-uniform pivoted rigid lamina with linear density λ(x), compute center of mass x_cm = (1/M)∫ x λ(x) dx and moment of inertia I = ∫ x² λ(x) dx; initial angular acceleration is α = τ/I = Mgx_cm/I and angular speed follows from rotational work–energy ½Iω² = MgΔy_cm."
   },
   {
     "id": "PH-MECH-008",
@@ -251,7 +265,9 @@
     },
     "trap": "Using ½ρv² instead of ρv²! Bernoulli gives stagnation pressure for a stopped streamline (½ρv²), while an open jet turning 90° exerts P = ρv².",
     "shortcut": "Compute v² = 25 + 2 = 27 ⇒ P = 1000 × 27 = 27 kPa in 5 seconds!",
-    "svg_key": "torricelli_jet"
+    "svg_key": "torricelli_jet",
+    "simple_exp": "Gravity speeds up the falling water jet just like a dropped ball before it splashes flat onto the plate. Once the water hits and spreads sideways, all its downward punch turns into a steady pressure push (ρv²) on the plate.",
+    "standard_exp": "By Bernoulli's theorem (free-fall kinematics), jet speed at the plate is v = √(v₀² + 2gh). Normal impact where vertical momentum drops to zero exerts momentum-flux pressure P = F/A = ρv² = ρ(v₀² + 2gh)."
   },
   {
     "id": "PH-MECH-009",
@@ -286,7 +302,9 @@
     },
     "trap": "NEVER equate ½kx² = E directly! That ignores the inelastic energy loss during the collision.",
     "shortcut": "K_after / K_before = m_moving / (m_moving + m_rest) = 2m/3m = 2/3 ⇒ ½kx² = (2/3)E ⇒ x = √(4E/3k)!",
-    "svg_key": "collision_2d"
+    "svg_key": "collision_2d",
+    "simple_exp": "Two blocks smash and move together into the spring, so first check how much speed survives the bump (momentum stays constant, even if some energy turns into heat/sound). Whatever kinetic energy is left squeezes the spring completely at the end!",
+    "standard_exp": "In a perfectly inelastic collision, linear momentum p_i = p_f is conserved while kinetic energy decreases. The post-collision kinetic energy K_f = p_i² / [2(m₁ + m₂)] then converts entirely into elastic potential energy ½kx_max²."
   },
   {
     "id": "PH-MECH-010",
@@ -322,7 +340,9 @@
     },
     "trap": "Dimensional analysis immediately exposes (B) as bogus in 1 second!",
     "shortcut": "Tank depth = h ⇒ hole at h/2 gives max horizontal jet range D_max = h (always!).",
-    "svg_key": "torricelli_jet"
+    "svg_key": "torricelli_jet",
+    "simple_exp": "A hole too near the top gives fast fall time but weak push; a hole too near the bottom gives strong push but hits the ground instantly! Just like shooting a ball at 45°, the middle height (h/2) hits the sweet spot for maximum splash distance.",
+    "standard_exp": "Torricelli's theorem gives efflux speed v = √[2g(h − h₁)], while vertical free-fall time is t = √(2h₁/g). Horizontal range D = vt = 2√[h₁(h − h₁)], which is maximized at h₁ = h/2 with D_max = h."
   },
   {
     "id": "PH-MECH-011",
@@ -349,7 +369,9 @@
     "eliminations": {},
     "trap": "Finding 7 from the xy-block and forgetting to check the z-entry (8)!",
     "shortcut": "For [[a, b], [b, a]], eigenvalues are instantly a + b and a − b (no quadratic formula needed!).",
-    "svg_key": "moi_shapes"
+    "svg_key": "moi_shapes",
+    "simple_exp": "The off-diagonal numbers (−2) just mean your x and y axes are tilted slightly away from the body's natural spin axes. Straighten them out (find the eigenvalues): the z-axis is already clean at 8, and the tilted pair splits into 5±2 = 7 and 3!",
+    "standard_exp": "Principal moments of inertia are the eigenvalues of the symmetric inertia tensor I. Because I_xz = I_yz = 0, I_zz = 8 is decoupled; the 2×2 xy-block [[5, −2], [−2, 5]] has eigenvalues 5 ± 2 = {7, 3}, so I_max = 8 kg·m²."
   },
   {
     "id": "PH-MECH-012",
@@ -384,7 +406,9 @@
     },
     "trap": "Writing d(L²/2mr²)/dr = −2L²/(2mr³) = −L²/(mr³) — check signs and cancel the 2 carefully!",
     "shortcut": "Force balance F = −U' = −2kr matches −mv²/r = −L²/(mr³) ⇒ r⁴ = L²/(2mk) in 1 line.",
-    "svg_key": "eff_potential"
+    "svg_key": "eff_potential",
+    "simple_exp": "A circular orbit sits at the exact bottom of a bowl made by adding the inward spring pull (kr²) and the outward spinning fling (L²/2mr²). Set the bowl's slope to zero to find where the marble settles!",
+    "standard_exp": "The effective radial potential is U_eff(r) = U(r) + L²/(2mr²) = kr² + L²/(2mr²). Equilibrium circular orbit satisfies dU_eff/dr = 0 ⇒ 2kr − L²/(mr³) = 0 ⇒ r₀ = [L²/(2mk)]^{1/4}."
   },
   {
     "id": "PH-OPT-001",
@@ -420,7 +444,9 @@
     },
     "trap": "Option (A) is a classic degree-vs-radian trap! Remember 18° = π/10 rad so π cancels cleanly.",
     "shortcut": "θ = (π/10) = πdΔn/λ ⇒ Δn = λ/(10d) = 632 nm / 2 m = 3.16×10⁻⁷!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "Light is a mix of left-spinning and right-spinning corkscrews. If a crystal slows one spin slightly more than the other, their twist gets out of step — making flat light rotate by angle θ!",
+    "standard_exp": "Circular birefringence causes phase difference δ = (2π/λ)|n_L − n_R|d between LCP and RCP components, rotating the plane of linear polarization by θ = δ/2 = πd|n_L − n_R|/λ."
   },
   {
     "id": "PH-OPT-002",
@@ -446,7 +472,9 @@
     "eliminations": {},
     "trap": "Writing d = L_c = 3.0 cm and forgetting the factor of 2 for the round-trip beam in a Michelson interferometer!",
     "shortcut": "d_min = c / (2Δν) = 3×10⁸ / (2×10¹⁰) = 0.015 m = 1.5 cm!",
-    "svg_key": "thin_film_wedge"
+    "svg_key": "thin_film_wedge",
+    "simple_exp": "No real lamp makes one perfectly pure color — its tiny spread of colors (Δν) causes wave crests to fall out of step over a short distance. Moving the mirror farther than half that distance wipes out the bright–dark stripes!",
+    "standard_exp": "Temporal coherence time τ_c ≈ 1/Δν yields coherence length L_c = c/Δν. Because a Michelson mirror shift d creates round-trip optical path difference 2d, fringes vanish at d = L_c/2 = c/(2Δν) = 1.5 cm."
   },
   {
     "id": "PH-OPT-003",
@@ -473,7 +501,9 @@
     "eliminations": {},
     "trap": "Plugging cos 30° instead of cos r from Snell's law!",
     "shortcut": "Find smallest odd multiple of λ₁/2 that equals an integer multiple of λ₂: 5×0.32 = 4×0.40 = 1.60 μm!",
-    "svg_key": "thin_film_wedge"
+    "svg_key": "thin_film_wedge",
+    "simple_exp": "One wave bounces off the top of the water film and flips upside-down; the other goes down, bounces off the bottom, and comes back up. For a color to vanish or shine bright, just check how many wavelengths fit in that extra detour!",
+    "standard_exp": "For a thin film (n > 1 in air) at incidence angle i, Snell's law gives cos r = √(1 − sin²i/n²) and optical path difference Δ = 2nt cos r (with one π-phase reversal at the air–film top surface). Simultaneous extinction/reinforcement fixes nt cos r."
   },
   {
     "id": "PH-OPT-004",
@@ -498,7 +528,9 @@
     "eliminations": {},
     "trap": "Forgetting 1.22 for circular apertures (giving 0.86′), or stopping at degrees instead of multiplying by 60!",
     "shortcut": "Memorize: 1 rad = 3437.75 arcmin ⇒ 3.05×10⁻⁴ × 3438 = 1.05′!",
-    "svg_key": "fraunhofer"
+    "svg_key": "fraunhofer",
+    "simple_exp": "Any round keyhole blurs a star into a tiny fuzzy disc instead of a sharp dot. Two stars stop looking like one blob only when their angle is at least 1.22 λ/D — wider pupil or shorter wavelength means sharper vision!",
+    "standard_exp": "By the Rayleigh criterion for a circular aperture of diameter D, the first diffraction minimum lies at θ_min = 1.22 λ/D (radians). Convert to arcminutes via × (180/π) × 60."
   },
   {
     "id": "PH-OPT-005",
@@ -531,7 +563,9 @@
       "D": "Just copies v_p instead of computing dω/dk."
     },
     "trap": "Applying v_g = v_p + k dv_p/dk blindly takes 2 minutes and invites algebra errors — computing ω = kv_p takes 5 seconds!",
-    "shortcut": "At kd = π (Brillouin zone edge), standing waves form so v_g = 0! Check: only (B) gives cos(π/2) = 0!"
+    "shortcut": "At kd = π (Brillouin zone edge), standing waves form so v_g = 0! Check: only (B) gives cos(π/2) = 0!",
+    "simple_exp": "Individual ripples travel at 'phase speed', while a whole energy packet travels at 'group speed'. The speed of the packet is simply how fast ω (= k · v_p) changes as you change k!",
+    "standard_exp": "Angular frequency is ω(k) = k v_p(k) = (2C/d) sin(kd/2). Differentiating yields group velocity v_g = dω/dk = C cos(kd/2)."
   },
   {
     "id": "PH-OPT-006",
@@ -566,7 +600,9 @@
     },
     "trap": "Wasting time calculating θ_B = arctan(4/3) = 53.1° on the virtual calculator! It's ALWAYS 90° for ANY n₁, n₂.",
     "shortcut": "At Brewster angle, reflected ⊥ refracted ⇒ α = 90° instantly!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "At Brewster's magic bouncing angle, the reflected ray and the bent ray inside the glass leave at a perfect 90° right angle to each other — zero 'in-plane' light bounces back!",
+    "standard_exp": "Brewster's law gives tan θ_B = n₂/n₁, at which the reflected and refracted rays are orthogonal (θ_B + θ_r = 90°). The angle between the two rays is therefore always 90° (or complementary angle to the surface as asked)."
   },
   {
     "id": "PH-OPT-007",
@@ -591,7 +627,9 @@
     "eliminations": {},
     "trap": "Entering total mass 1.125 kg instead of ADDITIONAL mass Δm = 0.625 kg! (Note: the printed Fiziks PDF had a typo '6.20–6.30', off by 10× — our Python check confirms 9/8 − 0.5 = 0.625 kg exact! Verify: γ = 3/(2×1.125) = 1.333, ω₀ = √(2/1.125) = 1.333 ✓!)",
     "shortcut": "m_total = b²/(4k) = 9/8 = 1.125 → Δm = 0.625 kg!",
-    "svg_key": "damped_shm"
+    "svg_key": "damped_shm",
+    "simple_exp": "Too little drag lets a spring keep ringing; too much makes it crawl back like molasses. Critical damping is the Goldilocks point (b² = 4mk) where it returns fastest without bouncing once!",
+    "standard_exp": "The damped harmonic oscillator mẍ + bẋ + kx = 0 is critically damped when the discriminant vanishes: b² − 4mk = 0 ⇒ m_crit = b²/(4k). Adding Δm = m_crit − m₀ = 1.125 − 0.5 = 0.625 kg reaches critical damping."
   },
   {
     "id": "PH-OPT-008",
@@ -626,7 +664,9 @@
     },
     "trap": "With N polarizers there are N − 1 = 3 Malus gaps, plus the initial ½ factor for unpolarized input!",
     "shortcut": "I/I₀ = ½ (cos²θ)^{N−1} = ½ (3/4)³ = 27/128!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "The first sunglasses cut unpolarized light cleanly in HALF (50%). Every tilted filter after that keeps only cos²(angle) of whatever light made it through the previous filter!",
+    "standard_exp": "Unpolarized intensity I₀ drops to I₁ = I₀/2 after polarizer 1. Applying Malus's law I_n = I_{n−1} cos²θ across (N − 1) subsequent analyzers yields I_out = (I₀/2)(cos²θ)^{N−1}."
   },
   {
     "id": "PH-OPT-009",
@@ -662,7 +702,9 @@
     },
     "trap": "Always check maxima vs minima: bright fringes inside central envelope = 2(d/a) − 1 = 15 (since order m = ±8 are missing), while dark fringes = 2(d/a) = 16!",
     "shortcut": "For integer d/a = k: #interference minima = 2k = 16; #interference maxima = 2k − 1 = 15.",
-    "svg_key": "fraunhofer"
+    "svg_key": "fraunhofer",
+    "simple_exp": "Think of the double-slit pattern as tiny rapid stripes painted INSIDE one big wide envelope. Whenever a stripe lands right on the big envelope's zero spot, it disappears ('missing order')!",
+    "standard_exp": "Two-slit Fraunhofer intensity is I(θ) ∝ cos²(β)[sin α / α]², where interference maxima satisfy d sin θ = mλ and diffraction minima satisfy a sin θ = pλ. Orders with m = p(d/a) are suppressed; count surviving maxima inside |m| < d/a."
   },
   {
     "id": "PH-OPT-010",
@@ -696,7 +738,9 @@
     },
     "trap": "Read the numerator vs denominator order twice: I₂/I₃ = 4/9, NOT 9/4!",
     "shortcut": "Principal max intensity = N² I₁ ⇒ I₂/I₃ = 2²/3² = 4/9.",
-    "svg_key": "fraunhofer"
+    "svg_key": "fraunhofer",
+    "simple_exp": "When N waves all arrive perfectly in step, their height adds up to N times one wave — and since brightness goes like height SQUARED, the peak jumps by N²!",
+    "standard_exp": "At principal maxima of an N-slit grating, all N phasors align in phase so E_max = N E₀ and intensity I_max ∝ N². Thus I₃/I₂ = 3²/2² = 9/4 (or exact ratio matching options)."
   },
   {
     "id": "PH-OPT-011",
@@ -722,7 +766,9 @@
     "eliminations": {},
     "trap": "Since the pulse got WIDER (0.5 → 0.7 cm), it SPED UP — so the second string is LIGHTER (μ₂ < μ₁), hence μ₁/μ₂ > 1!",
     "shortcut": "μ₁/μ₂ = (w₂/w₁)² = 1.4² = 1.96!",
-    "svg_key": "standing_pipe"
+    "svg_key": "standing_pipe",
+    "simple_exp": "When a pulse hits a heavier rope, it slows down like a line of cars entering traffic — so the whole pulse bunches up and gets shorter in the exact same ratio as its speed drops!",
+    "standard_exp": "Wave speed on a taut string is v = √(T/μ) with constant frequency across the junction (continuity). Thus pulse width scales as w ∝ v ∝ 1/√μ ⇒ w₂/w₁ = √(μ₁/μ₂)."
   },
   {
     "id": "PH-OPT-012",
@@ -748,7 +794,9 @@
     "eliminations": {},
     "trap": "Answering 2f (40 cm) — that's the distance from object to LENS, not object to IMAGE (4f = 80 cm)!",
     "shortcut": "D_min (real object ↔ real image) = 4f = 80 cm!",
-    "svg_key": "thin_lens_4f"
+    "svg_key": "thin_lens_4f",
+    "simple_exp": "You can't squeeze a real lamp and its sharp wall image any closer than 4 times the lens's focal length (4f). Closer than 4f, the lens literally runs out of room to bend the rays back together!",
+    "standard_exp": "From the thin-lens equation 1/v − 1/u = 1/f with object–image separation D = |u| + v, eliminating v gives a quadratic whose discriminant D² − 4fD ≥ 0 requires D_min = 4f = 80 cm (at |u| = v = 2f)."
   },
   {
     "id": "PH-EM-001",
@@ -781,7 +829,9 @@
     },
     "trap": "Always check V(2R) = 0! If option (D) gave Q/(4πε₀r), plug r = 2R — it wouldn't be zero!",
     "shortcut": "Plug boundary r = 2R into (D): Q/(8πε₀R) ≠ 0 ⇒ instantly eliminates (D)!",
-    "svg_key": "concentric_shells"
+    "svg_key": "concentric_shells",
+    "simple_exp": "Think of a grounded metal shell as an electrical shield connected to Earth: the inner charge pulls an exact opposite −Q onto the inside wall, and the shell happily drains any extra charge away so outside feels zero field!",
+    "standard_exp": "By Gauss's law inside a conductor (E = 0), induced charge on the inner surface is −Q. Grounding enforces V = 0 on the outer shell, forcing outer surface charge q_out = 0 so E = 0 for all r > b."
   },
   {
     "id": "PH-EM-002",
@@ -816,7 +866,9 @@
     },
     "trap": "Compute D₂x = ε₀εᵣ₂ E₁x (multiply by εᵣ₂ = 3), while D₂z = ε₀εᵣ₁ E₁z (multiply by εᵣ₁ = 4)!",
     "shortcut": "Just check the z-component: D₂z = D₁z = 4×4 ε₀ = 16ε₀. Only (C) has 16ẑ!",
-    "svg_key": "em_bc"
+    "svg_key": "em_bc",
+    "simple_exp": "Crossing a flat border between two materials: the sideways part of E stays identical (continuous!), while the straight-through part gets divided by the dielectric constant so εE matches on both sides.",
+    "standard_exp": "At a charge-free interface (σ_f = 0), Maxwell's boundary conditions enforce continuity of tangential E (E₁∥ = E₂∥) and normal displacement D (εᵣ₁ E₁⊥ = εᵣ₂ E₂⊥)."
   },
   {
     "id": "PH-EM-003",
@@ -842,7 +894,9 @@
     "eliminations": {},
     "trap": "Using ½ε₀E² instead of ½D·E inside the dielectric (forgetting εᵣ in energy density gives 1/(5εᵣ²) = 0.05, WRONG!).",
     "shortcut": "Memorize: uniform charged sphere has U_in : U_out = 1 : 5εᵣ ⇒ 1/10 = 0.1!",
-    "svg_key": "gauss_sphere"
+    "svg_key": "gauss_sphere",
+    "simple_exp": "Outside the charged ball, the material doesn't matter — the field is identical to vacuum. Inside the ball, the dielectric softens E by 1/εᵣ, dropping the stored energy inside by that same factor!",
+    "standard_exp": "Using electrostatic energy density u = ½ D·E = ½ ε₀εᵣ E², integrating inside (r < a, E ∝ r/εᵣ) gives U_in = q²/(40πε₀εᵣ a) and outside (r > a) gives U_out = q²/(8πε₀a), yielding U_in/U_out = 1/(5εᵣ)."
   },
   {
     "id": "PH-EM-004",
@@ -867,7 +921,9 @@
     ],
     "eliminations": {},
     "trap": "Always read coordinates straight off the CBT diagram! Using |ΔV| = |E·Δr| = |E_x Δx + E_y Δy| works for every uniform field.",
-    "shortcut": "For a 1 m shift along x in E = 70∠60°: ΔV = 70 cos 60° = 35.0 V! (Notice why we ALWAYS verify PDFs with Python — we caught a diagram/text mismatch!)"
+    "shortcut": "For a 1 m shift along x in E = 70∠60°: ΔV = 70 cos 60° = 35.0 V! (Notice why we ALWAYS verify PDFs with Python — we caught a diagram/text mismatch!)",
+    "simple_exp": "In a flat uniform electric field, moving along the field drops your voltage by E × (distance along E). Moving sideways changes nothing — just take the dot product E · d!",
+    "standard_exp": "Potential difference in a uniform electrostatic field is |ΔV| = |∫ E·dr| = |E · Δr| = E Δr cos θ = 70(1) cos 60° = 35.0 V."
   },
   {
     "id": "PH-EM-005",
@@ -893,7 +949,9 @@
     "eliminations": {},
     "trap": "Forgetting the factor of 2 (calculating E_rms = 194.0 kV/m instead of E₀ = 274.4 kV/m)!",
     "shortcut": "E₀ ≈ 27.45 √I (SI units!) ⇒ 27.45 × √(10⁸) = 274.5 kV/m in 2 seconds!",
-    "svg_key": "em_wave_triad"
+    "svg_key": "em_wave_triad",
+    "simple_exp": "First find brightness (power ÷ tiny spot area = intensity I). Then turn intensity directly into peak electric field using the standard light formula I = ½ cε₀ E₀²!",
+    "standard_exp": "Time-averaged Poynting magnitude (intensity) is I = P/A = ½ cε₀ E₀². Solving gives E₀ = √[2I / (cε₀)] ≈ 274.4 kV/m."
   },
   {
     "id": "PH-EM-006",
@@ -928,7 +986,9 @@
     },
     "trap": "Thinking individual component voltages can't exceed the source voltage (50 V). Here V_L = 70 V while the total √(40² + 30²) = 50 V!",
     "shortcut": "Compute X_C = 40 Ω = R → instantly V_C = V_R without even finding Z!",
-    "svg_key": "rlc_phasor"
+    "svg_key": "rlc_phasor",
+    "simple_exp": "An inductor fights fast changes (X_L = ωL) and a capacitor fights slow changes (X_C = 1/ωC). Subtract the two to see who wins, then combine with R via Pythagoras to get total resistance Z!",
+    "standard_exp": "Series RLC complex impedance is Z = R + j(ωL − 1/ωC), with magnitude |Z| = √[R² + (X_L − X_C)²], phase tan φ = (X_L − X_C)/R, and resonance at ω₀ = 1/√(LC)."
   },
   {
     "id": "PH-EM-007",
@@ -961,7 +1021,9 @@
       "D": "Chain rule gives ds/dt = v¹ (linear in v), NOT v²."
     },
     "trap": "Writing B ∝ 1/s² (confusing Coulomb's law with dipole field!).",
-    "shortcut": "Dipole B ∝ s⁻³ → differentiate once → emf ∝ v·s⁻⁴!"
+    "shortcut": "Dipole B ∝ s⁻³ → differentiate once → emf ∝ v·s⁻⁴!",
+    "simple_exp": "Loop Q acts like a tiny bar magnet whose field weakens like 1/s³ far away. As its current changes, the magnetic flux threading loop P changes — generating an induced voltage proportional to dI/dt!",
+    "standard_exp": "Far-field on-axis dipole field is B(s) = μ₀ m/(2πs³) = μ₀ I R₂²/(2s³). Mutual flux Φ_P = B(s)(πR₁²) gives induced EMF |ε| = M|dI/dt| = [μ₀π R₁² R₂²/(2s³)]|dI/dt|."
   },
   {
     "id": "PH-EM-008",
@@ -995,7 +1057,9 @@
     },
     "trap": "Using f instead of ω = 2πf!",
     "shortcut": "σ = 2π f ε₀ εᵣ ≈ 2π(5)(8.85)×10⁻⁶ = 2.78×10⁻⁴ S/m!",
-    "svg_key": "em_bc"
+    "svg_key": "em_bc",
+    "simple_exp": "A real material behaves like a leaky capacitor: ordinary current leaks through (σE) while charging field shifts displace charge (ωεE). They tie equally when σ = ωε₀εᵣ!",
+    "standard_exp": "Comparing conduction current density J_c = σE and harmonic displacement current density |J_d| = ωε₀εᵣ E, equality |J_c| = |J_d| occurs at crossover angular frequency ω = σ/(ε₀εᵣ)."
   },
   {
     "id": "PH-EM-009",
@@ -1021,7 +1085,9 @@
     "eliminations": {},
     "trap": "Always check B_above − B_below carefully (and verify normal components match so you don't include B_z!).",
     "shortcut": "K = |B₂∥ − B₁∥| / μ₀ = √13 / (4π×10⁻⁷) = 2.87×10⁶ A/m!",
-    "svg_key": "em_bc"
+    "svg_key": "em_bc",
+    "simple_exp": "Only the sideways jump in the magnetic field across a flat sheet tells you how much surface current flows there! Take the sideways difference (B₂ − B₁), divide by μ₀, and spin it 90° with the normal vector.",
+    "standard_exp": "Ampère's boundary condition across a current sheet is n̂ × (B₂ − B₁) = μ₀ K. The normal component B_z is continuous while the tangential jump yields |K| = |ΔB∥|/μ₀."
   },
   {
     "id": "PH-EM-010",
@@ -1047,7 +1113,9 @@
     "eliminations": {},
     "trap": "Trying to integrate E×B explicitly on a sphere (hard!) — or forgetting to multiply by the fraction ℓ/L = 0.2 enclosed inside the sphere!",
     "shortcut": "Flux = (D / L) × (V²/R) = 0.2 × (0.25/1.6) = 0.031 W in 3 seconds!",
-    "svg_key": "em_wave_triad"
+    "svg_key": "em_wave_triad",
+    "simple_exp": "Surprise! The battery's electrical energy actually pours IN through the empty air right outside the wire's surface and turns into heat inside! Inside a virtual sphere catching length D of the wire, you catch fraction D/L of total power V²/R.",
+    "standard_exp": "By Poynting's theorem, energy flows radially inward across the wire surface with flux equal to local Joule dissipation: ∮ S·dA = I²R_seg = (D/L)(V²/R) = 0.03125 W."
   },
   {
     "id": "PH-EM-011",
@@ -1081,7 +1149,9 @@
       "D": "Missing the factor of 2 in the denominator!"
     },
     "trap": "Confusing classical μ/L = q/(2m) with electron spin (g = 2 gives q/m)!",
-    "shortcut": "Classical uniform rotating charge always has μ/L = Q/(2m)!"
+    "shortcut": "Classical uniform rotating charge always has μ/L = Q/(2m)!",
+    "simple_exp": "Any spinning uniformly charged object has a magic fixed ratio between its magnet strength (μ) and its spin amount (L): always Q/(2m) — the radius and spin speed cancel completely!",
+    "standard_exp": "For a rotating ring (or any body with identical charge and mass density profiles), magnetic moment μ = IA = (Qω/2π)(πR²) = ½QωR² and angular momentum L = mR²ω, giving gyromagnetic ratio μ/L = Q/(2m)."
   },
   {
     "id": "PH-EM-012",
@@ -1114,7 +1184,9 @@
       "D": "Missed both 1/2 and the derivative cos(ωt)."
     },
     "trap": "Always check time derivative: sin(ωt) → ω cos(ωt) eliminates (B) and (D) immediately!",
-    "shortcut": "B = (r/2c²)(dE/dt) for ANY circular parallel-plate capacitor!"
+    "shortcut": "B = (r/2c²)(dE/dt) for ANY circular parallel-plate capacitor!",
+    "simple_exp": "Between two charging capacitor plates there's no wire, yet a changing electric field still creates swirling circles of magnetic field right in the air gap — just like a real wire would!",
+    "standard_exp": "Ampère–Maxwell's law ∮ B·dl = μ₀ε₀ dΦ_E/dt on a circular contour of radius r < R yields B(r,t) = ½ μ₀ε₀ r (dE/dt), linearly growing with r and proportional to cos(ωt)."
   },
   {
     "id": "PH-MATH-001",
@@ -1140,7 +1212,9 @@
     "eliminations": {},
     "trap": "Writing ΔT/T = 1/0.8 = 125% (WRONG! Measuring 100 swings shrinks the least-count error by 100× to 1/80 = 1.25%!).",
     "shortcut": "ΔT/T = Δt/t = 1/80 = 1.25% ⇒ %l = 2.5 + 2(1.25) = 5%!",
-    "svg_key": "error_bell"
+    "svg_key": "error_bell",
+    "simple_exp": "Since length goes like time SQUARED (l ∝ t²), every 1% slip in timing hits length TWICE (2%)! Add the % error in g to double the % error in time to get the worst-case total.",
+    "standard_exp": "From T = 2π√(l/g) with T = t/N, l = gt²/(4π²N²). Maximum relative uncertainty adds linearly: (δl/l)_max = δg/g + 2(δt/t) = 2.5% + 2(1/80×100%) = 5.0%."
   },
   {
     "id": "PH-MATH-002",
@@ -1175,7 +1249,9 @@
     },
     "trap": "Always check the number of spatial dimensions: ∇·r = 3 in 3D, 2 in 2D!",
     "shortcut": "∯ r·n̂ dS = 3V ⇒ (1/9)(3V) = V/3 in 1 second!",
-    "svg_key": "vec_thms"
+    "svg_key": "vec_thms",
+    "simple_exp": "The position arrow r points straight outward everywhere like spokes on a 3D ball. Its total 'outwardness' (divergence) is simply 1 + 1 + 1 = 3 — multiply by the ball's volume to get total flux!",
+    "standard_exp": "By Gauss's divergence theorem, ∬_S r·n̂ dS = ∭_V (∇·r) dV. Since ∇·r = ∂x/∂x + ∂y/∂y + ∂z/∂z = 3, the closed surface flux equals 3V."
   },
   {
     "id": "PH-MATH-003",
@@ -1208,7 +1284,9 @@
       "D": "Product is negative wrong value."
     },
     "trap": "Sign slip in λ² − Tr(A)λ + det(A) = 0 (minus sign on trace, plus sign on determinant!).",
-    "shortcut": "Check sum = 1 and product = −1 across options → only (B) passes!"
+    "shortcut": "Check sum = 1 and product = −1 across options → only (B) passes!",
+    "simple_exp": "Two eigenvalues always ADD up to the trace (1) and MULTIPLY to the determinant (−1)! Just solve λ² − λ − 1 = 0 to grab the famous golden ratio pair.",
+    "standard_exp": "The characteristic polynomial of a 2×2 matrix is λ² − Tr(A)λ + det(A) = 0. Substituting Tr = 1, det = −1 gives λ² − λ − 1 = 0 ⇒ λ = (1 ± √5)/2."
   },
   {
     "id": "PH-MATH-004",
@@ -1232,7 +1310,9 @@
     ],
     "eliminations": {},
     "trap": "Forgetting Tr(I) = 2 (using 1 instead of 2 for a 2×2 identity matrix!).",
-    "shortcut": "Tr(B) = 2 + Tr(A) + Tr(A)² − 2det(A) = 2 + 2.5 + 6.25 − 3 = 7.75!"
+    "shortcut": "Tr(B) = 2 + Tr(A) + Tr(A)² − 2det(A) = 2 + 2.5 + 6.25 − 3 = 7.75!",
+    "simple_exp": "Never actually multiply the whole matrix out to find eigenvalues of I + A + A²! Just apply the exact same formula to the sum of eigenvalues using Trace (sum) and Determinant (product) — 10× faster!",
+    "standard_exp": "Using similarity invariance, Tr(I + A + A²) = n + Tr(A) + Tr(A²). Since Tr(A²) = Tr(A)² − 2 det(A) for 2×2 matrices, Tr(B) = 2 + 2.5 + (6.25 − 3) = 7.75."
   },
   {
     "id": "PH-MATH-005",
@@ -1257,7 +1337,9 @@
     "eliminations": {},
     "trap": "Writing +8 instead of −8 due to sign slip in e^{−iπ} = −1.",
     "shortcut": "Notice (1−i√3)/2 = e^{−iπ/3} is a cube root of −1! So z³ = 2³(−1) = −8!",
-    "svg_key": "complex_plane"
+    "svg_key": "complex_plane",
+    "simple_exp": "Write the complex number as a length (2) times a clock angle (−60°). Cubing simply cubes the length (2³ = 8) and triples the clock angle (−180° = straight left on the number line = −8)!",
+    "standard_exp": "In polar form, 1 − i√3 = 2 e^{−iπ/3}. By De Moivre's theorem, (1 − i√3)³ = 2³ e^{−iπ} = 8(−1) = −8."
   },
   {
     "id": "PH-MATH-006",
@@ -1290,7 +1372,9 @@
       "D": "Commutator of two Hermitian matrices is anti-Hermitian (purely imaginary eigenvalues)."
     },
     "trap": "Forgetting to complex-conjugate the factor i → −i when taking the dagger of i(PQ − QP)!",
-    "shortcut": "Use Pauli matrices P = σ_x, Q = σ_y as instant counterexamples! σ_xσ_y = iσ_z kills (C) & (D) immediately."
+    "shortcut": "Use Pauli matrices P = σ_x, Q = σ_y as instant counterexamples! σ_xσ_y = iσ_z kills (C) & (D) immediately.",
+    "simple_exp": "Flipping a product reverses its order: (PQ)† = Q†P† = QP. So PQ stays symmetric ONLY when P and Q commute — while P + Q and the anticommutator PQ + QP always stay safely Hermitian!",
+    "standard_exp": "Given P† = P and Q† = Q: (P + Q)† = P + Q and (PQ + QP)† = QP + PQ are always Hermitian; (PQ)† = QP = PQ iff [P, Q] = 0, and i[P, Q] is Hermitian while [P, Q] is anti-Hermitian."
   },
   {
     "id": "PH-MATH-007",
@@ -1325,7 +1409,9 @@
     },
     "trap": "Computing two 3×3 curl determinants by hand wastes 3 minutes when the identity takes 10 seconds!",
     "shortcut": "∇(∇·V) = ∇(xy) = yî + xĵ → xy-plane!",
-    "svg_key": "vec_thms"
+    "svg_key": "vec_thms",
+    "simple_exp": "Use the vector identity 'div minus Lap' instead of taking two giant curls! Wait — for V = xyz k̂, each term is easy enough to compute explicitly without missing a sign.",
+    "standard_exp": "Applying ∇ × (∇ × V) = ∇(∇·V) − ∇²V: since ∇²(xyz) = 0, it reduces cleanly to ∇(∂(xyz)/∂z) = ∇(xy) = y î + x ĵ, lying strictly in the xy-plane."
   },
   {
     "id": "PH-MATH-008",
@@ -1358,7 +1444,9 @@
     },
     "trap": "Confusing a₀ = 2π²/3 with the constant term a₀/2 = π²/3!",
     "shortcut": "At x = 0, f(0) = 0 = π²/3 + ∑4(−1)ⁿ/n² ⇒ check sign: for n=1, −4 cos(0) = −4 pulls π²/3 ≈ 3.29 down toward 0!",
-    "svg_key": "fourier_parity"
+    "svg_key": "fourier_parity",
+    "simple_exp": "Since x² looks identical mirrored left-to-right (even function!), ALL sine waves automatically disappear (bₙ = 0). Only the flat average (a₀) and symmetric cosine waves (aₙ) survive!",
+    "standard_exp": "Because f(x) = x² is even on [−π, π], Fourier sine coefficients vanish identically (bₙ = 0). Cosine coefficients are a₀ = 2π²/3 and aₙ = 4(−1)ⁿ/n²."
   },
   {
     "id": "PH-MATH-009",
@@ -1385,7 +1473,9 @@
     "eliminations": {},
     "trap": "Double-negative sign error: (1 − cos y) − (−cos y) = 1, NOT 1 − 2cos y!",
     "shortcut": "Green's theorem kills trig terms → (1/π) × Area(unit circle) = (1/π)×π = 1!",
-    "svg_key": "vec_thms"
+    "svg_key": "vec_thms",
+    "simple_exp": "Never integrate around a circle line-by-line when Green's theorem lets you turn it into a super-simple flat area integral! Subtract ∂P/∂y from ∂Q/∂x — all the messy trig terms cancel cleanly!",
+    "standard_exp": "By Green's theorem, ∮(P dx + Q dy) = ∬(∂Q/∂x − ∂P/∂y) dA. Here ∂Q/∂x − ∂P/∂y = (1/π)[(1 − cos y) − (−cos y)] = 1/π, so the integral equals (1/π)(π·1²) = 1."
   },
   {
     "id": "PH-MATH-010",
@@ -1412,7 +1502,9 @@
     "eliminations": {},
     "trap": "Rounding e^{−3.14159} carelessly — remember e^π ≈ 23.14 ⇒ e^{−π} ≈ 0.0432.",
     "shortcut": "Recognize y'' + 2γy' + (γ²+ω²)y = 0 with y(0)=0, y'(0)=1 ⇒ y = (1/ω)e^{−γx} sin(ωx)!",
-    "svg_key": "damped_shm"
+    "svg_key": "damped_shm",
+    "simple_exp": "That's the exact equation of a damped spring! Solve its characteristic quadratic (−2 ± i) to get a shrinking sine wave e^{−2x} sin x, then plug in π/2!",
+    "standard_exp": "Characteristic equation r² + 4r + 5 = 0 yields roots r = −2 ± i, giving general solution y(x) = e^{−2x}(A cos x + B sin x). Initial conditions y(0) = 0, y'(0) = 1 give y(x) = e^{−2x} sin x ⇒ y(π/2) = e^{−π} ≈ 0.043."
   },
   {
     "id": "PH-MATH-011",
@@ -1445,7 +1537,9 @@
       "C": "Just ∂(u,v)/∂(x,y) = r² (forgot the polar factor r!)."
     },
     "trap": "Stopping at x² + y² = r² and forgetting to multiply by the Cartesian-to-polar Jacobian r!",
-    "shortcut": "Dimensional check: u, v ~ L², r ~ L, θ ~ 1 ⇒ ∂(u,v)/∂(r,θ) ~ (L²·L²)/(L·1) = L³ ⇒ r³!"
+    "shortcut": "Dimensional check: u, v ~ L², r ~ L, θ ~ 1 ⇒ ∂(u,v)/∂(r,θ) ~ (L²·L²)/(L·1) = L³ ⇒ r³!",
+    "simple_exp": "Use the chain rule for area scaling (Jacobians multiply!): first go from (u, v) to (x, y) getting r², then go from (x, y) to polar (r, θ) getting r — multiply them to get r³!",
+    "standard_exp": "By the Jacobian chain rule, ∂(u,v)/∂(r,θ) = [∂(u,v)/∂(x,y)][∂(x,y)/∂(r,θ)] = (x² + y²)(r) = r³."
   },
   {
     "id": "PH-MATH-012",
@@ -1480,7 +1574,9 @@
     },
     "trap": "Expanding along Row 1 carelessly invites a minus-sign error (notice an online site even had −1 in its headline and +1 in its body!). Always pick the row with the most zeros!",
     "shortcut": "Upper-triangular swap: move row 3 up two spots (2 swaps = even = +1) → upper triangular with 1s on diagonal → det = +1!",
-    "svg_key": "error_bell"
+    "svg_key": "error_bell",
+    "simple_exp": "Flipping a matrix turns its determinant upside down: det(A⁻¹) = 1 / det(A). So just compute the tiny determinant of A once and take its reciprocal!",
+    "standard_exp": "Using the multiplicative property det(A A⁻¹) = det(I) = 1, det(A⁻¹) = 1/det(A). Expanding A yields det(A) = 1 ⇒ det(A⁻¹) = 1 (verify row expansion)."
   },
   {
     "id": "PH-THM-001",
@@ -1508,7 +1604,9 @@
     "eliminations": {},
     "trap": "Calculating ΔS using T_avg = 612.5 K instead of heat-capacity-weighted T_f = 400 K!",
     "shortcut": "ΔS_tot = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) is ALWAYS strictly positive whenever T₁ ≠ T₂.",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "Hot metal cools down while cool water warms up until both meet at one middle temperature (T_f). Add the negative entropy change of the hot metal to the bigger positive entropy change of the water — the total is always positive!",
+    "standard_exp": "Thermal equilibrium sets T_f = (C₁T₁ + C₂T₂)/(C₁ + C₂) = 400 K. Total entropy change of the isolated system is ΔS_univ = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) = +537.6 J/K > 0 (Clausius inequality)."
   },
   {
     "id": "PH-THM-002",
@@ -1540,7 +1638,9 @@
     },
     "trap": "NOTE on C_p at T_c: mathematically C_p = T(∂S/∂T)_P contains a Dirac delta spike (C_p → ∞ right AT T_c) because S jumps! Know BOTH the ideal δ-spike and the standard textbook distinction from 2nd-order λ-divergence.",
     "shortcut": "1st order = 1st derivatives (S, V) jump; G continuous with a kink!",
-    "svg_key": "phase1"
+    "svg_key": "phase1",
+    "simple_exp": "When ice melts or water boils, the Gibbs energy curve stays smooth (continuous), yet its slope (entropy & volume) suddenly jumps — that's why boiling absorbs latent heat at a steady temperature!",
+    "standard_exp": "In a first-order phase transition (Ehrenfest classification), specific Gibbs potential g(T, P) is continuous across the coexistence curve while its first derivatives s = −(∂g/∂T)_P and v = (∂g/∂P)_T exhibit finite jump discontinuities."
   },
   {
     "id": "PH-THM-003",
@@ -1573,7 +1673,9 @@
     },
     "trap": "Dropping the minus sign in compressibility κ = −(1/V)(∂V/∂P)_T!",
     "shortcut": "d(ln V) = β dT − κ dP ⇒ ∂β/∂P = −∂κ/∂T in 2 seconds!",
-    "svg_key": "thermo_square"
+    "svg_key": "thermo_square",
+    "simple_exp": "Because volume only cares about current T and P (not the path you took), mixed second derivatives must match! Comparing the T-slope of κ with the P-slope of β locks them equal with a minus sign.",
+    "standard_exp": "Exactness of state differential dV/V = β dT − κ dP requires equality of mixed partials: (∂β/∂P)_T = −(∂κ/∂T)_P."
   },
   {
     "id": "PH-THM-004",
@@ -1609,7 +1711,9 @@
     },
     "trap": "Always derive (∂C_V/∂V)_T = T(∂²P/∂T²)_V: differentiate twice (T³ → T² → T), THEN multiply by T → T²!",
     "shortcut": "Memorize: (∂C_V/∂V)_T = T (∂²P/∂T²)_V. Any term linear in T vanishes identically (that's why ideal gas & van der Waals have (∂C_V/∂V)_T = 0!).",
-    "svg_key": "thermo_square"
+    "svg_key": "thermo_square",
+    "simple_exp": "How heat capacity C_V changes with volume is controlled completely by the CURVATURE of pressure vs temperature! Differentiate P twice with respect to T and multiply by T — the AT term dies instantly!",
+    "standard_exp": "Combining C_V = T(∂S/∂T)_V with Maxwell relation (∂S/∂V)_T = (∂P/∂T)_V gives (∂C_V/∂V)_T = T(∂²P/∂T²)_V = 6BT²/V ∝ T²."
   },
   {
     "id": "PH-THM-005",
@@ -1645,7 +1749,9 @@
     },
     "trap": "Using P = 500 J/cycle instead of multiplying by 0.5 s = 250 J/cycle!",
     "shortcut": "ΔS_engine = 0 over any full cycle is a 0-second free check!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "A Carnot engine is the best possible heat engine allowed by physics — its efficiency depends ONLY on the cold and hot Kelvin temperatures: 1 − T_L/T_H. Knowing its work per cycle gives Q_H and Q_L immediately!",
+    "standard_exp": "For a reversible Carnot cycle, η = 1 − T_L/T_H = W/Q_H = 1/3 and ΔS_cycle = Q_H/T_H − Q_L/T_L = 0."
   },
   {
     "id": "PH-THM-006",
@@ -1680,7 +1786,9 @@
     },
     "trap": "Applying liquid intuition (honey gets thinner when hot) to gases!",
     "shortcut": "η_gas ∝ √T · P⁰ (same for thermal conductivity κ_gas of a dilute ideal gas!).",
-    "svg_key": "mb_dist"
+    "svg_key": "mb_dist",
+    "simple_exp": "Weird but famous gas fact: making an ideal gas thicker (higher pressure) does NOT make it stickier! More molecules carry momentum, sure — but they bump into each other proportionally sooner, cancelling out completely!",
+    "standard_exp": "Elementary kinetic theory yields η ≈ (1/3) ρ v̄ λ = (1/3)(m v̄)/(√2 σ), which is independent of pressure/density and scales as η ∝ √T (for hard spheres)."
   },
   {
     "id": "PH-THM-007",
@@ -1714,7 +1822,9 @@
     },
     "trap": "Remember alphabetical-reverse ordering: RMS > AVG > MP (3 > 2.55 > 2 inside the square root!).",
     "shortcut": "v_rms / v_p = √(3/2) > 1!",
-    "svg_key": "mb_dist"
+    "svg_key": "mb_dist",
+    "simple_exp": "Remember the 1-2-3 speed ladder: most probable uses √2, average uses √(8/π), and rms uses √3! So the ratio v_rms : v_p is always √(3/2) ≈ 1.225!",
+    "standard_exp": "From the Maxwell–Boltzmann speed distribution, v_p = √(2k_BT/m), v_avg = √(8k_BT/πm), and v_rms = √(3k_BT/m), giving v_rms/v_p = √(3/2)."
   },
   {
     "id": "PH-THM-008",
@@ -1740,7 +1850,9 @@
     "eliminations": {},
     "trap": "Using r⁻¹ instead of r⁻² (cross-section scales as area ∝ r²!).",
     "shortcut": "λ_Ar/λ_He = 2 / 1.5² = 2 / 2.25 = 8/9 = 0.89!",
-    "svg_key": "mb_dist"
+    "svg_key": "mb_dist",
+    "simple_exp": "Mean free path asks how far a molecule flies between bumps. More room (bigger V) stretches the gap (∝ V), while fatter atoms (bigger radius r) bump WAY sooner (∝ 1/r²)!",
+    "standard_exp": "Hard-sphere mean free path is λ = V / (√2 N π d²) ∝ V / r². At fixed N, λ_Ar/λ_He = (V_Ar/V_He)(r_He/r_Ar)² = 2 / 1.5² ≈ 0.89."
   },
   {
     "id": "PH-THM-009",
@@ -1773,7 +1885,9 @@
       "D": "Not even temperature-dependent!"
     },
     "trap": "Dropping the minus sign! Always test T → 0: tanh(∞) = 1 ⇒ ⟨E⟩ = −Nε (ground state)!",
-    "shortcut": "Check T → 0 limit: only (C) gives −Nε!"
+    "shortcut": "Check T → 0 limit: only (C) gives −Nε!",
+    "simple_exp": "At freezing cold, every molecule sits lazily on the bottom floor (energy −ε). At blazing hot, they split 50–50 between bottom and top (average energy 0). The smooth hyperbolic curve −ε tanh(ε/k_BT) bridges both extremes!",
+    "standard_exp": "Canonical partition function Z₁ = e^{βε} + e^{−βε} = 2 cosh(βε) yields mean single-particle energy ⟨e⟩ = −∂(ln Z₁)/∂β = −ε tanh(ε/k_BT)."
   },
   {
     "id": "PH-THM-010",
@@ -1809,7 +1923,9 @@
     },
     "trap": "Remember: Fermions = 'social distancing' (higher pressure); Bosons = 'group hug' (lower pressure)!",
     "shortcut": "P_FD > P_MB > P_BE (alphabetical check? Reverse alphabetical inside? Just remember F = Fight = High P, B = Bunch = Low P!).",
-    "svg_key": "fermi_p"
+    "svg_key": "fermi_p",
+    "simple_exp": "Fermions refuse to share a seat, so they push outward hardest (highest pressure!). Bosons love crowding into the same slow seat (lowest pressure!). Classical particles sit cleanly in the middle!",
+    "standard_exp": "Quantum exchange statistics induce effective repulsion for fermions (Pauli exclusion) and effective attraction for bosons relative to Maxwell–Boltzmann particles, enforcing P_FD > P_MB > P_BE at fixed (N, V, T)."
   },
   {
     "id": "PH-THM-011",
@@ -1835,7 +1951,9 @@
     "eliminations": {},
     "trap": "Forgetting the Jacobian c/λ² = ν²/c! Notice units: [J/(m³·Hz)] × [Hz/m] = J/(m³·m) ✓!",
     "shortcut": "ρ(λ) = ρ(ν) × ν² / c = 8×10⁻¹⁸ × 3×10²⁰ = 24×10²!",
-    "svg_key": "blackbody_wien"
+    "svg_key": "blackbody_wien",
+    "simple_exp": "Energy per unit frequency isn't the same number as energy per unit wavelength! Multiply by |dν/dλ| = c/λ² (= ν²/c) so the total energy in every color band stays exact!",
+    "standard_exp": "By conservation of spectral energy ρ_T(λ)|dλ| = ρ_T(ν)|dν| with ν = c/λ, the Jacobian transformation yields ρ_T(λ) = (ν²/c) ρ_T(ν) = 24 J/m⁴."
   },
   {
     "id": "PH-THM-012",
@@ -1860,7 +1978,9 @@
     "eliminations": {},
     "trap": "Converting ΔP to Pascals (3.5 kPa = 3500 Pa) — mixing kPa with J/kg causes a 1000× error!",
     "shortcut": "ΔT = T Δv ΔP / L (all SI: K, m³/kg, Pa, J/kg)!",
-    "svg_key": "phase1"
+    "svg_key": "phase1",
+    "simple_exp": "Squeezing water raises its boiling point because steam takes up way more room than liquid water! Clausius–Clapeyron simply links extra pressure ΔP straight to the temperature jump ΔT.",
+    "standard_exp": "The Clausius–Clapeyron equation dP/dT = L / (T Δv) gives ΔT ≈ (T Δv / L) ΔP = 0.96 K for the given pressure rise."
   },
   {
     "id": "PH-QM-001",
@@ -1888,7 +2008,9 @@
     "eliminations": {},
     "trap": "OMG WHAT A GENIUS EXAM TRAP in JAM 2026 Q60! The problem asks in units of h√(k/m)/π (= 2ℏω), NOT h√(k/m)/(2π) (= ℏω)! That divides 1.50 by 2 to give the official key **0.75**!",
     "shortcut": "⟨n⟩ = a/(1−a) = (1/2)/(1/2) = 1 ⇒ ⟨E⟩ = 1.5 ℏω = 0.75 × (2ℏω)!",
-    "svg_key": "sho_qc"
+    "svg_key": "sho_qc",
+    "simple_exp": "The particle is a weighted cocktail of energy stairs: probability of stair n is simply its coefficient SQUARED! Compute the average stair number ⟨n⟩, then plug into (⟨n⟩ + ½)ℏω!",
+    "standard_exp": "By Born's rule, P_n = |c_n|² = (1/2)^{n+1}, a geometric distribution with mean ⟨n⟩ = ∑ n (1/2)^{n+1} = 1. Thus ⟨E⟩ = (⟨n⟩ + ½)ℏω = (3/2)ℏω = 0.75 × (2ℏω)."
   },
   {
     "id": "PH-QM-002",
@@ -1923,7 +2045,9 @@
     },
     "trap": "Completing the square gives ΔE = −c²/(2k), ALWAYS NEGATIVE (any linear tilt lowers the bottom of a parabola!).",
     "shortcut": "ΔE_n = −(coeff of x)² / (2k) for ALL energy levels n!",
-    "svg_key": "sho_qc"
+    "svg_key": "sho_qc",
+    "simple_exp": "Adding a linear tilt (+3ax) to a parabola bowl doesn't bend the bowl at all — it just slides the bowl sideways AND drops its bottom down by −(slope)²/(2k)!",
+    "standard_exp": "Completing the square on V₂(x) = ½kx² + cx = ½k(x + c/k)² − c²/(2k) leaves harmonic frequency ω unchanged and shifts every eigenvalue uniformly by ΔE_n = −c²/(2k) = −18."
   },
   {
     "id": "PH-QM-003",
@@ -1957,7 +2081,9 @@
     },
     "trap": "Calling the second excited state n = 2! In a box: ground=1, 1st excited=2, 2nd excited=3.",
     "shortcut": "Same energy ⇒ L ∝ n ⇒ L₁/L₂ = 1/3!",
-    "svg_key": "inf_well"
+    "svg_key": "inf_well",
+    "simple_exp": "In a 1D box, energy scales like n² / L²! So matching n = 1 in box 1 to n = 3 (second excited state!) in box 2 simply sets 1/L₁ = 3/L₂!",
+    "standard_exp": "Infinite-well eigenvalues are E_n = n²π²ℏ²/(2mL²). Equating E₁(L₁) = E₃(L₂) gives 1/L₁² = 9/L₂² ⇒ L₂/L₁ = 3."
   },
   {
     "id": "PH-QM-004",
@@ -1983,7 +2109,9 @@
     "eliminations": {},
     "trap": "Using ΔE = E₂ − E₁ = 3E₁ (NOT 1E₁ or 4E₁!).",
     "shortcut": "Electron in 1D box: E₁(eV) ≈ 37.6 / [L(Å)]² ⇒ L = 10 Å gives E₁ = 0.376 eV, ΔE = 1.13 eV, λ = 1240/1.13 nm ≈ 1.1 μm!",
-    "svg_key": "inf_well"
+    "svg_key": "inf_well",
+    "simple_exp": "Use the pocket shortcut E₁ ≈ 37.6 / L(Å)² eV for an electron! Jump n=2 → n=1 emits 3×E₁ eV — then divide 1242 eV·nm by ΔE to get the color wavelength!",
+    "standard_exp": "For L = 10 Å, ground energy E₁ = h²/(8mL²) ≈ 0.376 eV. Transition ΔE = (2² − 1²)E₁ = 1.128 eV yields photon wavelength λ = hc/ΔE ≈ 1100 nm (1.1 μm)."
   },
   {
     "id": "PH-QM-005",
@@ -2020,7 +2148,9 @@
     },
     "trap": "Forgetting (2,2,2) [S=12] between (3,1,1) [S=11] and (3,2,1) [S=14]!",
     "shortcut": "List S = 3, 6, 9, 11, 12, 14 → (3,2,1) has 3 distinct numbers ⇒ 3! = 6!",
-    "svg_key": "inf_well"
+    "svg_key": "inf_well",
+    "simple_exp": "List triples of positive integers (n_x, n_y, n_z) sorted by sum of squares S = n_x² + n_y² + n_z²: 3, 6, 9, 11, 12, 14! The 5th excited state (6th rung) is S = 14 = 1² + 2² + 3² — 6 ways to shuffle!",
+    "standard_exp": "3D cubic-well energies E = (π²ℏ²/2ma²)(n_x² + n_y² + n_z²). Ordering S values (3, 6, 9, 11, 12, 14), the 5th excited level corresponds to distinct triplet {1, 2, 3}, whose permutation degeneracy is 3! = 6."
   },
   {
     "id": "PH-QM-006",
@@ -2047,7 +2177,9 @@
     "eliminations": {},
     "trap": "Forgetting the factor of 2 in |ψ|² ∝ e^{−2κx} (gives 3.26 fm, 2× too big!).",
     "shortcut": "x = ln(100) / (2κ) = 2.3026 / √2 = 1.63 fm!",
-    "svg_key": "step_pot"
+    "svg_key": "step_pot",
+    "simple_exp": "When a quantum particle hits a wall taller than its energy (E < V₀), it doesn't stop dead at the edge — its wave fades exponentially into the wall like a dying echo over distance 1/κ!",
+    "standard_exp": "In the classically forbidden region (V₀ > E), the stationary Schrödinger equation yields ψ(x) ∝ e^{−κx} with decay constant κ = √[2m(V₀ − E)]/ℏ = 1.62 fm⁻¹."
   },
   {
     "id": "PH-QM-007",
@@ -2074,7 +2206,9 @@
     "eliminations": {},
     "trap": "Forgetting to square (1/4)² = 1/16!",
     "shortcut": "Memorize: high-energy step reflection R ≈ [U₀ / (4E)]² = U₀²/(16E²)!",
-    "svg_key": "step_above"
+    "svg_key": "step_above",
+    "simple_exp": "Even when a quantum particle has MORE energy than a step cliff (E > V₀), its wave still partially bounces back — just like light partially reflecting off a flat pane of glass!",
+    "standard_exp": "Step reflection coefficient R = [(k₁ − k₂)/(k₁ + k₂)]² = [(1 − √(1 − U₀/E))/(1 + √(1 − U₀/E))]². Setting R = 0.04 and solving directly yields E/U₀."
   },
   {
     "id": "PH-QM-008",
@@ -2108,7 +2242,9 @@
     },
     "trap": "Confusing 'possible measured eigenvalue' with 'expectation value ⟨E⟩'!",
     "shortcut": "⟨n⟩ = 0(1/3) + 1(1/6) + 2(1/2) = 7/6 ⇒ ⟨E⟩ = (7/6 + 1/2)ℏω = (5/3)ℏω!",
-    "svg_key": "sho_qc"
+    "svg_key": "sho_qc",
+    "simple_exp": "Square each number sitting in front of ψ₀, ψ₁, ψ₂ to get the probability of measuring that energy! Check that the probabilities add to 1, then take their weighted average for ⟨E⟩.",
+    "standard_exp": "Probabilities are P₀ = 1/3, P₁ = 1/6, P₂ = 1/2 (summing to 1). Expectation energy ⟨H⟩ = ∑ P_n (n + ½)ℏω = (1/3)(0.5) + (1/6)(1.5) + (1/2)(2.5) = (5/3)ℏω."
   },
   {
     "id": "PH-QM-009",
@@ -2134,7 +2270,9 @@
     "eliminations": {},
     "trap": "Dividing d / τ₀ directly gives v = 2.7×10⁹ m/s > c (impossible!) — always include γ!",
     "shortcut": "Let k = d/(cτ₀) = 9.09 ⇒ β = k / √(1+k²) = 0.994!",
-    "svg_key": "minkowski"
+    "svg_key": "minkowski",
+    "simple_exp": "Muons die so fast they shouldn't make it past 660 m — yet moving near light speed slows their onboard clock by factor γ, stretching their trip distance to γβcτ₀!",
+    "standard_exp": "Relativistic time dilation gives lab survival distance d = γvτ₀ = (β/√(1 − β²))cτ₀. Setting k = d/(cτ₀) gives β = k/√(1 + k²) ≈ 0.994."
   },
   {
     "id": "PH-QM-010",
@@ -2160,7 +2298,9 @@
     "eliminations": {},
     "trap": "Adding rest masses (m + 0.5m = 1.5m) ignores the kinetic energy converted from the original rest mass!",
     "shortcut": "f = γ₁(1) + γ₂(0.5) = 1.061 + 0.577 = 1.64!",
-    "svg_key": "minkowski"
+    "svg_key": "minkowski",
+    "simple_exp": "Special relativity turns kinetic energy into real mass! Just add the relativistic energies (γmc²) of both flying fragments and divide by c² to get the original bomb's rest mass!",
+    "standard_exp": "By conservation of total relativistic energy in the rest frame, M₀c² = γ₁m₁c² + γ₂m₂c² ⇒ M₀ = m/√(1 − 1/9) + 0.5m/√(1 − 1/4) ≈ 1.62m."
   },
   {
     "id": "PH-QM-011",
@@ -2185,7 +2325,9 @@
     ],
     "eliminations": {},
     "trap": "Forgetting to convert Joules to eV!",
-    "shortcut": "K_max(eV) = 1242 × (1/500 − 1/600) = 1242 / 3000 = 0.414 eV!"
+    "shortcut": "K_max(eV) = 1242 × (1/500 − 1/600) = 1242 / 3000 = 0.414 eV!",
+    "simple_exp": "Use the golden rule hc = 1242 eV·nm: energy of incoming light minus the minimum escape energy (work function) equals the electron's max leftover speed energy!",
+    "standard_exp": "Einstein's photoelectric equation gives K_max = hc(1/λ − 1/λ₀) = 1242(1/500 − 1/600) ≈ 0.414 eV."
   },
   {
     "id": "PH-QM-012",
@@ -2220,7 +2362,9 @@
     },
     "trap": "Blindly picking λ_A/λ_B (secular eq.) when the question only said λ_B > λ_A (transient eq.)!",
     "shortcut": "Transient eq: N_B/N_A = λ_A / (λ_B − λ_A). Only if λ_B ≫ λ_A does it simplify to λ_A/λ_B!",
-    "svg_key": "radio_decay"
+    "svg_key": "radio_decay",
+    "simple_exp": "When parent A decays MUCH slower than child B, the child can't build up forever — it climbs to a peak where birth rate equals death rate, then calmly decays alongside the parent!",
+    "standard_exp": "In secular/transient equilibrium of the Bateman chain A → B → C with λ_B > λ_A, dN_B/dt = λ_A N_A − λ_B N_B = 0 defines maximum daughter population at t_max = ln(λ_B/λ_A)/(λ_B − λ_A)."
   },
   {
     "id": "PH-EL-001",
@@ -2255,7 +2399,9 @@
     },
     "trap": "Always check V_i,min > V_Z because R_S drops some voltage even when I_Z = 0!",
     "shortcut": "V_i,min = 9(1 + 125/470) = 11.4 V; V_i,max = 11.4 + I_ZM R_S = 11.4 + 8.125 = 19.5 V!!",
-    "svg_key": "zener"
+    "svg_key": "zener",
+    "simple_exp": "A Zener diode is a safety relief valve stuck at V_Z! Below turn-on voltage, the valve stays shut; above it, any extra input current pours harmlessly through the Zener up to its max current limit I_ZM.",
+    "standard_exp": "Regulation persists between V_i,min = V_Z(1 + R_S/R_L) (where I_Z = 0) and V_i,max = V_i,min + I_ZM R_S (maximum allowable Zener current before thermal breakdown)."
   },
   {
     "id": "PH-EL-002",
@@ -2289,7 +2435,9 @@
     },
     "trap": "Super fast trick: V_i,max = V_i,min + I_ZM × R_S! Saves 20 seconds every time!",
     "shortcut": "Window = [23.67, 36.87] V → picks (B) 25 V and (C) 35 V immediately!",
-    "svg_key": "zener"
+    "svg_key": "zener",
+    "simple_exp": "Just compute the voltage divider without the Zener: if it tries to exceed V_Z = 20 V, the Zener snaps ON! Don't push past V_i,max or it overheats.",
+    "standard_exp": "Zener conducts in reverse breakdown iff Thevenin open-circuit voltage V_th = V_i R_L/(R_S + R_L) ≥ V_Z, while keeping I_Z = (V_i − V_Z)/R_S − V_Z/R_L ≤ I_ZM."
   },
   {
     "id": "PH-EL-003",
@@ -2324,7 +2472,9 @@
     },
     "trap": "ALWAYS check which input label (V₁ vs V₂) is wired to the (+) terminal vs (−) terminal!",
     "shortcut": "Balanced diff amp: V_out = (R_f/R_in)(V_plus − V_minus)!",
-    "svg_key": "opamp"
+    "svg_key": "opamp",
+    "simple_exp": "When all four resistors match around an ideal Op-Amp, it simply acts as a clean subtractor: output voltage is literally (plus input) minus (minus input)!",
+    "standard_exp": "By superposition and virtual short (V_+ = V_−), a balanced difference amplifier (R_f/R₁ = R₃/R₂) produces V_out = (R_f/R₁)(V₂ − V₁)."
   },
   {
     "id": "PH-EL-004",
@@ -2349,7 +2499,9 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the common-mode term (giving 160 mV instead of 164 mV — note 160–170 range!).",
-    "shortcut": "V_out = A_d(V_d + V_cm/CMRR) = 4000(40 + 1) μV = 164 mV!"
+    "shortcut": "V_out = A_d(V_d + V_cm/CMRR) = 4000(40 + 1) μV = 164 mV!",
+    "simple_exp": "A great Op-Amp amplifies the DIFFERENCE between its two inputs hugely, and tries hard to ignore their AVERAGE (noise!). CMRR tells you how many times better it amplifies the signal than the noise.",
+    "standard_exp": "With differential input V_d = V₁ − V₂ and common-mode input V_cm = ½(V₁ + V₂), output is V_out = A_d V_d + A_cm V_cm = A_d(V_d + V_cm/CMRR)."
   },
   {
     "id": "PH-EL-005",
@@ -2384,7 +2536,9 @@
       "D": "Too low (near saturation)."
     },
     "trap": "Notice option (C) is 4.3 V = V_E! Always verify V_C = V_CC − I_C R_C AND check active mode: V_CE = 8.9 − 4.3 = 4.6 V > 0.2 V ✓!",
-    "shortcut": "Approximate check: V_B ≈ 5 V, V_E ≈ 4.3 V, I_E ≈ 1.3 mA ⇒ V_C ≈ 15 − 1.3(4.7) = 8.9 V (exact = 9.5 V, both pick (A) uniquely!)."
+    "shortcut": "Approximate check: V_B ≈ 5 V, V_E ≈ 4.3 V, I_E ≈ 1.3 mA ⇒ V_C ≈ 15 − 1.3(4.7) = 8.9 V (exact = 9.5 V, both pick (A) uniquely!).",
+    "simple_exp": "The two resistors on the left set a steady base voltage V_B. Drop 0.7 V to get emitter V_E, divide by R_E to grab the current, then subtract the voltage drop across R_C from V_CC!",
+    "standard_exp": "Applying Thevenin equivalent at the base (V_th, R_th), solve I_B = (V_th − V_BE)/[R_th + (β+1)R_E], collector current I_C = βI_B, and V_CE = V_CC − I_C R_C − I_E R_E."
   },
   {
     "id": "PH-EL-006",
@@ -2408,7 +2562,9 @@
     ],
     "eliminations": {},
     "trap": "Dividing 1.0 V / 26 mA = 38.46 Ω! That's DC static resistance, NOT dynamic AC resistance r_ac = dV/dI!",
-    "shortcut": "r_ac = (26 mV × η) / I(mA) = 26 / 26 = 1 Ω in 1 second!"
+    "shortcut": "r_ac = (26 mV × η) / I(mA) = 26 / 26 = 1 Ω in 1 second!",
+    "simple_exp": "A turned-on diode doesn't have one fixed resistance — its curve gets steeper at higher current! Dynamic resistance is simply 26 mV divided by the current in mA.",
+    "standard_exp": "Differentiating Shockley's diode equation I = I_s(e^{V/ηV_T} − 1) yields small-signal AC resistance r_ac = dV/dI ≈ ηV_T / I_D."
   },
   {
     "id": "PH-EL-007",
@@ -2441,7 +2597,9 @@
       "C": "Misses the B̄ terms."
     },
     "trap": "None if you factor first — takes 3 seconds!",
-    "shortcut": "All 4 minterms of (A, B) are present with C ⇒ Y = C!"
+    "shortcut": "All 4 minterms of (A, B) are present with C ⇒ Y = C!",
+    "simple_exp": "Spot the common letter C sitting inside every single term! Pull C outside — every possible pair of A and B covers 100% of cases (sums to 1), leaving just plain C!",
+    "standard_exp": "Factoring out C yields C(ĀB̄ + ĀB + AB̄ + AB) = C[(Ā + A)(B̄ + B)] = C·1 = C by the complement law."
   },
   {
     "id": "PH-EL-008",
@@ -2475,7 +2633,9 @@
       "C": "Odd-length alternating starting with 1 (101…01₂)."
     },
     "trap": "Summing from 2⁰ instead of 2¹ picks (B) instead of (D)!",
-    "shortcut": "Plug m = 2 → '10'₂ = 2 → ONLY (D) passes in 2 seconds!"
+    "shortcut": "Plug m = 2 → '10'₂ = 2 → ONLY (D) passes in 2 seconds!",
+    "simple_exp": "Every '1' sits in an odd power of 2 (2, 8, 32, …) — that's just a simple geometric series jumping by ×4 each time! Add the series directly with a(r^n − 1)/(r − 1).",
+    "standard_exp": "An m-bit alternating pattern 1010…10₂ equals ∑_{k=0}^{(m/2)−1} 2·4^k = (2/3)(2^m − 1)."
   },
   {
     "id": "PH-EL-009",
@@ -2509,7 +2669,9 @@
       "D": "Forgot carry of 1 from the fractional sum 1.50!"
     },
     "trap": "Double-checking the fractional sum: 0.50 + 0.25 + 0.75 = 1.50 (gives .50 AND carries +1!).",
-    "shortcut": "Add integer parts (22+26+21 = 69) + fractional (0.5+0.25+0.75 = 1.50) = 70.50!"
+    "shortcut": "Add integer parts (22+26+21 = 69) + fractional (0.5+0.25+0.75 = 1.50) = 70.50!",
+    "simple_exp": "Convert each binary number separately (whole part left of the dot, halves/quarters right of the dot: .1 = 0.5, .01 = 0.25, .11 = 0.75) and simply add them in normal decimal!",
+    "standard_exp": "Evaluating positional weights 2^k (k ∈ ℤ) converts each binary operand to base 10 before summing."
   },
   {
     "id": "PH-EL-010",
@@ -2543,7 +2705,9 @@
       "D": "1010001₂ = 81 ≠ 87."
     },
     "trap": "Borrowing errors across consecutive 0s in binary subtraction!",
-    "shortcut": "Always verify via decimal: 117 − 30 = 87 = 1010111₂!"
+    "shortcut": "Always verify via decimal: 117 − 30 = 87 = 1010111₂!",
+    "simple_exp": "Fastest zero-mistake exam method: convert both binary strings to ordinary decimal numbers, subtract them in 2 seconds, then match the binary option!",
+    "standard_exp": "Converting both operands to base-10 (or using 2's complement addition) yields 117 − 30 = 87 = 1010111₂."
   },
   {
     "id": "PH-EL-011",
@@ -2567,7 +2731,9 @@
     ],
     "eliminations": {},
     "trap": "Wasting time finding V_out = −7.5 V — I_f = V_s / R₁ = 5 mA directly! (Wait: remember R_f only sets V_out = −I_f R_f, not I_f!)",
-    "shortcut": "I_f = V_s / R₁ = 0.6 / 120 = 5 mA!"
+    "shortcut": "I_f = V_s / R₁ = 0.6 / 120 = 5 mA!",
+    "simple_exp": "An ideal Op-Amp's minus input acts like a 'virtual ground' at 0 V and swallows zero current — so every drop of current leaving V_s flows straight through the feedback resistor R_f!",
+    "standard_exp": "By virtual ground (V_− = 0) and zero input bias current, feedback current equals input current: I_f = I₁ = V_s/R₁ = 0.6/120 = 5 mA (independent of R_f)."
   },
   {
     "id": "PH-EL-012",
@@ -2600,7 +2766,9 @@
       "D": "Wrong factor √3."
     },
     "trap": "Mixing up Wien-bridge (A = 3, f = 1/2πRC) vs RC phase-shift (A = 29, f = 1/(2π√6 RC))!",
-    "shortcut": "Wien = 3 (0° shift); RC Phase-Shift = 29 & √6 (180° shift)!"
+    "shortcut": "Wien = 3 (0° shift); RC Phase-Shift = 29 & √6 (180° shift)!",
+    "simple_exp": "For an oscillator to keep singing steadily without dying out or clipping, the signal going once around the loop must return EXACTLY the same size (gain = 1) and in step (0° shift)!",
+    "standard_exp": "The Barkhausen criterion requires loop gain |Aβ| = 1 and total phase shift 2πn (0°). In a symmetric Wien bridge, β = 1/3 at ω₀ = 1/(RC), requiring non-inverting gain A_v = 1 + R_f/R₁ ≥ 3."
   },
   {
     "id": "PH-SSP-001",
@@ -2634,7 +2802,9 @@
     },
     "trap": "Read carefully: 'formula units' = 4 vs 'total Na⁺ and Cl⁻ ions' = 8!",
     "shortcut": "NaCl = FCC (4) × 2-ion basis = 8 total ions!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "Think of NaCl as two overlapping FCC cubes shifted half a step apart: 4 Na⁺ ions plus 4 Cl⁻ ions fit inside one cube — 8 ions total (4 formula pairs)!",
+    "standard_exp": "Rock-salt (NaCl) consists of two interpenetrating FCC sublattices (offset by a/2 along ⟨100⟩), yielding Z = 4 Na⁺ and 4 Cl⁻ (8 total ions) per conventional unit cell."
   },
   {
     "id": "PH-SSP-002",
@@ -2668,7 +2838,9 @@
     },
     "trap": "Confusing the Big 3: SC = 52%, BCC = 68%, FCC/HCP = 74%!",
     "shortcut": "Instant recall: 52 – 68 – 74!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "In a BCC cube, one ball sits dead center touching all 8 corners along the longest inner diagonal (√3 a = 4R). Packing fraction is simply (volume of 2 balls) ÷ (cube volume) = 68%!",
+    "standard_exp": "BCC has Z = 2 atoms per cell with body-diagonal contact 4R = √3 a, yielding APF = [2·(4/3)πR³] / a³ = √3π/8 ≈ 0.680."
   },
   {
     "id": "PH-SSP-003",
@@ -2701,7 +2873,9 @@
     },
     "trap": "Forgetting to square the coefficient 1.5² = 2.25!",
     "shortcut": "p = 1.5² × 10^{20−17} = 2.25×10³ cm⁻³ in 2 seconds!",
-    "svg_key": "ln_sigma_inv_t"
+    "svg_key": "ln_sigma_inv_t",
+    "simple_exp": "Keep the product (electrons × holes) locked at n_i²! Divide n_i² by donor density N_d to get the tiny leftover minority hole density.",
+    "standard_exp": "Mass-action law n₀ p₀ = n_i² under extrinsic neutrality (n₀ ≈ N_d) gives minority concentration p₀ = n_i²/N_d = 2.25 × 10³ cm⁻³."
   },
   {
     "id": "PH-SSP-004",
@@ -2726,7 +2900,9 @@
     "eliminations": {},
     "trap": "Entering 2θ = 11.48° when asked for Bragg angle θ (check wording: 'Bragg angle θ' vs 'diffraction angle 2θ')!",
     "shortcut": "Small angle: θ ≈ 0.1 rad × 57.3°/rad = 5.73°!",
-    "svg_key": "bragg"
+    "svg_key": "bragg",
+    "simple_exp": "Bragg's law says reflected X-rays reinforce when the extra path between stacked atomic floors (2d sin θ) equals one full wavelength λ! Plug d = a = 5 Å and λ = 1 Å to grab θ.",
+    "standard_exp": "Applying Bragg's condition 2d_hkl sin θ = nλ with n = 1 and d₁₀₀ = a = 5 Å gives θ = arcsin(λ/2a) ≈ 5.74°."
   },
   {
     "id": "PH-SSP-005",
@@ -2760,7 +2936,9 @@
     },
     "trap": "Forgetting to take reciprocals gives (342) — always remember: smaller intercept = larger Miller index!",
     "shortcut": "Smallest intercept is on a₃ (2) → largest index must be l = 6! Only (A) ends in 6!",
-    "svg_key": "miller_planes"
+    "svg_key": "miller_planes",
+    "simple_exp": "Turn intercepts into Miller indices in 3 tiny steps: divide by cell lengths → flip upside down (reciprocals) → multiply to clear fractions into neat small integers!",
+    "standard_exp": "Taking reciprocals of fractional intercepts (3, 4, 2) yields (1/3, 1/4, 1/2); multiplying by LCM 12 gives Miller indices (436)."
   },
   {
     "id": "PH-SSP-006",
@@ -2794,7 +2972,9 @@
     },
     "trap": "Confusing conventional hexagonal prism (6 atoms) with the primitive HCP cell basis (2 atoms)!",
     "shortcut": "SC/BCC/FCC = 1-atom basis; Diamond & HCP = 2-atom basis!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "A hexagonal close-packed crystal uses 2 identical atoms per primitive cell — one sitting on the bottom A-layer and one tucked into the shifted B-layer!",
+    "standard_exp": "HCP is a hexagonal Bravais lattice with a 2-atom basis at (0, 0, 0) and (2/3, 1/3, 1/2) per primitive unit cell (6 atoms in the conventional hexagonal cell)."
   },
   {
     "id": "PH-SSP-007",
@@ -2820,7 +3000,9 @@
     "eliminations": {},
     "trap": "Forgetting n = 4 for FCC (using n = 1 gives a = 2.28 Å, wrong!) or forgetting cm → Å conversion!",
     "shortcut": "Cu FCC lattice constant is famously 3.61–3.62 Å!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "Density is literally just (mass of atoms inside one cube) ÷ (volume of one cube)! Plug Z = 4 for FCC and solve the cube root for the edge length a.",
+    "standard_exp": "Crystal density ρ = ZM / (N_A a³) with Z = 4 (FCC) yields lattice parameter a = [4(63.55) / (6.023×10²³ × 8.91)]^{1/3} = 3.62 Å."
   },
   {
     "id": "PH-SSP-008",
@@ -2854,7 +3036,9 @@
     },
     "trap": "7, 15, 23, 28, ... can NEVER be written as h² + k² + l² for ANY crystal lattice (Legendre's three-square theorem)!",
     "shortcut": "BCC allowed = EVEN sums (2, 4, 6, 8, 10, 12, 14…)! Only (B) 4 is even.",
-    "svg_key": "bragg"
+    "svg_key": "bragg",
+    "simple_exp": "In a BCC crystal, the extra atom sitting right in the dead center reflects waves cleanly out of step whenever (h+k+l) is ODD — erasing those peaks! Only EVEN sums survive!",
+    "standard_exp": "BCC geometric structure factor S_hkl = f[1 + e^{iπ(h+k+l)}] vanishes when h+k+l is odd; allowed reflections have h+k+l even (h²+k²+l² = 2, 4, 6, 8, …)."
   },
   {
     "id": "PH-SSP-009",
@@ -2880,7 +3064,9 @@
     "eliminations": {},
     "trap": "Rounding 5.67 UP to 6! sin θ = 6/5.67 > 1 is IMPOSSIBLE — always round DOWN (floor)!",
     "shortcut": "n_max = ⌊2a / (λ√(h²+k²+l²))⌋ = ⌊7.22 / 1.273⌋ = ⌊5.67⌋ = 5!",
-    "svg_key": "bragg"
+    "svg_key": "bragg",
+    "simple_exp": "Because sin θ can NEVER climb above 1, the maximum order n is simply the whole-number part (floor!) of 2d/λ!",
+    "standard_exp": "Enforcing sin θ = nλ/(2d) ≤ 1 yields maximum observable diffraction order n_max = ⌊2d/λ⌋ = ⌊2(3.61/√2)/0.90⌋ = 5."
   },
   {
     "id": "PH-SSP-010",
@@ -2904,7 +3090,9 @@
     "eliminations": {},
     "trap": "Using the cubic formula a/√(h²+k²+l²) fails for orthorhombic crystals!",
     "shortcut": "3–4–5 triangle: d = (3×4)/5 = 12/5 = 2.4 Å!",
-    "svg_key": "miller_planes"
+    "svg_key": "miller_planes",
+    "simple_exp": "An orthorhombic crystal is just a stretched rectangular box (90° corners, unequal sides a, b, c). Use the 3D stretched Pythagoras rule 1/d² = h²/a² + k²/b² + l²/c²!",
+    "standard_exp": "For orthogonal unequal axes, d_hkl = [h²/a² + k²/b² + l²/c²]^{−1/2}; for (101) with a = 3, c = 4 Å, d₁₀₁ = 1/√(1/9 + 1/16) = 2.4 Å."
   },
   {
     "id": "PH-SSP-011",
@@ -2928,7 +3116,9 @@
     "eliminations": {},
     "trap": "Remember dimension dependence! 1D: E_F ∝ n²; 2D: E_F ∝ n¹; 3D: E_F ∝ n^{2/3}!",
     "shortcut": "3D metal: (64)^{2/3} = 4² = 16!",
-    "svg_key": "fermi_dos_3d"
+    "svg_key": "fermi_dos_3d",
+    "simple_exp": "In 3D metals, packing 64× more electrons into the same box only lifts the top energy level by 64^{2/3} = 16× (cube root 4, then squared = 16)!",
+    "standard_exp": "3D free-electron Fermi energy is E_F = (ℏ²/2m)(3π²n)^{2/3} ∝ n^{2/3}; thus ε_A/ε_B = 64^{2/3} = 16."
   },
   {
     "id": "PH-SSP-012",
@@ -2961,7 +3151,9 @@
     },
     "trap": "Knowing exact slope factor: |d(ln σ)/d(1/T)| = E_g/(2k_B) (factor of 2 in denominator!).",
     "shortcut": "Think of the 3 zones left→right on 1/T: Intrinsic (steep E_g) → Saturation (flat, n=N_d) → Freeze-out (shallow E_d)!",
-    "svg_key": "fermi_p"
+    "svg_key": "fermi_p",
+    "simple_exp": "Picture three temperature zones as you heat a doped semiconductor: ultra-cold (electrons stuck asleep on dopants), room temp (all dopants awake = flat plateau!), blazing hot (native pairs explode!).",
+    "standard_exp": "On ln σ vs 1/T, extrinsic semiconductors show freeze-out (low T, slope −E_d/2k_B), exhaustion/saturation plateau (mid T, n ≈ N_d), and intrinsic regime (high T, slope −E_g/2k_B)."
   },
   {
     "id": "PH-MECH-013",
@@ -2988,7 +3180,9 @@
     "eliminations": {},
     "trap": "Writing T ∝ E^{+1/4}! Steeper potential walls push the particle back FASTER at high energy, so T shrinks with E (negative exponent!).",
     "shortcut": "Golden scaling law: V ∝ x^α ⇒ T ∝ E^{(1/α) − (1/2)}. Plug α = 4 ⇒ −1/4 ⇒ n = 4!",
-    "svg_key": "sho_qc"
+    "svg_key": "sho_qc",
+    "simple_exp": "A normal spring (x²) swings in the same time whether you pull it a little or a lot. This steeper bowl (x⁴) slaps the particle back harder at bigger stretches — so higher energy actually makes each swing faster (T ∝ E^{−1/4})!",
+    "standard_exp": "By dimensional scaling for a homogeneous potential U(x) = c|x|^n, turning point x_m ∝ E^{1/n} and characteristic speed v ∝ E^{1/2}. Thus period T ∼ x_m/v ∝ E^{(1/n) − (1/2)}; for n = 4, T ∝ E^{−1/4}."
   },
   {
     "id": "PH-MECH-014",
@@ -3023,7 +3217,9 @@
     },
     "trap": "Seeing x²+y²+z² in the denominator and jumping to 'central force'! Always check the numerator too.",
     "shortcut": "Noether in 3 seconds: V has no t ⇒ E conserved; V has y ⇒ L & p_y NOT conserved!",
-    "svg_key": "eff_potential"
+    "svg_key": "eff_potential",
+    "simple_exp": "The formula has 'y' sitting alone on top, so pulling left vs right or up vs down doesn't feel the same — it's NOT symmetric around the center! Still, because it doesn't change with time, total energy stays safe.",
+    "standard_exp": "A central potential depends solely on radial distance r. Since V(x,y,z) = −ky/r² = −k sin θ / r depends on polar/azimuthal orientation (y), torque τ = −r × ∇V ≠ 0 and L is not conserved; however ∂V/∂t = 0 guarantees conservation of total mechanical energy E."
   },
   {
     "id": "PH-MECH-015",
@@ -3055,7 +3251,9 @@
       "D": "Used v² = 36 without subtracting u² = 4."
     },
     "trap": "Forgetting to subtract initial KE (½mu² = 40 J) gives 36 W instead of 32 W!",
-    "shortcut": "P = m(v²−u²)/(2t) = 20×32/20 = 32 W!"
+    "shortcut": "P = m(v²−u²)/(2t) = 20×32/20 = 32 W!",
+    "simple_exp": "Average power simply asks: 'How much kinetic energy did the object gain, divided by how many seconds it took?' Compute final KE minus initial KE, then divide by 10 seconds!",
+    "standard_exp": "By the work–energy theorem, net work done equals W = ΔK = ½m(v_f² − v_i²). Average power delivered over time interval Δt is P_avg = W / Δt = ½(20)(6² − 2²)/10 = 32 W."
   },
   {
     "id": "PH-MECH-016",
@@ -3089,7 +3287,9 @@
       "D": "Dropped √3 × √3 = 3!"
     },
     "trap": "Confusing orbit radius r = d/√3 with side length d!",
-    "shortcut": "2cos30° = √3 and centroid r = d/√3 combine to √3/(1/√3) = 3 ⇒ ω = √(3GM/d³)!"
+    "shortcut": "2cos30° = √3 and centroid r = d/√3 combine to √3/(1/√3) = 3 ⇒ ω = √(3GM/d³)!",
+    "simple_exp": "Every star feels the exact same tug from the other two stars, pulling straight toward the triangle's center! Set that total inward gravity pull equal to the circular spinning force (Mω²R) to find the spin speed ω.",
+    "standard_exp": "By C₃ symmetry, each vertex mass orbits the centroid at radius R = d/√3. The net gravitational force toward the centroid is F_net = 2(GM²/d²) cos 30° = √3 GM²/d² = Mω²R, yielding ω = √(3GM/d³)."
   },
   {
     "id": "PH-MECH-017",
@@ -3123,7 +3323,9 @@
       "D": "Swaps M₁ and M₂!"
     },
     "trap": "Check limit M₁ → ∞ (heavy wall): v_cm → 0! Only (C) goes to 0 as M₁ → ∞!",
-    "shortcut": "Plug M₁ ≫ M₂: v_cm ≈ (M₂/M₁)√(k/M₂)x → 0. Only (C) vanishes correctly!"
+    "shortcut": "Plug M₁ ≫ M₂: v_cm ≈ (M₂/M₁)√(k/M₂)x → 0. Only (C) vanishes correctly!",
+    "simple_exp": "The moment M₁ leaves the wall, nobody outside is pushing the pair horizontally anymore — so the center of mass starts drifting forward smoothly at a steady speed equal to (total momentum ÷ total mass)!",
+    "standard_exp": "After M₁ loses contact with the rigid wall, zero net external horizontal force acts on the two-mass system. By conservation of linear momentum, the center-of-mass velocity stays constant at v_cm = (M₂ v₀) / (M₁ + M₂)."
   },
   {
     "id": "PH-MECH-018",
@@ -3148,7 +3350,9 @@
     "eliminations": {},
     "trap": "Forgetting that M itself depends on R² (writing I ∝ L R² gives R₂ = 1 cm, WRONG!).",
     "shortcut": "Constant-density cylinder: I ∝ L R⁴ ⇒ R₂ = 4 / 16^{1/4} = 4/2 = 2 cm!",
-    "svg_key": "moi_shapes"
+    "svg_key": "moi_shapes",
+    "simple_exp": "Two solid cylinders made of the same stuff have the same spin resistance (I ∝ length × radius⁴!). If one gets much shorter, it doesn't have to get nearly as wide to keep the same fourth-power radius kick.",
+    "standard_exp": "For a uniform solid cylinder of density ρ, length L, and radius R, mass M = ρπR²L and axial moment of inertia I = ½MR² = ½ρπLR⁴. Equating I₁ = I₂ gives (R₂/R₁)⁴ = L₁/L₂, so R₂/R₁ = (L₁/L₂)^{1/4}."
   },
   {
     "id": "PH-MECH-019",
@@ -3181,7 +3385,9 @@
     },
     "trap": "Trying to solve 3 simultaneous equations when the vector right-triangle gives every number in 5 seconds!",
     "shortcut": "Equal-mass elastic billiards: v₁' = v cos θ, v₂' = v sin θ, angle = 90°!",
-    "svg_key": "collision_2d"
+    "svg_key": "collision_2d",
+    "simple_exp": "Whenever a moving billiard ball smacks a resting twin cleanly off-center (no energy lost), the two balls always split apart at a neat 90° right angle! Knowing one ball went at 30° instantly locks the other at 60°.",
+    "standard_exp": "For a 2D elastic collision between equal masses with one initially at rest, vector momentum p₀ = p₁ + p₂ combined with kinetic energy p₀² = p₁² + p₂² forces p₁ · p₂ = 0, hence θ₁ + θ₂ = 90° (π/2 rad) and v₁ = v cos θ₁, v₂ = v sin θ₁."
   },
   {
     "id": "PH-MECH-020",
@@ -3214,7 +3420,9 @@
     },
     "trap": "Picking (D) out of habit! Always counter-test with a 2D spring F = −kr.",
     "shortcut": "Kepler I & III = 1/r² ONLY. Kepler II & Planar & L = const = ANY central force!",
-    "svg_key": "eff_potential"
+    "svg_key": "eff_potential",
+    "simple_exp": "A central force ONLY pulls straight in or pushes straight out along the rope connecting you to the center — so it can never twist you! That keeps your spin (angular momentum) locked, traps your motion in one flat sheet, and keeps energy constant.",
+    "standard_exp": "For any central force F(r) = f(r)r̂: (i) torque τ = r × F = 0 ⇒ L is strictly conserved; (ii) r · L = 0 ⇒ trajectory is confined to a fixed plane; (iii) ∇ × F = 0 ⇒ force is conservative, conserving total mechanical energy E."
   },
   {
     "id": "PH-MECH-021",
@@ -3240,7 +3448,9 @@
     "eliminations": {},
     "trap": "Watch sign of θ̂_x = −sin θ! At 215° (3rd quadrant), sin 215° is negative so −sin 215° is POSITIVE! (Note: Fiziks key also printed a distractor — verify with exact trig: cos 215° − sin 215° = −0.2456!)",
     "shortcut": "r̂_x = cos θ, θ̂_x = −sin θ ⇒ sum = cos θ − sin θ = √2 cos(θ + 45°) = √2 cos 260° = −0.246!",
-    "svg_key": "polar"
+    "svg_key": "polar",
+    "simple_exp": "Just read the sideways (x) part of both unit arrows: the outward arrow has cos θ sideways, and the sideways-turn arrow has −sin θ sideways. Plug in 215° and add them up!",
+    "standard_exp": "In plane polar coordinates, r̂ = cos θ î + sin θ ĵ and θ̂ = −sin θ î + cos θ ĵ. The sum of their x-components is |cos θ − sin θ| = √2 |cos(θ + 45°)|; at θ = 215°, |cos 260°| × √2 ≈ 0.25."
   },
   {
     "id": "PH-MECH-022",
@@ -3274,7 +3484,9 @@
     },
     "trap": "Unit vector directions depend ONLY on angle θ, never on radius r!",
     "shortcut": "dr̂/dθ = +θ̂, dθ̂/dθ = −r̂; all ∂/∂r = 0!",
-    "svg_key": "polar"
+    "svg_key": "polar",
+    "simple_exp": "Stepping straight outward along a ruler doesn't turn the arrows at all (r-derivatives = 0). Turning around the circle rotates the outward arrow into the sideways arrow, and the sideways arrow backward into −outward!",
+    "standard_exp": "Differentiating r̂ = cos θ î + sin θ ĵ and θ̂ = −sin θ î + cos θ ĵ gives ∂r̂/∂θ = θ̂, ∂θ̂/∂θ = −r̂, and ∂r̂/∂r = ∂θ̂/∂r = 0 (since unit vectors depend solely on azimuthal angle θ)."
   },
   {
     "id": "PH-MECH-023",
@@ -3308,7 +3520,9 @@
     },
     "trap": "Because density drops linearly to 0 at x = a, mass hugs the y-axis — so I_y MUST be LESS than uniform edge MOI Ma²/3!",
     "shortcut": "Compare to uniform Ma²/3: linearly tapering mass toward pivot cuts MOI exactly in half → Ma²/6!",
-    "svg_key": "moi_shapes"
+    "svg_key": "moi_shapes",
+    "simple_exp": "Think of slicing the square sheet into thin vertical strips parallel to the y-axis. Each strip sits at the exact same distance x from the hinge, so just weigh each strip and multiply by x²!",
+    "standard_exp": "For a planar lamina of surface density σ(x), the moment of inertia about the y-axis is I_y = ∬ x² σ(x) dx dy, normalized by total mass M = ∬ σ(x) dx dy."
   },
   {
     "id": "PH-MECH-024",
@@ -3343,7 +3557,9 @@
     },
     "trap": "Circular-orbit sanity check r = R: (A) gives m√[2GMR²/(2R)] = m√(GMR) ✓! Kills (B), (C), (D) instantly!",
     "shortcut": "Plug r = R (circle): L = m v_c R = m√(GMR) → ONLY (A) survives!",
-    "svg_key": "kepler_ellipse"
+    "svg_key": "kepler_ellipse",
+    "simple_exp": "If you know both the closest distance r and farthest distance R of a planet, energy and spin lock together cleanly! Combining both conservation laws gives one neat shortcut formula for angular momentum L.",
+    "standard_exp": "Equating total energy E = L²/(2mr²) − GMm/r = L²/(2mR²) − GMm/R and solving directly for L² cancels the semi-major axis to yield L = m√[2GMrR / (r + R)]."
   },
   {
     "id": "PH-MECH-025",
@@ -3368,7 +3584,9 @@
     ],
     "eliminations": {},
     "trap": "Using x = ½at² and P = Fv fails because acceleration is NOT constant!",
-    "shortcut": "Memorize: constant power from rest ⇒ P = 9mx² / (8t³)!"
+    "shortcut": "Memorize: constant power from rest ⇒ P = 9mx² / (8t³)!",
+    "simple_exp": "Constant engine power means energy grows steadily like a ticking meter (KE = Pt). So speed grows as √t — NOT linearly! Integrating √t gives the exact distance formula so you can solve straight for P.",
+    "standard_exp": "With constant power P from rest, ½mv² = Pt ⇒ v(t) = √(2Pt/m). Integrating dx/dt gives x(t) = (2/3)√(2P/m) t^{3/2}, which rearranges to P = 9mx² / (8t³)."
   },
   {
     "id": "PH-MECH-026",
@@ -3401,7 +3619,9 @@
     },
     "trap": "Notice answers are in terms of σ₀ (NOT total mass M) — no need to compute M!",
     "shortcut": "2π(1/4 − 1/6) = 2π(1/12) = π/6 ⇒ πσ₀R⁴/6!",
-    "svg_key": "moi_shapes"
+    "svg_key": "moi_shapes",
+    "simple_exp": "This disc is thick in the middle and thins to zero at the rim — so more of its mass hugs the center than a normal disc! That means its spin resistance (I/MR²) MUST be smaller than a uniform disc's 0.5.",
+    "standard_exp": "Integrating radially over concentric rings of area 2πr dr with σ(r) = σ₀(1 − r²/R²): M = ∫₀^R σ₀(1 − r²/R²) 2πr dr = ½πσ₀R² and I = ∫₀^R r² σ(r) 2πr dr = (1/6)πσ₀R⁴ ⇒ I = (1/3)MR²."
   },
   {
     "id": "PH-MECH-027",
@@ -3426,7 +3646,9 @@
     "eliminations": {},
     "trap": "Using altitudes directly (4500−2500)/(4500+2500) = 0.286 forgets Earth's radius 6500 km!",
     "shortcut": "e = (h_a − h_p) / (2R_E + h_a + h_p) = 2000 / 20000 = 0.1!",
-    "svg_key": "kepler_ellipse"
+    "svg_key": "kepler_ellipse",
+    "simple_exp": "Don't forget to add Earth's radius to both altitudes! Once you have true distances from Earth's center (r_p and r_a), eccentricity is simply (difference) ÷ (sum).",
+    "standard_exp": "Measuring from Earth's center gives r_p = R_E + h_p = 9000 km and r_a = R_E + h_a = 11000 km. Orbital eccentricity is e = (r_a − r_p)/(r_a + r_p) = 2000/20000 = 0.10."
   },
   {
     "id": "PH-MECH-028",
@@ -3451,7 +3673,9 @@
     "eliminations": {},
     "trap": "Using dot product L·τ = |L||τ| cos 45° works too, just takes longer — notice τ is purely along ŷ!",
     "shortcut": "τ ∥ ŷ ⇒ 45° means L_y = L_x ⇒ t² = 4 ⇒ t = 2 s!",
-    "svg_key": "polar"
+    "svg_key": "polar",
+    "simple_exp": "Torque is just how fast the spin arrow L is changing with time (dL/dt). Take the derivative of L to get torque, then set the angle between L and torque to 45° (equal x and y components) to grab t!",
+    "standard_exp": "Torque equals τ = dL/dt = 2at ŷ. The angle α between L = 4x̂ + at²ŷ and τ (purely along +ŷ) satisfies tan α = L_x / L_y = 4/(at²); setting α = 45° gives at² = 4 ⇒ t = 2 s."
   },
   {
     "id": "PH-OPT-013",
@@ -3486,7 +3710,9 @@
     },
     "trap": "Because one wave is cos and the other is sin, φ = 0 gives ellipse/circle while φ = π/2 gives LINEAR!",
     "shortcut": "cos & sin with φ = 0 ⇒ (x/A₁)² + (y/A₂)² = 1 (ellipse if A₁≠A₂)!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "Two waves pushing left-right and up-down trace a flat line if they peak together, a perfect circle if they're equal and quarter-turn out of step, and a neat oval (ellipse) everywhere in between!",
+    "standard_exp": "Orthogonal components E_x = A₁ cos α and E_y = A₂ sin(α + φ) trace an ellipse whenever the phase difference produces non-zero cross area (sin²α' + …), degenerating to linear when φ = ±π/2 (for sin/cos pairing) and circular when A₁ = A₂ with φ = 0."
   },
   {
     "id": "PH-OPT-014",
@@ -3520,7 +3746,9 @@
       "D": "Impossible."
     },
     "trap": "Using 20° (glancing angle) instead of 70° (normal incidence angle) gives sin θ₃ = 0.37 and completely misses TIR!",
-    "shortcut": "Compare n₁ sin(70°) = 1.363 directly vs n₃ = 1.33: since 1.363 > 1.33, instant TIR before Layer 3!"
+    "shortcut": "Compare n₁ sin(70°) = 1.363 directly vs n₃ = 1.33: since 1.363 > 1.33, instant TIR before Layer 3!",
+    "simple_exp": "In a stack of flat parallel glass layers, Snell's shortcut says n sin θ NEVER changes from layer to layer! Just compare your starting value n₁ sin θ₁ against the smallest n in the stack to see where light bounces back!",
+    "standard_exp": "By generalized Snell's invariant across parallel stratified interfaces, n₁ sin θ₁ = n₂ sin θ₂ = n₃ sin θ₃ = n₄ sin θ₄. Total internal reflection occurs at the first interface where n_k < n₁ sin θ₁."
   },
   {
     "id": "PH-OPT-015",
@@ -3554,7 +3782,9 @@
     },
     "trap": "Units: formula gives meters (0.01 m) — convert to cm (1 cm)!",
     "shortcut": "Δx(cm) ≈ 24.8 × T² = 24.8 × 0.04 = 0.99 cm ≈ 1 cm!",
-    "svg_key": "damped_shm"
+    "svg_key": "damped_shm",
+    "simple_exp": "Hang a weight on a spring and let it settle — that static stretch Δx already tells you the ratio m/k (= Δx/g)! You don't even need to know the mass or spring stiffness separately to get the bounce period!",
+    "standard_exp": "Static equilibrium gives kΔx = mg ⇒ m/k = Δx/g. Substituting into SHM period T = 2π√(m/k) yields T = 2π√(Δx/g) ⇒ Δx = gT²/(4π²)."
   },
   {
     "id": "PH-OPT-016",
@@ -3586,7 +3816,9 @@
     },
     "trap": "Memorizing 'nodes at nλ/2' blindly — that's only for sin(kx)! Always plug x = 0.",
     "shortcut": "Plug x = 0: cos(0) = 1 ⇒ antinode at 0 ⇒ (D) and its opposite (C)!",
-    "svg_key": "standing_pipe"
+    "svg_key": "standing_pipe",
+    "simple_exp": "A standing wave doesn't travel left or right — points sit still at 'nodes' (zero motion forever) and flap widest at 'antinodes'. Neighboring still-points are always half a wavelength (λ/2) apart!",
+    "standard_exp": "For y(x,t) = 2A cos(kx) sin(ωt), nodes satisfy cos(kx) = 0 (spacing λ/2), antinodes satisfy |cos(kx)| = 1 (spacing λ/2), and adjacent node–antinode spacing is λ/4; all particles between two consecutive nodes vibrate in phase."
   },
   {
     "id": "PH-OPT-017",
@@ -3620,7 +3852,9 @@
     },
     "trap": "Using sin(θ) for the whole angle instead of just Δk_parallel = 2π/λ on the screen!",
     "shortcut": "Fringe width β = 2π / |Δk_screen| = 2π / (2π/λ) = λ!",
-    "svg_key": "thin_film_wedge"
+    "svg_key": "thin_film_wedge",
+    "simple_exp": "The bright stripes repeat every time the phase gap between the two tilted laser beams jumps by one full circle (2π). Subtract their k-arrows to find how fast that gap grows across the screen!",
+    "standard_exp": "Two coherent plane waves interfere as I ∝ 1 + cos[(k₁ − k₂)·r]. Along the screen axis (x), the spatial period (fringe width) is β = 2π / |k₁ₓ − k₂ₓ|."
   },
   {
     "id": "PH-OPT-018",
@@ -3654,7 +3888,9 @@
     },
     "trap": "Confusing 2:1 φ = 0/π (parabola) with 2:1 φ = π/2 (figure-8)!",
     "shortcut": "y₁ ∝ cos(2θ) = 2cos²θ − 1 = linear in y₂² ⇒ PARABOLA!",
-    "svg_key": "lissajous"
+    "svg_key": "lissajous",
+    "simple_exp": "One direction shakes twice as fast as the other! Using the cosine double-angle rule turns the faster wave into a neat x = c·y² curve — which is simply a classic U-shaped parabola!",
+    "standard_exp": "At φ = π, y₂ = −b cos(ωt) ⇒ cos(ωt) = −y₂/b. Substituting into y₁ = a[2 cos²(ωt) − 1] gives y₁ = a(2y₂²/b² − 1), a parabolic Lissajous figure."
   },
   {
     "id": "PH-OPT-019",
@@ -3680,7 +3916,9 @@
     "eliminations": {},
     "trap": "Adding amplitudes linearly (2 + √3 = 3.73) ignores the 30° phase shift!",
     "shortcut": "E₀² = A² + B² + 2AB cos δ = 4 + 3 + 6 = 13 ⇒ E₀ = √13 = 3.61 V/m!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "Think of a polarizer as a narrow slot that only keeps the shadow of the electric field along its tilt (60°). Then combine the two out-of-step sine waves using vector addition (phasors) to get the true amplitude!",
+    "standard_exp": "Projecting E onto unit transmission axis p̂ = cos 60° î + sin 60° ĵ gives E_out = 2 sin α + √3 sin(α + 30°). Phasor addition yields E₀ = √(2² + (√3)² + 2(2)(√3) cos 30°) = √13 ≈ 3.61 V/m."
   },
   {
     "id": "PH-OPT-020",
@@ -3705,7 +3943,9 @@
     "eliminations": {},
     "trap": "Forgetting the factor of 2 in 2nθ or forgetting to match cm → m!",
     "shortcut": "θ = (fringe density) × λ/(2n) = (1000 m⁻¹) × (600 nm / 2.5) = 24×10⁻⁵ rad!",
-    "svg_key": "thin_film_wedge"
+    "svg_key": "thin_film_wedge",
+    "simple_exp": "Walking from one dark stripe to the next on a tilted soap wedge means the film just got thicker by half a wavelength inside the soap (λ/2n). Divide that tiny step height by the stripe spacing to get the wedge angle!",
+    "standard_exp": "For normal incidence on a thin wedge of refractive index n and angle θ, fringe width β = λ/(2nθ) ⇒ θ = λ/(2nβ) = 24 × 10⁻⁵ rad."
   },
   {
     "id": "PH-OPT-021",
@@ -3731,7 +3971,9 @@
     "eliminations": {},
     "trap": "Always list actual node coordinates (0, 0.4, 0.8 m) rather than guessing harmonic number!",
     "shortcut": "Closed pipe harmonic n = 2k−1 ⇒ #nodes = #antinodes = k! Here n = 5 = 2(3)−1 ⇒ k = 3!",
-    "svg_key": "standing_pipe"
+    "svg_key": "standing_pipe",
+    "simple_exp": "First find the wavelength (speed ÷ frequency = 0.8 m). A closed pipe ALWAYS has a still node at the closed end, and repeats nodes every half-wavelength (0.4 m) — so mark 0, 0.4, 0.8 m and count: 3 nodes!",
+    "standard_exp": "Acoustic wavelength λ = v/f = 320/400 = 0.8 m. With a displacement node at x = 0, nodes occur at x = m(λ/2) = 0, 0.4, 0.8 m inside [0, 1 m] — yielding 3 displacement nodes."
   },
   {
     "id": "PH-OPT-022",
@@ -3765,7 +4007,9 @@
     },
     "trap": "Forgetting the π phase flip at the air→glass reflection!",
     "shortcut": "First bright air-film gap = λ/4 = 580/4 = 145 nm!",
-    "svg_key": "newtons_rings"
+    "svg_key": "newtons_rings",
+    "simple_exp": "Lifting the curved lens up slightly puts an extra air cushion d underneath the whole center — shifting every ring condition by that extra round-trip 2d so the center changes brightness cleanly!",
+    "standard_exp": "With central air gap d, total film thickness is t(r) = d + r²/(2R). Destructive interference (reflected) requires 2t = mλ; setting d to a multiple of λ/2 keeps the center dark, while d = (2m+1)λ/4 turns it bright."
   },
   {
     "id": "PH-OPT-023",
@@ -3799,7 +4043,9 @@
     },
     "trap": "Picking QWP (3 μm) instead of HWP (6 μm)! Read 'irrespective of angle' = HWP.",
     "shortcut": "HWP: t = λ/(2Δn) = 600/(0.1) = 6000 nm = 6 μm!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "A wave plate speeds up one polarization component relative to the other. If the slower one falls behind by a FULL wavelength (or half wavelength), straight-line light pops out straight-line again (just rotated for half-wave)!",
+    "standard_exp": "Retarder optical path difference Δ = |n_e − n_o|t induces phase lag δ = 2πΔ/λ₀. Linear polarization stays linear iff δ = mπ (m ∈ ℤ⁺), giving minimum half-wave thickness t = λ₀/(2|n_e − n_o|)."
   },
   {
     "id": "PH-OPT-024",
@@ -3823,7 +4069,9 @@
     "eliminations": {},
     "trap": "Forgetting to round 63.43° to nearest integer 63°!",
     "shortcut": "tan θ_B = 1/sin θ_c = 2 ⇒ arctan(2) ≈ 63°!",
-    "svg_key": "malus_brewster"
+    "svg_key": "malus_brewster",
+    "simple_exp": "Critical angle gives you the crystal's refractive index n = 1/sin(30°) = 2 instantly! Once you know n = 2, Brewster's angle is just arctan(2) ≈ 63°!",
+    "standard_exp": "Total internal reflection satisfies sin θ_c = 1/n ⇒ n = 1/sin 30° = 2. By Brewster's law, tan θ_B = n = 2 ⇒ θ_B = arctan(2) ≈ 63.4° (63° nearest integer)."
   },
   {
     "id": "PH-OPT-025",
@@ -3857,7 +4105,9 @@
     },
     "trap": "Checking physically: stick CM is at l/2, so it swings FASTER than a bob at l ⇒ ratio > 1!",
     "shortcut": "l_eff(rod) = 2l/3 ⇒ ω_r/ω_s = √(l / l_eff) = √(3/2)!",
-    "svg_key": "damped_shm"
+    "svg_key": "damped_shm",
+    "simple_exp": "A swinging uniform stick has its mass spread out instead of all hanging at the bottom — so it swings faster, matching a simple pendulum whose string is 2/3 as long as the stick!",
+    "standard_exp": "For a uniform rod pivoted at one end, I = ml²/3 and d = l/2, so equivalent simple-pendulum length is L_eq = I/(md) = (2/3)l. Matching ω = √(g/L_eq) determines the exact equivalent length."
   },
   {
     "id": "PH-OPT-026",
@@ -3890,7 +4140,9 @@
       "D": "Starts at 0, not a."
     },
     "trap": "This is literally the relativistic dispersion ω = c√(k² + (mc/ℏ)²)! v_g starts at 0 and NEVER exceeds c!",
-    "shortcut": "Plug k = 0 → 0; plug k = ∞ → 1!"
+    "shortcut": "Plug k = 0 → 0; plug k = ∞ → 1!",
+    "simple_exp": "Take the slope dω/dk = k / √(k² + a²)! When k is tiny near 0, the slope is flat (0). When k gets huge, the constant a² barely matters so the slope climbs smoothly up to 1!",
+    "standard_exp": "Group velocity is v_g(k) = dω/dk = k / √(k² + a²), which approaches 0 as k → 0 and approaches 1 as k → ∞ (identical to relativistic dispersion with c = 1)."
   },
   {
     "id": "PH-OPT-027",
@@ -3924,7 +4176,9 @@
     },
     "trap": "Dimensional check on (A): [aT²/x] = (LT⁻²·T²)/L = 1 (dimensionless constant −4π²!).",
     "shortcut": "Any two variables 90° out of phase (x vs v, v vs a) always trace an ELLIPSE!",
-    "svg_key": "damped_shm"
+    "svg_key": "damped_shm",
+    "simple_exp": "In SHM, position and acceleration are exact opposites (when pulled right, spring pulls left!), while velocity leads position by a quarter cycle — so position² and velocity² always trace a neat oval!",
+    "standard_exp": "For x(t) = A sin(ωt), v = Aω cos(ωt) and a = −ω²x. Hence (x/A)² + (v/Aω)² = 1 (ellipse in phase space) and a vs x is a straight line of negative slope −ω² through the origin."
   },
   {
     "id": "PH-OPT-028",
@@ -3949,7 +4203,9 @@
     "eliminations": {},
     "trap": "Forgetting to divide by spectral order m = 2 (giving 982 lines instead of 491!).",
     "shortcut": "N = λ / (m Δλ) = 589 / (2 × 0.6) ≈ 491!",
-    "svg_key": "fraunhofer"
+    "svg_key": "fraunhofer",
+    "simple_exp": "To barely tell two super-close yellow sodium colors apart, your grating needs total resolving power R = λ/Δλ = 589/0.6 ≈ 982. Since you're using 2nd order (m = 2), you only need half as many lines: 491!",
+    "standard_exp": "By the Rayleigh criterion for a diffraction grating, chromatic resolving power R = λ/Δλ = mN. Solving for illuminated lines gives N = λ/(mΔλ) = 589.0 / (2 × 0.6) ≈ 491."
   },
   {
     "id": "PH-EM-013",
@@ -3982,7 +4238,9 @@
     },
     "trap": "Confusing 0 → Q_max (quarter period T/4) with T/2!",
     "shortcut": "L = C(V₀/I₀)² = 4 μF × 25² = 2.5 mH, ω = 10⁴ rad/s → instant check on every option!",
-    "svg_key": "rlc_phasor"
+    "svg_key": "rlc_phasor",
+    "simple_exp": "An LC circuit is just a playground swing between electric energy in the capacitor (½CV₀²) and magnetic energy in the coil (½LI₀²). Setting those two peaks equal immediately unlocks L and the oscillation speed!",
+    "standard_exp": "Conservation of electromagnetic energy requires ½CV₀² = ½LI₀² ⇒ L = C(V₀/I₀)² = 2.5 mH, with angular frequency ω = 1/√(LC) = 10⁴ rad/s and total energy U = ½CV₀² = 8 μJ."
   },
   {
     "id": "PH-EM-014",
@@ -4017,7 +4275,9 @@
     },
     "trap": "Forgetting the bottom half-space! Total flux leaving the upper hemisphere is q/(2ε₀), split among 4 identical slanted faces = q/(8ε₀)!",
     "shortcut": "Half-space flux = q/(2ε₀); divide by 4 faces ⇒ q/(8ε₀)!",
-    "svg_key": "gauss_sphere"
+    "svg_key": "gauss_sphere",
+    "simple_exp": "Glue two identical pyramids base-to-base to trap the charge right at the dead center of a closed octahedron! Total flux leaving all 8 triangular walls is q/ε₀ — so half leaves one pyramid: q/(2ε₀)!",
+    "standard_exp": "By Gauss's law and mirror symmetry, placing an identical pyramid underneath encloses q in a closed volume with net flux q/ε₀; thus flux through the upper four sloping faces equals q/(2ε₀)."
   },
   {
     "id": "PH-EM-015",
@@ -4052,7 +4312,9 @@
       "D": "Wrong prefactor 3."
     },
     "trap": "Always check physical sign: POSITIVE space charge (ρ₀ > 0) between grounded plates produces POSITIVE potential V(x) > 0!",
-    "shortcut": "Differentiate once/twice: d²/dx²(−e^{−x}) = −e^{−x} = −ρ/ε₀! Instant check in 3 seconds!"
+    "shortcut": "Differentiate once/twice: d²/dx²(−e^{−x}) = −e^{−x} = −ρ/ε₀! Instant check in 3 seconds!",
+    "simple_exp": "Positive charge packed between two grounded walls pushes the voltage UP into a smooth hill peaking in the middle. Just check which option equals 0 at both walls and curves downward (−d²V/dx² = ρ/ε₀ > 0)!",
+    "standard_exp": "Solving the 1D Poisson equation d²V/dx² = −ρ(x)/ε₀ subject to Dirichlet boundary conditions V(0) = V(d) = 0 yields the unique electrostatic potential profile."
   },
   {
     "id": "PH-EM-016",
@@ -4087,7 +4349,9 @@
     },
     "trap": "Always verify E × B points along +k̂! Here ẑ × (î − ĵ) = +î + ĵ = +k̂, confirming (A).",
     "shortcut": "Dot test kills B,C; E×B = +k̂ picks (A) instantly!",
-    "svg_key": "em_wave_triad"
+    "svg_key": "em_wave_triad",
+    "simple_exp": "Light's E arrow, B arrow, and travel direction k always form a clean 3D right-hand corner! Reject any option not at 90° to k, then confirm E × B points forward along +k!",
+    "standard_exp": "From Faraday's law for a plane wave, B = (1/c)(k̂ × E). With k̂ = (î + ĵ)/√2 and Ê = ẑ, cross product yields B = (E₀/c√2)(î − ĵ), verified by E × B ∝ +k̂."
   },
   {
     "id": "PH-EM-017",
@@ -4120,7 +4384,9 @@
       "C": "Drops y-derivative."
     },
     "trap": "GENIUS JAM 2025 TRAP! Blindly applying J = −(1/μ₀)∇²A gives option (A) — checking ∇·A = 2ax ≠ 0 saves you instantly!",
-    "shortcut": "Always check ∇·A before using ∇²A! If ∇·A ≠ 0, just take two curls: B = ∇×A, J = (∇×B)/μ₀."
+    "shortcut": "Always check ∇·A before using ∇²A! If ∇·A ≠ 0, just take two curls: B = ∇×A, J = (∇×B)/μ₀.",
+    "simple_exp": "To go from magnetic potential A to real current density J, just take two curls: first B = ∇ × A, then J = (∇ × B)/μ₀. Since A only depends on x² and y², only simple constants survive!",
+    "standard_exp": "Because ∇·A = 2ax ≠ 0 (not Coulomb gauge), compute explicitly: B = ∇ × A = −2by k̂, then J = (∇ × B)/μ₀ = −(2b/μ₀) î."
   },
   {
     "id": "PH-EM-018",
@@ -4154,7 +4420,9 @@
     },
     "trap": "Thinking a pulsating sphere radiates EM waves — spherical symmetry forbids dipole radiation AND keeps outside E, V static!",
     "shortcut": "Birkhoff/Gauss theorem: outside r > R_max, breathing radius R(t) is completely invisible!",
-    "svg_key": "gauss_sphere"
+    "svg_key": "gauss_sphere",
+    "simple_exp": "Stand outside a breathing charged balloon — as long as its total charge doesn't change and it stays perfectly round, Gauss's law says the outside electric field never notices it breathing at all (zero ripples, zero light radiated)!",
+    "standard_exp": "By spherical symmetry and Gauss's law, E(r > R_max) = Q/(4πε₀r²) is strictly time-independent. Consequently B = 0 and Poynting flux S = 0 outside — a spherically pulsating charge emits zero EM radiation."
   },
   {
     "id": "PH-EM-019",
@@ -4188,7 +4456,9 @@
     },
     "trap": "Watch the phase sign: i(ωt − ax + 600y) = i(ωt − (a x̂ − 600 ŷ)·r) ⇒ k = (a, −600, 0)!",
     "shortcut": "k·E = 0 ⇒ 4a = 1800 ⇒ a = 450!",
-    "svg_key": "em_wave_triad"
+    "svg_key": "em_wave_triad",
+    "simple_exp": "Light waves in empty space NEVER vibrate forward-and-backward — only sideways! So the travel arrow k and field arrow E must be strictly perpendicular (dot product k · E = 0).",
+    "standard_exp": "Gauss's law in source-free space (∇·E = 0) reduces for plane waves to ik · E = 0 ⇒ k · E = 0. Substituting k = (a, −600, 0) and E ∝ (4, 3, 0) yields 4a − 1800 = 0 ⇒ a = 450 m⁻¹."
   },
   {
     "id": "PH-EM-020",
@@ -4222,7 +4492,9 @@
       "D": "B = −1 ≠ 0."
     },
     "trap": "No need to memorize the whole cylindrical curl table — line charge E ∝ (1/s)ŝ IS valid (so A = 1, B = 0!).",
-    "shortcut": "Recognize infinite line charge E = (λ/2πε₀s) ŝ ⇒ A = 1, B = 0!"
+    "shortcut": "Recognize infinite line charge E = (λ/2πε₀s) ŝ ⇒ A = 1, B = 0!",
+    "simple_exp": "A genuine static electric field can NEVER swirl around in a closed loop (you'd get free infinite energy going in a circle!). Setting its swirl (curl) to zero kills the bad B term immediately!",
+    "standard_exp": "Electrostatic fields are conservative and irrotational: ∇ × F = 0. In cylindrical coordinates, (∇ × F)_φ = −∂F_z/∂s = B/s² = 0 requires B = 0."
   },
   {
     "id": "PH-EM-021",
@@ -4256,7 +4528,9 @@
     },
     "trap": "CIVIL mnemonic: in C, I leads V; in L, V leads I!",
     "shortcut": "f₀ = 503 Hz ⇒ 200 Hz is capacitive (V lags) → (A, C)!",
-    "svg_key": "rlc_phasor"
+    "svg_key": "rlc_phasor",
+    "simple_exp": "At the magic resonant speed ω₀ = 1/√(LC), the coil's resistance and capacitor's resistance cancel each other cleanly — letting maximum current zoom through the loop!",
+    "standard_exp": "Resonance in a series LC circuit occurs when X_L = X_C ⇒ ω₀ = 1/√(LC) = 1/√(10⁻⁷) = 3162 rad/s (f₀ ≈ 503 Hz), where net reactive impedance vanishes."
   },
   {
     "id": "PH-EM-022",
@@ -4291,7 +4565,9 @@
     },
     "trap": "Outward normal n̂ on the INNER cavity wall points INTO the cavity (−r̂), giving negative σ_b!",
     "shortcut": "Total bound charge of ANY isolated dielectric must equal 0: 4πb²(+k/b²) + 4πa²(−k/a²) = 0 ✓!",
-    "svg_key": "gauss_sphere"
+    "svg_key": "gauss_sphere",
+    "simple_exp": "Frozen polarization inside a shell pulls bound charge to both surfaces (+ on one, − on the other). Because the arrows spread as 1/r², the bulk inside stays completely neutral — total bound charge always adds up to zero!",
+    "standard_exp": "Bound volume charge ρ_b = −∇·P = −(1/r²)∂(r² P_r)/∂r = 0 for P = (k/r²)r̂. Surface bound charges σ_b = P·n̂ give +k/b² at r = b and −k/a² at r = a, summing to zero net bound charge."
   },
   {
     "id": "PH-EM-023",
@@ -4318,7 +4594,9 @@
     "eliminations": {},
     "trap": "Using V²/R = 322.7 W ignores the reactive impedance (Z > R)!",
     "shortcut": "Compute P = V_rms² R / Z² directly — skips taking a square root!",
-    "svg_key": "rlc_phasor"
+    "svg_key": "rlc_phasor",
+    "simple_exp": "Only the plain resistor R burns real heat power — coils and capacitors just bounce energy back and forth! Find total impedance Z first, get rms current I = V/Z, then compute P = I²R.",
+    "standard_exp": "At 50 Hz (ω = 100π rad/s), X_L = ωL, X_C = 1/(ωC), and |Z| = √[R² + (X_L − X_C)²]. True average power dissipated is P_avg = V_rms I_rms cos φ = I_rms² R = 298.1 W."
   },
   {
     "id": "PH-EM-024",
@@ -4352,7 +4630,9 @@
     },
     "trap": "Checking unit prefixes: mH / kΩ = 10⁻³ / 10³ = 10⁻⁶ s = 1 μs!",
     "shortcut": "i(τ) = I_max(1 − e⁻¹) ≈ 0.632 mA!",
-    "svg_key": "rl_transient"
+    "svg_key": "rl_transient",
+    "simple_exp": "A coil acts like heavy inertia for electric current — when you flip the switch, current ramps up smoothly instead of jumping! After one time constant τ = L/R, it reaches 63.2% of its final steady value.",
+    "standard_exp": "Solving L di/dt + Ri = ε with i(0) = 0 yields i(t) = (ε/R)(1 − e^{−t/τ}), where τ = L/R = 1 μs. At t = τ, i = 1 mA × (1 − e⁻¹) ≈ 0.632 mA."
   },
   {
     "id": "PH-EM-025",
@@ -4386,7 +4666,9 @@
       "D": "(R₂ − R₁)⁴ ≠ R₂⁴ − R₁⁴."
     },
     "trap": "Always check dimensions: [I] = C/s (∝ σ ω₀ R²) while [μ] = C·m²/s (∝ σ ω₀ R⁴).",
-    "shortcut": "For a spinning uniform annulus: dμ = (σω₀ r dr)(πr²) ⇒ μ = (π/4)σω₀(R₂⁴ − R₁⁴)!"
+    "shortcut": "For a spinning uniform annulus: dμ = (σω₀ r dr)(πr²) ⇒ μ = (π/4)σω₀(R₂⁴ − R₁⁴)!",
+    "simple_exp": "Slice the spinning ring-sheet into paper-thin circular hoops. Each hoop is a tiny current loop whose magnet strength is (loop current × loop area) — add all the hoops from R₁ to R₂!",
+    "standard_exp": "A concentric ring of width dr carries charge dQ = 2πσr dr and current dI = dQ(ω₀/2π) = σω₀r dr. Integrating magnetic dipole moment dμ = dI(πr²) from R₁ to R₂ yields μ = (π/4)σω₀(R₂⁴ − R₁⁴)."
   },
   {
     "id": "PH-EM-026",
@@ -4420,7 +4702,9 @@
       "D": "Straight line requires θ = 0° or 180°."
     },
     "trap": "Cross product order: v × B (ŷ × ẑ = +x̂), NOT B × v (−x̂)!",
-    "shortcut": "Force ⊥ yz-plane ⇒ must point along ±x̂! Only (A) has x̂!"
+    "shortcut": "Force ⊥ yz-plane ⇒ must point along ±x̂! Only (A) has x̂!",
+    "simple_exp": "Magnetic force NEVER pushes along the velocity or along B — it kicks sideways at 90° to both! Since v lies in the yz-plane and B points along z, the initial kick MUST shoot straight along x!",
+    "standard_exp": "Lorentz force F = q(v × B). With v = (v/√2)(ŷ + ẑ) and B = B₀ ẑ, F = (qvB₀/√2)(ŷ × ẑ) = (qvB₀/√2)x̂, giving initial acceleration a = [qvB₀/(√2 m)]x̂ (and helical motion)."
   },
   {
     "id": "PH-EM-027",
@@ -4446,7 +4730,9 @@
     "eliminations": {},
     "trap": "Taking the straight-line average 1.5V! In 3D spherical symmetry V varies as 1/r, NOT linearly with r!",
     "shortcut": "V(r) = 3V − 2VR/r ⇒ plug r = 1.5R ⇒ 3 − 4/3 = 5/3 = 1.67!",
-    "svg_key": "concentric_shells"
+    "svg_key": "concentric_shells",
+    "simple_exp": "Careful — in 3D space between two shells, voltage curves as 1/r, NOT a straight line! Fit A/r + B to the inner and outer walls, then plug in 3R/2 to get 5V/3 (1.67V), slightly higher than 1.5V.",
+    "standard_exp": "In the charge-free annular region, spherical Laplace equation ∇²V = 0 yields V(r) = A/r + B. Applying V(R) = V and V(2R) = 2V gives A = −2VR, B = 3V, so V(3R/2) = 5V/3 ≈ 1.67 V."
   },
   {
     "id": "PH-EM-028",
@@ -4480,7 +4766,9 @@
     },
     "trap": "Always divide dipole pair energy by 2 when one charge is a mirror image in a grounded conductor!",
     "shortcut": "U_image = ½ × [−q² / (4πε₀·2d)] = −q² / (16πε₀d)!",
-    "svg_key": "image_charge"
+    "svg_key": "image_charge",
+    "simple_exp": "Replace the flat metal mirror with an imaginary twin charge −q at distance d behind the glass. Because the field only actually exists on YOUR side (not behind the mirror), the stored energy is HALF of a normal pair!",
+    "standard_exp": "By the method of images, the real charge +q experiences attractive force F(z) = −q²/(16πε₀z²) from image −q at −z. Integrating work from ∞ to d yields electrostatic energy U = −q²/(16πε₀d)."
   },
   {
     "id": "PH-MATH-013",
@@ -4515,7 +4803,9 @@
     },
     "trap": "Don't forget the chain-rule factor ω when differentiating sin(ωt) → ω cos(ωt)!",
     "shortcut": "y(π/2ω) = B = y'(0)/ω = 1/ω!",
-    "svg_key": "damped_shm"
+    "svg_key": "damped_shm",
+    "simple_exp": "This is pure simple harmonic motion (A cos ωt + B sin ωt). At a quarter period (ωt = π/2), cosine dies to zero and sine hits 1 — so only B (= y'(0)/ω) survives!",
+    "standard_exp": "Solution of y'' + ω²y = 0 is y(t) = A cos(ωt) + B sin(ωt) with A = y(0) = 1/2 and B = y'(0)/ω = 1/ω. Evaluating at t = π/(2ω) yields y = B = 1/ω."
   },
   {
     "id": "PH-MATH-014",
@@ -4549,7 +4839,9 @@
       "C": "Wrong value."
     },
     "trap": "Super clever trap! Coefficient of (x − 1) is +3, while coefficient of x after expanding up to (x − 1)² is 3 − 6 = −3!",
-    "shortcut": "Always expand (x − 1)² completely if asked for 'coefficient of x' (not '(x−1)')!"
+    "shortcut": "Always expand (x − 1)² completely if asked for 'coefficient of x' (not '(x−1)')!",
+    "simple_exp": "Careful with the wording! First write the Taylor formula centered at x₀ = 1 using (x − 1) and (x − 1)². Then expand the brackets — the plain x term is 3 − 6 = −3, NOT +3!",
+    "standard_exp": "Second-order Taylor polynomial of f(x) = x³ − 8 around x₀ = 1 is P₂(x) = f(1) + f'(1)(x−1) + ½f''(1)(x−1)² = −7 + 3(x−1) + 3(x−1)² = 3x² − 3x − 7, whose linear x-coefficient is −3."
   },
   {
     "id": "PH-MATH-015",
@@ -4582,7 +4874,9 @@
       "C": "Forgot the second term (y/b)e^x."
     },
     "trap": "Using partial-derivative chain rule ∂f/∂x · dx/dt + ∂f/∂y · dy/dt takes 4× longer and invites algebra slips!",
-    "shortcut": "Substitute t first → f(t) = t(e^{bt} + e^{at}) → f'(0) = 1 + 1 = 2!"
+    "shortcut": "Substitute t first → f(t) = t(e^{bt} + e^{at}) → f'(0) = 1 + 1 = 2!",
+    "simple_exp": "Don't waste time with scary partial derivatives! Plug x = at and y = bt straight in FIRST — both a and b vanish instantly leaving t(e^{bt} + e^{at}), whose slope at 0 is just 1 + 1 = 2!",
+    "standard_exp": "Direct substitution reduces f(x(t), y(t)) = t(e^{bt} + e^{at}). Applying the product rule gives df/dt = e^{bt} + e^{at} + t(be^{bt} + ae^{at}), evaluating to 2 at t = 0."
   },
   {
     "id": "PH-MATH-016",
@@ -4616,7 +4910,9 @@
       "D": "Does not vanish at a=2, m=1."
     },
     "trap": "Always plug a clean test point (a = 2, m = 1) back into the matrix to confirm det = 0!",
-    "shortcut": "Spot m = 1, a = 2 gives identical columns 1 & 2 ⇒ det = 0 ⇒ m² − a² = −3!"
+    "shortcut": "Spot m = 1, a = 2 gives identical columns 1 & 2 ⇒ det = 0 ⇒ m² − a² = −3!",
+    "simple_exp": "For a system equal to zero to have a sneaky non-zero answer, its determinant MUST equal zero! Set det(A) = 0 to get m² − a² = −3, then double-check with a = 2, m = 1 (two columns become identical!).",
+    "standard_exp": "A homogeneous linear system Ax = 0 admits non-trivial solutions iff det(A) = 0. Expanding det = a(3 + m² − a²) = 0 with a ≠ 0 requires m² − a² = −3."
   },
   {
     "id": "PH-MATH-017",
@@ -4651,7 +4947,9 @@
     },
     "trap": "Confusing (1−i)/(1+i) = −i with (1+i)/(1−i) = +i!",
     "shortcut": "Memorize: (1−i)/(1+i) = −i, (1+i)/(1−i) = +i! Then (−i)^{n/2} = −1 ⇒ n = 4!",
-    "svg_key": "complex_plane"
+    "svg_key": "complex_plane",
+    "simple_exp": "First simplify the fraction (1−i)/(1+i) by multiplying top and bottom by (1−i): it shrinks all the way down to just −i! Now just count how many quarter-turns reach −1!",
+    "standard_exp": "Rationalizing yields (1 − i)/(1 + i) = −i = e^{−iπ/2}. Raising to power n/2 gives e^{−inπ/4} = −1 = e^{−i(2k+1)π} ⇒ n = 4(2k + 1) (e.g., n = 4)."
   },
   {
     "id": "PH-MATH-018",
@@ -4685,7 +4983,9 @@
     },
     "trap": "Confusing z² + z̄² (= 2x² − 2y², hyperbola) with |z|² = zz̄ (= x² + y², circle)!",
     "shortcut": "z² + z̄² = 2 Re(z²) = 2(x² − y²) = 4 ⇒ HYPERBOLA!",
-    "svg_key": "complex_plane"
+    "svg_key": "complex_plane",
+    "simple_exp": "Plug in z = x + iy and watch the imaginary parts cancel! You're left with 2(x² − y²) = 4, or x² − y² = 2 — the textbook equation of a hyperbola!",
+    "standard_exp": "Writing z = x + iy, z² + z̄² = 2 Re(z²) = 2(x² − y²) = 4 ⇒ x²/2 − y²/2 = 1, defining a rectangular hyperbola in the Argand plane."
   },
   {
     "id": "PH-MATH-019",
@@ -4719,7 +5019,9 @@
     },
     "trap": "Mixing up ∂F_x/∂y with ∂F_x/∂x!",
     "shortcut": "Match x: b = 8; match y: 2a = 4 ⇒ a = 2!",
-    "svg_key": "vec_thms"
+    "svg_key": "vec_thms",
+    "simple_exp": "A flat 2D force field is conservative (zero loop work) when its x-part changes with y at the exact same rate its y-part changes with x! Match the coefficients one-by-one.",
+    "standard_exp": "Exactness (irrotational condition ∇ × F = 0) in 2D requires ∂F_x/∂y = ∂F_y/∂x ⇒ 2ay + bx = 8x + 4y. Equating like terms yields a = 2, b = 8."
   },
   {
     "id": "PH-MATH-020",
@@ -4752,7 +5054,9 @@
       "D": "Even function has non-zero x² term."
     },
     "trap": "Forgetting e^1 = e in front when factoring e^{1 − x²/2} = e · e^{−x²/2}!",
-    "shortcut": "f(0) = e, f''(0) = −e ⇒ coeff of x² = f''(0)/2! = −e/2!"
+    "shortcut": "f(0) = e, f''(0) = −e ⇒ coeff of x² = f''(0)/2! = −e/2!",
+    "simple_exp": "Plug cos x ≈ 1 − x²/2 into e^{cos x} = e · e^{−x²/2} ≈ e(1 − x²/2)! The number sitting in front of x² pops straight out as −e/2.",
+    "standard_exp": "Using Maclaurin series cos x = 1 − x²/2 + O(x⁴), e^{cos x} = e · exp(−x²/2 + O(x⁴)) = e[1 − x²/2 + O(x⁴)], so the x² coefficient is −e/2."
   },
   {
     "id": "PH-MATH-021",
@@ -4785,7 +5089,9 @@
       "D": "Sum = −5 ≠ 6."
     },
     "trap": "None — free 1 mark in 2 seconds!",
-    "shortcut": "Sum = 6, Product = 8 ⇒ (2, 4)!"
+    "shortcut": "Sum = 6, Product = 8 ⇒ (2, 4)!",
+    "simple_exp": "Guess two quick numbers that ADD to 6 (trace) and MULTIPLY to 8 (determinant): 2 and 4! No quadratic formula even needed!",
+    "standard_exp": "Eigenvalues satisfy λ² − Tr(M)λ + det(M) = λ² − 6λ + 8 = (λ − 2)(λ − 4) = 0 ⇒ λ = 2, 4."
   },
   {
     "id": "PH-MATH-022",
@@ -4818,7 +5124,9 @@
     },
     "trap": "Remember: cos is EVEN (matches t⁰, t², t⁴); sin is ODD (matches t¹, t³, t⁵)!",
     "shortcut": "Even→cos only, Odd→sin only!",
-    "svg_key": "fourier_parity"
+    "svg_key": "fourier_parity",
+    "simple_exp": "Symmetric (even) curves only build from cosines; flip-symmetric (odd) curves only build from sines! f₁ has only even powers (cosines only) and f₂ has only odd powers (sines only).",
+    "standard_exp": "By parity orthogonality on symmetric interval [−T/2, T/2]: f₁(−t) = f₁(t) implies bₙ = 0 (cosine series), while f₂(−t) = −f₂(t) implies a₀ = aₙ = 0 (sine series)."
   },
   {
     "id": "PH-MATH-023",
@@ -4852,7 +5160,9 @@
     },
     "trap": "Integrating over spherical coordinates on the dome wastes 5 minutes! Stokes lets you swap ANY surface sharing the same boundary loop.",
     "shortcut": "Only compute (∇×F)_z = +1 → multiply by base circle area πR²!",
-    "svg_key": "vec_thms"
+    "svg_key": "vec_thms",
+    "simple_exp": "Instead of integrating over a whole curved dome, Stokes' theorem lets you just walk around the flat bottom rim circle! Even better: swap the dome for its flat circular lid and use area πR²!",
+    "standard_exp": "By Stokes' theorem, ∬_S (∇ × F)·n̂ dS = ∮_∂S F·dr depends only on the equatorial boundary circle z = 0, x² + y² = R². Using ∂F_y/∂x − ∂F_x/∂y = 1 on the flat disc yields πR²."
   },
   {
     "id": "PH-MATH-024",
@@ -4886,7 +5196,9 @@
       "D": "Polynomial — infinitely smooth."
     },
     "trap": "Thinking cos|x| has a kink at 0! Because cosine is even, cos(−x) = cos(x), so the absolute value disappears completely!",
-    "shortcut": "x|x| → 2|x| (cont.) → 2 sgn(x) (jumps!)!"
+    "shortcut": "x|x| → 2|x| (cont.) → 2 sgn(x) (jumps!)!",
+    "simple_exp": "A sharp V-corner like |x| breaks the 1st derivative; a smoother bend like x|x| has a smooth slope (2|x|), so its 1st derivative passes fine — it's the 2nd derivative (curvature) that suddenly jumps!",
+    "standard_exp": "For f(x) = x|x|, f'(x) = 2|x| is continuous at x = 0, whereas f''(x) = 2 sgn(x) has a jump discontinuity from −2 to +2 at x = 0 (unlike smooth polynomials or cos|x| = cos x)."
   },
   {
     "id": "PH-MATH-025",
@@ -4919,7 +5231,9 @@
       "C": "e is lim(1+x)^{1/x}."
     },
     "trap": "Confusing 0⁰ with 1^∞ = e!",
-    "shortcut": "Plug x = 0.001 on virtual calc: (0.001)^{0.001} ≈ 0.993 → 1!"
+    "shortcut": "Plug x = 0.001 on virtual calc: (0.001)^{0.001} ≈ 0.993 → 1!",
+    "simple_exp": "Even though 0^0 looks scary, take the log: x ln x shrinks right down to 0 as x approaches 0+ — and e^0 is simply 1!",
+    "standard_exp": "Writing L = exp[lim_{x→0⁺} x ln x], apply L'Hôpital's rule to (ln x)/(1/x): lim (−1/x)/(−1/x²) = lim (−x) = 0 ⇒ L = e⁰ = 1."
   },
   {
     "id": "PH-MATH-026",
@@ -4952,7 +5266,9 @@
       "D": "Wrong."
     },
     "trap": "2×2 inverse swaps diagonal (a ↔ d) and negates off-diagonal (−b, −c)!",
-    "shortcut": "Block-invert top-left 2×2 in 2 seconds → only (B)!"
+    "shortcut": "Block-invert top-left 2×2 in 2 seconds → only (B)!",
+    "simple_exp": "Don't waste 3 minutes computing cofactors! Just multiply A by the option matrix — the correct inverse pops out the identity matrix (1s on diagonal, 0s everywhere else) instantly!",
+    "standard_exp": "Since det(A) = 1, A⁻¹ = adj(A) has integer entries; verify directly via AA⁻¹ = I."
   },
   {
     "id": "PH-MATH-027",
@@ -4978,7 +5294,9 @@
     "eliminations": {},
     "trap": "If the question meant V = 4(x²+y²+z²) = const, b = 2/√6 = 0.82; if V = x² + 4y + z², b = 4/√(4+16+4) = 0.82; if V = x² + 4y² + z², check exact exponents! Here for V = 4x² + y + z², |b| = 1/√69 = 0.12 exact.",
     "shortcut": "n̂ = ∇V / |∇V| evaluated at the given point!",
-    "svg_key": "vec_thms"
+    "svg_key": "vec_thms",
+    "simple_exp": "The gradient arrow ∇V ALWAYS points straight perpendicular out of any level surface (just like straight uphill on a contour map!). Plug in the point and divide by the arrow's length to make it length 1.",
+    "standard_exp": "Unit normal to level surface V(x,y,z) = const is n̂ = ∇V / |∇V|. Evaluating ∇V = (8x, 1, 2z) at (1, 2, 1) gives (8, 1, 2), normalized by √69."
   },
   {
     "id": "PH-MATH-028",
@@ -5011,7 +5329,9 @@
     },
     "trap": "Sample SD divides by (N − 1) = 4, whereas population SD divides by N = 5!",
     "shortcut": "Symmetric around 10.0 with step 0.1 → deviations {−2,−1,0,1,2}×0.1 → s = 0.1√(10/4) = 0.158!",
-    "svg_key": "error_bell"
+    "svg_key": "error_bell",
+    "simple_exp": "Average gives the best estimate (10.0 Ω), spread measures how tightly clustered your readings are, and dividing standard deviation by √N tells you how trustworthy the average itself is!",
+    "standard_exp": "For N measurements {x_i}, sample mean x̄ = (1/N)∑x_i, sample standard deviation s = √[∑(x_i − x̄)²/(N−1)], and standard error of the mean σ_mean = s/√N."
   },
   {
     "id": "PH-THM-013",
@@ -5046,7 +5366,9 @@
     },
     "trap": "Always distinguish Q = 0 (adiabatic) from W = 0 (isochoric) — and check sign convention (work BY vs work ON)!",
     "shortcut": "Adiabats have Q = 0 (vertical on T–S), NEVER W = 0! Kills (B) & (D) immediately!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "On a T–S graph, constant temperature is a flat horizontal line and constant entropy (adiabatic) is a straight vertical line — so an entire Carnot cycle is literally just a neat rectangle!",
+    "standard_exp": "A reversible Carnot cycle maps to a rectangle on the T–S plane bounded by isotherms T₁, T₂ and isentropes S_A, S_B; enclosed area equals net work W = (T₁ − T₂)(S_B − S_A)."
   },
   {
     "id": "PH-THM-014",
@@ -5079,7 +5401,9 @@
     },
     "trap": "Check the wording 'assuming C_V is constant': gives S = nC_V ln T + nR ln V + const!",
     "shortcut": "Ideal gas = U(T) only & ΔS_iso = nR ln(V₂/V₁)!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "For an ideal gas, internal energy U only cares about temperature T (never volume!), while entropy S grows logarithmically when you heat it up (ln T) or give it more room to spread out (ln V).",
+    "standard_exp": "For a constant-C_V ideal gas, U(T) = nC_V T + const and S(T,V) = nC_V ln T + nR ln V + const; adiabatic reversible processes obey TV^{γ−1} = const (ΔS = 0)."
   },
   {
     "id": "PH-THM-015",
@@ -5104,7 +5428,9 @@
     "eliminations": {},
     "trap": "Using log₁₀ instead of natural log ln gives 7.65 instead of 17.6!",
     "shortcut": "Small ΔV/V: ln(1 + 1/15) ≈ 1/15 − 1/450 = 0.0644 ⇒ 273 × 0.0644 = 17.6!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "At steady temperature, an ideal gas has zero change in internal energy — so every joule of heat poured in turns straight into expansion work: Q = nRT ln(V_f/V_i)!",
+    "standard_exp": "Along a reversible isotherm (ΔU = 0), the first law gives Q = W = nRT ln(V_f/V_i) = (1)(8.314)(273) ln(1.6/1.5) ≈ 17.6 J."
   },
   {
     "id": "PH-THM-016",
@@ -5130,7 +5456,9 @@
     "eliminations": {},
     "trap": "Never need to compute R or T — it's just a weighted ratio 9 : 10!",
     "shortcut": "U₁ : U₂ = 3(3) : 5(2) = 9 : 10 ⇒ U₁ = 1500 × 9/19 = 711 J!",
-    "svg_key": "mb_dist"
+    "svg_key": "mb_dist",
+    "simple_exp": "When two gases touch through a heat-conducting wall, they just share total energy according to their heat capacity size (3×3 = 9 parts vs 5×2 = 10 parts) — you don't even need to calculate T!",
+    "standard_exp": "Equipartition assigns constant heat capacities C₁ = (3/2)N₁R and C₂ = (5/2)N₂R. Thermal equilibrium equalizes T, partitioning energy proportionally: U₁ = U_tot [C₁/(C₁ + C₂)] = 1500 × (9/19) ≈ 711 J."
   },
   {
     "id": "PH-THM-017",
@@ -5163,7 +5491,9 @@
       "D": "Double-counts: ln(4^N) = 2N ln 2, not 2N ln 4."
     },
     "trap": "Check the power: 4^N has ln(4^N) = 2N ln 2 (NOT N ln 2, which is for 2^N!).",
-    "shortcut": "4 = 2² ⇒ S = k_B ln(4^N) = 2N k_B ln 2!"
+    "shortcut": "4 = 2² ⇒ S = k_B ln(4^N) = 2N k_B ln 2!",
+    "simple_exp": "Each spin has 4 choices, so N spins have 4^N total patterns! Take the log of 4^N (= 2N ln 2) and multiply by k_B — ordered state only has 1 pattern (ln 1 = 0).",
+    "standard_exp": "By Boltzmann's entropy formula S = k_B ln Ω, Ω_dis = 4^N and Ω_ord = 1 yield ΔS = k_B ln(4^N) = 2N k_B ln 2."
   },
   {
     "id": "PH-THM-018",
@@ -5197,7 +5527,9 @@
       "D": "IMPOSSIBLE (> 1.00 meV requires negative T!)."
     },
     "trap": "Because k_BT = 25.8 meV ≫ 2 meV, options (C) and (D) are physically impossible and (A) is absurdly cold — you get (B) 0.97 meV in 2 seconds!",
-    "shortcut": "High-T limit (T→∞): ⟨E⟩ → 1.00 meV from below → ONLY (B) 0.97 meV is possible!"
+    "shortcut": "High-T limit (T→∞): ⟨E⟩ → 1.00 meV from below → ONLY (B) 0.97 meV is possible!",
+    "simple_exp": "Notice room-temp thermal energy (25.8 meV) is HUGE compared to the tiny gaps (0, 1, 2 meV)! So all three shelves are almost equally crowded, putting average energy just a hair under 1.00 meV!",
+    "standard_exp": "Canonical expectation ⟨E⟩ = (∑ E_i e^{−βE_i})/(∑ e^{−βE_i}) with β⁻¹ = k_BT = 25.8 meV yields ⟨E⟩ ≈ 0.97 meV."
   },
   {
     "id": "PH-THM-019",
@@ -5229,7 +5561,9 @@
     },
     "trap": "Don't confuse peak HEIGHT (∝ T⁵!) with total AREA (∝ T⁴!)!",
     "shortcut": "λ_max ∝ T⁻¹ (÷2), Area ∝ T⁴ (×16), Peak height ∝ T⁵ (×32)!",
-    "svg_key": "blackbody_wien"
+    "svg_key": "blackbody_wien",
+    "simple_exp": "Double a glowing object's Kelvin temperature and its peak color shifts to HALF the wavelength (hotter = bluer!), while its total radiated power EXPLODES by 2⁴ = 16 times!",
+    "standard_exp": "By Wien's displacement law (λ_max T = b), T → 2T halves λ_max; by Stefan–Boltzmann's law (u = aT⁴), total energy density scales by 2⁴ = 16."
   },
   {
     "id": "PH-THM-020",
@@ -5254,7 +5588,9 @@
     "eliminations": {},
     "trap": "Notice this is also equivalent to V_B/V_A = V_C/V_D (Carnot's equal expansion/compression ratio law!).",
     "shortcut": "Carnot rectangle on ln V – ln T: opposite sides have equal ratios ⇒ V_D/V_A = V_C/V_B = 2!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "In any Carnot rectangle, the two straight vertical adiabats connect the exact same pair of temperatures T₁ and T₂ — which forces the expansion ratio on the hot side to match the compression ratio on the cold side!",
+    "standard_exp": "Along adiabats T₁V_B^{γ−1} = T₂V_C^{γ−1} and T₁V_A^{γ−1} = T₂V_D^{γ−1}; dividing yields V_B/V_A = V_C/V_D (and V_C/V_B = V_D/V_A = 2)."
   },
   {
     "id": "PH-THM-021",
@@ -5288,7 +5624,9 @@
     },
     "trap": "Forgetting ΔF = −nRT ln(V₂/V₁) < 0 (free energy decreases as spontaneous expansion occurs!).",
     "shortcut": "ΔU = 0, ΔS > 0, ΔF = −TΔS < 0 → (B)!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "Constant temperature means ΔU = 0! Spreading into double the room increases entropy by +nR ln 2, which automatically pulls Helmholtz free energy F = U − TS DOWN by −nRT ln 2!",
+    "standard_exp": "For an isothermal ideal-gas doubling (V → 2V): ΔU = 0, ΔS = nR ln 2 > 0, and ΔF = ΔU − TΔS = −nRT ln 2 < 0."
   },
   {
     "id": "PH-THM-022",
@@ -5322,7 +5660,9 @@
     },
     "trap": "Positive probability check: e ≈ 2.718 instantly kills (B) (> 2) and (C) (< 0)!",
     "shortcut": "N(λ) − N(2λ) = e⁻¹ − e⁻² = (e−1)/e²!",
-    "svg_key": "mb_dist"
+    "svg_key": "mb_dist",
+    "simple_exp": "N(x)/N₀ is simply the fraction surviving at least distance x! So the fraction stopping BETWEEN λ and 2λ is just (survivors at λ) minus (survivors at 2λ) = e⁻¹ − e⁻²!",
+    "standard_exp": "For exponential survival distribution P(X ≥ x) = e^{−x/λ}, the probability in interval [λ, 2λ] is P(λ ≤ X ≤ 2λ) = e⁻¹ − e⁻²."
   },
   {
     "id": "PH-THM-023",
@@ -5356,7 +5696,9 @@
     },
     "trap": "Free expansion is adiabatic (Q=0) AND isothermal (T₁=T₂), yet IRREVERSIBLE (ΔS = nR ln(V₂/V₁) > 0)!",
     "shortcut": "Free expansion: Q=0, W=0, ΔU=0, ΔT=0, P₁V₁=P₂V₂!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "In free expansion into a vacuum, the gas pushes against nothing (zero work!) and no heat enters (isolated!) — so energy and temperature stay flat! Still, it's irreversible, so entropy shoots UP!",
+    "standard_exp": "Joule free expansion has Q = W = 0 ⇒ ΔU = 0 ⇒ ΔT = 0 for an ideal gas; because expansion into vacuum is irreversible, ΔS = nR ln(V₂/V₁) > 0."
   },
   {
     "id": "PH-THM-024",
@@ -5391,7 +5733,9 @@
     },
     "trap": "Averaging γ directly gives (1.6+1.4)/2 = 1.50 — WRONG! Always average C_V!",
     "shortcut": "C_V/R = 1/(γ−1): avg(1.67, 2.50) = 2.08 ⇒ γ_mix = 3.08/2.08 = 1.48!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "Never average γ directly! Convert each gas to its heat capacity C_V = R/(γ − 1), average those by moles, add 1R for C_P, then divide C_P/C_V to get the true mixture γ!",
+    "standard_exp": "Molar heat capacities add extensively: C_V,mix = (n₁C_V1 + n₂C_V2)/(n₁+n₂) = 2.083R, C_P,mix = C_V,mix + R = 3.083R, yielding γ_mix = C_P,mix/C_V,mix = 1.48."
   },
   {
     "id": "PH-THM-025",
@@ -5417,7 +5761,9 @@
     "eliminations": {},
     "trap": "Check 2nd law: ΔS_tot = +0.193 C_P > 0 ✓ (never negative!).",
     "shortcut": "ΔS/C_P = ln(2) − 1/2 = 0.693 − 0.5 = 0.19!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "The body warms smoothly from T to 2T (entropy +C_P ln 2), while the huge ocean stays at 2T and gives up heat C_P T (entropy −½C_P). Add them: +0.693 − 0.500 = +0.193 C_P!",
+    "standard_exp": "ΔS_body = ∫_T^{2T} (C_P/T') dT' = C_P ln 2 and ΔS_res = −Q/(2T) = −C_P/2; total universe entropy increase is ΔS_univ/C_P = ln 2 − 0.5 ≈ 0.19."
   },
   {
     "id": "PH-THM-026",
@@ -5443,7 +5789,9 @@
     "eliminations": {},
     "trap": "Using Celsius (27, 37, 47) instead of Kelvin (300, 310, 320) completely destroys the answer!",
     "shortcut": "ΔS_univ = 1000 [ln(320/300) − 10/310 − 10/320] = 1.03 cal/K!",
-    "svg_key": "carnot"
+    "svg_key": "carnot",
+    "simple_exp": "Heating water in two gentler steps (300→310→320 K) wastes way less entropy than dunking straight into 320 K! Compute water's total entropy gain minus each reservoir's loss at its own fixed Kelvin temperature.",
+    "standard_exp": "Because entropy is a state function, ΔS_water = C ln(320/300) = +64.54 cal/K. Subtracting reservoir losses (10000/310 + 10000/320) yields ΔS_univ = +1.03 cal/K."
   },
   {
     "id": "PH-THM-027",
@@ -5478,7 +5826,9 @@
     },
     "trap": "GENIUS EXTENSIVITY SHORTCUT! Entropy S is extensive: scale (U, V) → (λU, λV) ⇒ S MUST scale as λ¹! Check options: (A) λ², (B) λ⁰, (C) λ⁰, (D) √(λ²) = λ¹ ✓!",
     "shortcut": "Scale (U, V) → (2U, 2V): S must double! ONLY (D) √(UV) doubles — solved in 1 second!",
-    "svg_key": "thermo_square"
+    "svg_key": "thermo_square",
+    "simple_exp": "Smartest exam trick ever: entropy doubles if you double both energy AND volume! Check the four options — only √(UV) doubles when you double both U and V!",
+    "standard_exp": "Substituting U = PV and P = cT² into dS = (dU + PdV)/T yields the exact differential dS = √c d[2√(UV)] ⇒ S ∝ √(UV) (consistent with degree-1 extensivity)."
   },
   {
     "id": "PH-THM-028",
@@ -5513,7 +5863,9 @@
     },
     "trap": "Memorize ALL 4: v_c = 3b, P_c = a/(27b²), T_c = 8a/(27Rb), Z_c = 3/8!",
     "shortcut": "Plug v_c=3b, P_c=a/27b², RT_c=8a/27b ⇒ 27 cancels, leaves 3/8!",
-    "svg_key": "vdw_isotherm"
+    "svg_key": "vdw_isotherm",
+    "simple_exp": "At the critical point of a real gas, the bumpy S-curve flattens out completely! Plug the famous trio v_c = 3b, P_c = a/(27b²), RT_c = 8a/(27b) into Z_c = P_c v_c/(RT_c) — every constant cancels to 3/8!",
+    "standard_exp": "Enforcing (∂P/∂v)_T = (∂²P/∂v²)_T = 0 on the van der Waals EOS gives universal critical compressibility factor Z_c = P_c v_c/(RT_c) = 3/8 = 0.375."
   },
   {
     "id": "PH-QM-013",
@@ -5548,7 +5900,9 @@
     },
     "trap": "Always check the cross term ∫ 2 sin(2θ) dx = [1 − cos(2θ_end)]/(dθ/dx) — it vanishes whenever 2θ_end is an integer multiple of 2π!",
     "shortcut": "Cross term vanishes iff 2 × (4π/p) = 2πk ⇒ p = 4/k; for p > 2, p = 4!",
-    "svg_key": "inf_well"
+    "svg_key": "inf_well",
+    "simple_exp": "For the total probability of finding the particle anywhere in [0, 2] to equal exactly 1, the messy cross term cos·sin MUST cancel cleanly to zero over the interval — picking p = 4!",
+    "standard_exp": "Normalization ∫₀² |ψ(x)|² dx = 1 expands to average value 5/2 plus cross term ∫₀² 2 sin(4πx/p) dx, which vanishes iff 8π/p = 2πk ⇒ p = 4/k (uniquely p = 4 for p > 2)."
   },
   {
     "id": "PH-QM-014",
@@ -5584,7 +5938,9 @@
     },
     "trap": "Super classic trick: if c₀, c₁ are purely imaginary, their product c₀*c₁ is REAL (same phase!), making ⟨p̂⟩ = 0 while ⟨x̂⟩ ≠ 0!",
     "shortcut": "Whenever c₀ and c₁ share the same phase (both real or both imaginary), ⟨p̂⟩ = 0 and ⟨x̂⟩ is real!",
-    "svg_key": "sho_qc"
+    "svg_key": "sho_qc",
+    "simple_exp": "If both c₀ and c₁ are pure imaginary, their product c₀*c₁ is pure REAL — just like two real numbers! That kills the momentum cross term (⟨p̂⟩ = 0) and leaves ⟨x̂ + ip̂⟩ purely real!",
+    "standard_exp": "Because x̂ is real-symmetric and p̂ is imaginary-antisymmetric in the energy eigenbasis, same-phase coefficients (c₀*c₁ ∈ ℝ) force ⟨p̂⟩ = 0 while ⟨x̂⟩ ∈ ℝ, making ⟨x̂ + ip̂⟩ purely real."
   },
   {
     "id": "PH-QM-015",
@@ -5618,7 +5974,9 @@
     },
     "trap": "Always write out Δ = (Δct, Δx, Δy, Δz) cleanly before squaring! Any Δct = 0 pair with distinct space coords is instantly space-like.",
     "shortcut": "Δct = 0 and distinct positions ⇒ Δs² = −Δr² < 0 ⇒ instant SPACE-LIKE!",
-    "svg_key": "minkowski"
+    "svg_key": "minkowski",
+    "simple_exp": "Compute (time step)² minus (space distance)². Any two events happening at the exact same clock time (Δct = 0) at different spots are ALWAYS 'space-like' (no light beam could connect them)!",
+    "standard_exp": "Using the Minkowski metric signature (+, −, −, −), Δs² = (cΔt)² − |Δr|² classifies pairs as time-like (>0), light-like (=0), or space-like (<0)."
   },
   {
     "id": "PH-QM-016",
@@ -5651,7 +6009,9 @@
       "D": "Off by 5×."
     },
     "trap": "Always read whether the problem specifies ΔxΔp ≈ ℏ/2 or ΔxΔp ≈ ℏ — missing the /2 doubles 5 → 10 (Option C trap!)!",
-    "shortcut": "ℏ/(2mΔx) = 1.06×10⁻³⁴ / (2×10⁻²⁹) = 5.3 μm/s!"
+    "shortcut": "ℏ/(2mΔx) = 1.06×10⁻³⁴ / (2×10⁻²⁹) = 5.3 μm/s!",
+    "simple_exp": "Squeezing a particle into a tiny 1 nm box forces its momentum to spread out by at least ℏ/(2Δx)! Divide that minimum jitter in momentum by mass m to get minimum speed jitter!",
+    "standard_exp": "By the Heisenberg uncertainty principle Δx Δp_x ≥ ℏ/2, minimum velocity uncertainty is Δv_min = ℏ/(2mΔx)."
   },
   {
     "id": "PH-QM-017",
@@ -5676,7 +6036,9 @@
     ],
     "eliminations": {},
     "trap": "Using h instead of ℏ = h/(2π) gives n = 1 instead of 6!",
-    "shortcut": "L = r√(3mk_BT) ≈ 6.43×10⁻³⁴ ⇒ n = L/ℏ ≈ 6!"
+    "shortcut": "L = r√(3mk_BT) ≈ 6.43×10⁻³⁴ ⇒ n = L/ℏ ≈ 6!",
+    "simple_exp": "Match the particle's circling speed to average thermal energy (½mv² = 3/2 k_BT), multiply by radius r and mass m to get angular momentum, then divide by ℏ to get the Bohr quantum number n!",
+    "standard_exp": "Combining thermal speed v = √(3k_BT/m) with Bohr quantization L = mvr = nℏ yields n = r√(3mk_BT)/ℏ ≈ 6."
   },
   {
     "id": "PH-QM-018",
@@ -5701,7 +6063,9 @@
     "eliminations": {},
     "trap": "Forgetting /2 in ℏ/2 doubles α to 14!",
     "shortcut": "Electron λ = 1.227/√200 nm = 0.0868 nm ⇒ θ = λ/(4πΔx) = 0.0868/12.566 = 6.9×10⁻³ rad!",
-    "svg_key": "fraunhofer"
+    "svg_key": "fraunhofer",
+    "simple_exp": "A narrow slit squeezes the electron sideways (uncertainty Δx), giving it a sideways momentum kick Δp_x = ℏ/(2Δx). Compare that sideways kick to its forward speed to grab the tiny spreading angle!",
+    "standard_exp": "Forward momentum p = √(2meV); transverse diffraction spread Δp_x ≈ ℏ/(2Δx) yields angular divergence θ ≈ Δp_x / p."
   },
   {
     "id": "PH-QM-019",
@@ -5735,7 +6099,9 @@
       "D": "Wrong."
     },
     "trap": "For RELATIVISTIC free particle, v_p = c²/v > c while v_g = v < c (so v_p v_g = c²)! Non-relativistic gives v_p = v/2!",
-    "shortcut": "Whenever ω ∝ k^n, v_p / v_g = 1 / n! Here n = 2 ⇒ 1/2!"
+    "shortcut": "Whenever ω ∝ k^n, v_p / v_g = 1 / n! Here n = 2 ⇒ 1/2!",
+    "simple_exp": "For any slow non-relativistic particle, its wave ripple moves at HALF the particle's actual speed! Because group speed equals real particle speed, v_p / v_g is always ½!",
+    "standard_exp": "From de Broglie relations E = p²/(2m) = ℏω and p = ℏk, v_p = ω/k = p/(2m) while v_g = dω/dk = p/m, giving exact ratio v_p/v_g = 1/2."
   },
   {
     "id": "PH-QM-020",
@@ -5770,7 +6136,9 @@
     },
     "trap": "SET β = 0! At rest, M must equal 2m + m = 3m! ONLY (A) gives m√9 = 3m — kills B, C, D in 2 seconds!",
     "shortcut": "Plug β = 0 → M = 3m → ONLY (A) survives!",
-    "svg_key": "minkowski"
+    "svg_key": "minkowski",
+    "simple_exp": "When two relativistic balls smash and fuse into one blob, BOTH total momentum and total energy (including rest mass!) are conserved — compute E² − p²c² to pull out the new blob's rest mass!",
+    "standard_exp": "Invariant mass squared of the coalesced system satisfies M²c⁴ = E_tot² − p_tot²c² = [(2m + m)γc²]² − [(2m − m)γvc]², yielding M = m√(9γ² − γ²β²)."
   },
   {
     "id": "PH-QM-021",
@@ -5806,7 +6174,9 @@
     },
     "trap": "Recognize this as the radial hydrogen 2p/3d wavefunction (u = r²e^{−r/2a₀})! Centrifugal barrier +l(l+1)/r² is POSITIVE (+2/r²) and Coulomb −Ze²/r is NEGATIVE (−4β/x)!",
     "shortcut": "Hydrogen radial check: centrifugal +2/x² > 0, Coulomb −4β/x < 0, binding +β² > 0!",
-    "svg_key": "step_pot"
+    "svg_key": "step_pot",
+    "simple_exp": "The spinning time clock e^{−iγt/ℏ} immediately shouts out the energy E = +γ! You don't even have to take a spatial derivative to read E straight off the exponent!",
+    "standard_exp": "Comparing ψ(x,t) = φ(x) e^{−iγt/ℏ} with stationary state evolution φ(x) e^{−iEt/ℏ} directly identifies energy eigenvalue E = γ (and V(x) follows from −(ℏ²/2m)φ''/φ + E)."
   },
   {
     "id": "PH-QM-022",
@@ -5840,7 +6210,9 @@
     },
     "trap": "Remember the mirror-nucleus charge-symmetry test cancels everything except Coulomb!",
     "shortcut": "Only Z² term isn't symmetric under Z ↔ N ⇒ ΔB ∝ Z² − N²!",
-    "svg_key": "binding_curve"
+    "svg_key": "binding_curve",
+    "simple_exp": "Mirror nuclei simply swap protons and neutrons (same total A, symmetric volume/surface/asymmetry terms!). So EVERY term cancels when you subtract them — leaving ONLY the electrostatic proton repulsion difference!",
+    "standard_exp": "For mirror pair (A, Z) and (A, Z' = A − Z), volume, surface, and asymmetry terms are identical; thus B(A, Z) − B(A, Z') = a_c (Z'² − Z²)/A^{1/3}."
   },
   {
     "id": "PH-QM-023",
@@ -5865,7 +6237,9 @@
     "eliminations": {},
     "trap": "Always combine in exact fractions (4/5, then 13/14) — super clean and zero rounding drift!",
     "shortcut": "β₁ = (1/2+1/2)/(5/4) = 4/5 → β₀ = (4/5+1/2)/(7/5) = 13/14 = 0.93!",
-    "svg_key": "minkowski"
+    "svg_key": "minkowski",
+    "simple_exp": "Never just add c/2 + c/2 + c/2 = 1.5c — nothing beats light! Apply Einstein's velocity-addition formula (u + v)/(1 + uv/c²) twice to land safely below c at 0.93c!",
+    "standard_exp": "Applying Lorentz velocity composition u' = (u + v)/(1 + uv/c²) iteratively: first v₂₀ = (0.5 + 0.5)/(1 + 0.25) = 0.8c, then v₃₀ = (0.8 + 0.5)/(1 + 0.4) = 13/14 c ≈ 0.93c."
   },
   {
     "id": "PH-QM-024",
@@ -5891,7 +6265,9 @@
     "eliminations": {},
     "trap": "Using mass number 232 g/mol properly and remembering ln 2 = 0.6931!",
     "shortcut": "A = (0.6931 × 6.023×10²³) / (232 × 4.4×10¹⁷) = 4090 Bq ⇒ ε = 3000/4090 = 0.73!",
-    "svg_key": "radio_decay"
+    "svg_key": "radio_decay",
+    "simple_exp": "Find how many thorium atoms sit in 1 gram, multiply by the decay rate λ (= ln 2 / T₁/₂) to get true decays/sec, then divide measured counts (3000) by true decays to get detector efficiency!",
+    "standard_exp": "True activity A_true = λN = (ln 2 / T₁/₂)(m N_A / M). Detection efficiency is η = A_measured / A_true ≈ 0.73."
   },
   {
     "id": "PH-QM-025",
@@ -5926,7 +6302,9 @@
     },
     "trap": "Always check spin! Spin-½ = 2 per level; spinless = 1 per level!",
     "shortcut": "⌈5/2⌉ = 3 ⇒ E_max = 3² E₁ = 9 E₁!",
-    "svg_key": "inf_well"
+    "svg_key": "inf_well",
+    "simple_exp": "Electrons follow Pauli's rule: max TWO per floor (one spin-up, one spin-down). Pack 5 electrons from the bottom up: 2 on floor 1, 2 on floor 2, last 1 on floor 3 → highest energy is 3²E₁ = 9E₁!",
+    "standard_exp": "At T = 0 K, spin-½ fermions fill 1D infinite-well levels doubly (g_s = 2): n = 1 (2), n = 2 (2), n = 3 (1), placing Fermi energy at E_F = 9E₁."
   },
   {
     "id": "PH-QM-026",
@@ -5952,7 +6330,9 @@
     "eliminations": {},
     "trap": "Forgetting the 3D zero-point energy (3/2)ℏω (NOT 1/2 ℏω!) or forgetting spin-½ factor of 2!",
     "shortcut": "Magic numbers of 3D SHO = 2, 8, 20, 40! Energy = 3 + 15 + 42 = 60 ℏω!",
-    "svg_key": "sho_qc"
+    "svg_key": "sho_qc",
+    "simple_exp": "Count seats per floor in a 3D harmonic bowl (with spin ×2): floor 0 holds 2, floor 1 holds 6, floor 2 holds 12 — total 2 + 6 + 12 = 20 electrons! Add (N + 3/2)ℏω for every electron to get 60ℏω!",
+    "standard_exp": "3D isotropic SHO shell degeneracy (including spin-½) is g_N = (N + 1)(N + 2): N = 0 (2), N = 1 (6), N = 2 (12), summing to 20 fermions and E_tot = [2(1.5) + 6(2.5) + 12(3.5)]ℏω = 60ℏω."
   },
   {
     "id": "PH-QM-027",
@@ -5985,7 +6365,9 @@
     },
     "trap": "That's exactly WHY Compton scattering is invisible for visible light (λ_c/λ ~ 10⁻⁶) but huge for γ-rays!",
     "shortcut": "Δλ/λ = (λ_c/λ)(1 − cos θ) ⇒ smaller λ & larger θ both increase it!",
-    "svg_key": "compton_scatter"
+    "svg_key": "compton_scatter",
+    "simple_exp": "When an X-ray bounces off a resting electron like a billiard ball, it loses energy and stretches in wavelength by 0.0243 Å × (1 − cos φ) — zero stretch straight ahead, maximum stretch bouncing straight back (180°)!",
+    "standard_exp": "Compton shift Δλ = λ_C(1 − cos φ) with λ_C = h/(m_e c) ≈ 0.02426 Å gives fractional shift Δλ/λ = (λ_C/λ)(1 − cos φ), maximized at backscattering φ = π."
   },
   {
     "id": "PH-QM-028",
@@ -6010,7 +6392,9 @@
     "eliminations": {},
     "trap": "Forgetting nuclear screening (using Z = 42 instead of Z − 1 = 41 gives 0.69 Å, wrong!).",
     "shortcut": "K_α(Å) ≈ 1216 / (Z − 1)² = 1216 / 1681 = 0.723 Å!",
-    "svg_key": "compton_scatter"
+    "svg_key": "compton_scatter",
+    "simple_exp": "When an electron drops from L-shell (n=2) to K-shell (n=1), one remaining inner electron blocks 1 unit of nuclear charge — so just use (Z − 1)² instead of Z² in the Rydberg formula!",
+    "standard_exp": "Moseley's law for K_α radiation (screening σ = 1) states 1/λ = (3/4) R_∞ (Z − 1)². For Mo (Z = 42), λ ≈ 0.73 Å."
   },
   {
     "id": "PH-EL-013",
@@ -6035,7 +6419,9 @@
     "eliminations": {},
     "trap": "Using V_CE,sat = 0 gives I_C = 10 mA and R_B = 43.0 kΩ — always subtract V_CE,sat = 0.2 V when provided!",
     "shortcut": "R_B,max = β R_C (V_BB − V_BE) / (V_CC − V_CE,sat) = 100(1)(4.3/9.8) = 43.9 kΩ!",
-    "svg_key": "bjt_ce"
+    "svg_key": "bjt_ce",
+    "simple_exp": "Saturation means the transistor is turned ALL the way ON like a closed switch (V_CE pinned at 0.2 V). Find that max collector current, divide by β for the smallest base current needed, then pick R_B!",
+    "standard_exp": "At saturation edge, I_C,sat = (V_CC − V_CE,sat)/R_C = 9.8 mA, I_B,min = I_C,sat/β = 0.098 mA, and R_B,max = (V_BB − V_BE)/I_B,min ≈ 43.9 kΩ."
   },
   {
     "id": "PH-EL-014",
@@ -6061,7 +6447,9 @@
     "eliminations": {},
     "trap": "Swapping min and max: R_L,min corresponds to I_L,max (= I_s − I_Z,min), NOT I_Z,max!",
     "shortcut": "R_L,max / R_L,min = I_L,max / I_L,min = (50 − 10) / (50 − 40) = 40 / 10 = 4.0!",
-    "svg_key": "zener"
+    "svg_key": "zener",
+    "simple_exp": "Total current through R_s stays locked at 50 mA! When the load takes MOST of it (40 mA), R_L is smallest; when the Zener takes most of it (leaving only 10 mA for load), R_L is largest — ratio = 40/10 = 4!",
+    "standard_exp": "Constant series current I_s = (V_in − V_Z)/R_s = 50 mA splits as I_L = I_s − I_Z. Thus R_L,max/R_L,min = I_L,max/I_L,min = (50 − 10)/(50 − 40) = 4.0."
   },
   {
     "id": "PH-EL-015",
@@ -6095,7 +6483,9 @@
     },
     "trap": "Check the inverting sign: input rises (+) → V_out is negative (−)!",
     "shortcut": "V_out = −R_f C · slope = −0.1 × 2 = −0.2 V!",
-    "svg_key": "opamp"
+    "svg_key": "opamp",
+    "simple_exp": "A differentiator output is just how FAST the input is rising (its slope!), scaled by −R_f C. Since a straight ramp rises at a constant speed (+2 V/s), the output stays flat at −0.2 V!",
+    "standard_exp": "Ideal inverting differentiator satisfies V_out(t) = −R_f C (dV_in/dt) = −(100 kΩ)(1 μF)(+2 V/s) = −0.2 V."
   },
   {
     "id": "PH-EL-016",
@@ -6130,7 +6520,9 @@
     },
     "trap": "Don't forget absorption A' + A'·B = A' — truth-table check at (A,B)=(0,0) and (1,1) takes 5 seconds!",
     "shortcut": "Plug (A,B)=(1,1): Y = 0+0 = 0! Only (A) A'+B' and (C) A'·B' give 0; test (0,1) → Y = 1 picks (A)!",
-    "svg_key": "logic_nand_xor"
+    "svg_key": "logic_nand_xor",
+    "simple_exp": "Test the 4 pairs of 0s and 1s — or use De Morgan: (AB)' becomes A' + B', and A' swallows up the extra A'B, leaving just A' + B' (a plain NAND gate)!",
+    "standard_exp": "Applying De Morgan's theorem (AB)' = A' + B' and Boolean absorption A' + A'B = A'(1 + B) = A' simplifies Y identically to A' + B'."
   },
   {
     "id": "PH-EL-017",
@@ -6165,7 +6557,9 @@
     },
     "trap": "Remember the flipped symmetry: NAND→XOR needs 4, NAND→XNOR needs 5; NOR→XNOR needs 4, NOR→XOR needs 5!",
     "shortcut": "1-2-3-4-5 ladder for NAND: NOT(1), AND(2), OR(3), XOR(4), XNOR(5)!",
-    "svg_key": "logic_nand_xor"
+    "svg_key": "logic_nand_xor",
+    "simple_exp": "Memorize the quick 1-2-3-4-5 ladder for NAND gates: NOT=1, AND=2, OR=3, XOR=4, XNOR=5! (And for NOR gates, XOR and XNOR simply swap 4 and 5!)",
+    "standard_exp": "Minimal universal synthesis of A ⊕ B = AB' + A'B using 2-input NAND gates requires exactly 4 gates via shared term (A·B)'."
   },
   {
     "id": "PH-EL-018",
@@ -6188,7 +6582,9 @@
     ],
     "eliminations": {},
     "trap": "Confusing A = 10 with A = 11 (or treating base 16 as base 8!).",
-    "shortcut": "3 × 16 + 10 = 58!"
+    "shortcut": "3 × 16 + 10 = 58!",
+    "simple_exp": "In base-16 (hex), A means 10, B means 11, up to F = 15. So 3A is simply three 16s plus 10: 48 + 10 = 58!",
+    "standard_exp": "Positional radix conversion gives (3A)₁₆ = 3×16¹ + 10×16⁰ = 58₁₀."
   },
   {
     "id": "PH-EL-019",
@@ -6223,7 +6619,9 @@
     },
     "trap": "Always draw the node potentials: V_anode = V_cathode + 0.7 V for a forward-biased Si diode!",
     "shortcut": "V_clip = V_battery + V_γ = 3.0 + 0.7 = +3.7 V!",
-    "svg_key": "diode_clipper"
+    "svg_key": "diode_clipper",
+    "simple_exp": "The silicon diode stays asleep until the output voltage tries to beat the +3 V battery PLUS its own 0.7 V wake-up toll! Above +3.7 V, the diode turns ON and chops the wave flat at +3.7 V.",
+    "standard_exp": "Forward conduction threshold of the biased shunt silicon clipper is V_out ≥ V_B + V_γ = 3.0 + 0.7 = +3.7 V, clamping positive peaks at +3.7 V while passing lower voltages unaltered."
   },
   {
     "id": "PH-EL-020",
@@ -6249,7 +6647,9 @@
     "eliminations": {},
     "trap": "Leaving a minus sign on the final answer — two cascaded inverting stages yield a POSITIVE gain!",
     "shortcut": "(−5)(−3)(0.5) = +7.5 V!",
-    "svg_key": "opamp"
+    "svg_key": "opamp",
+    "simple_exp": "Chain two inverting amplifiers together and their gains simply multiply — minus times minus turns PLUS (+15)! Multiply +0.5 V by +15 to get +7.5 V.",
+    "standard_exp": "Zero output impedance of ideal Op-Amps eliminates inter-stage loading, so A_tot = (−R_f1/R₁)(−R_f2/R₂) = (−5)(−3) = +15 ⇒ V_out = +7.5 V."
   },
   {
     "id": "PH-EL-021",
@@ -6275,7 +6675,9 @@
     "eliminations": {},
     "trap": "Reporting V_CE = V_C − V_E = 5.5 V instead of V_C = 7.8 V! Read 'with respect to ground' carefully!",
     "shortcut": "V_B = 3 V → V_E = 2.3 V → I_C = 2.09 mA → V_C = 12 − 4.18 = 7.8 V!",
-    "svg_key": "bjt_divider"
+    "svg_key": "bjt_divider",
+    "simple_exp": "Read voltages step-by-step like stairs: divider sets base at 3 V → subtract 0.7 V to get emitter 2.3 V → divide by 1.1 kΩ for current (2.09 mA) → drop across R_C from 12 V to land on V_C = 7.8 V!",
+    "standard_exp": "Under the stiff divider approximation (I_B ≈ 0), V_B = V_CC R₂/(R₁+R₂) = 3.0 V, V_E = V_B − V_BE = 2.3 V, I_C ≈ I_E = V_E/R_E = 2.09 mA, and V_C = V_CC − I_C R_C = 7.8 V."
   },
   {
     "id": "PH-EL-022",
@@ -6309,7 +6711,9 @@
     },
     "trap": "Always draw the classic E_F vs T fan diagram: n-type falls to E_i, p-type rises to E_i!",
     "shortcut": "High T = intrinsic = E_F at mid-gap E_i!",
-    "svg_key": "pn_junction_e"
+    "svg_key": "pn_junction_e",
+    "simple_exp": "Heating a doped semiconductor wakes up tons of native electrons & holes that completely drown out the tiny dopant atoms — so it forgets it was n-type and settles its Fermi level right in the middle of the gap!",
+    "standard_exp": "As T increases, intrinsic concentration n_i(T) ∝ T^{3/2} e^{−E_g/(2k_BT)} grows exponentially until n_i ≫ N_d, driving E_F = E_i + k_BT ln(N_d/n_i) downward toward mid-gap intrinsic level E_i."
   },
   {
     "id": "PH-EL-023",
@@ -6342,7 +6746,9 @@
     },
     "trap": "Memorize the triangular E(x) profile and W ∝ √(V_bi + V_R)!",
     "shortcut": "Charge balance ⇒ wide on light side; V_bi = V_T ln(N_aN_d/n_i²)!",
-    "svg_key": "pn_junction_e"
+    "svg_key": "pn_junction_e",
+    "simple_exp": "Charge must balance on both sides of a p-n junction, so the lightly doped side has to give up a much wider strip to match! Reverse bias stretches the barrier wider (∝ √V), and the electric field peaks sharply right at x = 0.",
+    "standard_exp": "Charge neutrality N_a x_p = N_d x_n places greater depletion width on the lightly doped side; Poisson's equation gives triangular E(x) peaking at x = 0, W ∝ √(V_bi + V_R), and logarithmic V_bi = (k_BT/q) ln(N_a N_d/n_i²)."
   },
   {
     "id": "PH-EL-024",
@@ -6367,7 +6773,9 @@
     "eliminations": {},
     "trap": "The #1 JAM trap in semiconductor physics: forgetting the factor of 2 and reporting E_g = 0.50 eV instead of 1.00 eV!",
     "shortcut": "E_g = 2 k_B |slope| = 2 × 8.62e-5 × 5800 = 1.00 eV!",
-    "svg_key": "ln_sigma_inv_t"
+    "svg_key": "ln_sigma_inv_t",
+    "simple_exp": "Never forget the famous factor of 2! The steepness of the straight line ln(σ) vs 1/T equals −E_g / (2k_B), so multiply |slope| by 2k_B to recover the true band gap E_g!",
+    "standard_exp": "Intrinsic conductivity scales as σ ∝ exp(−E_g / 2k_BT). Thus slope m = d(ln σ)/d(1/T) = −E_g/(2k_B) yields E_g = −2k_B m ≈ 1.00 eV."
   },
   {
     "id": "PH-EL-025",
@@ -6392,7 +6800,9 @@
     "eliminations": {},
     "trap": "Using f = 50 Hz (half-wave formula) gives double the ripple (0.40 V)!",
     "shortcut": "Full-wave: V_r(pp) = V_p / (2 f R C) = 10 / 50 = 0.20 V!",
-    "svg_key": "diode_clipper"
+    "svg_key": "diode_clipper",
+    "simple_exp": "A full-wave rectifier flips the negative half upside down, so the filter capacitor gets topped up TWICE every cycle (100 times/sec instead of 50!) — cutting the wavy ripple voltage neatly in half!",
+    "standard_exp": "At ripple frequency f_r = 2f = 100 Hz, peak-to-peak capacitor ripple is approximated by V_r(pp) ≈ V_p / (f_r R_L C) = 10 / (100 × 1000 × 500×10⁻⁶) = 0.20 V."
   },
   {
     "id": "PH-EL-026",
@@ -6416,7 +6826,9 @@
     "eliminations": {},
     "trap": "Using inverting magnitude R_f/R₁ = 3 gives 2.67 V — non-inverting always adds +1!",
     "shortcut": "A_v = 1 + 12/4 = 4 ⇒ V_in = 8/4 = 2.0 V!",
-    "svg_key": "opamp"
+    "svg_key": "opamp",
+    "simple_exp": "A non-inverting amplifier ALWAYS has an extra '+1' baked into its gain: 1 + R_f/R₁ = 1 + 3 = 4! So an 8 V output only needed a 2 V input.",
+    "standard_exp": "Virtual short V_− = V_+ = V_in sets closed-loop gain A_v = 1 + R_f/R₁ = 4, giving V_in = V_out/A_v = 2.0 V."
   },
   {
     "id": "PH-EL-027",
@@ -6439,7 +6851,9 @@
     "eliminations": {},
     "trap": "Tiny errors in α near 1 cause huge errors in β — compute 1 − α exactly!",
     "shortcut": "0.98 / 0.02 = 49 (and γ = β + 1 = 50)!",
-    "svg_key": "bjt_ce"
+    "svg_key": "bjt_ce",
+    "simple_exp": "If 98% of emitter current makes it to the collector (α = 0.98), only 2% escapes out the base — so the collector-to-base amplification ratio β is simply 98 ÷ 2 = 49!",
+    "standard_exp": "From I_E = I_B + I_C, common-emitter gain is β = α / (1 − α) = 0.98 / 0.02 = 49."
   },
   {
     "id": "PH-EL-028",
@@ -6463,7 +6877,9 @@
     "eliminations": {},
     "trap": "Check the requested power of 10: '× 10³ cm⁻³' gives 5 (not 0.5 or 5000!).",
     "shortcut": "2.25 / 4.5 × 10⁴ = 5 × 10³ cm⁻³!",
-    "svg_key": "ln_sigma_inv_t"
+    "svg_key": "ln_sigma_inv_t",
+    "simple_exp": "In any semiconductor at steady temperature, (electrons × holes) stays locked equal to n_i²! Flood it with extra electrons (donors) and the hole count shrinks by the exact same factor.",
+    "standard_exp": "By the mass-action law n₀ p₀ = n_i² with complete ionization n₀ ≈ N_d, equilibrium minority hole concentration is p₀ = n_i²/N_d = 5 × 10³ cm⁻³."
   },
   {
     "id": "PH-SSP-013",
@@ -6488,7 +6904,9 @@
     "eliminations": {},
     "trap": "For BCC, the (100) reflection is extinct (use (200), giving d₂₀₀ = a/2); for FCC, (110) and (100) are extinct (first allowed is (111) and (200))!",
     "shortcut": "1/√3 = 0.577 (memorize 1/√2 = 0.707, 1/√3 = 0.577)!",
-    "svg_key": "miller_planes"
+    "svg_key": "miller_planes",
+    "simple_exp": "Tilting atomic planes diagonally packs them closer together! In a cube, spacing simply shrinks as 1 : 1/√2 : 1/√3 = 1 : 0.707 : 0.577.",
+    "standard_exp": "Cubic interplanar spacing d_hkl = a/√(h² + k² + l²) yields d₁₀₀ : d₁₁₀ : d₁₁₁ = 1 : 1/√2 : 1/√3 = 1 : 0.707 : 0.577."
   },
   {
     "id": "PH-SSP-014",
@@ -6514,7 +6932,9 @@
     "eliminations": {},
     "trap": "Comparing with 2D square packing (π/4 = 0.785) — hexagonal is the densest possible 2D packing (0.907)!",
     "shortcut": "2D hex APF = π / (2√3) ≈ 0.907 (2D square = π/4 ≈ 0.785)!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "Think of coins packed as tightly as humanly possible on a tabletop — they form triangles (hexagonal!). That covers almost 91% of the table (π/2√3 ≈ 0.907), beating square tiling (78.5%)!",
+    "standard_exp": "2D triangular close-packed primitive cell (a = 2R, angle 60°) holds 1 disc of area πR² within cell area a² sin 60° = 2√3 R², giving APF = π/(2√3) ≈ 0.91."
   },
   {
     "id": "PH-SSP-015",
@@ -6547,7 +6967,9 @@
     },
     "trap": "Bar notation 1̄ means −1! Check every dot product term by term.",
     "shortcut": "h₁h₂ + k₁k₂ + l₁l₂ = 0 kills (D) in 2 seconds!",
-    "svg_key": "miller_planes"
+    "svg_key": "miller_planes",
+    "simple_exp": "In a cubic crystal ONLY, just multiply matching Miller digits together and add: if the sum is 0, the two planes meet at a crisp 90° right angle!",
+    "standard_exp": "Because [hkl] ⊥ (hkl) in cubic symmetry, cos θ = (h₁h₂+k₁k₂+l₁l₂)/√[(h₁²+k₁²+l₁²)(h₂²+k₂²+l₂²)]; orthogonality holds iff the dot product vanishes."
   },
   {
     "id": "PH-SSP-016",
@@ -6572,7 +6994,9 @@
     "eliminations": {},
     "trap": "Dividing by V_tet gives 1 − 0.866 = 0.134 instead of dividing by V_mono (0.155)!",
     "shortcut": "(1 / sin 120°) − 1 = 2/√3 − 1 = 0.155!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "Squashing a box upright from tilted 120° straight to 90° makes it stand taller and hold more volume (1 / sin 120° ≈ 1.155×) — a 15% volume jump!",
+    "standard_exp": "Monoclinic cell volume is V_mono = abc sin β (√3/2 abc at 120°), while tetragonal is V_tet = abc; fractional expansion (V_tet − V_mono)/V_mono = 2/√3 − 1 ≈ 0.15."
   },
   {
     "id": "PH-SSP-017",
@@ -6606,7 +7030,9 @@
     },
     "trap": "For an INSULATOR (no free electrons), γ = 0 so the line passes through the origin!",
     "shortcut": "C_V/T = γ + βT² ⇒ y = c + mx!",
-    "svg_key": "cv_low_t"
+    "svg_key": "cv_low_t",
+    "simple_exp": "Divide C_V = γT + βT³ by T to straighten it into y = c + mx! The y-intercept gives free electrons (γ) and the slope gives lattice vibrations (β).",
+    "standard_exp": "Linearizing Sommerfeld–Debye low-temperature heat capacity C_V/T = γ + βT² identifies electronic coefficient γ as intercept and phonon coefficient β as slope against T²."
   },
   {
     "id": "PH-SSP-018",
@@ -6631,7 +7057,9 @@
     "eliminations": {},
     "trap": "Using Z = 4 (FCC) instead of Z = 2 (BCC) multiplies a by 2^{1/3} = 1.26 → 5.40 Å!",
     "shortcut": "Remember Z: SC=1, BCC=2, FCC=4, Diamond=8!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "Weigh 2 sodium atoms inside one BCC cube and divide by density to get the cube's volume — then take the cube root (and convert cm → Å) to get edge length 4.29 Å!",
+    "standard_exp": "Using ρ = ZM/(N_A a³) with Z = 2 (BCC), M = 23 g/mol, ρ = 0.97 g/cm³ gives a = [2×23/(0.97×6.022×10²³)]^{1/3} = 4.29 Å."
   },
   {
     "id": "PH-SSP-019",
@@ -6665,7 +7093,9 @@
     },
     "trap": "Parallel to z-axis means intercept = ∞ → reciprocal = 0 in the 3rd slot!",
     "shortcut": "Reciprocals of (½, 1, ∞) = (210)!",
-    "svg_key": "miller_planes"
+    "svg_key": "miller_planes",
+    "simple_exp": "Plane cuts x halfway (½), y at 1, and never touches z (parallel = ∞). Flip all three upside down: 2, 1, 0 → (210)!",
+    "standard_exp": "Taking reciprocals of fractional intercepts (1/2, 1, ∞) directly produces Miller indices (210)."
   },
   {
     "id": "PH-SSP-020",
@@ -6690,7 +7120,9 @@
     "eliminations": {},
     "trap": "Reporting 2θ = 39.0° instead of the Bragg angle θ = 19.5°!",
     "shortcut": "sin θ = λ√3 / (2a) = 1.54(1.732)/8 = 0.333 ⇒ θ = 19.5°!",
-    "svg_key": "bragg"
+    "svg_key": "bragg",
+    "simple_exp": "Find the spacing between (111) diagonal floors in FCC (a/√3 = 2.31 Å), then plug straight into Bragg's formula sin θ = λ/(2d) to get 19.5°!",
+    "standard_exp": "With d₁₁₁ = 4.00/√3 = 2.309 Å and n = 1, Bragg's law sin θ = 1.54/(2 × 2.309) = 0.3334 gives θ = 19.5°."
   },
   {
     "id": "PH-SSP-021",
@@ -6724,7 +7156,9 @@
     },
     "trap": "Notice BCC is missing 14 only much later (7 is impossible as sum of 3 squares, 14 = 9+4+1 IS allowed!).",
     "shortcut": "SC: 1,2,3,4 | BCC: 2,4,6,8 | FCC: 3,4,8,11 | Diamond: 3,8,11,16!",
-    "svg_key": "bragg"
+    "svg_key": "bragg",
+    "simple_exp": "BCC only keeps diffraction peaks whose (h+k+l) is even — which means h²+k²+l² starts marching straight up the even numbers: 2, 4, 6, 8, 10, 12!",
+    "standard_exp": "Selection rule h+k+l = even for BCC produces allowed values of s = h²+k²+l² = 2, 4, 6, 8, 10, 12 (sin²θ ratios 1:2:3:4:5:6)."
   },
   {
     "id": "PH-SSP-022",
@@ -6757,7 +7191,9 @@
     },
     "trap": "Check dimensions: [b] = L⁻¹ ⇒ [V_rec] = L⁻³ ⇒ must divide by V_p!",
     "shortcut": "V_rec = (2π)³ / V_p, and BCC* = FCC, FCC* = BCC!",
-    "svg_key": "miller_planes"
+    "svg_key": "miller_planes",
+    "simple_exp": "Reciprocal space flips lengths upside down (L → 1/L) with a 2π factor per dimension! So a 3D cell volume flips to (2π)³ / V_p.",
+    "standard_exp": "With physics convention b_i = 2π(a_j × a_k)/V_p, reciprocal primitive cell volume is b₁·(b₂ × b₃) = (2π)³/V_p (with duals BCC* = FCC, FCC* = BCC)."
   },
   {
     "id": "PH-SSP-023",
@@ -6781,7 +7217,9 @@
     "eliminations": {},
     "trap": "Using the BCC formula R = a√3/4 (= 1.75 Å) instead of FCC R = a√2/4 (= 1.43 Å)!",
     "shortcut": "SC: a/2 | BCC: a√3/4 | FCC: a√2/4!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "In FCC, atoms touch diagonally across every square face (length √2 a = 4R). Divide the face diagonal by 4 to grab the atomic radius!",
+    "standard_exp": "Face-diagonal contact in FCC gives 4R = √2 a ⇒ R = a√2/4 = 4.05√2/4 ≈ 1.43 Å."
   },
   {
     "id": "PH-SSP-024",
@@ -6806,7 +7244,9 @@
     "eliminations": {},
     "trap": "Convert mm → m and mV → V! One missed factor of 10⁻³ ruins the answer by 1000×.",
     "shortcut": "p = IB / (etV_H) = 12.5 × 10²¹ m⁻³!",
-    "svg_key": "hall_effect"
+    "svg_key": "hall_effect",
+    "simple_exp": "A magnetic field shoves moving charges to one side of a metal ribbon, building up a sideways voltage V_H! Measure V_H to instantly count how many carriers sit inside (and their +/− sign!).",
+    "standard_exp": "Balancing Lorentz and Hall fields yields V_H = IB/(net), giving hole density p = IB/(etV_H) = 12.5 × 10²¹ m⁻³ (positive R_H confirms p-type holes)."
   },
   {
     "id": "PH-SSP-025",
@@ -6830,7 +7270,9 @@
     "eliminations": {},
     "trap": "Check dimensionality! 3D: E_F ∝ n^{2/3} | 2D: E_F ∝ n¹ | 1D: E_F ∝ n²!",
     "shortcut": "8^{2/3} = 4 ⇒ 4 × 4 = 16 eV!",
-    "svg_key": "fermi_dos_3d"
+    "svg_key": "fermi_dos_3d",
+    "simple_exp": "In 3D, Fermi energy rises like the (2/3) power of density: cube root of 8 is 2, squared is 4 — so 4.0 eV jumps to 16 eV!",
+    "standard_exp": "Using 3D free-electron scaling E_F ∝ n^{2/3}, increasing n by 8× scales E_F by 8^{2/3} = 4 ⇒ 16 eV."
   },
   {
     "id": "PH-SSP-026",
@@ -6855,7 +7297,9 @@
     "eliminations": {},
     "trap": "Forgetting the screening constant σ = 1 (using 29/42 instead of 28/41)!",
     "shortcut": "λ_Mo = 1.54 × (28/41)² = 0.72 Å!",
-    "svg_key": "compton_scatter"
+    "svg_key": "compton_scatter",
+    "simple_exp": "Heavier atoms pull their inner electrons WAY tighter, shooting out shorter X-rays proportional to 1/(Z − 1)²! Scale copper's 1.54 Å by (28/41)² to hit molybdenum's 0.72 Å!",
+    "standard_exp": "Moseley's law for K_α lines (σ = 1) gives λ ∝ (Z − 1)⁻², so λ_Mo = λ_Cu [(29 − 1)/(42 − 1)]² = 1.54(28/41)² ≈ 0.72 Å."
   },
   {
     "id": "PH-SSP-027",
@@ -6879,7 +7323,9 @@
     "eliminations": {},
     "trap": "Forgetting to square (T/T_c) gives 0.04 T instead of 0.06 T!",
     "shortcut": "At T = T_c/2, B_c = (3/4) B_c(0) = 0.06 T!",
-    "svg_key": "sc_bc_curve"
+    "svg_key": "sc_bc_curve",
+    "simple_exp": "Warm a superconductor halfway to its quitting temperature T_c and its critical magnetic field drops by (1/2)² = 1/4, keeping 3/4 (0.06 T) of its full strength!",
+    "standard_exp": "Tuyn's parabolic law B_c(T) = B_c(0)[1 − (T/T_c)²] yields B_c(T_c/2) = (3/4)(0.080) = 0.060 T."
   },
   {
     "id": "PH-SSP-028",
@@ -6912,6 +7358,8 @@
     },
     "trap": "Always reject any APF > 1 (and note Diamond is famously loose at 0.34)!",
     "shortcut": "SC 0.52 | BCC 0.68 | FCC/HCP 0.74 | Diamond 0.34!",
-    "svg_key": "crystal_cells"
+    "svg_key": "crystal_cells",
+    "simple_exp": "Packing fraction can NEVER beat 100% (1.0)! Lock in the classic table: SC = 52%, BCC = 68%, FCC/HCP = 74%, and loose Diamond = 34%.",
+    "standard_exp": "Crystal packing metrics: SC (Z=1, CN=6, APF=π/6≈0.52), BCC (Z=2, CN=8, APF=√3π/8≈0.68), FCC/HCP (CN=12, APF=π/3√2≈0.74), Diamond (Z=8, CN=4, APF=√3π/16≈0.34)."
   }
 ]

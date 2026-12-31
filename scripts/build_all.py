@@ -22,6 +22,10 @@ from svg_lib import chart_unit_weightage, chart_cutoffs, DIAGRAMS
 import re
 from svg_extra import EXTRA_DIAGRAMS
 from svg_more import MORE_DIAGRAMS
+from explanations_dual_m12 import DUAL_M12
+from explanations_dual_m34 import DUAL_M34
+from explanations_dual_m56 import DUAL_M56
+from explanations_dual_m78 import DUAL_M78
 from build_notes import NOTES_MODULES
 from build_notes_deep import DEEP_NOTES_ADDENDUM
 from build_questions_part1 import QUESTIONS_PART1
@@ -118,12 +122,18 @@ EXPLICIT_SVG_MAP = {
     "PH-SSP-003": "ln_sigma_inv_t",
 }
 
+ALL_DUAL = {**DUAL_M12, **DUAL_M34, **DUAL_M56, **DUAL_M78}
+
 def apply_svg_map(questions):
     out = []
     for q in questions:
         qc = dict(q)
         if qc["id"] in EXPLICIT_SVG_MAP:
             qc["svg_key"] = EXPLICIT_SVG_MAP[qc["id"]]
+        du = ALL_DUAL.get(qc["id"])
+        if du:
+            qc["simple_exp"] = du["simple"]
+            qc["standard_exp"] = du["standard"]
         out.append(qc)
     return out
 
@@ -292,7 +302,7 @@ def build_markdown(questions, svgs):
                 "",
                 f"**Verified Answer:** `{q['answer']}`",
                 "",
-                f"**🟢 Core Intuition (Why This Works):** {q['why_core']}",
+                f"**🟢 In Simple Terms (Plain Intuition):** {q.get('simple_exp', q['why_core'])}", "", f"**🔵 Standard Terminology (Exam-Grade):** {q.get('standard_exp', q['why_core'])}",
                 "",
                 "**Step-by-Step Reasoning:**",
             ]
@@ -724,7 +734,7 @@ def build_portals_and_printable(meta, questions, svgs):
               {f'<ul>{opts}</ul>' if opts else ''}
               {svg_h}
               <p><strong>Answer:</strong> <span style="color:#059669;font-weight:700">{esc(q['answer'])}</span></p>
-              <div class="box-simple"><span class="box-lbl">Core Intuition</span>{fmt_math_html(q['why_core'])}</div>
+              <div class="dual-grid"><div class="box-simple"><span class="box-lbl">🟢 In Simple Terms</span>{fmt_math_html(q.get('simple_exp', q['why_core']))}</div><div class="box-std"><span class="box-lbl">🔵 Standard Terminology</span>{fmt_math_html(q.get('standard_exp', q['why_core']))}</div></div>
               <ol class="sol-steps">{steps}</ol>
               {f'<ul style="font-size:0.84rem;">{elim}</ul>' if elim else ''}
               <div class="box-trap"><span class="box-lbl">Trap</span>{fmt_math_html(q['trap'])}</div>

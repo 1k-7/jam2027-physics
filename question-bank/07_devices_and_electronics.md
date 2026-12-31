@@ -18,7 +18,9 @@ In a Zener regulator circuit with R_S = 125 Ω, R_L = 470 Ω, V_Z = 9 V, and I_Z
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** Zener turns ON right when the unloaded voltage divider across R_L hits V_Z (I_Z = 0). It hits its danger limit when I_Z = I_ZM (so total current I_S = I_L + I_ZM)!
+**🟢 In Simple Terms (Plain Intuition):** A Zener diode is a safety relief valve stuck at V_Z! Below turn-on voltage, the valve stays shut; above it, any extra input current pours harmlessly through the Zener up to its max current limit I_ZM.
+
+**🔵 Standard Terminology (Exam-Grade):** Regulation persists between V_i,min = V_Z(1 + R_S/R_L) (where I_Z = 0) and V_i,max = V_i,min + I_ZM R_S (maximum allowable Zener current before thermal breakdown).
 
 **Step-by-Step Reasoning:**
 1. Minimum V_i (I_Z = 0): V_i,min = V_Z (1 + R_S/R_L) = 9 (1 + 125/470) = 9 × 1.2660 = 11.39 V ≈ 11.4 V.
@@ -55,7 +57,9 @@ In a Zener regulator with R_S = 220 Ω, R_L = 1.2 kΩ, V_Z = 20 V, and I_ZM = 60
 
 **Verified Answer:** `B,C`
 
-**🟢 Core Intuition (Why This Works):** Compute the exact safe window [V_i,min, V_i,max], then simply pick every option inside that window!
+**🟢 In Simple Terms (Plain Intuition):** Just compute the voltage divider without the Zener: if it tries to exceed V_Z = 20 V, the Zener snaps ON! Don't push past V_i,max or it overheats.
+
+**🔵 Standard Terminology (Exam-Grade):** Zener conducts in reverse breakdown iff Thevenin open-circuit voltage V_th = V_i R_L/(R_S + R_L) ≥ V_Z, while keeping I_Z = (V_i − V_Z)/R_S − V_Z/R_L ≤ I_ZM.
 
 **Step-by-Step Reasoning:**
 1. V_i,min = V_Z (1 + R_S/R_L) = 20 (1 + 220/1200) = 20 × 1.1833 = 23.67 V.
@@ -91,7 +95,9 @@ In a balanced ideal Op-Amp difference amplifier with R₁ = R₂ = 5R and R_f = 
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Apply the two golden rules of an ideal Op-Amp: I₊ = I₋ = 0 and V₊ = V₋! Because V₁ feeds the (+) branch and V₂ feeds the (−) branch with R_f/R₁ = R₃/R₂ = 1, the output is V₀ = V₁ − V₂!
+**🟢 In Simple Terms (Plain Intuition):** When all four resistors match around an ideal Op-Amp, it simply acts as a clean subtractor: output voltage is literally (plus input) minus (minus input)!
+
+**🔵 Standard Terminology (Exam-Grade):** By superposition and virtual short (V_+ = V_−), a balanced difference amplifier (R_f/R₁ = R₃/R₂) produces V_out = (R_f/R₁)(V₂ − V₁).
 
 **Step-by-Step Reasoning:**
 1. Non-inverting node (with V₁ through R₂ and R₃ to ground): V₊ = V₁ · [R₃ / (R₂ + R₃)].
@@ -121,7 +127,9 @@ An Op-Amp has differential gain A_d = 4000, inputs V₁ = 120 μV and V₂ = 80 
 
 **Verified Answer:** `164`
 
-**🟢 Core Intuition (Why This Works):** A real Op-Amp amplifies BOTH the difference (V_d = V₁ − V₂) strongly AND the average (V_cm = ½(V₁+V₂)) weakly by A_cm = A_d / CMRR!
+**🟢 In Simple Terms (Plain Intuition):** A great Op-Amp amplifies the DIFFERENCE between its two inputs hugely, and tries hard to ignore their AVERAGE (noise!). CMRR tells you how many times better it amplifies the signal than the noise.
+
+**🔵 Standard Terminology (Exam-Grade):** With differential input V_d = V₁ − V₂ and common-mode input V_cm = ½(V₁ + V₂), output is V_out = A_d V_d + A_cm V_cm = A_d(V_d + V_cm/CMRR).
 
 **Step-by-Step Reasoning:**
 1. Differential input: V_d = V₁ − V₂ = 120 − 80 = 40 μV.
@@ -151,7 +159,9 @@ In a voltage-divider biased BJT (V_CC = 15 V, R₁ = 100 kΩ, R₂ = 50 kΩ, R_C
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Replace R₁, R₂, V_CC with their exact Thevenin equivalent (V_TH, R_TH). Then ONE KVL loop gives I_B, multiply by β to get I_C, and V_C = V_CC − I_C R_C!
+**🟢 In Simple Terms (Plain Intuition):** The two resistors on the left set a steady base voltage V_B. Drop 0.7 V to get emitter V_E, divide by R_E to grab the current, then subtract the voltage drop across R_C from V_CC!
+
+**🔵 Standard Terminology (Exam-Grade):** Applying Thevenin equivalent at the base (V_th, R_th), solve I_B = (V_th − V_BE)/[R_th + (β+1)R_E], collector current I_C = βI_B, and V_CE = V_CC − I_C R_C − I_E R_E.
 
 **Step-by-Step Reasoning:**
 1. Thevenin voltage: V_TH = V_CC × R₂ / (R₁ + R₂) = 15 × 50 / 150 = 5.0 V.
@@ -182,7 +192,9 @@ An ideal p-n junction diode (η = 1) operates in forward bias at room temperatur
 
 **Verified Answer:** `1.00`
 
-**🟢 Core Intuition (Why This Works):** Differentiating I = I_s(e^{V/ηV_T} − 1) gives dI/dV ≈ I/(ηV_T), so the dynamic resistance is literally r_ac = ηV_T / I — independent of the applied 1.0 V bias!
+**🟢 In Simple Terms (Plain Intuition):** A turned-on diode doesn't have one fixed resistance — its curve gets steeper at higher current! Dynamic resistance is simply 26 mV divided by the current in mA.
+
+**🔵 Standard Terminology (Exam-Grade):** Differentiating Shockley's diode equation I = I_s(e^{V/ηV_T} − 1) yields small-signal AC resistance r_ac = dV/dI ≈ ηV_T / I_D.
 
 **Step-by-Step Reasoning:**
 1. Dynamic resistance: r_ac = dV/dI = η V_T / I.
@@ -211,7 +223,9 @@ The Boolean expression Y = ĀB̄C + ĀBC + AB̄C + ABC simplifies to:
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** Factor out C and you're left with ALL 4 possible combinations of (A, B) — which ALWAYS sums to 1!
+**🟢 In Simple Terms (Plain Intuition):** Spot the common letter C sitting inside every single term! Pull C outside — every possible pair of A and B covers 100% of cases (sums to 1), leaving just plain C!
+
+**🔵 Standard Terminology (Exam-Grade):** Factoring out C yields C(ĀB̄ + ĀB + AB̄ + AB) = C[(Ā + A)(B̄ + B)] = C·1 = C by the complement law.
 
 **Step-by-Step Reasoning:**
 1. Factor C: Y = C (ĀB̄ + ĀB + AB̄ + AB).
@@ -245,7 +259,9 @@ A binary number has m digits (m is even), with alternating 1's and 0's starting 
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** Never waste time summing geometric series in the exam hall — just plug m = 2 (binary '10' = 2) and m = 4 (binary '1010' = 10)!
+**🟢 In Simple Terms (Plain Intuition):** Every '1' sits in an odd power of 2 (2, 8, 32, …) — that's just a simple geometric series jumping by ×4 each time! Add the series directly with a(r^n − 1)/(r − 1).
+
+**🔵 Standard Terminology (Exam-Grade):** An m-bit alternating pattern 1010…10₂ equals ∑_{k=0}^{(m/2)−1} 2·4^k = (2/3)(2^m − 1).
 
 **Step-by-Step Reasoning:**
 1. Test smallest even m = 2: binary '10'₂ = 2.
@@ -280,7 +296,9 @@ The sum of the three binary numbers 10110.10, 11010.01, and 10101.11 in the deci
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Convert each number to decimal separately (integer powers 16,8,4,2,1 and fractional powers 0.5, 0.25) and add — zero risk of binary carry mistakes!
+**🟢 In Simple Terms (Plain Intuition):** Convert each binary number separately (whole part left of the dot, halves/quarters right of the dot: .1 = 0.5, .01 = 0.25, .11 = 0.75) and simply add them in normal decimal!
+
+**🔵 Standard Terminology (Exam-Grade):** Evaluating positional weights 2^k (k ∈ ℤ) converts each binary operand to base 10 before summing.
 
 **Step-by-Step Reasoning:**
 1. 10110.10₂ = 16 + 4 + 2 + 0.50 = 22.50.
@@ -315,7 +333,9 @@ The result of the binary subtraction 1110101₂ − 0011110₂ is:
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Convert to decimal, subtract, convert back! Or subtract in binary and verify in decimal.
+**🟢 In Simple Terms (Plain Intuition):** Fastest zero-mistake exam method: convert both binary strings to ordinary decimal numbers, subtract them in 2 seconds, then match the binary option!
+
+**🔵 Standard Terminology (Exam-Grade):** Converting both operands to base-10 (or using 2's complement addition) yields 117 − 30 = 87 = 1010111₂.
 
 **Step-by-Step Reasoning:**
 1. 1110101₂ = 64 + 32 + 16 + 4 + 1 = 117.
@@ -345,7 +365,9 @@ An ideal inverting Op-Amp has R₁ = 120 Ω connected to V_s = 0.6 V and feedbac
 
 **Verified Answer:** `5`
 
-**🟢 Core Intuition (Why This Works):** Virtual ground holds the inverting pin at 0 V! Since zero current enters the Op-Amp pin, ALL current from V_s through R₁ MUST flow straight through R_f!
+**🟢 In Simple Terms (Plain Intuition):** An ideal Op-Amp's minus input acts like a 'virtual ground' at 0 V and swallows zero current — so every drop of current leaving V_s flows straight through the feedback resistor R_f!
+
+**🔵 Standard Terminology (Exam-Grade):** By virtual ground (V_− = 0) and zero input bias current, feedback current equals input current: I_f = I₁ = V_s/R₁ = 0.6/120 = 5 mA (independent of R_f).
 
 **Step-by-Step Reasoning:**
 1. Virtual short gives V₋ = V₊ = 0 V.
@@ -374,7 +396,9 @@ In a Wien-bridge sinusoidal oscillator using a non-inverting amplifier and ident
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Barkhausen requires loop gain A·β = 1 and total phase shift 0° (or 360°). The Wien bridge has β = 1/3 at ω = 1/(RC) with 0° phase shift, so the amplifier needs gain A = 3!
+**🟢 In Simple Terms (Plain Intuition):** For an oscillator to keep singing steadily without dying out or clipping, the signal going once around the loop must return EXACTLY the same size (gain = 1) and in step (0° shift)!
+
+**🔵 Standard Terminology (Exam-Grade):** The Barkhausen criterion requires loop gain |Aβ| = 1 and total phase shift 2πn (0°). In a symmetric Wien bridge, β = 1/3 at ω₀ = 1/(RC), requiring non-inverting gain A_v = 1 + R_f/R₁ ≥ 3.
 
 **Step-by-Step Reasoning:**
 1. Wien bridge feedback factor: β(jω) = 1 / [3 + j(ωRC − 1/(ωRC))].
@@ -405,7 +429,9 @@ An NPN silicon transistor (β = 100, V_BE = 0.7 V, V_CE,sat = 0.2 V) drives a co
 
 **Verified Answer:** `43.9`
 
-**🟢 Core Intuition (Why This Works):** At the edge of saturation, I_C,sat = (V_CC − V_CE,sat)/R_C and I_B,min = I_C,sat / β. Then R_B,max = (V_BB − V_BE)/I_B,min!
+**🟢 In Simple Terms (Plain Intuition):** Saturation means the transistor is turned ALL the way ON like a closed switch (V_CE pinned at 0.2 V). Find that max collector current, divide by β for the smallest base current needed, then pick R_B!
+
+**🔵 Standard Terminology (Exam-Grade):** At saturation edge, I_C,sat = (V_CC − V_CE,sat)/R_C = 9.8 mA, I_B,min = I_C,sat/β = 0.098 mA, and R_B,max = (V_BB − V_BE)/I_B,min ≈ 43.9 kΩ.
 
 **Step-by-Step Reasoning:**
 1. Saturation collector current: I_C,sat = (10 − 0.2) V / 1 kΩ = 9.8 mA.
@@ -431,7 +457,9 @@ A Zener diode regulator has V_in = 15 V, series resistor R_s = 200 Ω, Zener vol
 
 **Verified Answer:** `4.0`
 
-**🟢 Core Intuition (Why This Works):** Series current is fixed at I_s = (V_in − V_Z)/R_s = 50 mA! Load current satisfies I_L = I_s − I_Z, so R_L = V_Z / I_L.
+**🟢 In Simple Terms (Plain Intuition):** Total current through R_s stays locked at 50 mA! When the load takes MOST of it (40 mA), R_L is smallest; when the Zener takes most of it (leaving only 10 mA for load), R_L is largest — ratio = 40/10 = 4!
+
+**🔵 Standard Terminology (Exam-Grade):** Constant series current I_s = (V_in − V_Z)/R_s = 50 mA splits as I_L = I_s − I_Z. Thus R_L,max/R_L,min = I_L,max/I_L,min = (50 − 10)/(50 − 40) = 4.0.
 
 **Step-by-Step Reasoning:**
 1. Total series current: I_s = (15 − 5) / 200 = 10 / 200 = 0.050 A = 50 mA.
@@ -463,7 +491,9 @@ An ideal inverting Op-Amp differentiator has input capacitor C = 1 μF and feedb
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** For an inverting differentiator, V_out = −R_f C (dV_in/dt)! The derivative of a constant-slope ramp is a constant DC level.
+**🟢 In Simple Terms (Plain Intuition):** A differentiator output is just how FAST the input is rising (its slope!), scaled by −R_f C. Since a straight ramp rises at a constant speed (+2 V/s), the output stays flat at −0.2 V!
+
+**🔵 Standard Terminology (Exam-Grade):** Ideal inverting differentiator satisfies V_out(t) = −R_f C (dV_in/dt) = −(100 kΩ)(1 μF)(+2 V/s) = −0.2 V.
 
 **Step-by-Step Reasoning:**
 1. Time constant: R_f C = (100 × 10³ Ω)(1 × 10⁻⁶ F) = 0.1 s.
@@ -499,7 +529,9 @@ The Boolean expression Y = (A·B)' + A'·B simplifies identically to:
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Apply De Morgan's law (A·B)' = A' + B', then use absorption: B' + A'·B = B' + A'!
+**🟢 In Simple Terms (Plain Intuition):** Test the 4 pairs of 0s and 1s — or use De Morgan: (AB)' becomes A' + B', and A' swallows up the extra A'B, leaving just A' + B' (a plain NAND gate)!
+
+**🔵 Standard Terminology (Exam-Grade):** Applying De Morgan's theorem (AB)' = A' + B' and Boolean absorption A' + A'B = A'(1 + B) = A' simplifies Y identically to A' + B'.
 
 **Step-by-Step Reasoning:**
 1. De Morgan's law: (A·B)' = A' + B'.
@@ -536,7 +568,9 @@ The MINIMUM number of 2-input NAND gates required to implement a 2-input XOR gat
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Standard minimal universal-gate counts are a guaranteed 1-mark JAM gift: NOT=1, AND=2, OR=3, XOR=4, XNOR=5 (with NAND)!
+**🟢 In Simple Terms (Plain Intuition):** Memorize the quick 1-2-3-4-5 ladder for NAND gates: NOT=1, AND=2, OR=3, XOR=4, XNOR=5! (And for NOR gates, XOR and XNOR simply swap 4 and 5!)
+
+**🔵 Standard Terminology (Exam-Grade):** Minimal universal synthesis of A ⊕ B = AB' + A'B using 2-input NAND gates requires exactly 4 gates via shared term (A·B)'.
 
 **Step-by-Step Reasoning:**
 1. Gate 1: G₁ = (A·B)'.
@@ -566,7 +600,9 @@ Convert the hexadecimal number (3A)₁₆ to base 10 (decimal). The integer valu
 
 **Verified Answer:** `58`
 
-**🟢 Core Intuition (Why This Works):** Hex digits run 0–9 then A=10, B=11, ..., F=15. Multiply the high digit by 16 and add the low digit!
+**🟢 In Simple Terms (Plain Intuition):** In base-16 (hex), A means 10, B means 11, up to F = 15. So 3A is simply three 16s plus 10: 48 + 10 = 58!
+
+**🔵 Standard Terminology (Exam-Grade):** Positional radix conversion gives (3A)₁₆ = 3×16¹ + 10×16⁰ = 58₁₀.
 
 **Step-by-Step Reasoning:**
 1. A in decimal equals 10.
@@ -596,7 +632,9 @@ An input V_in = 10 sin(ωt) V passes through a series resistor R to the output t
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Find the exact threshold where the diode turns ON: anode voltage must exceed cathode voltage (+3 V) by V_γ (0.7 V)!
+**🟢 In Simple Terms (Plain Intuition):** The silicon diode stays asleep until the output voltage tries to beat the +3 V battery PLUS its own 0.7 V wake-up toll! Above +3.7 V, the diode turns ON and chops the wave flat at +3.7 V.
+
+**🔵 Standard Terminology (Exam-Grade):** Forward conduction threshold of the biased shunt silicon clipper is V_out ≥ V_B + V_γ = 3.0 + 0.7 = +3.7 V, clamping positive peaks at +3.7 V while passing lower voltages unaltered.
 
 **Step-by-Step Reasoning:**
 1. Cathode is held at +3.0 V by the DC battery.
@@ -628,7 +666,9 @@ Two ideal inverting Op-Amp stages are cascaded. Stage 1 has R₁ = 2 kΩ, R_f1 =
 
 **Verified Answer:** `7.5`
 
-**🟢 Core Intuition (Why This Works):** Ideal Op-Amps have zero output impedance, so cascaded gains simply multiply with no loading effect! Two minus signs make a plus!
+**🟢 In Simple Terms (Plain Intuition):** Chain two inverting amplifiers together and their gains simply multiply — minus times minus turns PLUS (+15)! Multiply +0.5 V by +15 to get +7.5 V.
+
+**🔵 Standard Terminology (Exam-Grade):** Zero output impedance of ideal Op-Amps eliminates inter-stage loading, so A_tot = (−R_f1/R₁)(−R_f2/R₂) = (−5)(−3) = +15 ⇒ V_out = +7.5 V.
 
 **Step-by-Step Reasoning:**
 1. Stage 1 gain: A₁ = −R_f1 / R₁ = −10 / 2 = −5.
@@ -655,7 +695,9 @@ A BJT uses voltage-divider bias with V_CC = 12 V, R₁ = 30 kΩ (top), R₂ = 10
 
 **Verified Answer:** `7.8`
 
-**🟢 Core Intuition (Why This Works):** For very large β, use the stiff divider approximation: V_B = V_CC·R₂/(R₁+R₂), V_E = V_B − V_BE, I_C ≈ I_E = V_E/R_E, then V_C = V_CC − I_C R_C!
+**🟢 In Simple Terms (Plain Intuition):** Read voltages step-by-step like stairs: divider sets base at 3 V → subtract 0.7 V to get emitter 2.3 V → divide by 1.1 kΩ for current (2.09 mA) → drop across R_C from 12 V to land on V_C = 7.8 V!
+
+**🔵 Standard Terminology (Exam-Grade):** Under the stiff divider approximation (I_B ≈ 0), V_B = V_CC R₂/(R₁+R₂) = 3.0 V, V_E = V_B − V_BE = 2.3 V, I_C ≈ I_E = V_E/R_E = 2.09 mA, and V_C = V_CC − I_C R_C = 7.8 V.
 
 **Step-by-Step Reasoning:**
 1. Base voltage: V_B = 12 × 10 / (30 + 10) = 12 × 0.25 = 3.0 V.
@@ -687,7 +729,9 @@ As temperature T is raised from 300 K toward the intrinsic regime (very high T),
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** At low T, donor electrons push E_F just below E_C. As T rises, thermally generated intrinsic pairs swamp the dopants (n_i ≫ N_d), so the semiconductor behaves intrinsically and E_F drops to mid-gap E_i!
+**🟢 In Simple Terms (Plain Intuition):** Heating a doped semiconductor wakes up tons of native electrons & holes that completely drown out the tiny dopant atoms — so it forgets it was n-type and settles its Fermi level right in the middle of the gap!
+
+**🔵 Standard Terminology (Exam-Grade):** As T increases, intrinsic concentration n_i(T) ∝ T^{3/2} e^{−E_g/(2k_BT)} grows exponentially until n_i ≫ N_d, driving E_F = E_i + k_BT ln(N_d/n_i) downward toward mid-gap intrinsic level E_i.
 
 **Step-by-Step Reasoning:**
 1. In extrinsic n-type regime: E_F = E_i + k_B T ln(n / n_i) ≈ E_i + k_B T ln(N_d / n_i).
@@ -723,7 +767,9 @@ For an abrupt Si p-n junction at room temperature, which of the following statem
 
 **Verified Answer:** `A,B,C`
 
-**🟢 Core Intuition (Why This Works):** Charge neutrality requires N_a x_p = N_d x_n, so the lighter side takes more width. Gauss's law puts peak E at x = 0, and V_bi grows logarithmically with N_a N_d!
+**🟢 In Simple Terms (Plain Intuition):** Charge must balance on both sides of a p-n junction, so the lightly doped side has to give up a much wider strip to match! Reverse bias stretches the barrier wider (∝ √V), and the electric field peaks sharply right at x = 0.
+
+**🔵 Standard Terminology (Exam-Grade):** Charge neutrality N_a x_p = N_d x_n places greater depletion width on the lightly doped side; Poisson's equation gives triangular E(x) peaking at x = 0, W ∝ √(V_bi + V_R), and logarithmic V_bi = (k_BT/q) ln(N_a N_d/n_i²).
 
 **Step-by-Step Reasoning:**
 1. Charge neutrality: N_a x_p = N_d x_n ⇒ x_p / x_n = N_d / N_a (lighter doping = wider depletion!) ⇒ (A) TRUE.
@@ -753,7 +799,9 @@ A plot of ln(σ) versus 1/T (with T in Kelvin) for an intrinsic semiconductor is
 
 **Verified Answer:** `1.00`
 
-**🟢 Core Intuition (Why This Works):** Intrinsic conductivity scales as σ ∝ exp(−E_g / (2 k_B T))! Don't miss the factor of 2 in the denominator!
+**🟢 In Simple Terms (Plain Intuition):** Never forget the famous factor of 2! The steepness of the straight line ln(σ) vs 1/T equals −E_g / (2k_B), so multiply |slope| by 2k_B to recover the true band gap E_g!
+
+**🔵 Standard Terminology (Exam-Grade):** Intrinsic conductivity scales as σ ∝ exp(−E_g / 2k_BT). Thus slope m = d(ln σ)/d(1/T) = −E_g/(2k_B) yields E_g = −2k_B m ≈ 1.00 eV.
 
 **Step-by-Step Reasoning:**
 1. Take natural log: ln(σ) = const − [E_g / (2 k_B)] · (1/T).
@@ -779,7 +827,9 @@ A full-wave bridge rectifier driven by a 50 Hz AC supply feeds a load R_L = 1 k�
 
 **Verified Answer:** `0.20`
 
-**🟢 Core Intuition (Why This Works):** For a full-wave rectifier, the capacitor recharges TWICE per AC cycle (f_ripple = 2f = 100 Hz)! So V_r(pp) ≈ V_p / (2 f R_L C).
+**🟢 In Simple Terms (Plain Intuition):** A full-wave rectifier flips the negative half upside down, so the filter capacitor gets topped up TWICE every cycle (100 times/sec instead of 50!) — cutting the wavy ripple voltage neatly in half!
+
+**🔵 Standard Terminology (Exam-Grade):** At ripple frequency f_r = 2f = 100 Hz, peak-to-peak capacitor ripple is approximated by V_r(pp) ≈ V_p / (f_r R_L C) = 10 / (100 × 1000 × 500×10⁻⁶) = 0.20 V.
 
 **Step-by-Step Reasoning:**
 1. Ripple frequency: f_r = 2f = 2 × 50 = 100 Hz.
@@ -805,7 +855,9 @@ An ideal non-inverting Op-Amp has R₁ = 4 kΩ (to ground) and R_f = 12 kΩ (fee
 
 **Verified Answer:** `2.0`
 
-**🟢 Core Intuition (Why This Works):** Non-inverting closed-loop gain is A_v = 1 + R_f/R₁ (never forget the '+1'!).
+**🟢 In Simple Terms (Plain Intuition):** A non-inverting amplifier ALWAYS has an extra '+1' baked into its gain: 1 + R_f/R₁ = 1 + 3 = 4! So an 8 V output only needed a 2 V input.
+
+**🔵 Standard Terminology (Exam-Grade):** Virtual short V_− = V_+ = V_in sets closed-loop gain A_v = 1 + R_f/R₁ = 4, giving V_in = V_out/A_v = 2.0 V.
 
 **Step-by-Step Reasoning:**
 1. Gain: A_v = 1 + R_f / R₁ = 1 + 12 / 4 = 1 + 3 = 4.
@@ -830,7 +882,9 @@ A BJT has common-base current gain α = 0.98. Its common-emitter current gain β
 
 **Verified Answer:** `49`
 
-**🟢 Core Intuition (Why This Works):** Remember β = α / (1 − α) and α = β / (1 + β)!
+**🟢 In Simple Terms (Plain Intuition):** If 98% of emitter current makes it to the collector (α = 0.98), only 2% escapes out the base — so the collector-to-base amplification ratio β is simply 98 ÷ 2 = 49!
+
+**🔵 Standard Terminology (Exam-Grade):** From I_E = I_B + I_C, common-emitter gain is β = α / (1 − α) = 0.98 / 0.02 = 49.
 
 **Step-by-Step Reasoning:**
 1. β = α / (1 − α) = 0.98 / (1 − 0.98) = 0.98 / 0.02 = 49.
@@ -854,7 +908,9 @@ Silicon at 300 K has intrinsic carrier concentration n_i = 1.5 × 10¹⁰ cm⁻�
 
 **Verified Answer:** `5`
 
-**🟢 Core Intuition (Why This Works):** Thermal equilibrium obeys the mass-action law n₀ p₀ = n_i²! With n₀ ≈ N_d, p₀ = n_i² / N_d.
+**🟢 In Simple Terms (Plain Intuition):** In any semiconductor at steady temperature, (electrons × holes) stays locked equal to n_i²! Flood it with extra electrons (donors) and the hole count shrinks by the exact same factor.
+
+**🔵 Standard Terminology (Exam-Grade):** By the mass-action law n₀ p₀ = n_i² with complete ionization n₀ ≈ N_d, equilibrium minority hole concentration is p₀ = n_i²/N_d = 5 × 10³ cm⁻³.
 
 **Step-by-Step Reasoning:**
 1. n_i² = (1.5 × 10¹⁰)² = 2.25 × 10²⁰ cm⁻⁶.

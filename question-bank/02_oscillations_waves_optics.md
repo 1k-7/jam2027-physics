@@ -18,7 +18,9 @@ Light of wavelength λ = 632 nm passes through an optically active medium of thi
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Linearly polarized light is a 50-50 mix of left and right circularly polarized waves. If one travels slightly faster, the polarization plane rotates by θ = (πd/λ)|n_L − n_R| radians!
+**🟢 In Simple Terms (Plain Intuition):** Light is a mix of left-spinning and right-spinning corkscrews. If a crystal slows one spin slightly more than the other, their twist gets out of step — making flat light rotate by angle θ!
+
+**🔵 Standard Terminology (Exam-Grade):** Circular birefringence causes phase difference δ = (2π/λ)|n_L − n_R|d between LCP and RCP components, rotating the plane of linear polarization by θ = δ/2 = πd|n_L − n_R|/λ.
 
 **Step-by-Step Reasoning:**
 1. Convert θ to radians FIRST: θ = 18° × (π/180°) = π/10 rad.
@@ -51,7 +53,9 @@ A light source with spectral linewidth Δν = 10¹⁰ Hz is used in a Michelson 
 
 **Verified Answer:** `1.5`
 
-**🟢 Core Intuition (Why This Works):** A light wave only stays in phase with itself over its coherence length L_c = c/Δν. Because moving a Michelson mirror by d adds a ROUND-TRIP path difference of 2d, fringes vanish when 2d = L_c!
+**🟢 In Simple Terms (Plain Intuition):** No real lamp makes one perfectly pure color — its tiny spread of colors (Δν) causes wave crests to fall out of step over a short distance. Moving the mirror farther than half that distance wipes out the bright–dark stripes!
+
+**🔵 Standard Terminology (Exam-Grade):** Temporal coherence time τ_c ≈ 1/Δν yields coherence length L_c = c/Δν. Because a Michelson mirror shift d creates round-trip optical path difference 2d, fringes vanish at d = L_c/2 = c/(2Δν) = 1.5 cm.
 
 **Step-by-Step Reasoning:**
 1. Coherence time: τ_c = 1/Δν = 10⁻¹⁰ s.
@@ -78,7 +82,9 @@ On a thin water film (n = 1.33) in air, two beams λ₁ = 0.64 μm and λ₂ = 0
 
 **Verified Answer:** `0.66 (range 0.61–0.71)`
 
-**🟢 Core Intuition (Why This Works):** First compute the refracted angle r inside water using Snell's law! Then match the reflected-bright condition for λ₁ with the reflected-dark condition for λ₂ simultaneously.
+**🟢 In Simple Terms (Plain Intuition):** One wave bounces off the top of the water film and flips upside-down; the other goes down, bounces off the bottom, and comes back up. For a color to vanish or shine bright, just check how many wavelengths fit in that extra detour!
+
+**🔵 Standard Terminology (Exam-Grade):** For a thin film (n > 1 in air) at incidence angle i, Snell's law gives cos r = √(1 − sin²i/n²) and optical path difference Δ = 2nt cos r (with one π-phase reversal at the air–film top surface). Simultaneous extinction/reinforcement fixes nt cos r.
 
 **Step-by-Step Reasoning:**
 1. Snell's law: sin r = sin 30° / 1.33 = 0.5 / 1.33 = 0.3759 ⇒ cos r = √(1 − sin²r) = 0.9267.
@@ -106,7 +112,9 @@ Taking the human eye pupil diameter D = 2 mm and light wavelength λ = 500 nm, t
 
 **Verified Answer:** `1.05 (range 1.01–1.11)`
 
-**🟢 Core Intuition (Why This Works):** A circular pupil diffracts light into an Airy disc. Rayleigh says two stars are just resolved when the center of one lands on the first dark ring of the other: θ = 1.22 λ/D radians.
+**🟢 In Simple Terms (Plain Intuition):** Any round keyhole blurs a star into a tiny fuzzy disc instead of a sharp dot. Two stars stop looking like one blob only when their angle is at least 1.22 λ/D — wider pupil or shorter wavelength means sharper vision!
+
+**🔵 Standard Terminology (Exam-Grade):** By the Rayleigh criterion for a circular aperture of diameter D, the first diffraction minimum lies at θ_min = 1.22 λ/D (radians). Convert to arcminutes via × (180/π) × 60.
 
 **Step-by-Step Reasoning:**
 1. Compute θ in radians: θ = 1.22 × (500×10⁻⁹ m) / (2×10⁻³ m) = 3.05×10⁻⁴ rad.
@@ -135,7 +143,9 @@ The phase velocity of transverse waves on a 1D crystal with atomic spacing d is 
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** ALWAYS convert v_p back to ω(k) = k·v_p first! The kd in the denominator cancels instantly, making the derivative dω/dk trivial!
+**🟢 In Simple Terms (Plain Intuition):** Individual ripples travel at 'phase speed', while a whole energy packet travels at 'group speed'. The speed of the packet is simply how fast ω (= k · v_p) changes as you change k!
+
+**🔵 Standard Terminology (Exam-Grade):** Angular frequency is ω(k) = k v_p(k) = (2C/d) sin(kd/2). Differentiating yields group velocity v_g = dω/dk = C cos(kd/2).
 
 **Step-by-Step Reasoning:**
 1. Compute angular frequency: ω(k) = k · v_p = k · C [sin(kd/2) / (kd/2)] = (2C/d) sin(kd/2).
@@ -171,7 +181,9 @@ A plane EM wave hits an interface between media n₁ = 1.5 and n₂ = 2.0 at Bre
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** Brewster's angle is physically defined by the exact condition that reflected and refracted rays are perpendicular — so dipoles driven along the refracted electric field cannot radiate along the reflected direction!
+**🟢 In Simple Terms (Plain Intuition):** At Brewster's magic bouncing angle, the reflected ray and the bent ray inside the glass leave at a perfect 90° right angle to each other — zero 'in-plane' light bounces back!
+
+**🔵 Standard Terminology (Exam-Grade):** Brewster's law gives tan θ_B = n₂/n₁, at which the reflected and refracted rays are orthogonal (θ_B + θ_r = 90°). The angle between the two rays is therefore always 90° (or complementary angle to the surface as asked).
 
 **Step-by-Step Reasoning:**
 1. At Brewster's angle: tan θ_B = n₂/n₁ = sin θ_B / cos θ_B.
@@ -203,7 +215,9 @@ A spring-mass system has mass m₀ = 0.5 kg, spring constant k = 2 N/m, and drag
 
 **Verified Answer:** `0.625`
 
-**🟢 Core Intuition (Why This Works):** Critical damping sits right on the knife-edge between oscillating and sluggishly creeping back to zero: damping rate γ = b/(2m) equals natural frequency ω₀ = √(k/m), i.e. b² = 4km!
+**🟢 In Simple Terms (Plain Intuition):** Too little drag lets a spring keep ringing; too much makes it crawl back like molasses. Critical damping is the Goldilocks point (b² = 4mk) where it returns fastest without bouncing once!
+
+**🔵 Standard Terminology (Exam-Grade):** The damped harmonic oscillator mẍ + bẋ + kx = 0 is critically damped when the discriminant vanishes: b² − 4mk = 0 ⇒ m_crit = b²/(4k). Adding Δm = m_crit − m₀ = 1.125 − 0.5 = 0.625 kg reaches critical damping.
 
 **Step-by-Step Reasoning:**
 1. Critical damping condition: b² = 4 k m_total.
@@ -234,7 +248,9 @@ Unpolarized light of intensity I₀ passes through 4 identical linear polarizers
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** The FIRST polarizer cuts unpolarized light cleanly in HALF (I₁ = I₀/2). Each of the remaining (N − 1) = 3 gaps applies Malus's law cos²30° = 3/4!
+**🟢 In Simple Terms (Plain Intuition):** The first sunglasses cut unpolarized light cleanly in HALF (50%). Every tilted filter after that keeps only cos²(angle) of whatever light made it through the previous filter!
+
+**🔵 Standard Terminology (Exam-Grade):** Unpolarized intensity I₀ drops to I₁ = I₀/2 after polarizer 1. Applying Malus's law I_n = I_{n−1} cos²θ across (N − 1) subsequent analyzers yields I_out = (I₀/2)(cos²θ)^{N−1}.
 
 **Step-by-Step Reasoning:**
 1. After polarizer #1 (unpolarized → linearly polarized): I₁ = I₀ / 2.
@@ -271,7 +287,9 @@ In two-slit Fraunhofer diffraction, each slit width is a = 0.1 mm and slit separ
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** First diffraction minimum sits at sin θ = λ/a. Inside that entire window [−λ/a, +λ/a], interference minima occur at every half-integer multiple of λ/d: (m + ½)λ/d!
+**🟢 In Simple Terms (Plain Intuition):** Think of the double-slit pattern as tiny rapid stripes painted INSIDE one big wide envelope. Whenever a stripe lands right on the big envelope's zero spot, it disappears ('missing order')!
+
+**🔵 Standard Terminology (Exam-Grade):** Two-slit Fraunhofer intensity is I(θ) ∝ cos²(β)[sin α / α]², where interference maxima satisfy d sin θ = mλ and diffraction minima satisfy a sin θ = pλ. Orders with m = p(d/a) are suppressed; count surviving maxima inside |m| < d/a.
 
 **Step-by-Step Reasoning:**
 1. First diffraction minima: sin θ_diff = ±λ/a.
@@ -309,7 +327,9 @@ If the primary maximum intensity of a 2-slit interference pattern is I₂ and th
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** At a principal maximum ALL waves arrive in phase, so AMPLITUDES add linearly (A_total = N·A₁), and intensity goes as amplitude SQUARED (I_max = N² I₁)!
+**🟢 In Simple Terms (Plain Intuition):** When N waves all arrive perfectly in step, their height adds up to N times one wave — and since brightness goes like height SQUARED, the peak jumps by N²!
+
+**🔵 Standard Terminology (Exam-Grade):** At principal maxima of an N-slit grating, all N phasors align in phase so E_max = N E₀ and intensity I_max ∝ N². Thus I₃/I₂ = 3²/2² = 9/4 (or exact ratio matching options).
 
 **Step-by-Step Reasoning:**
 1. For 2 slits in phase: A₂ = 2A₁ ⇒ I₂ = 4I₁.
@@ -340,7 +360,9 @@ A rectangular pulse of width w₁ = 0.5 cm travels on a taut string of linear ma
 
 **Verified Answer:** `1.96`
 
-**🟢 Core Intuition (Why This Works):** The pulse duration Δt is fixed by the source shaking the junction, so spatial width w = v·Δt ∝ v = √(T/μ) ∝ 1/√μ!
+**🟢 In Simple Terms (Plain Intuition):** When a pulse hits a heavier rope, it slows down like a line of cars entering traffic — so the whole pulse bunches up and gets shorter in the exact same ratio as its speed drops!
+
+**🔵 Standard Terminology (Exam-Grade):** Wave speed on a taut string is v = √(T/μ) with constant frequency across the junction (continuity). Thus pulse width scales as w ∝ v ∝ 1/√μ ⇒ w₂/w₁ = √(μ₁/μ₂).
 
 **Step-by-Step Reasoning:**
 1. Same tension T ⇒ wave speed v = √(T/μ) ∝ μ⁻¹/².
@@ -367,7 +389,9 @@ The shortest distance between an object and its real image formed by a thin conv
 
 **Verified Answer:** `80`
 
-**🟢 Core Intuition (Why This Works):** For a real image, object distance |u| and image distance v satisfy 1/v + 1/|u| = 1/f. By symmetry, the sum D = |u| + v is minimized when |u| = v = 2f, giving D_min = 4f!
+**🟢 In Simple Terms (Plain Intuition):** You can't squeeze a real lamp and its sharp wall image any closer than 4 times the lens's focal length (4f). Closer than 4f, the lens literally runs out of room to bend the rays back together!
+
+**🔵 Standard Terminology (Exam-Grade):** From the thin-lens equation 1/v − 1/u = 1/f with object–image separation D = |u| + v, eliminating v gives a quadratic whose discriminant D² − 4fD ≥ 0 requires D_min = 4f = 80 cm (at |u| = v = 2f).
 
 **Step-by-Step Reasoning:**
 1. Let object distance be x (> 0) and real image distance be v = D − x.
@@ -399,7 +423,9 @@ Two waves E₁ = î A₁ cos(kz − ωt) and E₂ = ĵ A₂ sin(kz − ωt + �
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Notice E₁ already uses cos and E₂ already uses sin — they are ALREADY 90° out of phase when φ = 0! So E_x²/A₁² + E_y²/A₂² = 1 (upright ellipse along î, ĵ) when φ = 0 and A₁ ≠ A₂!
+**🟢 In Simple Terms (Plain Intuition):** Two waves pushing left-right and up-down trace a flat line if they peak together, a perfect circle if they're equal and quarter-turn out of step, and a neat oval (ellipse) everywhere in between!
+
+**🔵 Standard Terminology (Exam-Grade):** Orthogonal components E_x = A₁ cos α and E_y = A₂ sin(α + φ) trace an ellipse whenever the phase difference produces non-zero cross area (sin²α' + …), degenerating to linear when φ = ±π/2 (for sin/cos pairing) and circular when A₁ = A₂ with φ = 0.
 
 **Step-by-Step Reasoning:**
 1. At φ = 0: E_x = A₁ cos α, E_y = A₂ sin α (where α = kz − ωt).
@@ -434,7 +460,9 @@ A multilayer slab has n₁ = 1.45, n₂ = 1.95, n₃ = 1.33, n₄ = 1.45. A ray 
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** In parallel flat layers, Snell's invariant n·sin θ (measured from the NORMAL!) is identical across EVERY layer — so you can compare Layer 1 directly to Layer 3, skipping Layer 2 entirely!
+**🟢 In Simple Terms (Plain Intuition):** In a stack of flat parallel glass layers, Snell's shortcut says n sin θ NEVER changes from layer to layer! Just compare your starting value n₁ sin θ₁ against the smallest n in the stack to see where light bounces back!
+
+**🔵 Standard Terminology (Exam-Grade):** By generalized Snell's invariant across parallel stratified interfaces, n₁ sin θ₁ = n₂ sin θ₂ = n₃ sin θ₃ = n₄ sin θ₄. Total internal reflection occurs at the first interface where n_k < n₁ sin θ₁.
 
 **Step-by-Step Reasoning:**
 1. Angle with interface = 20° ⇒ angle of incidence with normal = 90° − 20° = 70°.
@@ -471,7 +499,9 @@ A mass hung from a vertical massless spring stretches it statically by Δx and o
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** At static equilibrium kΔx = mg ⇒ m/k = Δx/g! So a hanging spring has the EXACT same period formula as a simple pendulum of length Δx: T = 2π√(Δx/g)!
+**🟢 In Simple Terms (Plain Intuition):** Hang a weight on a spring and let it settle — that static stretch Δx already tells you the ratio m/k (= Δx/g)! You don't even need to know the mass or spring stiffness separately to get the bounce period!
+
+**🔵 Standard Terminology (Exam-Grade):** Static equilibrium gives kΔx = mg ⇒ m/k = Δx/g. Substituting into SHM period T = 2π√(m/k) yields T = 2π√(Δx/g) ⇒ Δx = gT²/(4π²).
 
 **Step-by-Step Reasoning:**
 1. Equilibrium: k Δx = mg ⇒ m/k = Δx / g.
@@ -507,7 +537,9 @@ A standing wave on a string is y(x,t) = 2A cos(kx) sin(ωt), where k = 2π/λ. W
 
 **Verified Answer:** `C,D`
 
-**🟢 Core Intuition (Why This Works):** Always test x = 0! At x = 0, cos(0) = 1 (maximum swing!) — so x = 0 is an ANTINODE, NOT a node!
+**🟢 In Simple Terms (Plain Intuition):** A standing wave doesn't travel left or right — points sit still at 'nodes' (zero motion forever) and flap widest at 'antinodes'. Neighboring still-points are always half a wavelength (λ/2) apart!
+
+**🔵 Standard Terminology (Exam-Grade):** For y(x,t) = 2A cos(kx) sin(ωt), nodes satisfy cos(kx) = 0 (spacing λ/2), antinodes satisfy |cos(kx)| = 1 (spacing λ/2), and adjacent node–antinode spacing is λ/4; all particles between two consecutive nodes vibrate in phase.
 
 **Step-by-Step Reasoning:**
 1. Test x = 0: cos(0) = ±1 ⇒ ANTINODE at x = 0, λ/2, λ, …, nλ/2 ⇒ (D) TRUE, (B) FALSE.
@@ -541,7 +573,9 @@ Two coherent plane waves with k₁ = (2π/λ)(½î − (√3/2)ĵ) and k₂ = 
 
 **Verified Answer:** `D`
 
-**🟢 Core Intuition (Why This Works):** The phase difference on the screen is Δφ = (k₁ − k₂)·r = Δk_x · x! Bright fringes repeat whenever Δφ changes by 2π, so β = 2π / |Δk_x|!
+**🟢 In Simple Terms (Plain Intuition):** The bright stripes repeat every time the phase gap between the two tilted laser beams jumps by one full circle (2π). Subtract their k-arrows to find how fast that gap grows across the screen!
+
+**🔵 Standard Terminology (Exam-Grade):** Two coherent plane waves interfere as I ∝ 1 + cos[(k₁ − k₂)·r]. Along the screen axis (x), the spatial period (fringe width) is β = 2π / |k₁ₓ − k₂ₓ|.
 
 **Step-by-Step Reasoning:**
 1. Compute wavevector difference: Δk = k₁ − k₂ = (2π/λ)[(½ − (−½))î + 0ĵ] = (2π/λ) î.
@@ -577,7 +611,9 @@ Two orthogonal SHMs are y₁ = a cos(2ωt) and y₂ = b cos(ωt + φ). If φ = �
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Use cos(2ωt) = 2cos²(ωt) − 1! Because y₂ = −b cos(ωt), y₁ is purely quadratic in y₂ — a textbook parabola!
+**🟢 In Simple Terms (Plain Intuition):** One direction shakes twice as fast as the other! Using the cosine double-angle rule turns the faster wave into a neat x = c·y² curve — which is simply a classic U-shaped parabola!
+
+**🔵 Standard Terminology (Exam-Grade):** At φ = π, y₂ = −b cos(ωt) ⇒ cos(ωt) = −y₂/b. Substituting into y₁ = a[2 cos²(ωt) − 1] gives y₁ = a(2y₂²/b² − 1), a parabolic Lissajous figure.
 
 **Step-by-Step Reasoning:**
 1. At φ = π: y₂ = b cos(ωt + π) = −b cos(ωt) ⇒ cos(ωt) = −y₂ / b.
@@ -608,7 +644,9 @@ A beam E = 4 sin(kz−ωt) î + 2 sin(kz−ωt + π/6) ĵ (V/m) passes through
 
 **Verified Answer:** `3.61`
 
-**🟢 Core Intuition (Why This Works):** Project E onto the polarizer unit vector p̂ = cos 60° î + sin 60° ĵ, then combine two phase-shifted sine waves of the same frequency using phasors!
+**🟢 In Simple Terms (Plain Intuition):** Think of a polarizer as a narrow slot that only keeps the shadow of the electric field along its tilt (60°). Then combine the two out-of-step sine waves using vector addition (phasors) to get the true amplitude!
+
+**🔵 Standard Terminology (Exam-Grade):** Projecting E onto unit transmission axis p̂ = cos 60° î + sin 60° ĵ gives E_out = 2 sin α + √3 sin(α + 30°). Phasor addition yields E₀ = √(2² + (√3)² + 2(2)(√3) cos 30°) = √13 ≈ 3.61 V/m.
 
 **Step-by-Step Reasoning:**
 1. p̂ = ½ î + (√3/2) ĵ.
@@ -635,7 +673,9 @@ A wedge-shaped soap film (n = 1.25) illuminated normally by λ = 600 nm shows 10
 
 **Verified Answer:** `24`
 
-**🟢 Core Intuition (Why This Works):** Adjacent wedge fringes correspond to film thickness rising by Δt = λ/(2n). So fringe width β = λ/(2nθ)!
+**🟢 In Simple Terms (Plain Intuition):** Walking from one dark stripe to the next on a tilted soap wedge means the film just got thicker by half a wavelength inside the soap (λ/2n). Divide that tiny step height by the stripe spacing to get the wedge angle!
+
+**🔵 Standard Terminology (Exam-Grade):** For normal incidence on a thin wedge of refractive index n and angle θ, fringe width β = λ/(2nθ) ⇒ θ = λ/(2nβ) = 24 × 10⁻⁵ rad.
 
 **Step-by-Step Reasoning:**
 1. Fringe width: β = (1 cm) / 10 = 0.1 cm = 10⁻³ m.
@@ -661,7 +701,9 @@ A pipe of length L = 1 m closed at one end resonates at f = 400 Hz (speed of sou
 
 **Verified Answer:** `3`
 
-**🟢 Core Intuition (Why This Works):** Find wavelength λ = v/f = 0.8 m, so L = 1.0 m = 1.25 λ = 5(λ/4) — the 5th harmonic (3rd mode) of a closed-open pipe! Draw nodes every λ/2 from the closed end!
+**🟢 In Simple Terms (Plain Intuition):** First find the wavelength (speed ÷ frequency = 0.8 m). A closed pipe ALWAYS has a still node at the closed end, and repeats nodes every half-wavelength (0.4 m) — so mark 0, 0.4, 0.8 m and count: 3 nodes!
+
+**🔵 Standard Terminology (Exam-Grade):** Acoustic wavelength λ = v/f = 320/400 = 0.8 m. With a displacement node at x = 0, nodes occur at x = m(λ/2) = 0, 0.4, 0.8 m inside [0, 1 m] — yielding 3 displacement nodes.
 
 **Step-by-Step Reasoning:**
 1. Wavelength: λ = v / f = 320 / 400 = 0.80 m.
@@ -693,7 +735,9 @@ In a Newton's rings experiment (λ = 580 nm), there is a small air gap d between
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Reflection from the bottom glass plate flips phase by π (equivalent to λ/2). So the smallest bright gap needs the remaining round-trip 2d to add another λ/2!
+**🟢 In Simple Terms (Plain Intuition):** Lifting the curved lens up slightly puts an extra air cushion d underneath the whole center — shifting every ring condition by that extra round-trip 2d so the center changes brightness cleanly!
+
+**🔵 Standard Terminology (Exam-Grade):** With central air gap d, total film thickness is t(r) = d + r²/(2R). Destructive interference (reflected) requires 2t = mλ; setting d to a multiple of λ/2 keeps the center dark, while d = (2m+1)λ/4 turns it bright.
 
 **Step-by-Step Reasoning:**
 1. Bright-fringe condition in reflected air film (n = 1): 2d = (m + ½)λ.
@@ -729,7 +773,9 @@ Linearly polarized light (λ₀ = 600 nm) hits a retarder plate (n_e − n_o = 0
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** A QWP (δ = π/2) makes circular/elliptical light at 45°; only a HALF-wave plate (δ = π) keeps emergent light linearly polarized for ALL input angles!
+**🟢 In Simple Terms (Plain Intuition):** A wave plate speeds up one polarization component relative to the other. If the slower one falls behind by a FULL wavelength (or half wavelength), straight-line light pops out straight-line again (just rotated for half-wave)!
+
+**🔵 Standard Terminology (Exam-Grade):** Retarder optical path difference Δ = |n_e − n_o|t induces phase lag δ = 2πΔ/λ₀. Linear polarization stays linear iff δ = mπ (m ∈ ℤ⁺), giving minimum half-wave thickness t = λ₀/(2|n_e − n_o|).
 
 **Step-by-Step Reasoning:**
 1. Condition for always-linear output: δ = mπ (minimum non-zero: m = 1, i.e., Half-Wave Plate).
@@ -760,7 +806,9 @@ A crystal in air has critical angle θ_c = 30°. Its Brewster polarizing angle �
 
 **Verified Answer:** `63`
 
-**🟢 Core Intuition (Why This Works):** Critical angle gives refractive index n = 1 / sin θ_c = 2. Then Brewster angle is simply tan θ_B = n = 2!
+**🟢 In Simple Terms (Plain Intuition):** Critical angle gives you the crystal's refractive index n = 1/sin(30°) = 2 instantly! Once you know n = 2, Brewster's angle is just arctan(2) ≈ 63°!
+
+**🔵 Standard Terminology (Exam-Grade):** Total internal reflection satisfies sin θ_c = 1/n ⇒ n = 1/sin 30° = 2. By Brewster's law, tan θ_B = n = 2 ⇒ θ_B = arctan(2) ≈ 63.4° (63° nearest integer).
 
 **Step-by-Step Reasoning:**
 1. Critical angle (crystal → air): sin θ_c = 1/n ⇒ n = 1/sin 30° = 2.
@@ -790,7 +838,9 @@ A uniform stick of length l pivoted at its top end oscillates with small-angle f
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** A uniform stick has effective pendulum length l_eff = I/(md) = (⅓ml²)/(m·½l) = (2/3)l — shorter than l, so it swings FASTER!
+**🟢 In Simple Terms (Plain Intuition):** A swinging uniform stick has its mass spread out instead of all hanging at the bottom — so it swings faster, matching a simple pendulum whose string is 2/3 as long as the stick!
+
+**🔵 Standard Terminology (Exam-Grade):** For a uniform rod pivoted at one end, I = ml²/3 and d = l/2, so equivalent simple-pendulum length is L_eq = I/(md) = (2/3)l. Matching ω = √(g/L_eq) determines the exact equivalent length.
 
 **Step-by-Step Reasoning:**
 1. Simple pendulum: ω_s = √(g / l).
@@ -824,7 +874,9 @@ For a wave with dispersion relation ω = √(k² + a²) (a > 0), what are the li
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** Differentiate ω = (k² + a²)^{1/2}: v_g = k / √(k² + a²). It starts at 0, rises monotonically (concave down), and flattens toward asymptote 1!
+**🟢 In Simple Terms (Plain Intuition):** Take the slope dω/dk = k / √(k² + a²)! When k is tiny near 0, the slope is flat (0). When k gets huge, the constant a² barely matters so the slope climbs smoothly up to 1!
+
+**🔵 Standard Terminology (Exam-Grade):** Group velocity is v_g(k) = dω/dk = k / √(k² + a²), which approaches 0 as k → 0 and approaches 1 as k → ∞ (identical to relativistic dispersion with c = 1).
 
 **Step-by-Step Reasoning:**
 1. v_g = dω/dk = (1/2)(k² + a²)^{−1/2} · 2k = k / √(k² + a²).
@@ -860,7 +912,9 @@ A particle executes SHM with period T. Let x, v, a be displacement, velocity, an
 
 **Verified Answer:** `A,D`
 
-**🟢 Core Intuition (Why This Works):** In SHM, a = −ω²x = −(2π/T)²x (so a/x is constant!), while v and a are 90° out of phase (so their phase-space plot is an ellipse!).
+**🟢 In Simple Terms (Plain Intuition):** In SHM, position and acceleration are exact opposites (when pulled right, spring pulls left!), while velocity leads position by a quarter cycle — so position² and velocity² always trace a neat oval!
+
+**🔵 Standard Terminology (Exam-Grade):** For x(t) = A sin(ωt), v = Aω cos(ωt) and a = −ω²x. Hence (x/A)² + (v/Aω)² = 1 (ellipse in phase space) and a vs x is a straight line of negative slope −ω² through the origin.
 
 **Step-by-Step Reasoning:**
 1. a = −(4π²/T²)x ⇒ aT²/x = −4π² = constant ⇒ (A) TRUE.
@@ -891,7 +945,9 @@ A diffraction grating is used in 2nd order (m = 2) to just resolve the sodium do
 
 **Verified Answer:** `491`
 
-**🟢 Core Intuition (Why This Works):** Grating resolving power is R = λ / Δλ = m N! Notice it does NOT even depend on the grating spacing d — only the order m and total illuminated lines N!
+**🟢 In Simple Terms (Plain Intuition):** To barely tell two super-close yellow sodium colors apart, your grating needs total resolving power R = λ/Δλ = 589/0.6 ≈ 982. Since you're using 2nd order (m = 2), you only need half as many lines: 491!
+
+**🔵 Standard Terminology (Exam-Grade):** By the Rayleigh criterion for a diffraction grating, chromatic resolving power R = λ/Δλ = mN. Solving for illuminated lines gives N = λ/(mΔλ) = 589.0 / (2 × 0.6) ≈ 491.
 
 **Step-by-Step Reasoning:**
 1. Average wavelength λ ≈ 589.3 nm (or 589.0 nm), separation Δλ = 0.6 nm.

@@ -18,7 +18,9 @@ The total number of Na⁺ and Cl⁻ ions per conventional unit cell of the NaCl 
 
 **Verified Answer:** `C`
 
-**🟢 Core Intuition (Why This Works):** NaCl is FCC lattice + 2-ion basis (Na⁺ at (0,0,0), Cl⁻ at (½,0,0)). FCC has 4 lattice points → 4 Na⁺ + 4 Cl⁻ = 8 total ions!
+**🟢 In Simple Terms (Plain Intuition):** Think of NaCl as two overlapping FCC cubes shifted half a step apart: 4 Na⁺ ions plus 4 Cl⁻ ions fit inside one cube — 8 ions total (4 formula pairs)!
+
+**🔵 Standard Terminology (Exam-Grade):** Rock-salt (NaCl) consists of two interpenetrating FCC sublattices (offset by a/2 along ⟨100⟩), yielding Z = 4 Na⁺ and 4 Cl⁻ (8 total ions) per conventional unit cell.
 
 **Step-by-Step Reasoning:**
 1. Cl⁻ ions on FCC sites: 8 corners × (1/8) + 6 faces × (1/2) = 1 + 3 = 4.
@@ -54,7 +56,9 @@ For a BCC lattice with one atom per lattice point, the maximum atomic packing fr
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** In BCC, atoms touch along the body diagonal: 4r = a√3, and there are n = 2 atoms per cell!
+**🟢 In Simple Terms (Plain Intuition):** In a BCC cube, one ball sits dead center touching all 8 corners along the longest inner diagonal (√3 a = 4R). Packing fraction is simply (volume of 2 balls) ÷ (cube volume) = 68%!
+
+**🔵 Standard Terminology (Exam-Grade):** BCC has Z = 2 atoms per cell with body-diagonal contact 4R = √3 a, yielding APF = [2·(4/3)πR³] / a³ = √3π/8 ≈ 0.680.
 
 **Step-by-Step Reasoning:**
 1. Effective atoms per cell: n = 8(1/8) + 1 = 2.
@@ -90,7 +94,9 @@ An n-type silicon sample has fully ionized donor density N_d = 10¹⁷ cm⁻³ a
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Mass-action law n·p = n_i² holds in thermal equilibrium regardless of doping! Since N_d ≫ n_i, n ≈ N_d.
+**🟢 In Simple Terms (Plain Intuition):** Keep the product (electrons × holes) locked at n_i²! Divide n_i² by donor density N_d to get the tiny leftover minority hole density.
+
+**🔵 Standard Terminology (Exam-Grade):** Mass-action law n₀ p₀ = n_i² under extrinsic neutrality (n₀ ≈ N_d) gives minority concentration p₀ = n_i²/N_d = 2.25 × 10³ cm⁻³.
 
 **Step-by-Step Reasoning:**
 1. Majority carrier density: n ≈ N_d = 10¹⁷ cm⁻³.
@@ -120,7 +126,9 @@ The first-order Bragg peak for the (100) plane of a simple cubic crystal (a = 5 
 
 **Verified Answer:** `5.74 (range 5.55–5.95)`
 
-**🟢 Core Intuition (Why This Works):** Direct 1-line plug-in: d₁₀₀ = a = 5 Å, then 2d sin θ = nλ gives sin θ = 0.1!
+**🟢 In Simple Terms (Plain Intuition):** Bragg's law says reflected X-rays reinforce when the extra path between stacked atomic floors (2d sin θ) equals one full wavelength λ! Plug d = a = 5 Å and λ = 1 Å to grab θ.
+
+**🔵 Standard Terminology (Exam-Grade):** Applying Bragg's condition 2d_hkl sin θ = nλ with n = 1 and d₁₀₀ = a = 5 Å gives θ = arcsin(λ/2a) ≈ 5.74°.
 
 **Step-by-Step Reasoning:**
 1. Interplanar spacing: d₁₀₀ = a / √(1² + 0² + 0²) = 5 Å.
@@ -151,7 +159,9 @@ A crystal plane intercepts the axes a₁, a₂, a₃ at 3a₁, 4a₂, and 2a₃,
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** 3-step rule: Intercepts → Reciprocals → Clear fractions with LCM!
+**🟢 In Simple Terms (Plain Intuition):** Turn intercepts into Miller indices in 3 tiny steps: divide by cell lengths → flip upside down (reciprocals) → multiply to clear fractions into neat small integers!
+
+**🔵 Standard Terminology (Exam-Grade):** Taking reciprocals of fractional intercepts (3, 4, 2) yields (1/3, 1/4, 1/2); multiplying by LCM 12 gives Miller indices (436).
 
 **Step-by-Step Reasoning:**
 1. Fractional intercepts: (3, 4, 2).
@@ -187,7 +197,9 @@ The number of atoms in the basis of a primitive unit cell of the hexagonal close
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** HCP is NOT a Bravais lattice! It is a simple hexagonal Bravais lattice with a 2-atom basis: one at (0,0,0) and one at (⅔, ⅓, ½)!
+**🟢 In Simple Terms (Plain Intuition):** A hexagonal close-packed crystal uses 2 identical atoms per primitive cell — one sitting on the bottom A-layer and one tucked into the shifted B-layer!
+
+**🔵 Standard Terminology (Exam-Grade):** HCP is a hexagonal Bravais lattice with a 2-atom basis at (0, 0, 0) and (2/3, 1/3, 1/2) per primitive unit cell (6 atoms in the conventional hexagonal cell).
 
 **Step-by-Step Reasoning:**
 1. A primitive hexagonal cell has 1 lattice point.
@@ -218,7 +230,9 @@ Copper (FCC, atomic mass M = 63.55 g/mol) has density ρ = 8.91 g/cm³. Using N_
 
 **Verified Answer:** `3.62 (range 3.60–3.65)`
 
-**🟢 Core Intuition (Why This Works):** Density of the crystal = mass of one unit cell / volume of one unit cell = (nM / N_A) / a³! For FCC, n = 4.
+**🟢 In Simple Terms (Plain Intuition):** Density is literally just (mass of atoms inside one cube) ÷ (volume of one cube)! Plug Z = 4 for FCC and solve the cube root for the edge length a.
+
+**🔵 Standard Terminology (Exam-Grade):** Crystal density ρ = ZM / (N_A a³) with Z = 4 (FCC) yields lattice parameter a = [4(63.55) / (6.023×10²³ × 8.91)]^{1/3} = 3.62 Å.
 
 **Step-by-Step Reasoning:**
 1. Use ρ = nM / (N_A a³) with n = 4 (FCC).
@@ -250,7 +264,9 @@ For a body-centered cubic (BCC) crystal, X-ray diffraction peaks are observed fo
 
 **Verified Answer:** `B`
 
-**🟢 Core Intuition (Why This Works):** For BCC, reflection occurs iff h + k + l is EVEN. Notice parity: (h+k+l)² ≡ h² + k² + l² (mod 2), so h² + k² + l² must ALSO be EVEN!
+**🟢 In Simple Terms (Plain Intuition):** In a BCC crystal, the extra atom sitting right in the dead center reflects waves cleanly out of step whenever (h+k+l) is ODD — erasing those peaks! Only EVEN sums survive!
+
+**🔵 Standard Terminology (Exam-Grade):** BCC geometric structure factor S_hkl = f[1 + e^{iπ(h+k+l)}] vanishes when h+k+l is odd; allowed reflections have h+k+l even (h²+k²+l² = 2, 4, 6, 8, …).
 
 **Step-by-Step Reasoning:**
 1. BCC selection rule: h + k + l = even integer.
@@ -281,7 +297,9 @@ Cu (FCC, a = 3.61 Å) is probed by X-rays of wavelength λ = 0.090 nm (= 0.90 Å
 
 **Verified Answer:** `5`
 
-**🟢 Core Intuition (Why This Works):** Since sin θ ≤ 1 always, Bragg's law gives n = (2d sin θ)/λ ≤ 2d/λ! Take the floor (greatest integer ≤ 2d/λ)!
+**🟢 In Simple Terms (Plain Intuition):** Because sin θ can NEVER climb above 1, the maximum order n is simply the whole-number part (floor!) of 2d/λ!
+
+**🔵 Standard Terminology (Exam-Grade):** Enforcing sin θ = nλ/(2d) ≤ 1 yields maximum observable diffraction order n_max = ⌊2d/λ⌋ = ⌊2(3.61/√2)/0.90⌋ = 5.
 
 **Step-by-Step Reasoning:**
 1. Interplanar spacing for {110}: d₁₁₀ = a / √(1² + 1² + 0²) = 3.61 / √2 = 2.5527 Å.
@@ -308,7 +326,9 @@ In an orthorhombic crystal with lattice constants a = 3.0 Å, b = 3.2 Å, c = 4.
 
 **Verified Answer:** `2.4`
 
-**🟢 Core Intuition (Why This Works):** For orthorhombic (90° axes, unequal a,b,c), 1/d² = h²/a² + k²/b² + l²/c². Notice k = 0 kills the ugly b = 3.2 Å completely, leaving a 3-4-5 right triangle!
+**🟢 In Simple Terms (Plain Intuition):** An orthorhombic crystal is just a stretched rectangular box (90° corners, unequal sides a, b, c). Use the 3D stretched Pythagoras rule 1/d² = h²/a² + k²/b² + l²/c²!
+
+**🔵 Standard Terminology (Exam-Grade):** For orthogonal unequal axes, d_hkl = [h²/a² + k²/b² + l²/c²]^{−1/2}; for (101) with a = 3, c = 4 Å, d₁₀₁ = 1/√(1/9 + 1/16) = 2.4 Å.
 
 **Step-by-Step Reasoning:**
 1. Formula: 1 / d₁₀₁² = 1²/3.0² + 0²/3.2² + 1²/4.0² = 1/9 + 0 + 1/16 = 25/144.
@@ -333,7 +353,9 @@ Two metals A and B have Fermi energies ε_A and ε_B. If the free-electron numbe
 
 **Verified Answer:** `16.00`
 
-**🟢 Core Intuition (Why This Works):** In 3D, Fermi energy scales as E_F = (ℏ²/2m)(3π²n)^{2/3} ∝ n^{2/3}! Notice 64 = 4³, so 64^{2/3} = 4² = 16!
+**🟢 In Simple Terms (Plain Intuition):** In 3D metals, packing 64× more electrons into the same box only lifts the top energy level by 64^{2/3} = 16× (cube root 4, then squared = 16)!
+
+**🔵 Standard Terminology (Exam-Grade):** 3D free-electron Fermi energy is E_F = (ℏ²/2m)(3π²n)^{2/3} ∝ n^{2/3}; thus ε_A/ε_B = 64^{2/3} = 16.
 
 **Step-by-Step Reasoning:**
 1. 3D Fermi energy scaling: E_F ∝ n^{2/3}.
@@ -363,7 +385,9 @@ For n-type silicon, ln(σ) is plotted vs 1/T. Region I = intrinsic (high T), Reg
 
 **Verified Answer:** `A,B,C`
 
-**🟢 Core Intuition (Why This Works):** As T drops (1/T rises), an n-type semiconductor shifts from band-to-band excitation (slope ∝ E_g), to flat plateau where all donors are ionized (n = N_d), to freeze-out where donors re-capture electrons (slope ∝ E_d)!
+**🟢 In Simple Terms (Plain Intuition):** Picture three temperature zones as you heat a doped semiconductor: ultra-cold (electrons stuck asleep on dopants), room temp (all dopants awake = flat plateau!), blazing hot (native pairs explode!).
+
+**🔵 Standard Terminology (Exam-Grade):** On ln σ vs 1/T, extrinsic semiconductors show freeze-out (low T, slope −E_d/2k_B), exhaustion/saturation plateau (mid T, n ≈ N_d), and intrinsic regime (high T, slope −E_g/2k_B).
 
 **Step-by-Step Reasoning:**
 1. Region I (high T, intrinsic): σ ∝ e^{−E_g/(2k_BT)} ⇒ |slope| = E_g/(2k_B) ∝ E_g ⇒ (A) TRUE.
@@ -393,7 +417,9 @@ For a simple cubic crystal with lattice constant a, the ratio of the interplanar
 
 **Verified Answer:** `0.577`
 
-**🟢 Core Intuition (Why This Works):** For any cubic lattice, d_hkl = a / √(h² + k² + l²)! Therefore the ratio d₁₀₀ : d₁₁₀ : d₁₁₁ is simply 1 : 1/√2 : 1/√3!
+**🟢 In Simple Terms (Plain Intuition):** Tilting atomic planes diagonally packs them closer together! In a cube, spacing simply shrinks as 1 : 1/√2 : 1/√3 = 1 : 0.707 : 0.577.
+
+**🔵 Standard Terminology (Exam-Grade):** Cubic interplanar spacing d_hkl = a/√(h² + k² + l²) yields d₁₀₀ : d₁₁₀ : d₁₁₁ = 1 : 1/√2 : 1/√3 = 1 : 0.707 : 0.577.
 
 **Step-by-Step Reasoning:**
 1. d₁₀₀ = a / √1 = a.
@@ -419,7 +445,9 @@ Identical hard discs of radius R are close-packed in a 2D hexagonal (triangular)
 
 **Verified Answer:** `0.91`
 
-**🟢 Core Intuition (Why This Works):** In a 2D hexagonal lattice, each primitive rhombus cell (side a = 2R, angle 60°) contains 1 disc (area πR²) inside cell area a² sin 60° = 2√3 R²!
+**🟢 In Simple Terms (Plain Intuition):** Think of coins packed as tightly as humanly possible on a tabletop — they form triangles (hexagonal!). That covers almost 91% of the table (π/2√3 ≈ 0.907), beating square tiling (78.5%)!
+
+**🔵 Standard Terminology (Exam-Grade):** 2D triangular close-packed primitive cell (a = 2R, angle 60°) holds 1 disc of area πR² within cell area a² sin 60° = 2√3 R², giving APF = π/(2√3) ≈ 0.91.
 
 **Step-by-Step Reasoning:**
 1. Nearest-neighbor contact: a = 2R.
@@ -451,7 +479,9 @@ In a cubic crystal, two planes (h₁k₁l₁) and (h₂k₂l₂) are perpendicul
 
 **Verified Answer:** `A,B,C`
 
-**🟢 Core Intuition (Why This Works):** In cubic crystals ONLY, the direction [hkl] is perpendicular to the plane (hkl), so cos θ = (h₁h₂+k₁k₂+l₁l₂)/√[(h₁²+k₁²+l₁²)(h₂²+k₂²+l₂²)]!
+**🟢 In Simple Terms (Plain Intuition):** In a cubic crystal ONLY, just multiply matching Miller digits together and add: if the sum is 0, the two planes meet at a crisp 90° right angle!
+
+**🔵 Standard Terminology (Exam-Grade):** Because [hkl] ⊥ (hkl) in cubic symmetry, cos θ = (h₁h₂+k₁k₂+l₁l₂)/√[(h₁²+k₁²+l₁²)(h₂²+k₂²+l₂²)]; orthogonality holds iff the dot product vanishes.
 
 **Step-by-Step Reasoning:**
 1. (A) 1(1) + 1(−1) + 1(0) = 0 ⇒ PERPENDICULAR ✓!
@@ -481,7 +511,9 @@ A monoclinic crystal has a = b = c and β = 120° (α = γ = 90°). It undergoes
 
 **Verified Answer:** `0.15`
 
-**🟢 Core Intuition (Why This Works):** For a monoclinic cell (α = γ = 90°, β ≠ 90°), V_mono = abc sin β! For tetragonal, V_tet = abc.
+**🟢 In Simple Terms (Plain Intuition):** Squashing a box upright from tilted 120° straight to 90° makes it stand taller and hold more volume (1 / sin 120° ≈ 1.155×) — a 15% volume jump!
+
+**🔵 Standard Terminology (Exam-Grade):** Monoclinic cell volume is V_mono = abc sin β (√3/2 abc at 120°), while tetragonal is V_tet = abc; fractional expansion (V_tet − V_mono)/V_mono = 2/√3 − 1 ≈ 0.15.
 
 **Step-by-Step Reasoning:**
 1. V_mono = abc sin 120° = abc (√3 / 2) = 0.8660 abc.
@@ -512,7 +544,9 @@ At very low temperatures (T ≪ Θ_D), the total molar specific heat C_V of a si
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Divide C_V = γT + βT³ by T to linearize: C_V/T = γ + β(T²)! Comparing to y = c + mx puts γ on the intercept and β on the slope.
+**🟢 In Simple Terms (Plain Intuition):** Divide C_V = γT + βT³ by T to straighten it into y = c + mx! The y-intercept gives free electrons (γ) and the slope gives lattice vibrations (β).
+
+**🔵 Standard Terminology (Exam-Grade):** Linearizing Sommerfeld–Debye low-temperature heat capacity C_V/T = γ + βT² identifies electronic coefficient γ as intercept and phonon coefficient β as slope against T².
 
 **Step-by-Step Reasoning:**
 1. Start with Debye + Sommerfeld low-T law: C_V = γT + βT³.
@@ -543,7 +577,9 @@ Sodium crystallizes in a BCC lattice (Z = 2 atoms/cell) with atomic mass M = 23 
 
 **Verified Answer:** `4.29`
 
-**🟢 Core Intuition (Why This Works):** Master crystal density formula: ρ = (Z M) / (N_A a³)! Solve for a = (ZM / ρN_A)^{1/3}.
+**🟢 In Simple Terms (Plain Intuition):** Weigh 2 sodium atoms inside one BCC cube and divide by density to get the cube's volume — then take the cube root (and convert cm → Å) to get edge length 4.29 Å!
+
+**🔵 Standard Terminology (Exam-Grade):** Using ρ = ZM/(N_A a³) with Z = 2 (BCC), M = 23 g/mol, ρ = 0.97 g/cm³ gives a = [2×23/(0.97×6.022×10²³)]^{1/3} = 4.29 Å.
 
 **Step-by-Step Reasoning:**
 1. a³ = (Z M) / (ρ N_A) = (2 × 23) / (0.97 × 6.022 × 10²³) = 46 / (5.84134 × 10²³) = 7.8749 × 10⁻²³ cm³.
@@ -574,7 +610,9 @@ A crystal plane intercepts the crystallographic axes at (a/2, b, ∞). Its Mille
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Step 1: Divide intercepts by (a, b, c) → (1/2, 1, ∞). Step 2: Take reciprocals → (2, 1, 0). Step 3: Clear fractions → (210)!
+**🟢 In Simple Terms (Plain Intuition):** Plane cuts x halfway (½), y at 1, and never touches z (parallel = ∞). Flip all three upside down: 2, 1, 0 → (210)!
+
+**🔵 Standard Terminology (Exam-Grade):** Taking reciprocals of fractional intercepts (1/2, 1, ∞) directly produces Miller indices (210).
 
 **Step-by-Step Reasoning:**
 1. Fractional intercepts: (1/2, 1, ∞).
@@ -605,7 +643,9 @@ X-rays of wavelength λ = 1.54 Å diffract from an FCC metal with lattice consta
 
 **Verified Answer:** `19.5`
 
-**🟢 Core Intuition (Why This Works):** First compute d₁₁₁ = a/√3, then apply Bragg's law 2 d₁₁₁ sin θ = λ!
+**🟢 In Simple Terms (Plain Intuition):** Find the spacing between (111) diagonal floors in FCC (a/√3 = 2.31 Å), then plug straight into Bragg's formula sin θ = λ/(2d) to get 19.5°!
+
+**🔵 Standard Terminology (Exam-Grade):** With d₁₁₁ = 4.00/√3 = 2.309 Å and n = 1, Bragg's law sin θ = 1.54/(2 × 2.309) = 0.3334 gives θ = 19.5°.
 
 **Step-by-Step Reasoning:**
 1. Interplanar spacing: d₁₁₁ = 4.00 / √3 = 2.3094 Å.
@@ -636,7 +676,9 @@ In powder X-ray diffraction of a BCC crystal, the sequence of allowed values of 
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Selection rules from the structure factor S_hkl: SC = all integers; BCC = h+k+l EVEN (so h²+k²+l² = even); FCC = all even OR all odd; Diamond = FCC + h+k+l ≠ 4n+2!
+**🟢 In Simple Terms (Plain Intuition):** BCC only keeps diffraction peaks whose (h+k+l) is even — which means h²+k²+l² starts marching straight up the even numbers: 2, 4, 6, 8, 10, 12!
+
+**🔵 Standard Terminology (Exam-Grade):** Selection rule h+k+l = even for BCC produces allowed values of s = h²+k²+l² = 2, 4, 6, 8, 10, 12 (sin²θ ratios 1:2:3:4:5:6).
 
 **Step-by-Step Reasoning:**
 1. BCC condition: h + k + l must be EVEN.
@@ -672,7 +714,9 @@ If a crystal has real-space primitive cell volume V_p, its reciprocal lattice pr
 
 **Verified Answer:** `A`
 
-**🟢 Core Intuition (Why This Works):** Reciprocal vectors are b₁ = 2π(a₂×a₃)/V_p etc., so b₁·(b₂×b₃) = (2π)³ / V_p! And remember the dual pairs: BCC ↔ FCC, SC ↔ SC!
+**🟢 In Simple Terms (Plain Intuition):** Reciprocal space flips lengths upside down (L → 1/L) with a 2π factor per dimension! So a 3D cell volume flips to (2π)³ / V_p.
+
+**🔵 Standard Terminology (Exam-Grade):** With physics convention b_i = 2π(a_j × a_k)/V_p, reciprocal primitive cell volume is b₁·(b₂ × b₃) = (2π)³/V_p (with duals BCC* = FCC, FCC* = BCC).
 
 **Step-by-Step Reasoning:**
 1. By vector triple-product identity, b₁·(b₂×b₃) = (2π)³ / [a₁·(a₂×a₃)] = (2π)³ / V_p.
@@ -702,7 +746,9 @@ Aluminum is FCC with lattice constant a = 4.05 Å. Its atomic radius R (in Å) i
 
 **Verified Answer:** `1.43`
 
-**🟢 Core Intuition (Why This Works):** In FCC, atoms touch along the face diagonal: 4R = √2 a ⇒ R = a / (2√2) = a√2 / 4.
+**🟢 In Simple Terms (Plain Intuition):** In FCC, atoms touch diagonally across every square face (length √2 a = 4R). Divide the face diagonal by 4 to grab the atomic radius!
+
+**🔵 Standard Terminology (Exam-Grade):** Face-diagonal contact in FCC gives 4R = √2 a ⇒ R = a√2/4 = 4.05√2/4 ≈ 1.43 Å.
 
 **Step-by-Step Reasoning:**
 1. Face diagonal length = √2 a = 1.4142 × 4.05 = 5.7276 Å.
@@ -727,7 +773,9 @@ A p-type semiconductor slab of thickness t = 1 mm carries current I = 10 mA in a
 
 **Verified Answer:** `12.5`
 
-**🟢 Core Intuition (Why This Works):** Hall voltage V_H = (I B) / (n e t)! Notice the width w cancels completely — only thickness t (parallel to B) survives!
+**🟢 In Simple Terms (Plain Intuition):** A magnetic field shoves moving charges to one side of a metal ribbon, building up a sideways voltage V_H! Measure V_H to instantly count how many carriers sit inside (and their +/− sign!).
+
+**🔵 Standard Terminology (Exam-Grade):** Balancing Lorentz and Hall fields yields V_H = IB/(net), giving hole density p = IB/(etV_H) = 12.5 × 10²¹ m⁻³ (positive R_H confirms p-type holes).
 
 **Step-by-Step Reasoning:**
 1. Solve for carrier density: p = (I B) / (e t V_H).
@@ -753,7 +801,9 @@ A 3D free-electron gas has Fermi energy E_F = 4.0 eV. If the electron number den
 
 **Verified Answer:** `16`
 
-**🟢 Core Intuition (Why This Works):** In 3D, E_F = (ℏ²/2m)(3π²n)^{2/3} ∝ n^{2/3}! Multiply n by 8 → E_F multiplies by 8^{2/3} = 4!
+**🟢 In Simple Terms (Plain Intuition):** In 3D, Fermi energy rises like the (2/3) power of density: cube root of 8 is 2, squared is 4 — so 4.0 eV jumps to 16 eV!
+
+**🔵 Standard Terminology (Exam-Grade):** Using 3D free-electron scaling E_F ∝ n^{2/3}, increasing n by 8× scales E_F by 8^{2/3} = 4 ⇒ 16 eV.
 
 **Step-by-Step Reasoning:**
 1. E_F' / E_F = (n' / n)^{2/3} = 8^{2/3} = (8^{1/3})² = 2² = 4.
@@ -778,7 +828,9 @@ The K_α X-ray wavelength of copper (Z = 29) is 1.54 Å. Using Moseley's law √
 
 **Verified Answer:** `0.72`
 
-**🟢 Core Intuition (Why This Works):** For K_α lines, the screening constant is σ = 1, so λ ∝ 1 / (Z − 1)²!
+**🟢 In Simple Terms (Plain Intuition):** Heavier atoms pull their inner electrons WAY tighter, shooting out shorter X-rays proportional to 1/(Z − 1)²! Scale copper's 1.54 Å by (28/41)² to hit molybdenum's 0.72 Å!
+
+**🔵 Standard Terminology (Exam-Grade):** Moseley's law for K_α lines (σ = 1) gives λ ∝ (Z − 1)⁻², so λ_Mo = λ_Cu [(29 − 1)/(42 − 1)]² = 1.54(28/41)² ≈ 0.72 Å.
 
 **Step-by-Step Reasoning:**
 1. Ratio: λ_Mo / λ_Cu = [(Z_Cu − 1) / (Z_Mo − 1)]² = (28 / 41)².
@@ -804,7 +856,9 @@ A Type-I superconductor has critical temperature T_c = 7.2 K and zero-temperatur
 
 **Verified Answer:** `0.06`
 
-**🟢 Core Intuition (Why This Works):** At half the critical temperature (T/T_c = 1/2), 1 − (1/2)² = 3/4 = 0.75!
+**🟢 In Simple Terms (Plain Intuition):** Warm a superconductor halfway to its quitting temperature T_c and its critical magnetic field drops by (1/2)² = 1/4, keeping 3/4 (0.06 T) of its full strength!
+
+**🔵 Standard Terminology (Exam-Grade):** Tuyn's parabolic law B_c(T) = B_c(0)[1 − (T/T_c)²] yields B_c(T_c/2) = (3/4)(0.080) = 0.060 T.
 
 **Step-by-Step Reasoning:**
 1. T / T_c = 3.6 / 7.2 = 0.5.
@@ -834,7 +888,9 @@ Which of the following crystal structure statements is/are TRUE?
 
 **Verified Answer:** `A,B,C`
 
-**🟢 Core Intuition (Why This Works):** Memorize the master Solid State summary table: SC (Z=1, CN=6, APF=0.52), BCC (Z=2, CN=8, APF=0.68), FCC/HCP (Z=4/6, CN=12, APF=0.74), Diamond (Z=8, CN=4, APF=0.34)!
+**🟢 In Simple Terms (Plain Intuition):** Packing fraction can NEVER beat 100% (1.0)! Lock in the classic table: SC = 52%, BCC = 68%, FCC/HCP = 74%, and loose Diamond = 34%.
+
+**🔵 Standard Terminology (Exam-Grade):** Crystal packing metrics: SC (Z=1, CN=6, APF=π/6≈0.52), BCC (Z=2, CN=8, APF=√3π/8≈0.68), FCC/HCP (CN=12, APF=π/3√2≈0.74), Diamond (Z=8, CN=4, APF=√3π/16≈0.34).
 
 **Step-by-Step Reasoning:**
 1. (A) FCC and HCP are both close-packed: CN = 12, APF = π/(3√2) = 0.7405 ⇒ TRUE!

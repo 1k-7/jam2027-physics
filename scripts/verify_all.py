@@ -239,7 +239,7 @@ def verify_integrity():
     # Required fields, SVG keys, and ZERO leftover draft markers in questions/options
     draft_re = re.compile(r"\b(WAIT|TODO|FIXME|double[- ]check)\b", re.I)
     for q in qs:
-        for f in ("id","module_id","subtopic","tier","difficulty","qtype","marks","source","question","answer","why_core","steps","trap","shortcut"):
+        for f in ("id","module_id","subtopic","tier","difficulty","qtype","marks","source","question","answer","why_core","simple_exp","standard_exp","steps","trap","shortcut"):
             assert f in q and q[f] not in (None, "", []), f"{q['id']} missing {f}"
         assert not draft_re.search(q["question"]), f"Draft text in {q['id']} question: {q['question']}"
         for opt in q.get("options", []):

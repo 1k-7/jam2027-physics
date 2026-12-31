@@ -650,7 +650,10 @@ PORTAL_JS = r"""
       </div>
       <div class="sol-box" id="sol-${q.id}">
         <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:#0f172a;">Verified Answer: <span style="color:#059669">${fmtMath(q.answer)}</span></div>
-        <div class="box-simple"><span class="box-lbl">Core Intuition (Why This Works)</span>${fmtMath(q.why_core)}</div>
+        <div class="dual-grid">
+          <div class="box-simple"><span class="box-lbl">🟢 In Simple Terms (Plain Intuition)</span>${fmtMath(q.simple_exp || q.why_core)}</div>
+          <div class="box-std"><span class="box-lbl">🔵 Standard Terminology (Exam-Grade)</span>${fmtMath(q.standard_exp || q.why_core)}</div>
+        </div>
         ${svgHtml}
         <div style="margin-top:8px;font-size:0.86rem;"><strong>Step-by-Step Reasoning:</strong>
           <ol class="sol-steps">${q.steps.map(s => `<li>${fmtMath(s)}</li>`).join("")}</ol>
@@ -993,6 +996,64 @@ PORTAL_JS = r"""
     "Mass-Action":"ln_sigma_inv_t","Bragg's Law":"bragg","XRD Max Order":"bragg",
     "Orthorhombic d":"miller_planes","Fermi Energy":"fermi_dos_3d","Crystal Density":"crystal_cells","Moseley's Law":"compton_scatter"
   };
+  const DRILL_DUAL_MAP = {
+    "Polar Coordinates": ["Think of spinning outward like a spiral: the straight-out push (r̈) and the sideways fling (rθ̇²) have to balance cleanly.", "In plane polar coordinates, radial acceleration is a_r = r̈ − rθ̇²."],
+    "Kepler Orbits": ["Close to the star = fast whip; far from the star = slow glide — just like a skater pulling arms in and out.", "Angular momentum conservation L = mr_p v_p = mr_a v_a gives v_p/v_a = (1+e)/(1−e)."],
+    "Variable Mass": ["Your hand lifts the hanging chain's weight AND speeds up each resting link from 0 to v.", "By F = dp/dt = m_lifted g + v(dm/dt), F = ρ(gH + v²)."],
+    "Fluid Mechanics": ["Halfway down the tank hits the sweet spot between fall time and water push — giving the farthest splash.", "Torricelli efflux v = √[2g(H−h₁)] and free-fall time t = √(2h₁/g) yield range D = 2√[h₁(H−h₁)]."],
+    "Rigid Body MOI": ["Sliding a spin axis away from center adds Md² of extra heaviness to fight spinning.", "By the parallel-axis theorem, I = I_cm + Md² = (2/5)MR² + Md² for a solid sphere."],
+    "Gravitation": ["An orbiting satellite only needs ~41% extra speed (×√2) to break free from Earth forever.", "Parabolic escape speed v_e = √2 v_c requires minimum delta-v Δv = (√2 − 1)√(GM/r)."],
+    "Coriolis Force": ["Moving sideways on a spinning merry-go-round gives a phantom sideways push proportional to spin speed and your speed.", "In a frame rotating at ω, Coriolis force magnitude is |F_cor| = 2m|v × ω| = 2mωv sin θ."],
+    "Optical Rotation": ["If a crystal slows left-twisting light slightly more than right-twisting light, flat light rotates as it travels.", "Circular birefringence rotates linear polarization by θ = πd|n_L − n_R|/λ."],
+    "Michelson": ["Every real lamp has a tiny spread of colors that fall out of step over a short distance — beyond half that gap, stripes vanish.", "Temporal coherence length L_c = c/Δν sets vanishing mirror shift d = L_c/2 = c/(2Δν)."],
+    "Rayleigh Criterion": ["Small holes blur stars into fuzzy blobs; wider holes or shorter colors let you separate closer pairs.", "First diffraction minimum of a circular aperture lies at θ_min = 1.22λ/D radians."],
+    "Damped SHM": ["Critical damping is the Goldilocks drag (b² = 4mk) that stops bounce fastest without sluggish crawling.", "Setting discriminant b² − 4mk = 0 in mẍ + bẋ + kx = 0 yields m_crit = b²/(4k)."],
+    "Malus's Law": ["First polarizer cuts unpolarized light in half; each tilted filter after it keeps cos²(angle).", "Unpolarized intensity becomes I₁ = I₀/2; (N−1) analyzers apply I = I₁(cos²θ)^{N−1}."],
+    "Thin Lens": ["You can't put a real object and real screen closer than 4× focal length — closer runs out of bending room.", "Real-image condition D² − 4fD ≥ 0 from 1/v − 1/u = 1/f forces D_min = 4f."],
+    "Doppler Effect": ["Moving toward you squeezes sound crests closer (higher pitch); moving away stretches them out (lower pitch).", "Acoustic Doppler formula for a moving source is f = f₀ c / (c ∓ v_s)."],
+    "Grating Resolving Power": ["More slits and higher order slice closer colors cleanly apart.", "Chromatic resolving power of a diffraction grating is R = λ/Δλ = mN."],
+    "Dielectric Energy": ["Dielectric softens electric field inside the ball, lowering stored energy inside while outside stays unchanged.", "Electrostatic energy ratio for a uniformly charged dielectric sphere is U_in/U_out = 1/(5εᵣ)."],
+    "EM Waves": ["Squeezing even a tiny laser into a microscopic dot makes a huge electric field!", "Time-averaged Poynting intensity I = P/A = ½ cε₀ E₀² yields E₀ = √[2I/(cε₀)]."],
+    "AC LCR": ["Coils fight fast AC and capacitors fight slow AC — subtract them, then mix with R via Pythagoras.", "Series RLC impedance magnitude is |Z| = √[R² + (ωL − 1/ωC)²]."],
+    "Displacement Current": ["Conduction leaks through like wire current; displacement pushes the field back and forth like a capacitor.", "Crossover frequency where |J_c| = |J_d| satisfies σ = ωε₀εᵣ = 2πfε₀εᵣ."],
+    "Poynting Theorem": ["Energy enters the wire from the surrounding air and turns into heat — grab fraction D/L of total power.", "By Poynting's theorem, inward flux across a sphere of diameter D equals I²R_seg = (D/L)(V²/R)."],
+    "Fresnel": ["Bigger jump in refractive index means a stronger mirror bounce off the flat surface.", "Normal-incidence Fresnel reflectance is R = [(n₁ − n₂)/(n₁ + n₂)]²."],
+    "RL Transient": ["A coil fights sudden jumps in current — it climbs smoothly toward V/R on timescale L/R.", "Solution of L di/dt + Ri = V gives i(t) = (V/R)(1 − e^{−t/τ}), τ = L/R."],
+    "Error Analysis": ["Powers multiply % errors! Since l ∝ t², every 1% error in timing doubles to 2% in length.", "Worst-case relative error propagation adds weighted fractional uncertainties linearly: δl/l = δg/g + 2δt/t."],
+    "Error Quadrature": ["Independent random errors don't all hit worst-case at once — add them like Pythagoras (square, add, root).", "For Z = A^p/B^q, RMS fractional uncertainty is δZ/Z = √[(p δA/A)² + (q δB/B)²]."],
+    "Eigenvalues & Trace": ["Shortcut: sum of eigenvalues = diagonal sum (trace), saving you from multiplying full matrices!", "Similarity invariance yields Tr(I + A + A²) = 2 + Tr(A) + Tr(A)² − 2det(A)."],
+    "Divergence Thm": ["Add up the outward 'push' inside the whole volume instead of checking every tiny patch of skin.", "Gauss's divergence theorem: ∬_S F·n̂ dS = ∭_V (∇·F) dV."],
+    "Green's Thm": ["Swap a messy loop walk for a quick flat area integral of (∂Q/∂x − ∂P/∂y).", "Green's theorem in the plane: ∮_C (P dx + Q dy) = ∬_R (∂Q/∂x − ∂P/∂y) dA."],
+    "2nd-Order ODE": ["Think of a damped spring: exponential shrink times a steady sine wave.", "Characteristic roots r = −γ ± iω give y(x) = (1/ω) e^{−γx} sin(ωx) for y(0)=0, y'(0)=1."],
+    "Determinants": ["Flipping a matrix flips its determinant upside down: 1 ÷ det(A).", "Since det(AA⁻¹) = 1, det(A⁻¹) = 1/det(A)."],
+    "Entropy Mixing": ["Hot loses some entropy, cool gains MORE entropy — mix temperature sits between them so total always rises.", "Equilibrium T_f = (C₁T₁+C₂T₂)/(C₁+C₂) yields ΔS_tot = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) > 0."],
+    "Carnot Engine": ["Best engine allowed by physics — efficiency depends ONLY on the cold and hot Kelvin temps.", "Reversible Carnot efficiency η = 1 − T_L/T_H = W/Q_H gives Q_H = (PΔt)/η."],
+    "Mean Free Path": ["More room stretches distance between bumps (∝ V); fatter molecules bump way sooner (∝ 1/r²).", "Hard-sphere mean free path scales as λ = V/(√2 Nπd²) ∝ V/r²."],
+    "Partition Function": ["Cold puts everyone on the bottom shelf (−ε); blazing hot splits 50–50 (0 average).", "Canonical two-level mean energy is ⟨e⟩ = −∂(ln Z₁)/∂β = −ε tanh(ε/k_BT)."],
+    "MB Speeds": ["Speed grows only as √T — so to double speed you must quadruple Kelvin temperature!", "RMS molecular speed v_rms = √(3k_BT/m) ⇒ T₂/T₁ = (v₂/v₁)²."],
+    "Clausius–Clapeyron": ["Higher pressure fights expansion into steam, pushing the boiling point upward.", "Clausius–Clapeyron relation dP/dT = L/(TΔv) gives ΔT ≈ (TΔv/L)ΔP."],
+    "van der Waals": ["At the critical point the bumpy real-gas curve flattens right out at T_c = 8a/(27Rb).", "Inflection conditions (∂P/∂v)_T = (∂²P/∂v²)_T = 0 yield T_c = 8a/(27Rb), v_c = 3b, Z_c = 3/8."],
+    "1D SHO": ["Adding a straight tilt slides the spring bowl sideways and drops its floor by −c²/(2k).", "Completing the square on ½kx² + cx shifts every eigenstate uniformly by ΔE_n = −c²/(2k)."],
+    "1D Box": ["Jump down energy stairs and shoot out a photon whose wavelength is 1242 ÷ (energy drop in eV).", "Infinite-well eigenvalues E_n = n²h²/(8mL²) yield λ = hc/ΔE."],
+    "Step Potential": ["Even when energy beats the step height, quantum waves still partially bounce back!", "Transmission/reflection matching gives R = [(k₁ − k₂)/(k₁ + k₂)]² with k₂/k₁ = √(1 − U₀/E)."],
+    "Special Relativity": ["Fast particles carry a slowed-down clock — letting them fly far past cτ₀ before decaying.", "Time dilation gives lab distance d = γβcτ₀ ⇒ β = (d/cτ₀)/√[1 + (d/cτ₀)²]."],
+    "Photoelectric": ["Photon energy (1242/λ) minus metal's exit toll (1242/λ₀) equals leftover electron speed energy.", "Einstein photoelectric equation: K_max = hc(1/λ − 1/λ₀)."],
+    "Compton": ["X-ray bounces off a resting electron, loses energy, and stretches its wavelength by 0.0243 Å(1 − cos θ).", "Compton scattering relation: λ' − λ = (h/m_e c)(1 − cos θ)."],
+    "Nuclear Radius": ["Nuclear matter has constant density like water — so volume ∝ A and radius ∝ cube root of A!", "Empirical nuclear radius formula: R = R₀ A^{1/3}."],
+    "Zener Regulator": ["Zener snaps ON once the divider voltage reaches V_Z, and overheats if input passes V_i,max.", "Regulation limits: V_i,min = V_Z(1 + R_S/R_L) and V_i,max = V_i,min + I_ZM R_S."],
+    "Op-Amp CMRR": ["Op-Amp boosts signal difference hugely while suppressing shared noise by 1/CMRR.", "Output voltage with finite CMRR is V_out = A_d(V_d + V_cm/CMRR)."],
+    "Ideal Op-Amp": ["Virtual ground fixes V_− = 0, so output simply flips and scales input by −R_f/R₁.", "Closed-loop inverting voltage gain is A_v = −R_f/R₁."],
+    "Diode r_ac": ["Higher DC current steepens the diode curve, shrinking its small-signal resistance (26 mV ÷ I_mA).", "Dynamic resistance from Shockley equation is r_ac = ηV_T/I_D."],
+    "Binary Math": ["Convert both binary strings to normal base-10 first to subtract with zero borrow mistakes.", "Evaluate positional weights 2^k to perform radix-2 arithmetic in base 10."],
+    "BJT Saturation": ["Full-ON switch mode: pin V_CE at 0.2 V, find min base current I_C/β, then pick max R_B.", "Saturation boundary requires I_B ≥ I_C,sat/β ⇒ R_B,max = βR_C(V_BB − V_BE)/(V_CC − V_CE,sat)."],
+    "Mass-Action": ["Keep (electrons × holes) constant at n_i² — extra donors push minority holes way down.", "Thermal equilibrium mass-action law: n₀ p₀ = n_i² ⇒ p₀ ≈ n_i²/N_d."],
+    "Bragg's Law": ["Stacked atomic floors reflect X-rays in step when extra path 2d sin θ = nλ.", "Bragg diffraction condition: sin θ = nλ/(2d_hkl)."],
+    "XRD Max Order": ["Since sin θ never passes 1, the biggest order n is the whole-number part of 2d/λ.", "Constraint sin θ = nλ/(2d) ≤ 1 yields n_max = ⌊2d/λ⌋."],
+    "Orthorhombic d": ["Stretched-box Pythagoras: sum (index/side)² and flip-root to get floor spacing.", "Orthogonal lattice spacing formula: 1/d² = h²/a² + k²/b² + l²/c²."],
+    "Fermi Energy": ["3D quantum packing pushes top electron energy up as density to the 2/3 power.", "3D free-electron Fermi energy E_F = (ℏ²/2m)(3π²n)^{2/3} ∝ n^{2/3}."],
+    "Crystal Density": ["Density is just (weight of atoms in one cube) ÷ (volume of one cube) — cube-root for side a.", "Crystal density ρ = nM/(N_A a³) ⇒ a = [nM/(N_A ρ)]^{1/3}."],
+    "Moseley's Law": ["Heavier nuclei pull inner shells tighter, shrinking K_α X-ray wavelength as 1/(Z − 1)².", "Moseley's law (K_α screening σ = 1): λ₂/λ₁ = [(Z₁ − 1)/(Z₂ − 1)]²."]
+  };
   let drillCache = {};
   let drillPage = 1;
   const DRILL_PAGE_SIZE = 20;
@@ -1036,8 +1097,11 @@ PORTAL_JS = r"""
         </div>
         <div class="feedback" id="dfb-${d.id}"></div>
         <div class="sol-box" id="dsol-${d.id}">
-          <div style="font-weight:700;color:#059669;margin-bottom:4px;">Answer: ${fmtMath(d.ans)}</div>
-          <div style="font-size:0.9rem;font-family:Georgia,serif;">${fmtMath(d.sol)}</div>
+          <div style="font-weight:700;color:#059669;margin-bottom:6px;">Answer: ${fmtMath(d.ans)}</div>
+          <div class="dual-grid">
+            <div class="box-simple"><span class="box-lbl">🟢 In Simple Terms</span>${fmtMath((DRILL_DUAL_MAP[d.sub] || [])[0] || d.sol)}</div>
+            <div class="box-std"><span class="box-lbl">🔵 Standard Terminology &amp; Steps</span>${fmtMath((DRILL_DUAL_MAP[d.sub] || [])[1] ? DRILL_DUAL_MAP[d.sub][1] + " → " + d.sol : d.sol)}</div>
+          </div>
           ${DRILL_SVG_MAP[d.sub] && D.svgs[DRILL_SVG_MAP[d.sub]] ? D.svgs[DRILL_SVG_MAP[d.sub]] : ""}
         </div>
       </div>`).join("");
