@@ -1,5 +1,12 @@
 # Single-Command Deploy (Zero External Files Needed!)
 
+## Option 0 — Shortest One-Liner (Straight from GitHub)
+Run on any machine with Python 3 & `curl` (downloads nothing else, keeps zero repo files):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/1k-7/jam2027-physics/main/scripts/jam2027_deploy.py | python3 -
+```
+
 ## Option A — Self-Contained Python Script (`jam2027_deploy.py`)
 - File size: **227.1 KB** (embeds compressed **538.5 KB** portal, SHA-256 `df23696d46334187…`)
 - Works offline on Windows, macOS, and Linux with **Python 3 only** — zero `pip`, zero `npm`, zero extra folders!

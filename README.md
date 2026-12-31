@@ -2,6 +2,16 @@
 
 > **Organizing Institute:** IIT Kharagpur ([jam.iitkgp.ac.in](https://jam.iitkgp.ac.in)) &nbsp;|&nbsp; **Exam Date:** Sunday, February 14, 2027 &nbsp;|&nbsp; **Admit Card:** January 5, 2027 &nbsp;|&nbsp; **Result:** March 18, 2027
 
+### Instant One-Command Launch (No Files Needed!)
+```bash
+curl -fsSL https://raw.githubusercontent.com/1k-7/jam2027-physics/main/scripts/jam2027_deploy.py | python3 -
+```
+Or extract a single offline HTML file:
+```bash
+curl -fsSL https://raw.githubusercontent.com/1k-7/jam2027-physics/main/scripts/jam2027_deploy.py | python3 - --extract-only
+```
+> **GitHub Pages:** In repo **Settings → Pages**, set **Source** = `Deploy from a branch`, **Branch** = `main` / `/ (root)` — the root `index.html` automatically launches the full portal at `https://1k-7.github.io/jam2027-physics/`.
+
 ## Downloadable Books, Bundle & Single-Command Deploy
 
 | Deliverable | Path | Contents |
