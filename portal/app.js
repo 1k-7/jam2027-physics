@@ -126,6 +126,17 @@
     });
   });
 
+  // Always print on a pure white light canvas even on Android Chrome dark mode
+  let __prePrintTheme = null;
+  window.addEventListener("beforeprint", () => {
+    __prePrintTheme = document.documentElement.getAttribute("data-theme");
+    if (__prePrintTheme === "dark") document.documentElement.setAttribute("data-theme", "light");
+  });
+  window.addEventListener("afterprint", () => {
+    if (__prePrintTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    __prePrintTheme = null;
+  });
+
   // Tabs (synced across desktop sidebar & mobile horizontal bar)
   const TAB_ORDER = ["overview", "qbank", "drills", "notes", "mock", "estimator", "blackbook", "vault"];
   const TAB_TITLES = {

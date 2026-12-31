@@ -84,7 +84,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; color-scheme: light; }
-html[data-theme="dark"] { color-scheme: dark; }
+@media screen {
+  html[data-theme="dark"] { color-scheme: dark; }
+}
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -1041,6 +1043,7 @@ sub { bottom: -0.22em; }
 @page {
   size: A4 portrait;
   margin: 15mm 13mm 16mm 13mm;
+  background: #ffffff;
   @top-right {
     content: "IIT JAM 2027 Physics (PH)";
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1059,6 +1062,7 @@ sub { bottom: -0.22em; }
 }
 @media print {
   :root, [data-theme="dark"], html, body {
+    color-scheme: light !important;
     --bg: #ffffff !important;
     --surface: #ffffff !important;
     --surface-2: #f4f5f7 !important;
@@ -1091,6 +1095,7 @@ sub { bottom: -0.22em; }
     --warn-soft: #fefce8 !important;
     --warn-border: #fcd34d !important;
     background: #ffffff !important;
+    background-color: #ffffff !important;
     color: #000000 !important;
     font-size: 8.8pt !important;
     line-height: 1.42 !important;
@@ -1098,11 +1103,13 @@ sub { bottom: -0.22em; }
     print-color-adjust: exact !important;
   }
   .sidebar, .mobile-header, .top-bar, .auth-backdrop, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
-  .app-shell { display: block !important; }
-  .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .app-shell { display: block !important; background: #ffffff !important; }
+  .main-pane { display: block !important; background: #ffffff !important; }
+  .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; }
   .tab-panel { display: none !important; }
   .tab-panel.active { display: block !important; }
   .sol-box { display: block !important; }
+  .page-head { margin: 0 0 9pt !important; padding: 0 0 6pt !important; border-bottom: 1.2pt solid #000000 !important; }
 
   h1, h2, h3, h4 {
     color: #000000 !important;
@@ -1129,12 +1136,12 @@ sub { bottom: -0.22em; }
     gap: 6pt !important;
     margin: 5pt 0 !important;
   }
-  .grid-2 {
+  .grid-2, .mastery-grid, .dl-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 7pt !important;
+    gap: 6pt !important;
   }
-  .grid-4 {
+  .grid-4, .est-result {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 6pt !important;
@@ -1147,7 +1154,7 @@ sub { bottom: -0.22em; }
   }
 
   /* Refined single-hairline cards (no heavy nested boxes!) */
-  .card, .q-card, .kpi, .mastery-item, .dl-card {
+  .card, .q-card, .kpi, .dl-card {
     background: #ffffff !important;
     border: 0.6pt solid #cbd5e1 !important;
     border-radius: 4pt !important;
@@ -1157,19 +1164,32 @@ sub { bottom: -0.22em; }
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
+  .mastery-item {
+    background: #ffffff !important;
+    border: 0.6pt solid #cbd5e1 !important;
+    border-radius: 4pt !important;
+    padding: 5pt 7pt !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .kpi { margin: 0 !important; }
+  .grid-4 { margin-bottom: 8pt !important; }
 
   /* Editorial left-bar callouts (no heavy 4-sided borders!) */
   .box-simple, .box-std, .box-trap, .box-short, .notice-honest {
     border: none !important;
     border-left: 2.2pt solid #475569 !important;
     border-radius: 0 3pt 3pt 0 !important;
-    padding: 4.5pt 7pt !important;
-    margin: 4pt 0 !important;
+    padding: 4.5pt 8pt !important;
+    margin: 4pt 0 7pt 0 !important;
     font-size: 8.2pt !important;
     line-height: 1.38 !important;
   }
-  .box-simple { background: #f4faf6 !important; border-left-color: #14532d !important; }
-  .box-std { background: #f4f7ff !important; border-left-color: #0f2e7a !important; }
+  .notice-honest { background: #f4f5f7 !important; border-left-color: #334155 !important; }
+  .box-simple { background: #f4faf6 !important; border-left-color: #14532d !important; margin: 0 !important; }
+  .box-std { background: #f4f7ff !important; border-left-color: #0f2e7a !important; margin: 0 !important; }
   .box-trap { background: #fffaf0 !important; border-left-color: #78350f !important; }
   .box-short { background: #f4f5f7 !important; border-left-color: #334155 !important; }
   .box-lbl { font-size: 6.8pt !important; letter-spacing: 0.05em !important; margin-bottom: 1.5pt !important; }
@@ -1655,6 +1675,17 @@ sub { bottom: -0.22em; }
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       scheduleCloudSync();
     });
+  });
+
+  // Always print on a pure white light canvas even on Android Chrome dark mode
+  let __prePrintTheme = null;
+  window.addEventListener("beforeprint", () => {
+    __prePrintTheme = document.documentElement.getAttribute("data-theme");
+    if (__prePrintTheme === "dark") document.documentElement.setAttribute("data-theme", "light");
+  });
+  window.addEventListener("afterprint", () => {
+    if (__prePrintTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    __prePrintTheme = null;
   });
 
   // Tabs (synced across desktop sidebar & mobile horizontal bar)
