@@ -250,7 +250,7 @@ def verify_integrity():
         for sk in n.get("svg_keys", []):
             assert sk in svgs, f"{n['module_id']} unknown svg_key {sk}"
 
-    assert len(svgs) == 29, f"Expected 29 SVGs, got {len(svgs)}"
+    assert len(svgs) == 59, f"Expected 59 SVGs, got {len(svgs)}"
 
     # Verify 8 × 1,250 unique drills = 10,000
     manifest = json.loads((BASE / "data" / "drills" / "manifest.json").read_text(encoding="utf-8"))

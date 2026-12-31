@@ -7,6 +7,8 @@
 
 In a simple pendulum experiment, the time for 100 oscillations is measured as t = 80 s using a stopwatch of least count 1 s. The percentage error in g is 2.5%. The maximum percentage error in the measured length l is ____ %. (Integer)
 
+![error_bell](../assets/svg/error_bell.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `5`
@@ -127,6 +129,8 @@ Let A = [[2, 1], [−0.5, 0.5]]. The sum of the eigenvalues (λ₁ + λ₂) of t
 
 The value of (1 − i√3)³ is ____. (Integer)
 
+![complex_plane](../assets/svg/complex_plane.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `-8`
@@ -190,6 +194,8 @@ For the vector field V = xyz k̂, the resultant vector ∇ × (∇ × V) lies in
 - (C) the xz-plane
 - (D) the x-direction only
 
+![vec_thms](../assets/svg/vec_thms.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -225,6 +231,8 @@ The periodic function f(x) = x² for −π < x < π is expanded in a Fourier ser
 - (C) The n=1 term is −4 cos x
 - (D) Coefficients of all cosine terms are zero
 
+![fourier_parity](../assets/svg/fourier_parity.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,B,C`
@@ -253,6 +261,8 @@ The periodic function f(x) = x² for −π < x < π is expanded in a Fourier ser
 
 For F = (1/π)[−sin y î + x(1 − cos y) ĵ], the anticlockwise line integral ∮ F · dr around the unit circle x² + y² = 1 is ____. (Integer)
 
+![vec_thms](../assets/svg/vec_thms.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1`
@@ -278,6 +288,8 @@ For F = (1/π)[−sin y î + x(1 − cos y) ĵ], the anticlockwise line integr
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 Given y'' + 4y' + 5y = 0 with y(0) = 0 and y'(0) = 1, the value of y(π/2) is ____. (Round to 3 decimal places)
+
+![damped_shm](../assets/svg/damped_shm.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -344,6 +356,8 @@ For the cyclic permutation matrix A = [[0, 1, 1], [0, 0, 1], [1, 0, 0]], the val
 - (C) 1/4
 - (D) 0
 
+![error_bell](../assets/svg/error_bell.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -378,6 +392,8 @@ Consider d²y/dt² + ω²y = 0 (ω > 0) with y(0) = 1/2 and y'(0) = 1. What is y
 - (B) 2π/ω
 - (C) 0
 - (D) 1
+
+![damped_shm](../assets/svg/damped_shm.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -518,6 +534,8 @@ If [(1 − i) / (1 + i)]^{n/2} = −1, one possible value of n is:
 - (C) 6
 - (D) 8
 
+![complex_plane](../assets/svg/complex_plane.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -553,6 +571,8 @@ The equation z² + z̄² = 4 in the complex plane represents a/an:
 - (C) Circle of radius 2
 - (D) Circle of radius 4
 
+![complex_plane](../assets/svg/complex_plane.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -586,6 +606,8 @@ A 2D force field is F(x,y) = (5x² + ay² + bxy)x̂ + (4x² + 4xy + y²)ŷ. If 
 - (B) a = 2, b = 8
 - (C) a = 4, b = 2
 - (D) a = 8, b = 2
+
+![vec_thms](../assets/svg/vec_thms.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -688,6 +710,8 @@ In the Fourier series on [−T/2, T/2] of f₁(t) = 4t² + 3 and f₂(t) = 6t³ 
 - (B) f₁: aₙ≠0, bₙ=0; f₂: aₙ=0, bₙ≠0
 - (C) f₁: aₙ≠0, bₙ≠0; f₂: aₙ=0, bₙ≠0
 - (D) f₁: aₙ=0, bₙ≠0; f₂: aₙ≠0, bₙ≠0
+
+![fourier_parity](../assets/svg/fourier_parity.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -856,6 +880,8 @@ The inverse of A = [[1, 1, 0], [2, 3, 0], [1, 0, 1]] is:
 
 A unit vector normal to the equipotential surface V(x,y,z) = 4x² + y + z² at point (1, 2, 1) is n̂ = aî + bĵ + ck̂. The value of |b| is ____. (Round to 2 decimal places)
 
+![vec_thms](../assets/svg/vec_thms.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.12`
@@ -885,6 +911,8 @@ A student measures a resistor 5 times: {10.0, 10.2, 9.8, 10.1, 9.9} Ω. Which st
 - (B) Sample mean x̄ = 10.0 Ω and median = 10.0 Ω
 - (C) Sample standard deviation s ≈ 0.158 Ω (using N − 1 denominator)
 - (D) For P = V²/R, worst-case %error(P) = %error(V) + %error(R)
+
+![error_bell](../assets/svg/error_bell.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

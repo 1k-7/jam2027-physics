@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 185" width="100%" style="max-width:440px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Thin Film and Wedge Interference"><title>Thin Film and Wedge Interference</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="220" y="18" text-anchor="middle" class="lbl">Thin-Film &amp; Wedge Interference (Reflected Rays)</text>
+    <rect x="45" y="82" width="350" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="345" y="108" class="sm" style="font-weight:700">Film (n, t)</text>
+    <polyline points="110,36 160,82 210,36" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <polyline points="160,82 185,126 210,82 260,36" fill="none" stroke="#059669" stroke-width="2"/>
+    <line x1="160" y1="62" x2="160" y2="126" class="ax" stroke-dasharray="3,2"/>
+    <text x="148" y="75" class="sm">i</text><text x="166" y="105" class="sm">r</text>
+    <text x="206" y="34" class="sm" style="fill:#dc2626">Ray 1 (+λ/2 shift)</text>
+    <text x="275" y="45" class="sm" style="fill:#059669">Ray 2</text>
+    <text x="220" y="150" text-anchor="middle" class="eq">Δ = 2nt cos r  |  Bright: 2nt cos r = (m + ½)λ  |  Dark: mλ</text>
+    <text x="220" y="170" text-anchor="middle" class="sm">Wedge fringe width: β = λ / (2nθ)  (θ in radians)</text>
+    </svg>

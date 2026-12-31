@@ -12,6 +12,8 @@ A charge Q is uniformly distributed on a sphere of radius R inside a concentric 
 - (C) Charge on the outer surface of the outer sphere is zero
 - (D) Potential at R < r < 2R is Q/(4πε₀r)
 
+![concentric_shells](../assets/svg/concentric_shells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,C`
@@ -77,6 +79,8 @@ The plane z = 0 separates two linear dielectrics with εᵣ₁ = 4 and εᵣ₂ 
 
 A charge q is uniformly distributed over the volume of a dielectric sphere of radius a with dielectric constant εᵣ = 2. The ratio of electrostatic energy stored INSIDE the sphere to that stored OUTSIDE is ____. (Round to 1 decimal place)
 
+![gauss_sphere](../assets/svg/gauss_sphere.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.1`
@@ -127,6 +131,8 @@ A uniform electric field E = 70 V/m makes an angle of 60° with the +x-axis (in 
 
 A 10 mW laser beam is focused onto a circular spot of area 10⁻¹⁰ m². Using ε₀ = 8.854×10⁻¹² C²/(N·m²) and c = 3×10⁸ m/s, the peak electric field E₀ in the focal plane (in kV/m) is ____. (Round to 1 decimal place)
 
+![em_wave_triad](../assets/svg/em_wave_triad.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `274.4 (range 273.0–276.0)`
@@ -156,6 +162,8 @@ A series LCR circuit has L = 175 mH, C = 62.5 μF, R = 40 Ω, driven by E₀ = 5
 - (B) Max voltage across C is more than 60 V
 - (C) Max voltage across R is 50 V
 - (D) Max voltage across C equals max voltage across R
+
+![rlc_phasor](../assets/svg/rlc_phasor.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -226,6 +234,8 @@ In a dielectric medium with relative permittivity εᵣ = 5, the amplitudes of d
 - (C) 2.78×10⁻³
 - (D) 2.44×10⁻³
 
+![em_bc](../assets/svg/em_bc.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -255,6 +265,8 @@ In a dielectric medium with relative permittivity εᵣ = 5, the amplitudes of d
 
 The magnetic fields (in Tesla) in two regions separated by z = 0 are B₁ = 3x̂ + 5ẑ (z < 0) and B₂ = x̂ + 3ŷ + 5ẑ (z > 0). The magnitude of surface current density K at z = 0 is α×10⁶ A/m. Using μ₀ = 4π×10⁻⁷ N/A², α = ____. (Round to 2 decimal places)
 
+![em_bc](../assets/svg/em_bc.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `2.87`
@@ -279,6 +291,8 @@ The magnetic fields (in Tesla) in two regions separated by z = 0 are B₁ = 3x̂
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★`
 
 A uniform conducting wire AB of length L = 1 m and resistance R = 1.6 Ω is connected across a 0.5 V battery. A virtual sphere of diameter D = 0.2 m is centered on the wire. The magnitude of the Poynting flux |∮ S · da| over this sphere is ____ W. (Round to 3 decimal places)
+
+![em_wave_triad](../assets/svg/em_wave_triad.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -379,6 +393,8 @@ An LC oscillator has C = 4.0 μF, peak capacitor voltage V₀ = 2.0 V, and peak 
 - (C) Time for charge to rise from 0 to Q_max is ≈ 0.157 ms
 - (D) Max voltage across the inductor is 2.0 V
 
+![rlc_phasor](../assets/svg/rlc_phasor.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,C,D`
@@ -411,6 +427,8 @@ A point charge q sits at the center of the flat square base of a square pyramid.
 - (B) q/(2ε₀)
 - (C) q/(4ε₀)
 - (D) q/(8ε₀)
+
+![gauss_sphere](../assets/svg/gauss_sphere.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -482,6 +500,8 @@ An EM wave has electric field E = E₀ e^{−i[a(x+y) − ωt]} k̂. The corresp
 - (B) (E₀/c√2)(î + ĵ) e^{−i[a(x+y)−ωt]}
 - (C) (E₀/c√2)(−î − ĵ) e^{−i[a(x+y)−ωt]}
 - (D) (E₀/c√2)(−î + ĵ) e^{−i[a(x+y)−ωt]}
+
+![em_wave_triad](../assets/svg/em_wave_triad.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -588,6 +608,8 @@ If the electric field of a plane EM wave in free space is E = (4x̂ + 3ŷ) e^{i
 - (C) 800
 - (D) −800
 
+![em_wave_triad](../assets/svg/em_wave_triad.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -693,6 +715,8 @@ A spherical dielectric shell (inner radius a, outer radius b) has frozen polariz
 - (C) σ_b(a) = −k/a², σ_b(b) = +k/b², ρ_b = 0
 - (D) σ_b = 0 on both surfaces, ρ_b = 3k/[4π(b³−a³)]
 
+![gauss_sphere](../assets/svg/gauss_sphere.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C`
@@ -722,6 +746,8 @@ A spherical dielectric shell (inner radius a, outer radius b) has frozen polariz
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A series LCR circuit (R = 150 Ω, L = 0.2 H, C = 30 μF) is connected to a 220 V (rms), 50 Hz AC source. The average power dissipated in the resistor is ____ W. (Round to 1 decimal place)
+
+![rlc_phasor](../assets/svg/rlc_phasor.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -753,6 +779,8 @@ A series RL circuit (L = 1 mH, R = 1 kΩ, ε = 1 V) starts with i(0) = 0. At t =
 - (B) 1 − 2e⁻¹
 - (C) 1 − e⁻¹
 - (D) 2 − 2e⁻¹
+
+![rl_transient](../assets/svg/rl_transient.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -853,6 +881,8 @@ A uniform field B = B₀ ẑ exists. A charge +q (mass m) is launched from the o
 
 A metallic sphere (radius R) is held at potential V inside a concentric thin metallic shell (radius 2R) held at potential 2V. The potential at r = 3R/2 is f·V. The value of f is ____. (Round to 2 decimal places)
 
+![concentric_shells](../assets/svg/concentric_shells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1.67`
@@ -882,6 +912,8 @@ A point charge q is held at distance d above an infinite grounded conducting pla
 - (B) −q² / (8πε₀d)
 - (C) −q² / (16πε₀d)
 - (D) −q² / (32πε₀d)
+
+![image_charge](../assets/svg/image_charge.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

@@ -7,6 +7,8 @@
 
 A hot body with constant heat capacity C₁ = 800 J/K at T₁ = 925 K is dropped gently into 1 kg of water (c = 4200 J/(kg·K)) at T₂ = 300 K. Neglecting losses, the total entropy change ΔS of the combined system is ____ J/K. (Round to 1 decimal place)
 
+![carnot](../assets/svg/carnot.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `537.6`
@@ -73,6 +75,8 @@ Given volume expansivity β = (1/V)(∂V/∂T)_P and isothermal compressibility 
 - (C) (∂β/∂P)_T = −(∂κ/∂T)_P
 - (D) (∂κ/∂P)_T = (∂β/∂T)_P
 
+![thermo_square](../assets/svg/thermo_square.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C`
@@ -105,6 +109,8 @@ A thermodynamic system has equation of state P = AT/V² + BT³/V (A, B constants
 - (B) T
 - (C) T⁻¹
 - (D) T³
+
+![thermo_square](../assets/svg/thermo_square.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -180,6 +186,8 @@ Which statement about the viscosity η of a dilute ideal gas is correct?
 - (C) It is independent of temperature
 - (D) It decreases with increasing temperature
 
+![mb_dist](../assets/svg/mb_dist.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -246,6 +254,8 @@ For the Maxwell–Boltzmann speed distribution, the ratio of root-mean-square sp
 
 Container 1 holds N He atoms in volume V (mean free path λ_He). Container 2 holds N Ar atoms in volume 2V (mean free path λ_Ar). If atomic radius r_Ar = 1.5 r_He, the ratio λ_Ar / λ_He is ____. (Round to 2 decimal places)
 
+![mb_dist](../assets/svg/mb_dist.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.89`
@@ -310,6 +320,8 @@ A fixed number N of non-interacting particles occupy a container of volume V at 
 - (C) P_FD > P_BE > P_MB
 - (D) P_FD = P_MB = P_BE
 
+![fermi_p](../assets/svg/fermi_p.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -341,6 +353,8 @@ A fixed number N of non-interacting particles occupy a container of volume V at 
 
 At some temperature T, Planck's frequency energy density is ρ_T(ν) = 8×10⁻¹⁸ J/(m³·Hz) at ν = 3×10¹⁴ Hz. Taking c = 3×10⁸ m/s, the wavelength energy density ρ_T(λ) at the corresponding wavelength λ is ____ ×10² J/(m³·m). (Integer)
 
+![blackbody_wien](../assets/svg/blackbody_wien.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `24`
@@ -365,6 +379,8 @@ At some temperature T, Planck's frequency energy density is ρ_T(ν) = 8×10⁻�
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 Water boils at T = 373 K at P = 1 atm with latent heat L = 2.26×10⁶ J/kg. If v_liquid = 10⁻³ m³/kg and v_vapor = 1.67 m³/kg, estimate the boiling-point rise ΔT (in K) when pressure increases by ΔP = 3.5 kPa. (Round to 2 decimal places)
+
+![phase1](../assets/svg/phase1.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -432,6 +448,8 @@ Consider an ideal gas with entropy S, constant molar heat capacity C_V, pressure
 - (C) Entropy S is always identically zero
 - (D) Internal energy U depends on both T and P
 
+![carnot](../assets/svg/carnot.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,B`
@@ -460,6 +478,8 @@ Consider an ideal gas with entropy S, constant molar heat capacity C_V, pressure
 
 One mole of an ideal gas expands reversibly and isothermally from V_i = 1.5×10⁻⁵ m³ to V_f = 1.6×10⁻⁵ m³ at T = 273 K. The heat absorbed is Q = α·R (R = universal gas constant). The value of α is ____. (Round to 1 decimal place)
 
+![carnot](../assets/svg/carnot.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `17.6`
@@ -483,6 +503,8 @@ One mole of an ideal gas expands reversibly and isothermally from V_i = 1.5×10�
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★★`
 
 Two systems separated by a diathermic wall have U₁ = (3/2) N₁ R T₁ and U₂ = (5/2) N₂ R T₂, with N₁ = 3, N₂ = 2. Total energy in equilibrium (T₁ = T₂ = T) is U_tot = 1500 J. Find U₁ (in J, nearest integer).
+
+![mb_dist](../assets/svg/mb_dist.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -583,6 +605,8 @@ A blackbody's spectral energy density u_T(λ) peaks at λ_max. If its absolute t
 - (C) Total area under u_T(λ) becomes 16× original
 - (D) Total area under u_T(λ) becomes 8× original
 
+![blackbody_wien](../assets/svg/blackbody_wien.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,C`
@@ -609,6 +633,8 @@ A blackbody's spectral energy density u_T(λ) peaks at λ_max. If its absolute t
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★`
 
 An ideal gas cycle has two isotherms AB (T₁) and CD (T₂ < T₁) connected by two adiabats BC and DA. If V_C / V_B = 2, then V_D / V_A = ____. (Integer)
+
+![carnot](../assets/svg/carnot.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -638,6 +664,8 @@ An ideal gas expands isothermally at temperature T to twice its initial volume (
 - (B) ΔS > 0, ΔU = 0, ΔF < 0
 - (C) ΔS < 0, ΔU = 0, ΔF > 0
 - (D) ΔS > 0, ΔU > 0, ΔF = 0
+
+![carnot](../assets/svg/carnot.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -673,6 +701,8 @@ In a dilute gas, the number of molecules with free path ≥ x is N(x) = N₀ e^{
 - (C) e⁻¹ − e
 - (D) (e − 1) / e²
 
+![mb_dist](../assets/svg/mb_dist.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `D`
@@ -706,6 +736,8 @@ An isolated ideal gas (P₁, V₁) undergoes Joule FREE expansion into vacuum to
 - (B) P₁V₁ = P₂V₂
 - (C) P₁V₁^γ = P₂V₂^γ
 - (D) This is an isobaric process
+
+![carnot](../assets/svg/carnot.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -741,6 +773,8 @@ An isolated ideal gas (P₁, V₁) undergoes Joule FREE expansion into vacuum to
 - (C) C_P / C_V ≈ 1.48
 - (D) C_P / C_V ≈ 1.52
 
+![carnot](../assets/svg/carnot.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,C`
@@ -771,6 +805,8 @@ An isolated ideal gas (P₁, V₁) undergoes Joule FREE expansion into vacuum to
 
 A body (constant heat capacity C_P) at temperature T is placed in contact with a huge reservoir at 2T until equilibrium is reached at constant pressure. The total entropy change ΔS_universe / C_P is ____. (Round to 2 decimal places)
 
+![carnot](../assets/svg/carnot.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.19`
@@ -795,6 +831,8 @@ A body (constant heat capacity C_P) at temperature T is placed in contact with a
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 1 kg of water (c = 1 cal/(g·K), so C = 1000 cal/K) at 27°C (300 K) contacts a reservoir at 37°C (310 K) until equilibrium, then contacts a reservoir at 47°C (320 K) until equilibrium. Total entropy change of the UNIVERSE (water + both reservoirs) is ____ cal/K. (Round to 2 decimal places)
+
+![carnot](../assets/svg/carnot.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -825,6 +863,8 @@ A thermodynamic system has internal energy U = PV and pressure P = c T² (c = co
 - (B) U/V
 - (C) V/U
 - (D) √(UV)
+
+![thermo_square](../assets/svg/thermo_square.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

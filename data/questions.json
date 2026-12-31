@@ -33,7 +33,7 @@
     },
     "trap": "Confusing 'change in speed' (0) with 'magnitude of change in velocity' (|Δv| ≠ 0).",
     "shortcut": "Plug θ = 180° (π): reversing v to −v gives |Δv| = 2v. Only (C) gives 2v sin(90°) = 2v!",
-    "svg_key": "polar"
+    "svg_key": "circ_vel_dv"
   },
   {
     "id": "PH-MECH-002",
@@ -93,7 +93,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the factor of 2 in e^{2βt} (writing r̈ = β²r instead of 4β²r gives β = 2, WRONG!).",
-    "shortcut": "For r ∝ e^{λt}, a_r = 0 immediately gives λ = θ̇ ⇒ 2β = 2 ⇒ β = 1."
+    "shortcut": "For r ∝ e^{λt}, a_r = 0 immediately gives λ = θ̇ ⇒ 2β = 2 ⇒ β = 1.",
+    "svg_key": "polar"
   },
   {
     "id": "PH-MECH-004",
@@ -119,7 +120,8 @@
     ],
     "eliminations": {},
     "trap": "Confusing the distance from the focus to the center (ae) with the perihelion distance (a − ae).",
-    "shortcut": "Memorize: v_p / v_a = (1 + e)/(1 − e) = (3/2)/(1/2) = 3!"
+    "shortcut": "Memorize: v_p / v_a = (1 + e)/(1 − e) = (3/2)/(1/2) = 3!",
+    "svg_key": "kepler_ellipse"
   },
   {
     "id": "PH-MECH-005",
@@ -144,7 +146,8 @@
     ],
     "eliminations": {},
     "trap": "Using R = 6400 km instead of r = R + h = 6600 km (or forgetting to subtract v_c!).",
-    "shortcut": "Δv = 0.4142 × √(GM/r). Check GM = 4.002×10¹⁴ m³/s² ⇒ v_c ≈ 7.79 km/s ⇒ Δv ≈ 3.2 km/s."
+    "shortcut": "Δv = 0.4142 × √(GM/r). Check GM = 4.002×10¹⁴ m³/s² ⇒ v_c ≈ 7.79 km/s ⇒ Δv ≈ 3.2 km/s.",
+    "svg_key": "eff_potential"
   },
   {
     "id": "PH-MECH-006",
@@ -212,7 +215,8 @@
       "D": "(2/3)L is the center of percussion for a UNIFORM rod; here it is I/(Mx_cm) = (3/5)/(3/4)L = (4/5)L!"
     },
     "trap": "Memorizing 2L/3 blindly! Center of percussion is always x_p = I/(M x_cm).",
-    "shortcut": "x_p = (3/5)/(3/4) L = 4L/5 instantly checks (D)!"
+    "shortcut": "x_p = (3/5)/(3/4) L = 4L/5 instantly checks (D)!",
+    "svg_key": "moi_shapes"
   },
   {
     "id": "PH-MECH-008",
@@ -246,7 +250,8 @@
       "D": "¼ρv² — incorrect factor."
     },
     "trap": "Using ½ρv² instead of ρv²! Bernoulli gives stagnation pressure for a stopped streamline (½ρv²), while an open jet turning 90° exerts P = ρv².",
-    "shortcut": "Compute v² = 25 + 2 = 27 ⇒ P = 1000 × 27 = 27 kPa in 5 seconds!"
+    "shortcut": "Compute v² = 25 + 2 = 27 ⇒ P = 1000 × 27 = 27 kPa in 5 seconds!",
+    "svg_key": "torricelli_jet"
   },
   {
     "id": "PH-MECH-009",
@@ -280,7 +285,8 @@
       "D": "Incorrect mass ratio."
     },
     "trap": "NEVER equate ½kx² = E directly! That ignores the inelastic energy loss during the collision.",
-    "shortcut": "K_after / K_before = m_moving / (m_moving + m_rest) = 2m/3m = 2/3 ⇒ ½kx² = (2/3)E ⇒ x = √(4E/3k)!"
+    "shortcut": "K_after / K_before = m_moving / (m_moving + m_rest) = 2m/3m = 2/3 ⇒ ½kx² = (2/3)E ⇒ x = √(4E/3k)!",
+    "svg_key": "collision_2d"
   },
   {
     "id": "PH-MECH-010",
@@ -315,7 +321,8 @@
       "C": "Max occurs at h₁ = h/2, not 2h/3."
     },
     "trap": "Dimensional analysis immediately exposes (B) as bogus in 1 second!",
-    "shortcut": "Tank depth = h ⇒ hole at h/2 gives max horizontal jet range D_max = h (always!)."
+    "shortcut": "Tank depth = h ⇒ hole at h/2 gives max horizontal jet range D_max = h (always!).",
+    "svg_key": "torricelli_jet"
   },
   {
     "id": "PH-MECH-011",
@@ -341,7 +348,8 @@
     ],
     "eliminations": {},
     "trap": "Finding 7 from the xy-block and forgetting to check the z-entry (8)!",
-    "shortcut": "For [[a, b], [b, a]], eigenvalues are instantly a + b and a − b (no quadratic formula needed!)."
+    "shortcut": "For [[a, b], [b, a]], eigenvalues are instantly a + b and a − b (no quadratic formula needed!).",
+    "svg_key": "moi_shapes"
   },
   {
     "id": "PH-MECH-012",
@@ -375,7 +383,8 @@
       "D": "Wrong numerical factor."
     },
     "trap": "Writing d(L²/2mr²)/dr = −2L²/(2mr³) = −L²/(mr³) — check signs and cancel the 2 carefully!",
-    "shortcut": "Force balance F = −U' = −2kr matches −mv²/r = −L²/(mr³) ⇒ r⁴ = L²/(2mk) in 1 line."
+    "shortcut": "Force balance F = −U' = −2kr matches −mv²/r = −L²/(mr³) ⇒ r⁴ = L²/(2mk) in 1 line.",
+    "svg_key": "eff_potential"
   },
   {
     "id": "PH-OPT-001",
@@ -410,7 +419,8 @@
       "D": "6.32×10⁻⁷ misses the factor of 2 (using 2πd/λ instead of πd/λ)."
     },
     "trap": "Option (A) is a classic degree-vs-radian trap! Remember 18° = π/10 rad so π cancels cleanly.",
-    "shortcut": "θ = (π/10) = πdΔn/λ ⇒ Δn = λ/(10d) = 632 nm / 2 m = 3.16×10⁻⁷!"
+    "shortcut": "θ = (π/10) = πdΔn/λ ⇒ Δn = λ/(10d) = 632 nm / 2 m = 3.16×10⁻⁷!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-002",
@@ -435,7 +445,8 @@
     ],
     "eliminations": {},
     "trap": "Writing d = L_c = 3.0 cm and forgetting the factor of 2 for the round-trip beam in a Michelson interferometer!",
-    "shortcut": "d_min = c / (2Δν) = 3×10⁸ / (2×10¹⁰) = 0.015 m = 1.5 cm!"
+    "shortcut": "d_min = c / (2Δν) = 3×10⁸ / (2×10¹⁰) = 0.015 m = 1.5 cm!",
+    "svg_key": "thin_film_wedge"
   },
   {
     "id": "PH-OPT-003",
@@ -461,7 +472,8 @@
     ],
     "eliminations": {},
     "trap": "Plugging cos 30° instead of cos r from Snell's law!",
-    "shortcut": "Find smallest odd multiple of λ₁/2 that equals an integer multiple of λ₂: 5×0.32 = 4×0.40 = 1.60 μm!"
+    "shortcut": "Find smallest odd multiple of λ₁/2 that equals an integer multiple of λ₂: 5×0.32 = 4×0.40 = 1.60 μm!",
+    "svg_key": "thin_film_wedge"
   },
   {
     "id": "PH-OPT-004",
@@ -485,7 +497,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting 1.22 for circular apertures (giving 0.86′), or stopping at degrees instead of multiplying by 60!",
-    "shortcut": "Memorize: 1 rad = 3437.75 arcmin ⇒ 3.05×10⁻⁴ × 3438 = 1.05′!"
+    "shortcut": "Memorize: 1 rad = 3437.75 arcmin ⇒ 3.05×10⁻⁴ × 3438 = 1.05′!",
+    "svg_key": "fraunhofer"
   },
   {
     "id": "PH-OPT-005",
@@ -552,7 +565,8 @@
       "D": "Distractor."
     },
     "trap": "Wasting time calculating θ_B = arctan(4/3) = 53.1° on the virtual calculator! It's ALWAYS 90° for ANY n₁, n₂.",
-    "shortcut": "At Brewster angle, reflected ⊥ refracted ⇒ α = 90° instantly!"
+    "shortcut": "At Brewster angle, reflected ⊥ refracted ⇒ α = 90° instantly!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-007",
@@ -576,7 +590,8 @@
     ],
     "eliminations": {},
     "trap": "Entering total mass 1.125 kg instead of ADDITIONAL mass Δm = 0.625 kg! (Note: the printed Fiziks PDF had a typo '6.20–6.30', off by 10× — our Python check confirms 9/8 − 0.5 = 0.625 kg exact! Verify: γ = 3/(2×1.125) = 1.333, ω₀ = √(2/1.125) = 1.333 ✓!)",
-    "shortcut": "m_total = b²/(4k) = 9/8 = 1.125 → Δm = 0.625 kg!"
+    "shortcut": "m_total = b²/(4k) = 9/8 = 1.125 → Δm = 0.625 kg!",
+    "svg_key": "damped_shm"
   },
   {
     "id": "PH-OPT-008",
@@ -610,7 +625,8 @@
       "C": "27/64 = (3/4)³ — forgets the initial 1/2 from the first polarizer!"
     },
     "trap": "With N polarizers there are N − 1 = 3 Malus gaps, plus the initial ½ factor for unpolarized input!",
-    "shortcut": "I/I₀ = ½ (cos²θ)^{N−1} = ½ (3/4)³ = 27/128!"
+    "shortcut": "I/I₀ = ½ (cos²θ)^{N−1} = ½ (3/4)³ = 27/128!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-009",
@@ -679,7 +695,8 @@
       "C": "Forgets intensity ∝ (amplitude)²."
     },
     "trap": "Read the numerator vs denominator order twice: I₂/I₃ = 4/9, NOT 9/4!",
-    "shortcut": "Principal max intensity = N² I₁ ⇒ I₂/I₃ = 2²/3² = 4/9."
+    "shortcut": "Principal max intensity = N² I₁ ⇒ I₂/I₃ = 2²/3² = 4/9.",
+    "svg_key": "fraunhofer"
   },
   {
     "id": "PH-OPT-011",
@@ -704,7 +721,8 @@
     ],
     "eliminations": {},
     "trap": "Since the pulse got WIDER (0.5 → 0.7 cm), it SPED UP — so the second string is LIGHTER (μ₂ < μ₁), hence μ₁/μ₂ > 1!",
-    "shortcut": "μ₁/μ₂ = (w₂/w₁)² = 1.4² = 1.96!"
+    "shortcut": "μ₁/μ₂ = (w₂/w₁)² = 1.4² = 1.96!",
+    "svg_key": "standing_pipe"
   },
   {
     "id": "PH-OPT-012",
@@ -729,7 +747,8 @@
     ],
     "eliminations": {},
     "trap": "Answering 2f (40 cm) — that's the distance from object to LENS, not object to IMAGE (4f = 80 cm)!",
-    "shortcut": "D_min (real object ↔ real image) = 4f = 80 cm!"
+    "shortcut": "D_min (real object ↔ real image) = 4f = 80 cm!",
+    "svg_key": "thin_lens_4f"
   },
   {
     "id": "PH-EM-001",
@@ -761,7 +780,8 @@
       "D": "Omits the constant −Q/(8πε₀R) from the induced −Q charge on the grounded outer shell."
     },
     "trap": "Always check V(2R) = 0! If option (D) gave Q/(4πε₀r), plug r = 2R — it wouldn't be zero!",
-    "shortcut": "Plug boundary r = 2R into (D): Q/(8πε₀R) ≠ 0 ⇒ instantly eliminates (D)!"
+    "shortcut": "Plug boundary r = 2R into (D): Q/(8πε₀R) ≠ 0 ⇒ instantly eliminates (D)!",
+    "svg_key": "concentric_shells"
   },
   {
     "id": "PH-EM-002",
@@ -821,7 +841,8 @@
     ],
     "eliminations": {},
     "trap": "Using ½ε₀E² instead of ½D·E inside the dielectric (forgetting εᵣ in energy density gives 1/(5εᵣ²) = 0.05, WRONG!).",
-    "shortcut": "Memorize: uniform charged sphere has U_in : U_out = 1 : 5εᵣ ⇒ 1/10 = 0.1!"
+    "shortcut": "Memorize: uniform charged sphere has U_in : U_out = 1 : 5εᵣ ⇒ 1/10 = 0.1!",
+    "svg_key": "gauss_sphere"
   },
   {
     "id": "PH-EM-004",
@@ -871,7 +892,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the factor of 2 (calculating E_rms = 194.0 kV/m instead of E₀ = 274.4 kV/m)!",
-    "shortcut": "E₀ ≈ 27.45 √I (SI units!) ⇒ 27.45 × √(10⁸) = 274.5 kV/m in 2 seconds!"
+    "shortcut": "E₀ ≈ 27.45 √I (SI units!) ⇒ 27.45 × √(10⁸) = 274.5 kV/m in 2 seconds!",
+    "svg_key": "em_wave_triad"
   },
   {
     "id": "PH-EM-006",
@@ -905,7 +927,8 @@
       "C": "V_R = 40 V (only equals 50 V at resonance when X_L = X_C)."
     },
     "trap": "Thinking individual component voltages can't exceed the source voltage (50 V). Here V_L = 70 V while the total √(40² + 30²) = 50 V!",
-    "shortcut": "Compute X_C = 40 Ω = R → instantly V_C = V_R without even finding Z!"
+    "shortcut": "Compute X_C = 40 Ω = R → instantly V_C = V_R without even finding Z!",
+    "svg_key": "rlc_phasor"
   },
   {
     "id": "PH-EM-007",
@@ -971,7 +994,8 @@
       "D": "Off by factor of 10 and wrong constant."
     },
     "trap": "Using f instead of ω = 2πf!",
-    "shortcut": "σ = 2π f ε₀ εᵣ ≈ 2π(5)(8.85)×10⁻⁶ = 2.78×10⁻⁴ S/m!"
+    "shortcut": "σ = 2π f ε₀ εᵣ ≈ 2π(5)(8.85)×10⁻⁶ = 2.78×10⁻⁴ S/m!",
+    "svg_key": "em_bc"
   },
   {
     "id": "PH-EM-009",
@@ -996,7 +1020,8 @@
     ],
     "eliminations": {},
     "trap": "Always check B_above − B_below carefully (and verify normal components match so you don't include B_z!).",
-    "shortcut": "K = |B₂∥ − B₁∥| / μ₀ = √13 / (4π×10⁻⁷) = 2.87×10⁶ A/m!"
+    "shortcut": "K = |B₂∥ − B₁∥| / μ₀ = √13 / (4π×10⁻⁷) = 2.87×10⁶ A/m!",
+    "svg_key": "em_bc"
   },
   {
     "id": "PH-EM-010",
@@ -1021,7 +1046,8 @@
     ],
     "eliminations": {},
     "trap": "Trying to integrate E×B explicitly on a sphere (hard!) — or forgetting to multiply by the fraction ℓ/L = 0.2 enclosed inside the sphere!",
-    "shortcut": "Flux = (D / L) × (V²/R) = 0.2 × (0.25/1.6) = 0.031 W in 3 seconds!"
+    "shortcut": "Flux = (D / L) × (V²/R) = 0.2 × (0.25/1.6) = 0.031 W in 3 seconds!",
+    "svg_key": "em_wave_triad"
   },
   {
     "id": "PH-EM-011",
@@ -1113,7 +1139,8 @@
     ],
     "eliminations": {},
     "trap": "Writing ΔT/T = 1/0.8 = 125% (WRONG! Measuring 100 swings shrinks the least-count error by 100× to 1/80 = 1.25%!).",
-    "shortcut": "ΔT/T = Δt/t = 1/80 = 1.25% ⇒ %l = 2.5 + 2(1.25) = 5%!"
+    "shortcut": "ΔT/T = Δt/t = 1/80 = 1.25% ⇒ %l = 2.5 + 2(1.25) = 5%!",
+    "svg_key": "error_bell"
   },
   {
     "id": "PH-MATH-002",
@@ -1229,7 +1256,8 @@
     ],
     "eliminations": {},
     "trap": "Writing +8 instead of −8 due to sign slip in e^{−iπ} = −1.",
-    "shortcut": "Notice (1−i√3)/2 = e^{−iπ/3} is a cube root of −1! So z³ = 2³(−1) = −8!"
+    "shortcut": "Notice (1−i√3)/2 = e^{−iπ/3} is a cube root of −1! So z³ = 2³(−1) = −8!",
+    "svg_key": "complex_plane"
   },
   {
     "id": "PH-MATH-006",
@@ -1296,7 +1324,8 @@
       "D": "Omits x ĵ."
     },
     "trap": "Computing two 3×3 curl determinants by hand wastes 3 minutes when the identity takes 10 seconds!",
-    "shortcut": "∇(∇·V) = ∇(xy) = yî + xĵ → xy-plane!"
+    "shortcut": "∇(∇·V) = ∇(xy) = yî + xĵ → xy-plane!",
+    "svg_key": "vec_thms"
   },
   {
     "id": "PH-MATH-008",
@@ -1328,7 +1357,8 @@
       "D": "Even functions keep cosines and drop sines, never the reverse."
     },
     "trap": "Confusing a₀ = 2π²/3 with the constant term a₀/2 = π²/3!",
-    "shortcut": "At x = 0, f(0) = 0 = π²/3 + ∑4(−1)ⁿ/n² ⇒ check sign: for n=1, −4 cos(0) = −4 pulls π²/3 ≈ 3.29 down toward 0!"
+    "shortcut": "At x = 0, f(0) = 0 = π²/3 + ∑4(−1)ⁿ/n² ⇒ check sign: for n=1, −4 cos(0) = −4 pulls π²/3 ≈ 3.29 down toward 0!",
+    "svg_key": "fourier_parity"
   },
   {
     "id": "PH-MATH-009",
@@ -1354,7 +1384,8 @@
     ],
     "eliminations": {},
     "trap": "Double-negative sign error: (1 − cos y) − (−cos y) = 1, NOT 1 − 2cos y!",
-    "shortcut": "Green's theorem kills trig terms → (1/π) × Area(unit circle) = (1/π)×π = 1!"
+    "shortcut": "Green's theorem kills trig terms → (1/π) × Area(unit circle) = (1/π)×π = 1!",
+    "svg_key": "vec_thms"
   },
   {
     "id": "PH-MATH-010",
@@ -1380,7 +1411,8 @@
     ],
     "eliminations": {},
     "trap": "Rounding e^{−3.14159} carelessly — remember e^π ≈ 23.14 ⇒ e^{−π} ≈ 0.0432.",
-    "shortcut": "Recognize y'' + 2γy' + (γ²+ω²)y = 0 with y(0)=0, y'(0)=1 ⇒ y = (1/ω)e^{−γx} sin(ωx)!"
+    "shortcut": "Recognize y'' + 2γy' + (γ²+ω²)y = 0 with y(0)=0, y'(0)=1 ⇒ y = (1/ω)e^{−γx} sin(ωx)!",
+    "svg_key": "damped_shm"
   },
   {
     "id": "PH-MATH-011",
@@ -1447,7 +1479,8 @@
       "D": "Matrix is invertible since det(A) = 1 ≠ 0."
     },
     "trap": "Expanding along Row 1 carelessly invites a minus-sign error (notice an online site even had −1 in its headline and +1 in its body!). Always pick the row with the most zeros!",
-    "shortcut": "Upper-triangular swap: move row 3 up two spots (2 swaps = even = +1) → upper triangular with 1s on diagonal → det = +1!"
+    "shortcut": "Upper-triangular swap: move row 3 up two spots (2 swaps = even = +1) → upper triangular with 1s on diagonal → det = +1!",
+    "svg_key": "error_bell"
   },
   {
     "id": "PH-THM-001",
@@ -1474,7 +1507,8 @@
     ],
     "eliminations": {},
     "trap": "Calculating ΔS using T_avg = 612.5 K instead of heat-capacity-weighted T_f = 400 K!",
-    "shortcut": "ΔS_tot = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) is ALWAYS strictly positive whenever T₁ ≠ T₂."
+    "shortcut": "ΔS_tot = C₁ ln(T_f/T₁) + C₂ ln(T_f/T₂) is ALWAYS strictly positive whenever T₁ ≠ T₂.",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-002",
@@ -1538,7 +1572,8 @@
       "B": "Wait — (B) and (C) are algebraically identical if read as β_P = −κ_T; in official 2023 Q17, the options contrast signs of (∂β/∂P)_T vs (∂κ/∂T)_P and (∂β/∂T)_P vs (∂κ/∂P)_T. Always derive d(ln V) = β dT − κ dP directly!"
     },
     "trap": "Dropping the minus sign in compressibility κ = −(1/V)(∂V/∂P)_T!",
-    "shortcut": "d(ln V) = β dT − κ dP ⇒ ∂β/∂P = −∂κ/∂T in 2 seconds!"
+    "shortcut": "d(ln V) = β dT − κ dP ⇒ ∂β/∂P = −∂κ/∂T in 2 seconds!",
+    "svg_key": "thermo_square"
   },
   {
     "id": "PH-THM-004",
@@ -1573,7 +1608,8 @@
       "D": "Forgot to take the second derivative before multiplying by T!"
     },
     "trap": "Always derive (∂C_V/∂V)_T = T(∂²P/∂T²)_V: differentiate twice (T³ → T² → T), THEN multiply by T → T²!",
-    "shortcut": "Memorize: (∂C_V/∂V)_T = T (∂²P/∂T²)_V. Any term linear in T vanishes identically (that's why ideal gas & van der Waals have (∂C_V/∂V)_T = 0!)."
+    "shortcut": "Memorize: (∂C_V/∂V)_T = T (∂²P/∂T²)_V. Any term linear in T vanishes identically (that's why ideal gas & van der Waals have (∂C_V/∂V)_T = 0!).",
+    "svg_key": "thermo_square"
   },
   {
     "id": "PH-THM-005",
@@ -1643,7 +1679,8 @@
       "D": "Liquids get less viscous when heated; GASES get MORE viscous when heated!"
     },
     "trap": "Applying liquid intuition (honey gets thinner when hot) to gases!",
-    "shortcut": "η_gas ∝ √T · P⁰ (same for thermal conductivity κ_gas of a dilute ideal gas!)."
+    "shortcut": "η_gas ∝ √T · P⁰ (same for thermal conductivity κ_gas of a dilute ideal gas!).",
+    "svg_key": "mb_dist"
   },
   {
     "id": "PH-THM-007",
@@ -1702,7 +1739,8 @@
     ],
     "eliminations": {},
     "trap": "Using r⁻¹ instead of r⁻² (cross-section scales as area ∝ r²!).",
-    "shortcut": "λ_Ar/λ_He = 2 / 1.5² = 2 / 2.25 = 8/9 = 0.89!"
+    "shortcut": "λ_Ar/λ_He = 2 / 1.5² = 2 / 2.25 = 8/9 = 0.89!",
+    "svg_key": "mb_dist"
   },
   {
     "id": "PH-THM-009",
@@ -1770,7 +1808,8 @@
       "D": "Only true in the high-T classical limit."
     },
     "trap": "Remember: Fermions = 'social distancing' (higher pressure); Bosons = 'group hug' (lower pressure)!",
-    "shortcut": "P_FD > P_MB > P_BE (alphabetical check? Reverse alphabetical inside? Just remember F = Fight = High P, B = Bunch = Low P!)."
+    "shortcut": "P_FD > P_MB > P_BE (alphabetical check? Reverse alphabetical inside? Just remember F = Fight = High P, B = Bunch = Low P!).",
+    "svg_key": "fermi_p"
   },
   {
     "id": "PH-THM-011",
@@ -1795,7 +1834,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the Jacobian c/λ² = ν²/c! Notice units: [J/(m³·Hz)] × [Hz/m] = J/(m³·m) ✓!",
-    "shortcut": "ρ(λ) = ρ(ν) × ν² / c = 8×10⁻¹⁸ × 3×10²⁰ = 24×10²!"
+    "shortcut": "ρ(λ) = ρ(ν) × ν² / c = 8×10⁻¹⁸ × 3×10²⁰ = 24×10²!",
+    "svg_key": "blackbody_wien"
   },
   {
     "id": "PH-THM-012",
@@ -1819,7 +1859,8 @@
     ],
     "eliminations": {},
     "trap": "Converting ΔP to Pascals (3.5 kPa = 3500 Pa) — mixing kPa with J/kg causes a 1000× error!",
-    "shortcut": "ΔT = T Δv ΔP / L (all SI: K, m³/kg, Pa, J/kg)!"
+    "shortcut": "ΔT = T Δv ΔP / L (all SI: K, m³/kg, Pa, J/kg)!",
+    "svg_key": "phase1"
   },
   {
     "id": "PH-QM-001",
@@ -1846,7 +1887,8 @@
     ],
     "eliminations": {},
     "trap": "OMG WHAT A GENIUS EXAM TRAP in JAM 2026 Q60! The problem asks in units of h√(k/m)/π (= 2ℏω), NOT h√(k/m)/(2π) (= ℏω)! That divides 1.50 by 2 to give the official key **0.75**!",
-    "shortcut": "⟨n⟩ = a/(1−a) = (1/2)/(1/2) = 1 ⇒ ⟨E⟩ = 1.5 ℏω = 0.75 × (2ℏω)!"
+    "shortcut": "⟨n⟩ = a/(1−a) = (1/2)/(1/2) = 1 ⇒ ⟨E⟩ = 1.5 ℏω = 0.75 × (2ℏω)!",
+    "svg_key": "sho_qc"
   },
   {
     "id": "PH-QM-002",
@@ -1880,7 +1922,8 @@
       "C": "Arithmetic error."
     },
     "trap": "Completing the square gives ΔE = −c²/(2k), ALWAYS NEGATIVE (any linear tilt lowers the bottom of a parabola!).",
-    "shortcut": "ΔE_n = −(coeff of x)² / (2k) for ALL energy levels n!"
+    "shortcut": "ΔE_n = −(coeff of x)² / (2k) for ALL energy levels n!",
+    "svg_key": "sho_qc"
   },
   {
     "id": "PH-QM-003",
@@ -1939,7 +1982,8 @@
     ],
     "eliminations": {},
     "trap": "Using ΔE = E₂ − E₁ = 3E₁ (NOT 1E₁ or 4E₁!).",
-    "shortcut": "Electron in 1D box: E₁(eV) ≈ 37.6 / [L(Å)]² ⇒ L = 10 Å gives E₁ = 0.376 eV, ΔE = 1.13 eV, λ = 1240/1.13 nm ≈ 1.1 μm!"
+    "shortcut": "Electron in 1D box: E₁(eV) ≈ 37.6 / [L(Å)]² ⇒ L = 10 Å gives E₁ = 0.376 eV, ΔE = 1.13 eV, λ = 1240/1.13 nm ≈ 1.1 μm!",
+    "svg_key": "inf_well"
   },
   {
     "id": "PH-QM-005",
@@ -1975,7 +2019,8 @@
       "D": "There is no 9-fold degeneracy at S=14 (note: S=27 has (5,1,1)+(3,3,3) = 4)."
     },
     "trap": "Forgetting (2,2,2) [S=12] between (3,1,1) [S=11] and (3,2,1) [S=14]!",
-    "shortcut": "List S = 3, 6, 9, 11, 12, 14 → (3,2,1) has 3 distinct numbers ⇒ 3! = 6!"
+    "shortcut": "List S = 3, 6, 9, 11, 12, 14 → (3,2,1) has 3 distinct numbers ⇒ 3! = 6!",
+    "svg_key": "inf_well"
   },
   {
     "id": "PH-QM-006",
@@ -2028,7 +2073,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting to square (1/4)² = 1/16!",
-    "shortcut": "Memorize: high-energy step reflection R ≈ [U₀ / (4E)]² = U₀²/(16E²)!"
+    "shortcut": "Memorize: high-energy step reflection R ≈ [U₀ / (4E)]² = U₀²/(16E²)!",
+    "svg_key": "step_above"
   },
   {
     "id": "PH-QM-008",
@@ -2113,7 +2159,8 @@
     ],
     "eliminations": {},
     "trap": "Adding rest masses (m + 0.5m = 1.5m) ignores the kinetic energy converted from the original rest mass!",
-    "shortcut": "f = γ₁(1) + γ₂(0.5) = 1.061 + 0.577 = 1.64!"
+    "shortcut": "f = γ₁(1) + γ₂(0.5) = 1.061 + 0.577 = 1.64!",
+    "svg_key": "minkowski"
   },
   {
     "id": "PH-QM-011",
@@ -2172,7 +2219,8 @@
       "D": "Confuses numerator."
     },
     "trap": "Blindly picking λ_A/λ_B (secular eq.) when the question only said λ_B > λ_A (transient eq.)!",
-    "shortcut": "Transient eq: N_B/N_A = λ_A / (λ_B − λ_A). Only if λ_B ≫ λ_A does it simplify to λ_A/λ_B!"
+    "shortcut": "Transient eq: N_B/N_A = λ_A / (λ_B − λ_A). Only if λ_B ≫ λ_A does it simplify to λ_A/λ_B!",
+    "svg_key": "radio_decay"
   },
   {
     "id": "PH-EL-001",
@@ -2585,7 +2633,8 @@
       "D": "Double-counted."
     },
     "trap": "Read carefully: 'formula units' = 4 vs 'total Na⁺ and Cl⁻ ions' = 8!",
-    "shortcut": "NaCl = FCC (4) × 2-ion basis = 8 total ions!"
+    "shortcut": "NaCl = FCC (4) × 2-ion basis = 8 total ions!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-002",
@@ -2618,7 +2667,8 @@
       "D": "Exceeds Kepler's max 3D sphere packing limit (74.05%)!"
     },
     "trap": "Confusing the Big 3: SC = 52%, BCC = 68%, FCC/HCP = 74%!",
-    "shortcut": "Instant recall: 52 – 68 – 74!"
+    "shortcut": "Instant recall: 52 – 68 – 74!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-003",
@@ -2650,7 +2700,8 @@
       "D": "Arithmetic error."
     },
     "trap": "Forgetting to square the coefficient 1.5² = 2.25!",
-    "shortcut": "p = 1.5² × 10^{20−17} = 2.25×10³ cm⁻³ in 2 seconds!"
+    "shortcut": "p = 1.5² × 10^{20−17} = 2.25×10³ cm⁻³ in 2 seconds!",
+    "svg_key": "ln_sigma_inv_t"
   },
   {
     "id": "PH-SSP-004",
@@ -2708,7 +2759,8 @@
       "D": "Wrong reciprocal clearing."
     },
     "trap": "Forgetting to take reciprocals gives (342) — always remember: smaller intercept = larger Miller index!",
-    "shortcut": "Smallest intercept is on a₃ (2) → largest index must be l = 6! Only (A) ends in 6!"
+    "shortcut": "Smallest intercept is on a₃ (2) → largest index must be l = 6! Only (A) ends in 6!",
+    "svg_key": "miller_planes"
   },
   {
     "id": "PH-SSP-006",
@@ -2741,7 +2793,8 @@
       "D": "4 is the FCC conventional cell count."
     },
     "trap": "Confusing conventional hexagonal prism (6 atoms) with the primitive HCP cell basis (2 atoms)!",
-    "shortcut": "SC/BCC/FCC = 1-atom basis; Diamond & HCP = 2-atom basis!"
+    "shortcut": "SC/BCC/FCC = 1-atom basis; Diamond & HCP = 2-atom basis!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-007",
@@ -2766,7 +2819,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting n = 4 for FCC (using n = 1 gives a = 2.28 Å, wrong!) or forgetting cm → Å conversion!",
-    "shortcut": "Cu FCC lattice constant is famously 3.61–3.62 Å!"
+    "shortcut": "Cu FCC lattice constant is famously 3.61–3.62 Å!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-008",
@@ -2799,7 +2853,8 @@
       "D": "7: cannot even be written as sum of three integer squares!"
     },
     "trap": "7, 15, 23, 28, ... can NEVER be written as h² + k² + l² for ANY crystal lattice (Legendre's three-square theorem)!",
-    "shortcut": "BCC allowed = EVEN sums (2, 4, 6, 8, 10, 12, 14…)! Only (B) 4 is even."
+    "shortcut": "BCC allowed = EVEN sums (2, 4, 6, 8, 10, 12, 14…)! Only (B) 4 is even.",
+    "svg_key": "bragg"
   },
   {
     "id": "PH-SSP-009",
@@ -2824,7 +2879,8 @@
     ],
     "eliminations": {},
     "trap": "Rounding 5.67 UP to 6! sin θ = 6/5.67 > 1 is IMPOSSIBLE — always round DOWN (floor)!",
-    "shortcut": "n_max = ⌊2a / (λ√(h²+k²+l²))⌋ = ⌊7.22 / 1.273⌋ = ⌊5.67⌋ = 5!"
+    "shortcut": "n_max = ⌊2a / (λ√(h²+k²+l²))⌋ = ⌊7.22 / 1.273⌋ = ⌊5.67⌋ = 5!",
+    "svg_key": "bragg"
   },
   {
     "id": "PH-SSP-010",
@@ -2847,7 +2903,8 @@
     ],
     "eliminations": {},
     "trap": "Using the cubic formula a/√(h²+k²+l²) fails for orthorhombic crystals!",
-    "shortcut": "3–4–5 triangle: d = (3×4)/5 = 12/5 = 2.4 Å!"
+    "shortcut": "3–4–5 triangle: d = (3×4)/5 = 12/5 = 2.4 Å!",
+    "svg_key": "miller_planes"
   },
   {
     "id": "PH-SSP-011",
@@ -2870,7 +2927,8 @@
     ],
     "eliminations": {},
     "trap": "Remember dimension dependence! 1D: E_F ∝ n²; 2D: E_F ∝ n¹; 3D: E_F ∝ n^{2/3}!",
-    "shortcut": "3D metal: (64)^{2/3} = 4² = 16!"
+    "shortcut": "3D metal: (64)^{2/3} = 4² = 16!",
+    "svg_key": "fermi_dos_3d"
   },
   {
     "id": "PH-SSP-012",
@@ -2929,7 +2987,8 @@
     ],
     "eliminations": {},
     "trap": "Writing T ∝ E^{+1/4}! Steeper potential walls push the particle back FASTER at high energy, so T shrinks with E (negative exponent!).",
-    "shortcut": "Golden scaling law: V ∝ x^α ⇒ T ∝ E^{(1/α) − (1/2)}. Plug α = 4 ⇒ −1/4 ⇒ n = 4!"
+    "shortcut": "Golden scaling law: V ∝ x^α ⇒ T ∝ E^{(1/α) − (1/2)}. Plug α = 4 ⇒ −1/4 ⇒ n = 4!",
+    "svg_key": "sho_qc"
   },
   {
     "id": "PH-MECH-014",
@@ -2963,7 +3022,8 @@
       "D": "Time-independent potential always conserves mechanical energy E."
     },
     "trap": "Seeing x²+y²+z² in the denominator and jumping to 'central force'! Always check the numerator too.",
-    "shortcut": "Noether in 3 seconds: V has no t ⇒ E conserved; V has y ⇒ L & p_y NOT conserved!"
+    "shortcut": "Noether in 3 seconds: V has no t ⇒ E conserved; V has y ⇒ L & p_y NOT conserved!",
+    "svg_key": "eff_potential"
   },
   {
     "id": "PH-MECH-015",
@@ -3087,7 +3147,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting that M itself depends on R² (writing I ∝ L R² gives R₂ = 1 cm, WRONG!).",
-    "shortcut": "Constant-density cylinder: I ∝ L R⁴ ⇒ R₂ = 4 / 16^{1/4} = 4/2 = 2 cm!"
+    "shortcut": "Constant-density cylinder: I ∝ L R⁴ ⇒ R₂ = 4 / 16^{1/4} = 4/2 = 2 cm!",
+    "svg_key": "moi_shapes"
   },
   {
     "id": "PH-MECH-019",
@@ -3119,7 +3180,8 @@
       "D": "Center-of-mass KE can NEVER change without an external force!"
     },
     "trap": "Trying to solve 3 simultaneous equations when the vector right-triangle gives every number in 5 seconds!",
-    "shortcut": "Equal-mass elastic billiards: v₁' = v cos θ, v₂' = v sin θ, angle = 90°!"
+    "shortcut": "Equal-mass elastic billiards: v₁' = v cos θ, v₂' = v sin θ, angle = 90°!",
+    "svg_key": "collision_2d"
   },
   {
     "id": "PH-MECH-020",
@@ -3151,7 +3213,8 @@
       "D": "Only true for inverse-square F ∝ 1/r²!"
     },
     "trap": "Picking (D) out of habit! Always counter-test with a 2D spring F = −kr.",
-    "shortcut": "Kepler I & III = 1/r² ONLY. Kepler II & Planar & L = const = ANY central force!"
+    "shortcut": "Kepler I & III = 1/r² ONLY. Kepler II & Planar & L = const = ANY central force!",
+    "svg_key": "eff_potential"
   },
   {
     "id": "PH-MECH-021",
@@ -3210,7 +3273,8 @@
       "D": "Zero (no r-dependence)."
     },
     "trap": "Unit vector directions depend ONLY on angle θ, never on radius r!",
-    "shortcut": "dr̂/dθ = +θ̂, dθ̂/dθ = −r̂; all ∂/∂r = 0!"
+    "shortcut": "dr̂/dθ = +θ̂, dθ̂/dθ = −r̂; all ∂/∂r = 0!",
+    "svg_key": "polar"
   },
   {
     "id": "PH-MECH-023",
@@ -3243,7 +3307,8 @@
       "D": "Forgets factor of 2 from σ₀a² = 2M!"
     },
     "trap": "Because density drops linearly to 0 at x = a, mass hugs the y-axis — so I_y MUST be LESS than uniform edge MOI Ma²/3!",
-    "shortcut": "Compare to uniform Ma²/3: linearly tapering mass toward pivot cuts MOI exactly in half → Ma²/6!"
+    "shortcut": "Compare to uniform Ma²/3: linearly tapering mass toward pivot cuts MOI exactly in half → Ma²/6!",
+    "svg_key": "moi_shapes"
   },
   {
     "id": "PH-MECH-024",
@@ -3277,7 +3342,8 @@
       "D": "Dimensionally wrong."
     },
     "trap": "Circular-orbit sanity check r = R: (A) gives m√[2GMR²/(2R)] = m√(GMR) ✓! Kills (B), (C), (D) instantly!",
-    "shortcut": "Plug r = R (circle): L = m v_c R = m√(GMR) → ONLY (A) survives!"
+    "shortcut": "Plug r = R (circle): L = m v_c R = m√(GMR) → ONLY (A) survives!",
+    "svg_key": "kepler_ellipse"
   },
   {
     "id": "PH-MECH-025",
@@ -3334,7 +3400,8 @@
       "D": "Wrong coefficient."
     },
     "trap": "Notice answers are in terms of σ₀ (NOT total mass M) — no need to compute M!",
-    "shortcut": "2π(1/4 − 1/6) = 2π(1/12) = π/6 ⇒ πσ₀R⁴/6!"
+    "shortcut": "2π(1/4 − 1/6) = 2π(1/12) = π/6 ⇒ πσ₀R⁴/6!",
+    "svg_key": "moi_shapes"
   },
   {
     "id": "PH-MECH-027",
@@ -3358,7 +3425,8 @@
     ],
     "eliminations": {},
     "trap": "Using altitudes directly (4500−2500)/(4500+2500) = 0.286 forgets Earth's radius 6500 km!",
-    "shortcut": "e = (h_a − h_p) / (2R_E + h_a + h_p) = 2000 / 20000 = 0.1!"
+    "shortcut": "e = (h_a − h_p) / (2R_E + h_a + h_p) = 2000 / 20000 = 0.1!",
+    "svg_key": "kepler_ellipse"
   },
   {
     "id": "PH-MECH-028",
@@ -3382,7 +3450,8 @@
     ],
     "eliminations": {},
     "trap": "Using dot product L·τ = |L||τ| cos 45° works too, just takes longer — notice τ is purely along ŷ!",
-    "shortcut": "τ ∥ ŷ ⇒ 45° means L_y = L_x ⇒ t² = 4 ⇒ t = 2 s!"
+    "shortcut": "τ ∥ ŷ ⇒ 45° means L_y = L_x ⇒ t² = 4 ⇒ t = 2 s!",
+    "svg_key": "polar"
   },
   {
     "id": "PH-OPT-013",
@@ -3416,7 +3485,8 @@
       "D": "Circularly polarized!"
     },
     "trap": "Because one wave is cos and the other is sin, φ = 0 gives ellipse/circle while φ = π/2 gives LINEAR!",
-    "shortcut": "cos & sin with φ = 0 ⇒ (x/A₁)² + (y/A₂)² = 1 (ellipse if A₁≠A₂)!"
+    "shortcut": "cos & sin with φ = 0 ⇒ (x/A₁)² + (y/A₂)² = 1 (ellipse if A₁≠A₂)!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-014",
@@ -3483,7 +3553,8 @@
       "C": "Off by 4×."
     },
     "trap": "Units: formula gives meters (0.01 m) — convert to cm (1 cm)!",
-    "shortcut": "Δx(cm) ≈ 24.8 × T² = 24.8 × 0.04 = 0.99 cm ≈ 1 cm!"
+    "shortcut": "Δx(cm) ≈ 24.8 × T² = 24.8 × 0.04 = 0.99 cm ≈ 1 cm!",
+    "svg_key": "damped_shm"
   },
   {
     "id": "PH-OPT-016",
@@ -3514,7 +3585,8 @@
       "B": "Matches sin(kx), NOT cos(kx)!"
     },
     "trap": "Memorizing 'nodes at nλ/2' blindly — that's only for sin(kx)! Always plug x = 0.",
-    "shortcut": "Plug x = 0: cos(0) = 1 ⇒ antinode at 0 ⇒ (D) and its opposite (C)!"
+    "shortcut": "Plug x = 0: cos(0) = 1 ⇒ antinode at 0 ⇒ (D) and its opposite (C)!",
+    "svg_key": "standing_pipe"
   },
   {
     "id": "PH-OPT-017",
@@ -3547,7 +3619,8 @@
       "C": "Used the ĵ component (which cancels out completely!)."
     },
     "trap": "Using sin(θ) for the whole angle instead of just Δk_parallel = 2π/λ on the screen!",
-    "shortcut": "Fringe width β = 2π / |Δk_screen| = 2π / (2π/λ) = λ!"
+    "shortcut": "Fringe width β = 2π / |Δk_screen| = 2π / (2π/λ) = λ!",
+    "svg_key": "thin_film_wedge"
   },
   {
     "id": "PH-OPT-018",
@@ -3606,7 +3679,8 @@
     ],
     "eliminations": {},
     "trap": "Adding amplitudes linearly (2 + √3 = 3.73) ignores the 30° phase shift!",
-    "shortcut": "E₀² = A² + B² + 2AB cos δ = 4 + 3 + 6 = 13 ⇒ E₀ = √13 = 3.61 V/m!"
+    "shortcut": "E₀² = A² + B² + 2AB cos δ = 4 + 3 + 6 = 13 ⇒ E₀ = √13 = 3.61 V/m!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-020",
@@ -3630,7 +3704,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the factor of 2 in 2nθ or forgetting to match cm → m!",
-    "shortcut": "θ = (fringe density) × λ/(2n) = (1000 m⁻¹) × (600 nm / 2.5) = 24×10⁻⁵ rad!"
+    "shortcut": "θ = (fringe density) × λ/(2n) = (1000 m⁻¹) × (600 nm / 2.5) = 24×10⁻⁵ rad!",
+    "svg_key": "thin_film_wedge"
   },
   {
     "id": "PH-OPT-021",
@@ -3655,7 +3730,8 @@
     ],
     "eliminations": {},
     "trap": "Always list actual node coordinates (0, 0.4, 0.8 m) rather than guessing harmonic number!",
-    "shortcut": "Closed pipe harmonic n = 2k−1 ⇒ #nodes = #antinodes = k! Here n = 5 = 2(3)−1 ⇒ k = 3!"
+    "shortcut": "Closed pipe harmonic n = 2k−1 ⇒ #nodes = #antinodes = k! Here n = 5 = 2(3)−1 ⇒ k = 3!",
+    "svg_key": "standing_pipe"
   },
   {
     "id": "PH-OPT-022",
@@ -3688,7 +3764,8 @@
       "D": "λ/8 — half too small."
     },
     "trap": "Forgetting the π phase flip at the air→glass reflection!",
-    "shortcut": "First bright air-film gap = λ/4 = 580/4 = 145 nm!"
+    "shortcut": "First bright air-film gap = λ/4 = 580/4 = 145 nm!",
+    "svg_key": "newtons_rings"
   },
   {
     "id": "PH-OPT-023",
@@ -3721,7 +3798,8 @@
       "D": "Too thin."
     },
     "trap": "Picking QWP (3 μm) instead of HWP (6 μm)! Read 'irrespective of angle' = HWP.",
-    "shortcut": "HWP: t = λ/(2Δn) = 600/(0.1) = 6000 nm = 6 μm!"
+    "shortcut": "HWP: t = λ/(2Δn) = 600/(0.1) = 6000 nm = 6 μm!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-024",
@@ -3744,7 +3822,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting to round 63.43° to nearest integer 63°!",
-    "shortcut": "tan θ_B = 1/sin θ_c = 2 ⇒ arctan(2) ≈ 63°!"
+    "shortcut": "tan θ_B = 1/sin θ_c = 2 ⇒ arctan(2) ≈ 63°!",
+    "svg_key": "malus_brewster"
   },
   {
     "id": "PH-OPT-025",
@@ -3777,7 +3856,8 @@
       "D": "Less than 1 (impossible since stick CM is closer to pivot!)."
     },
     "trap": "Checking physically: stick CM is at l/2, so it swings FASTER than a bob at l ⇒ ratio > 1!",
-    "shortcut": "l_eff(rod) = 2l/3 ⇒ ω_r/ω_s = √(l / l_eff) = √(3/2)!"
+    "shortcut": "l_eff(rod) = 2l/3 ⇒ ω_r/ω_s = √(l / l_eff) = √(3/2)!",
+    "svg_key": "damped_shm"
   },
   {
     "id": "PH-OPT-026",
@@ -3843,7 +3923,8 @@
       "C": "Phase plot (x, v) is an ellipse, never a straight line."
     },
     "trap": "Dimensional check on (A): [aT²/x] = (LT⁻²·T²)/L = 1 (dimensionless constant −4π²!).",
-    "shortcut": "Any two variables 90° out of phase (x vs v, v vs a) always trace an ELLIPSE!"
+    "shortcut": "Any two variables 90° out of phase (x vs v, v vs a) always trace an ELLIPSE!",
+    "svg_key": "damped_shm"
   },
   {
     "id": "PH-OPT-028",
@@ -3867,7 +3948,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting to divide by spectral order m = 2 (giving 982 lines instead of 491!).",
-    "shortcut": "N = λ / (m Δλ) = 589 / (2 × 0.6) ≈ 491!"
+    "shortcut": "N = λ / (m Δλ) = 589 / (2 × 0.6) ≈ 491!",
+    "svg_key": "fraunhofer"
   },
   {
     "id": "PH-EM-013",
@@ -3899,7 +3981,8 @@
       "B": "3.2 kHz is 2× the true frequency 1.59 kHz!"
     },
     "trap": "Confusing 0 → Q_max (quarter period T/4) with T/2!",
-    "shortcut": "L = C(V₀/I₀)² = 4 μF × 25² = 2.5 mH, ω = 10⁴ rad/s → instant check on every option!"
+    "shortcut": "L = C(V₀/I₀)² = 4 μF × 25² = 2.5 mH, ω = 10⁴ rad/s → instant check on every option!",
+    "svg_key": "rlc_phasor"
   },
   {
     "id": "PH-EM-014",
@@ -3933,7 +4016,8 @@
       "C": "Forgets to mirror the pyramid (divides by 4 instead of 8!)."
     },
     "trap": "Forgetting the bottom half-space! Total flux leaving the upper hemisphere is q/(2ε₀), split among 4 identical slanted faces = q/(8ε₀)!",
-    "shortcut": "Half-space flux = q/(2ε₀); divide by 4 faces ⇒ q/(8ε₀)!"
+    "shortcut": "Half-space flux = q/(2ε₀); divide by 4 faces ⇒ q/(8ε₀)!",
+    "svg_key": "gauss_sphere"
   },
   {
     "id": "PH-EM-015",
@@ -4002,7 +4086,8 @@
       "D": "Gives E×B = −(î+ĵ), backward wave!"
     },
     "trap": "Always verify E × B points along +k̂! Here ẑ × (î − ĵ) = +î + ĵ = +k̂, confirming (A).",
-    "shortcut": "Dot test kills B,C; E×B = +k̂ picks (A) instantly!"
+    "shortcut": "Dot test kills B,C; E×B = +k̂ picks (A) instantly!",
+    "svg_key": "em_wave_triad"
   },
   {
     "id": "PH-EM-017",
@@ -4102,7 +4187,8 @@
       "D": "Both sign and ratio mistake."
     },
     "trap": "Watch the phase sign: i(ωt − ax + 600y) = i(ωt − (a x̂ − 600 ŷ)·r) ⇒ k = (a, −600, 0)!",
-    "shortcut": "k·E = 0 ⇒ 4a = 1800 ⇒ a = 450!"
+    "shortcut": "k·E = 0 ⇒ 4a = 1800 ⇒ a = 450!",
+    "svg_key": "em_wave_triad"
   },
   {
     "id": "PH-EM-020",
@@ -4204,7 +4290,8 @@
       "D": "Wrong."
     },
     "trap": "Outward normal n̂ on the INNER cavity wall points INTO the cavity (−r̂), giving negative σ_b!",
-    "shortcut": "Total bound charge of ANY isolated dielectric must equal 0: 4πb²(+k/b²) + 4πa²(−k/a²) = 0 ✓!"
+    "shortcut": "Total bound charge of ANY isolated dielectric must equal 0: 4πb²(+k/b²) + 4πa²(−k/a²) = 0 ✓!",
+    "svg_key": "gauss_sphere"
   },
   {
     "id": "PH-EM-023",
@@ -4230,7 +4317,8 @@
     ],
     "eliminations": {},
     "trap": "Using V²/R = 322.7 W ignores the reactive impedance (Z > R)!",
-    "shortcut": "Compute P = V_rms² R / Z² directly — skips taking a square root!"
+    "shortcut": "Compute P = V_rms² R / Z² directly — skips taking a square root!",
+    "svg_key": "rlc_phasor"
   },
   {
     "id": "PH-EM-024",
@@ -4263,7 +4351,8 @@
       "D": "Wrong steady-state 2 mA."
     },
     "trap": "Checking unit prefixes: mH / kΩ = 10⁻³ / 10³ = 10⁻⁶ s = 1 μs!",
-    "shortcut": "i(τ) = I_max(1 − e⁻¹) ≈ 0.632 mA!"
+    "shortcut": "i(τ) = I_max(1 − e⁻¹) ≈ 0.632 mA!",
+    "svg_key": "rl_transient"
   },
   {
     "id": "PH-EM-025",
@@ -4356,7 +4445,8 @@
     ],
     "eliminations": {},
     "trap": "Taking the straight-line average 1.5V! In 3D spherical symmetry V varies as 1/r, NOT linearly with r!",
-    "shortcut": "V(r) = 3V − 2VR/r ⇒ plug r = 1.5R ⇒ 3 − 4/3 = 5/3 = 1.67!"
+    "shortcut": "V(r) = 3V − 2VR/r ⇒ plug r = 1.5R ⇒ 3 − 4/3 = 5/3 = 1.67!",
+    "svg_key": "concentric_shells"
   },
   {
     "id": "PH-EM-028",
@@ -4389,7 +4479,8 @@
       "D": "Extra factor of 1/2."
     },
     "trap": "Always divide dipole pair energy by 2 when one charge is a mirror image in a grounded conductor!",
-    "shortcut": "U_image = ½ × [−q² / (4πε₀·2d)] = −q² / (16πε₀d)!"
+    "shortcut": "U_image = ½ × [−q² / (4πε₀·2d)] = −q² / (16πε₀d)!",
+    "svg_key": "image_charge"
   },
   {
     "id": "PH-MATH-013",
@@ -4423,7 +4514,8 @@
       "D": "Forgot to divide by ω!"
     },
     "trap": "Don't forget the chain-rule factor ω when differentiating sin(ωt) → ω cos(ωt)!",
-    "shortcut": "y(π/2ω) = B = y'(0)/ω = 1/ω!"
+    "shortcut": "y(π/2ω) = B = y'(0)/ω = 1/ω!",
+    "svg_key": "damped_shm"
   },
   {
     "id": "PH-MATH-014",
@@ -4558,7 +4650,8 @@
       "D": "n=8 ⇒ (−i)⁴ = +1 ≠ −1."
     },
     "trap": "Confusing (1−i)/(1+i) = −i with (1+i)/(1−i) = +i!",
-    "shortcut": "Memorize: (1−i)/(1+i) = −i, (1+i)/(1−i) = +i! Then (−i)^{n/2} = −1 ⇒ n = 4!"
+    "shortcut": "Memorize: (1−i)/(1+i) = −i, (1+i)/(1−i) = +i! Then (−i)^{n/2} = −1 ⇒ n = 4!",
+    "svg_key": "complex_plane"
   },
   {
     "id": "PH-MATH-018",
@@ -4591,7 +4684,8 @@
       "D": "Same."
     },
     "trap": "Confusing z² + z̄² (= 2x² − 2y², hyperbola) with |z|² = zz̄ (= x² + y², circle)!",
-    "shortcut": "z² + z̄² = 2 Re(z²) = 2(x² − y²) = 4 ⇒ HYPERBOLA!"
+    "shortcut": "z² + z̄² = 2 Re(z²) = 2(x² − y²) = 4 ⇒ HYPERBOLA!",
+    "svg_key": "complex_plane"
   },
   {
     "id": "PH-MATH-019",
@@ -4624,7 +4718,8 @@
       "D": "Swapped."
     },
     "trap": "Mixing up ∂F_x/∂y with ∂F_x/∂x!",
-    "shortcut": "Match x: b = 8; match y: 2a = 4 ⇒ a = 2!"
+    "shortcut": "Match x: b = 8; match y: 2a = 4 ⇒ a = 2!",
+    "svg_key": "vec_thms"
   },
   {
     "id": "PH-MATH-020",
@@ -4722,7 +4817,8 @@
       "D": "Wrong."
     },
     "trap": "Remember: cos is EVEN (matches t⁰, t², t⁴); sin is ODD (matches t¹, t³, t⁵)!",
-    "shortcut": "Even→cos only, Odd→sin only!"
+    "shortcut": "Even→cos only, Odd→sin only!",
+    "svg_key": "fourier_parity"
   },
   {
     "id": "PH-MATH-023",
@@ -4881,7 +4977,8 @@
     ],
     "eliminations": {},
     "trap": "If the question meant V = 4(x²+y²+z²) = const, b = 2/√6 = 0.82; if V = x² + 4y + z², b = 4/√(4+16+4) = 0.82; if V = x² + 4y² + z², check exact exponents! Here for V = 4x² + y + z², |b| = 1/√69 = 0.12 exact.",
-    "shortcut": "n̂ = ∇V / |∇V| evaluated at the given point!"
+    "shortcut": "n̂ = ∇V / |∇V| evaluated at the given point!",
+    "svg_key": "vec_thms"
   },
   {
     "id": "PH-MATH-028",
@@ -4913,7 +5010,8 @@
       "D": "V is squared, so its percentage error gets multiplied by 2!"
     },
     "trap": "Sample SD divides by (N − 1) = 4, whereas population SD divides by N = 5!",
-    "shortcut": "Symmetric around 10.0 with step 0.1 → deviations {−2,−1,0,1,2}×0.1 → s = 0.1√(10/4) = 0.158!"
+    "shortcut": "Symmetric around 10.0 with step 0.1 → deviations {−2,−1,0,1,2}×0.1 → s = 0.1√(10/4) = 0.158!",
+    "svg_key": "error_bell"
   },
   {
     "id": "PH-THM-013",
@@ -4980,7 +5078,8 @@
       "D": "False for ideal gas (true only for real gases)."
     },
     "trap": "Check the wording 'assuming C_V is constant': gives S = nC_V ln T + nR ln V + const!",
-    "shortcut": "Ideal gas = U(T) only & ΔS_iso = nR ln(V₂/V₁)!"
+    "shortcut": "Ideal gas = U(T) only & ΔS_iso = nR ln(V₂/V₁)!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-015",
@@ -5004,7 +5103,8 @@
     ],
     "eliminations": {},
     "trap": "Using log₁₀ instead of natural log ln gives 7.65 instead of 17.6!",
-    "shortcut": "Small ΔV/V: ln(1 + 1/15) ≈ 1/15 − 1/450 = 0.0644 ⇒ 273 × 0.0644 = 17.6!"
+    "shortcut": "Small ΔV/V: ln(1 + 1/15) ≈ 1/15 − 1/450 = 0.0644 ⇒ 273 × 0.0644 = 17.6!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-016",
@@ -5029,7 +5129,8 @@
     ],
     "eliminations": {},
     "trap": "Never need to compute R or T — it's just a weighted ratio 9 : 10!",
-    "shortcut": "U₁ : U₂ = 3(3) : 5(2) = 9 : 10 ⇒ U₁ = 1500 × 9/19 = 711 J!"
+    "shortcut": "U₁ : U₂ = 3(3) : 5(2) = 9 : 10 ⇒ U₁ = 1500 × 9/19 = 711 J!",
+    "svg_key": "mb_dist"
   },
   {
     "id": "PH-THM-017",
@@ -5127,7 +5228,8 @@
       "D": "2³ = 8 instead of 2⁴ = 16."
     },
     "trap": "Don't confuse peak HEIGHT (∝ T⁵!) with total AREA (∝ T⁴!)!",
-    "shortcut": "λ_max ∝ T⁻¹ (÷2), Area ∝ T⁴ (×16), Peak height ∝ T⁵ (×32)!"
+    "shortcut": "λ_max ∝ T⁻¹ (÷2), Area ∝ T⁴ (×16), Peak height ∝ T⁵ (×32)!",
+    "svg_key": "blackbody_wien"
   },
   {
     "id": "PH-THM-020",
@@ -5151,7 +5253,8 @@
     ],
     "eliminations": {},
     "trap": "Notice this is also equivalent to V_B/V_A = V_C/V_D (Carnot's equal expansion/compression ratio law!).",
-    "shortcut": "Carnot rectangle on ln V – ln T: opposite sides have equal ratios ⇒ V_D/V_A = V_C/V_B = 2!"
+    "shortcut": "Carnot rectangle on ln V – ln T: opposite sides have equal ratios ⇒ V_D/V_A = V_C/V_B = 2!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-021",
@@ -5184,7 +5287,8 @@
       "D": "Ideal gas ΔU = 0 at const T."
     },
     "trap": "Forgetting ΔF = −nRT ln(V₂/V₁) < 0 (free energy decreases as spontaneous expansion occurs!).",
-    "shortcut": "ΔU = 0, ΔS > 0, ΔF = −TΔS < 0 → (B)!"
+    "shortcut": "ΔU = 0, ΔS > 0, ΔF = −TΔS < 0 → (B)!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-022",
@@ -5217,7 +5321,8 @@
       "C": "Negative (impossible fraction!)."
     },
     "trap": "Positive probability check: e ≈ 2.718 instantly kills (B) (> 2) and (C) (< 0)!",
-    "shortcut": "N(λ) − N(2λ) = e⁻¹ − e⁻² = (e−1)/e²!"
+    "shortcut": "N(λ) − N(2λ) = e⁻¹ − e⁻² = (e−1)/e²!",
+    "svg_key": "mb_dist"
   },
   {
     "id": "PH-THM-023",
@@ -5250,7 +5355,8 @@
       "D": "P drops."
     },
     "trap": "Free expansion is adiabatic (Q=0) AND isothermal (T₁=T₂), yet IRREVERSIBLE (ΔS = nR ln(V₂/V₁) > 0)!",
-    "shortcut": "Free expansion: Q=0, W=0, ΔU=0, ΔT=0, P₁V₁=P₂V₂!"
+    "shortcut": "Free expansion: Q=0, W=0, ΔU=0, ΔT=0, P₁V₁=P₂V₂!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-024",
@@ -5284,7 +5390,8 @@
       "D": "Wrong ratio."
     },
     "trap": "Averaging γ directly gives (1.6+1.4)/2 = 1.50 — WRONG! Always average C_V!",
-    "shortcut": "C_V/R = 1/(γ−1): avg(1.67, 2.50) = 2.08 ⇒ γ_mix = 3.08/2.08 = 1.48!"
+    "shortcut": "C_V/R = 1/(γ−1): avg(1.67, 2.50) = 2.08 ⇒ γ_mix = 3.08/2.08 = 1.48!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-025",
@@ -5309,7 +5416,8 @@
     ],
     "eliminations": {},
     "trap": "Check 2nd law: ΔS_tot = +0.193 C_P > 0 ✓ (never negative!).",
-    "shortcut": "ΔS/C_P = ln(2) − 1/2 = 0.693 − 0.5 = 0.19!"
+    "shortcut": "ΔS/C_P = ln(2) − 1/2 = 0.693 − 0.5 = 0.19!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-026",
@@ -5334,7 +5442,8 @@
     ],
     "eliminations": {},
     "trap": "Using Celsius (27, 37, 47) instead of Kelvin (300, 310, 320) completely destroys the answer!",
-    "shortcut": "ΔS_univ = 1000 [ln(320/300) − 10/310 − 10/320] = 1.03 cal/K!"
+    "shortcut": "ΔS_univ = 1000 [ln(320/300) − 10/310 − 10/320] = 1.03 cal/K!",
+    "svg_key": "carnot"
   },
   {
     "id": "PH-THM-027",
@@ -5368,7 +5477,8 @@
       "C": "Fails extensivity!"
     },
     "trap": "GENIUS EXTENSIVITY SHORTCUT! Entropy S is extensive: scale (U, V) → (λU, λV) ⇒ S MUST scale as λ¹! Check options: (A) λ², (B) λ⁰, (C) λ⁰, (D) √(λ²) = λ¹ ✓!",
-    "shortcut": "Scale (U, V) → (2U, 2V): S must double! ONLY (D) √(UV) doubles — solved in 1 second!"
+    "shortcut": "Scale (U, V) → (2U, 2V): S must double! ONLY (D) √(UV) doubles — solved in 1 second!",
+    "svg_key": "thermo_square"
   },
   {
     "id": "PH-THM-028",
@@ -5437,7 +5547,8 @@
       "D": "8π/5 (cross term ≠ 0)."
     },
     "trap": "Always check the cross term ∫ 2 sin(2θ) dx = [1 − cos(2θ_end)]/(dθ/dx) — it vanishes whenever 2θ_end is an integer multiple of 2π!",
-    "shortcut": "Cross term vanishes iff 2 × (4π/p) = 2πk ⇒ p = 4/k; for p > 2, p = 4!"
+    "shortcut": "Cross term vanishes iff 2 × (4π/p) = 2πk ⇒ p = 4/k; for p > 2, p = 4!",
+    "svg_key": "inf_well"
   },
   {
     "id": "PH-QM-014",
@@ -5472,7 +5583,8 @@
       "D": "⟨p̂⟩ = 0 here so imaginary part vanishes!"
     },
     "trap": "Super classic trick: if c₀, c₁ are purely imaginary, their product c₀*c₁ is REAL (same phase!), making ⟨p̂⟩ = 0 while ⟨x̂⟩ ≠ 0!",
-    "shortcut": "Whenever c₀ and c₁ share the same phase (both real or both imaginary), ⟨p̂⟩ = 0 and ⟨x̂⟩ is real!"
+    "shortcut": "Whenever c₀ and c₁ share the same phase (both real or both imaginary), ⟨p̂⟩ = 0 and ⟨x̂⟩ is real!",
+    "svg_key": "sho_qc"
   },
   {
     "id": "PH-QM-015",
@@ -5588,7 +5700,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting /2 in ℏ/2 doubles α to 14!",
-    "shortcut": "Electron λ = 1.227/√200 nm = 0.0868 nm ⇒ θ = λ/(4πΔx) = 0.0868/12.566 = 6.9×10⁻³ rad!"
+    "shortcut": "Electron λ = 1.227/√200 nm = 0.0868 nm ⇒ θ = λ/(4πΔx) = 0.0868/12.566 = 6.9×10⁻³ rad!",
+    "svg_key": "fraunhofer"
   },
   {
     "id": "PH-QM-019",
@@ -5656,7 +5769,8 @@
       "D": "Limit β → 0 gives m/(4√2) ≠ 3m!"
     },
     "trap": "SET β = 0! At rest, M must equal 2m + m = 3m! ONLY (A) gives m√9 = 3m — kills B, C, D in 2 seconds!",
-    "shortcut": "Plug β = 0 → M = 3m → ONLY (A) survives!"
+    "shortcut": "Plug β = 0 → M = 3m → ONLY (A) survives!",
+    "svg_key": "minkowski"
   },
   {
     "id": "PH-QM-021",
@@ -5691,7 +5805,8 @@
       "D": "Wrong −2/x² sign!"
     },
     "trap": "Recognize this as the radial hydrogen 2p/3d wavefunction (u = r²e^{−r/2a₀})! Centrifugal barrier +l(l+1)/r² is POSITIVE (+2/r²) and Coulomb −Ze²/r is NEGATIVE (−4β/x)!",
-    "shortcut": "Hydrogen radial check: centrifugal +2/x² > 0, Coulomb −4β/x < 0, binding +β² > 0!"
+    "shortcut": "Hydrogen radial check: centrifugal +2/x² > 0, Coulomb −4β/x < 0, binding +β² > 0!",
+    "svg_key": "step_pot"
   },
   {
     "id": "PH-QM-022",
@@ -5724,7 +5839,8 @@
       "D": "Depends on Z and N."
     },
     "trap": "Remember the mirror-nucleus charge-symmetry test cancels everything except Coulomb!",
-    "shortcut": "Only Z² term isn't symmetric under Z ↔ N ⇒ ΔB ∝ Z² − N²!"
+    "shortcut": "Only Z² term isn't symmetric under Z ↔ N ⇒ ΔB ∝ Z² − N²!",
+    "svg_key": "binding_curve"
   },
   {
     "id": "PH-QM-023",
@@ -5748,7 +5864,8 @@
     ],
     "eliminations": {},
     "trap": "Always combine in exact fractions (4/5, then 13/14) — super clean and zero rounding drift!",
-    "shortcut": "β₁ = (1/2+1/2)/(5/4) = 4/5 → β₀ = (4/5+1/2)/(7/5) = 13/14 = 0.93!"
+    "shortcut": "β₁ = (1/2+1/2)/(5/4) = 4/5 → β₀ = (4/5+1/2)/(7/5) = 13/14 = 0.93!",
+    "svg_key": "minkowski"
   },
   {
     "id": "PH-QM-024",
@@ -5773,7 +5890,8 @@
     ],
     "eliminations": {},
     "trap": "Using mass number 232 g/mol properly and remembering ln 2 = 0.6931!",
-    "shortcut": "A = (0.6931 × 6.023×10²³) / (232 × 4.4×10¹⁷) = 4090 Bq ⇒ ε = 3000/4090 = 0.73!"
+    "shortcut": "A = (0.6931 × 6.023×10²³) / (232 × 4.4×10¹⁷) = 4090 Bq ⇒ ε = 3000/4090 = 0.73!",
+    "svg_key": "radio_decay"
   },
   {
     "id": "PH-QM-025",
@@ -5807,7 +5925,8 @@
       "C": "Confuses N with n²."
     },
     "trap": "Always check spin! Spin-½ = 2 per level; spinless = 1 per level!",
-    "shortcut": "⌈5/2⌉ = 3 ⇒ E_max = 3² E₁ = 9 E₁!"
+    "shortcut": "⌈5/2⌉ = 3 ⇒ E_max = 3² E₁ = 9 E₁!",
+    "svg_key": "inf_well"
   },
   {
     "id": "PH-QM-026",
@@ -5832,7 +5951,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the 3D zero-point energy (3/2)ℏω (NOT 1/2 ℏω!) or forgetting spin-½ factor of 2!",
-    "shortcut": "Magic numbers of 3D SHO = 2, 8, 20, 40! Energy = 3 + 15 + 42 = 60 ℏω!"
+    "shortcut": "Magic numbers of 3D SHO = 2, 8, 20, 40! Energy = 3 + 15 + 42 = 60 ℏω!",
+    "svg_key": "sho_qc"
   },
   {
     "id": "PH-QM-027",
@@ -5864,7 +5984,8 @@
       "C": "Zero only at θ = 0°."
     },
     "trap": "That's exactly WHY Compton scattering is invisible for visible light (λ_c/λ ~ 10⁻⁶) but huge for γ-rays!",
-    "shortcut": "Δλ/λ = (λ_c/λ)(1 − cos θ) ⇒ smaller λ & larger θ both increase it!"
+    "shortcut": "Δλ/λ = (λ_c/λ)(1 − cos θ) ⇒ smaller λ & larger θ both increase it!",
+    "svg_key": "compton_scatter"
   },
   {
     "id": "PH-QM-028",
@@ -5888,7 +6009,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting nuclear screening (using Z = 42 instead of Z − 1 = 41 gives 0.69 Å, wrong!).",
-    "shortcut": "K_α(Å) ≈ 1216 / (Z − 1)² = 1216 / 1681 = 0.723 Å!"
+    "shortcut": "K_α(Å) ≈ 1216 / (Z − 1)² = 1216 / 1681 = 0.723 Å!",
+    "svg_key": "compton_scatter"
   },
   {
     "id": "PH-EL-013",
@@ -5938,7 +6060,8 @@
     ],
     "eliminations": {},
     "trap": "Swapping min and max: R_L,min corresponds to I_L,max (= I_s − I_Z,min), NOT I_Z,max!",
-    "shortcut": "R_L,max / R_L,min = I_L,max / I_L,min = (50 − 10) / (50 − 40) = 40 / 10 = 4.0!"
+    "shortcut": "R_L,max / R_L,min = I_L,max / I_L,min = (50 − 10) / (50 − 40) = 40 / 10 = 4.0!",
+    "svg_key": "zener"
   },
   {
     "id": "PH-EL-015",
@@ -5971,7 +6094,8 @@
       "D": "A ramp output comes from an INTEGRATOR given a DC step, not a differentiator!"
     },
     "trap": "Check the inverting sign: input rises (+) → V_out is negative (−)!",
-    "shortcut": "V_out = −R_f C · slope = −0.1 × 2 = −0.2 V!"
+    "shortcut": "V_out = −R_f C · slope = −0.1 × 2 = −0.2 V!",
+    "svg_key": "opamp"
   },
   {
     "id": "PH-EL-016",
@@ -6005,7 +6129,8 @@
       "D": "At A=0,B=0: Y = 1 but A+B = 0."
     },
     "trap": "Don't forget absorption A' + A'·B = A' — truth-table check at (A,B)=(0,0) and (1,1) takes 5 seconds!",
-    "shortcut": "Plug (A,B)=(1,1): Y = 0+0 = 0! Only (A) A'+B' and (C) A'·B' give 0; test (0,1) → Y = 1 picks (A)!"
+    "shortcut": "Plug (A,B)=(1,1): Y = 0+0 = 0! Only (A) A'+B' and (C) A'·B' give 0; test (0,1) → Y = 1 picks (A)!",
+    "svg_key": "logic_nand_xor"
   },
   {
     "id": "PH-EL-017",
@@ -6039,7 +6164,8 @@
       "D": "Not minimal."
     },
     "trap": "Remember the flipped symmetry: NAND→XOR needs 4, NAND→XNOR needs 5; NOR→XNOR needs 4, NOR→XOR needs 5!",
-    "shortcut": "1-2-3-4-5 ladder for NAND: NOT(1), AND(2), OR(3), XOR(4), XNOR(5)!"
+    "shortcut": "1-2-3-4-5 ladder for NAND: NOT(1), AND(2), OR(3), XOR(4), XNOR(5)!",
+    "svg_key": "logic_nand_xor"
   },
   {
     "id": "PH-EL-018",
@@ -6096,7 +6222,8 @@
       "D": "No clipping occurs."
     },
     "trap": "Always draw the node potentials: V_anode = V_cathode + 0.7 V for a forward-biased Si diode!",
-    "shortcut": "V_clip = V_battery + V_γ = 3.0 + 0.7 = +3.7 V!"
+    "shortcut": "V_clip = V_battery + V_γ = 3.0 + 0.7 = +3.7 V!",
+    "svg_key": "diode_clipper"
   },
   {
     "id": "PH-EL-020",
@@ -6121,7 +6248,8 @@
     ],
     "eliminations": {},
     "trap": "Leaving a minus sign on the final answer — two cascaded inverting stages yield a POSITIVE gain!",
-    "shortcut": "(−5)(−3)(0.5) = +7.5 V!"
+    "shortcut": "(−5)(−3)(0.5) = +7.5 V!",
+    "svg_key": "opamp"
   },
   {
     "id": "PH-EL-021",
@@ -6146,7 +6274,8 @@
     ],
     "eliminations": {},
     "trap": "Reporting V_CE = V_C − V_E = 5.5 V instead of V_C = 7.8 V! Read 'with respect to ground' carefully!",
-    "shortcut": "V_B = 3 V → V_E = 2.3 V → I_C = 2.09 mA → V_C = 12 − 4.18 = 7.8 V!"
+    "shortcut": "V_B = 3 V → V_E = 2.3 V → I_C = 2.09 mA → V_C = 12 − 4.18 = 7.8 V!",
+    "svg_key": "bjt_divider"
   },
   {
     "id": "PH-EL-022",
@@ -6179,7 +6308,8 @@
       "D": "p-type has E_F below E_i, never n-type."
     },
     "trap": "Always draw the classic E_F vs T fan diagram: n-type falls to E_i, p-type rises to E_i!",
-    "shortcut": "High T = intrinsic = E_F at mid-gap E_i!"
+    "shortcut": "High T = intrinsic = E_F at mid-gap E_i!",
+    "svg_key": "pn_junction_e"
   },
   {
     "id": "PH-EL-023",
@@ -6261,7 +6391,8 @@
     ],
     "eliminations": {},
     "trap": "Using f = 50 Hz (half-wave formula) gives double the ripple (0.40 V)!",
-    "shortcut": "Full-wave: V_r(pp) = V_p / (2 f R C) = 10 / 50 = 0.20 V!"
+    "shortcut": "Full-wave: V_r(pp) = V_p / (2 f R C) = 10 / 50 = 0.20 V!",
+    "svg_key": "diode_clipper"
   },
   {
     "id": "PH-EL-026",
@@ -6284,7 +6415,8 @@
     ],
     "eliminations": {},
     "trap": "Using inverting magnitude R_f/R₁ = 3 gives 2.67 V — non-inverting always adds +1!",
-    "shortcut": "A_v = 1 + 12/4 = 4 ⇒ V_in = 8/4 = 2.0 V!"
+    "shortcut": "A_v = 1 + 12/4 = 4 ⇒ V_in = 8/4 = 2.0 V!",
+    "svg_key": "opamp"
   },
   {
     "id": "PH-EL-027",
@@ -6306,7 +6438,8 @@
     ],
     "eliminations": {},
     "trap": "Tiny errors in α near 1 cause huge errors in β — compute 1 − α exactly!",
-    "shortcut": "0.98 / 0.02 = 49 (and γ = β + 1 = 50)!"
+    "shortcut": "0.98 / 0.02 = 49 (and γ = β + 1 = 50)!",
+    "svg_key": "bjt_ce"
   },
   {
     "id": "PH-EL-028",
@@ -6329,7 +6462,8 @@
     ],
     "eliminations": {},
     "trap": "Check the requested power of 10: '× 10³ cm⁻³' gives 5 (not 0.5 or 5000!).",
-    "shortcut": "2.25 / 4.5 × 10⁴ = 5 × 10³ cm⁻³!"
+    "shortcut": "2.25 / 4.5 × 10⁴ = 5 × 10³ cm⁻³!",
+    "svg_key": "ln_sigma_inv_t"
   },
   {
     "id": "PH-SSP-013",
@@ -6379,7 +6513,8 @@
     ],
     "eliminations": {},
     "trap": "Comparing with 2D square packing (π/4 = 0.785) — hexagonal is the densest possible 2D packing (0.907)!",
-    "shortcut": "2D hex APF = π / (2√3) ≈ 0.907 (2D square = π/4 ≈ 0.785)!"
+    "shortcut": "2D hex APF = π / (2√3) ≈ 0.907 (2D square = π/4 ≈ 0.785)!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-015",
@@ -6411,7 +6546,8 @@
       "D": "Dot product = 2 ≠ 0."
     },
     "trap": "Bar notation 1̄ means −1! Check every dot product term by term.",
-    "shortcut": "h₁h₂ + k₁k₂ + l₁l₂ = 0 kills (D) in 2 seconds!"
+    "shortcut": "h₁h₂ + k₁k₂ + l₁l₂ = 0 kills (D) in 2 seconds!",
+    "svg_key": "miller_planes"
   },
   {
     "id": "PH-SSP-016",
@@ -6435,7 +6571,8 @@
     ],
     "eliminations": {},
     "trap": "Dividing by V_tet gives 1 − 0.866 = 0.134 instead of dividing by V_mono (0.155)!",
-    "shortcut": "(1 / sin 120°) − 1 = 2/√3 − 1 = 0.155!"
+    "shortcut": "(1 / sin 120°) − 1 = 2/√3 − 1 = 0.155!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-017",
@@ -6468,7 +6605,8 @@
       "D": "γ > 0 for all metals!"
     },
     "trap": "For an INSULATOR (no free electrons), γ = 0 so the line passes through the origin!",
-    "shortcut": "C_V/T = γ + βT² ⇒ y = c + mx!"
+    "shortcut": "C_V/T = γ + βT² ⇒ y = c + mx!",
+    "svg_key": "cv_low_t"
   },
   {
     "id": "PH-SSP-018",
@@ -6492,7 +6630,8 @@
     ],
     "eliminations": {},
     "trap": "Using Z = 4 (FCC) instead of Z = 2 (BCC) multiplies a by 2^{1/3} = 1.26 → 5.40 Å!",
-    "shortcut": "Remember Z: SC=1, BCC=2, FCC=4, Diamond=8!"
+    "shortcut": "Remember Z: SC=1, BCC=2, FCC=4, Diamond=8!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-019",
@@ -6525,7 +6664,8 @@
       "D": "Miller indices are reciprocals, not intercepts!"
     },
     "trap": "Parallel to z-axis means intercept = ∞ → reciprocal = 0 in the 3rd slot!",
-    "shortcut": "Reciprocals of (½, 1, ∞) = (210)!"
+    "shortcut": "Reciprocals of (½, 1, ∞) = (210)!",
+    "svg_key": "miller_planes"
   },
   {
     "id": "PH-SSP-020",
@@ -6549,7 +6689,8 @@
     ],
     "eliminations": {},
     "trap": "Reporting 2θ = 39.0° instead of the Bragg angle θ = 19.5°!",
-    "shortcut": "sin θ = λ√3 / (2a) = 1.54(1.732)/8 = 0.333 ⇒ θ = 19.5°!"
+    "shortcut": "sin θ = λ√3 / (2a) = 1.54(1.732)/8 = 0.333 ⇒ θ = 19.5°!",
+    "svg_key": "bragg"
   },
   {
     "id": "PH-SSP-021",
@@ -6582,7 +6723,8 @@
       "D": "Diamond cubic (drops 4, 12, ...)."
     },
     "trap": "Notice BCC is missing 14 only much later (7 is impossible as sum of 3 squares, 14 = 9+4+1 IS allowed!).",
-    "shortcut": "SC: 1,2,3,4 | BCC: 2,4,6,8 | FCC: 3,4,8,11 | Diamond: 3,8,11,16!"
+    "shortcut": "SC: 1,2,3,4 | BCC: 2,4,6,8 | FCC: 3,4,8,11 | Diamond: 3,8,11,16!",
+    "svg_key": "bragg"
   },
   {
     "id": "PH-SSP-022",
@@ -6614,7 +6756,8 @@
       "D": "Wrong dimensions [L³] instead of [L⁻³]."
     },
     "trap": "Check dimensions: [b] = L⁻¹ ⇒ [V_rec] = L⁻³ ⇒ must divide by V_p!",
-    "shortcut": "V_rec = (2π)³ / V_p, and BCC* = FCC, FCC* = BCC!"
+    "shortcut": "V_rec = (2π)³ / V_p, and BCC* = FCC, FCC* = BCC!",
+    "svg_key": "miller_planes"
   },
   {
     "id": "PH-SSP-023",
@@ -6637,7 +6780,8 @@
     ],
     "eliminations": {},
     "trap": "Using the BCC formula R = a√3/4 (= 1.75 Å) instead of FCC R = a√2/4 (= 1.43 Å)!",
-    "shortcut": "SC: a/2 | BCC: a√3/4 | FCC: a√2/4!"
+    "shortcut": "SC: a/2 | BCC: a√3/4 | FCC: a√2/4!",
+    "svg_key": "crystal_cells"
   },
   {
     "id": "PH-SSP-024",
@@ -6661,7 +6805,8 @@
     ],
     "eliminations": {},
     "trap": "Convert mm → m and mV → V! One missed factor of 10⁻³ ruins the answer by 1000×.",
-    "shortcut": "p = IB / (etV_H) = 12.5 × 10²¹ m⁻³!"
+    "shortcut": "p = IB / (etV_H) = 12.5 × 10²¹ m⁻³!",
+    "svg_key": "hall_effect"
   },
   {
     "id": "PH-SSP-025",
@@ -6684,7 +6829,8 @@
     ],
     "eliminations": {},
     "trap": "Check dimensionality! 3D: E_F ∝ n^{2/3} | 2D: E_F ∝ n¹ | 1D: E_F ∝ n²!",
-    "shortcut": "8^{2/3} = 4 ⇒ 4 × 4 = 16 eV!"
+    "shortcut": "8^{2/3} = 4 ⇒ 4 × 4 = 16 eV!",
+    "svg_key": "fermi_dos_3d"
   },
   {
     "id": "PH-SSP-026",
@@ -6708,7 +6854,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting the screening constant σ = 1 (using 29/42 instead of 28/41)!",
-    "shortcut": "λ_Mo = 1.54 × (28/41)² = 0.72 Å!"
+    "shortcut": "λ_Mo = 1.54 × (28/41)² = 0.72 Å!",
+    "svg_key": "compton_scatter"
   },
   {
     "id": "PH-SSP-027",
@@ -6731,7 +6878,8 @@
     ],
     "eliminations": {},
     "trap": "Forgetting to square (T/T_c) gives 0.04 T instead of 0.06 T!",
-    "shortcut": "At T = T_c/2, B_c = (3/4) B_c(0) = 0.06 T!"
+    "shortcut": "At T = T_c/2, B_c = (3/4) B_c(0) = 0.06 T!",
+    "svg_key": "sc_bc_curve"
   },
   {
     "id": "PH-SSP-028",
@@ -6763,6 +6911,7 @@
       "D": "Impossible (>1); SC APF = π/6 ≈ 0.52."
     },
     "trap": "Always reject any APF > 1 (and note Diamond is famously loose at 0.34)!",
-    "shortcut": "SC 0.52 | BCC 0.68 | FCC/HCP 0.74 | Diamond 0.34!"
+    "shortcut": "SC 0.52 | BCC 0.68 | FCC/HCP 0.74 | Diamond 0.34!",
+    "svg_key": "crystal_cells"
   }
 ]

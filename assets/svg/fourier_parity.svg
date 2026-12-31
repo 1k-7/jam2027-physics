@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 175" width="100%" style="max-width:450px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Fourier Series Even vs Odd Parity"><title>Fourier Series Even vs Odd Parity</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="115" y="18" text-anchor="middle" class="lbl">Even: f(−x) = f(x) → Only cos (b_n = 0)</text>
+    <line x1="25" y1="100" x2="205" y2="100" class="ax"/>
+    <line x1="115" y1="35" x2="115" y2="140" class="ax"/>
+    <path d="M35,126 Q75,32 115,44 Q155,32 195,126" class="cv"/>
+    <text x="335" y="18" text-anchor="middle" class="lbl">Odd: f(−x) = −f(x) → Only sin (a_n = 0)</text>
+    <line x1="245" y1="92" x2="425" y2="92" class="ax"/>
+    <line x1="335" y1="35" x2="335" y2="145" class="ax"/>
+    <path d="M255,134 Q295,134 335,92 T415,50" class="cv2" stroke-dasharray="none"/>
+    <text x="225" y="164" text-anchor="middle" class="eq">a₀ = (1/L)∫f dx  |  a_n = (1/L)∫f cos(nπx/L) dx  |  b_n = (1/L)∫f sin(nπx/L) dx</text>
+    </svg>

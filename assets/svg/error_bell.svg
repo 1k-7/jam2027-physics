@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 180" width="100%" style="max-width:430px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Gaussian Error Distribution and Propagation"><title>Gaussian Error Distribution and Propagation</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="215" y="18" text-anchor="middle" class="lbl">Gaussian Errors — 68% / 95% / 99.7% Rule &amp; Quadrature</text>
+    <line x1="38" y1="132" x2="395" y2="132" class="ax"/>
+    <path d="M45,131 Q110,130 148,90 T215,38 T282,90 Q320,130 385,131" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <line x1="215" y1="38" x2="215" y2="132" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <line x1="170" y1="66" x2="170" y2="132" stroke="#059669" stroke-width="1.3" stroke-dasharray="3,2"/>
+    <line x1="260" y1="66" x2="260" y2="132" stroke="#059669" stroke-width="1.3" stroke-dasharray="3,2"/>
+    <text x="215" y="147" text-anchor="middle" class="sm" style="font-weight:700">μ</text>
+    <text x="170" y="147" text-anchor="middle" class="sm">μ−σ</text>
+    <text x="260" y="147" text-anchor="middle" class="sm">μ+σ</text>
+    <text x="215" y="102" text-anchor="middle" class="sm" style="font-weight:700">68.3%</text>
+    <text x="215" y="168" text-anchor="middle" class="eq">For Z = A^p B^q:  δZ/Z = √[(p δA/A)² + (q δB/B)²]</text>
+    </svg>

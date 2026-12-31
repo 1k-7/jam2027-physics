@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 180" width="100%" style="max-width:460px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Standing Waves in Closed and Open Pipes"><title>Standing Waves in Closed and Open Pipes</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="230" y="18" text-anchor="middle" class="lbl">Standing Waves — Displacement Nodes (N) &amp; Antinodes (A)</text>
+    <!-- Closed pipe left -->
+    <text x="120" y="40" text-anchor="middle" class="sm" style="font-weight:700">Closed Pipe (odd harmonics: f, 3f, 5f…)</text>
+    <line x1="40" y1="54" x2="200" y2="54" stroke="#334155" stroke-width="2.2"/>
+    <line x1="40" y1="114" x2="200" y2="114" stroke="#334155" stroke-width="2.2"/>
+    <line x1="40" y1="54" x2="40" y2="114" stroke="#334155" stroke-width="3"/>
+    <path d="M40,84 Q120,50 200,62" class="cv"/>
+    <path d="M40,84 Q120,118 200,106" class="cv2"/>
+    <text x="40" y="130" text-anchor="middle" class="sm">N</text><text x="200" y="130" text-anchor="middle" class="sm">A</text>
+    <text x="120" y="150" text-anchor="middle" class="eq">L = (2n−1)λ/4  →  f_n = (2n−1)v/4L</text>
+    <!-- Open pipe right -->
+    <text x="345" y="40" text-anchor="middle" class="sm" style="font-weight:700">Open Pipe (all harmonics: f, 2f, 3f…)</text>
+    <line x1="265" y1="54" x2="425" y2="54" stroke="#334155" stroke-width="2.2"/>
+    <line x1="265" y1="114" x2="425" y2="114" stroke="#334155" stroke-width="2.2"/>
+    <path d="M265,62 Q345,106 425,62" class="cv"/>
+    <path d="M265,106 Q345,62 425,106" class="cv2"/>
+    <text x="265" y="130" text-anchor="middle" class="sm">A</text><text x="345" y="130" text-anchor="middle" class="sm">N</text><text x="425" y="130" text-anchor="middle" class="sm">A</text>
+    <text x="345" y="150" text-anchor="middle" class="eq">L = nλ/2  →  f_n = nv/2L</text>
+    <text x="230" y="170" text-anchor="middle" class="sm">Distance between adjacent N–N or A–A = λ/2  |  N–A = λ/4</text>
+    </svg>

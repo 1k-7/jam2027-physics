@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 195" width="100%" style="max-width:400px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Born Thermodynamic Square for Maxwell Relations"><title>Born Thermodynamic Square for Maxwell Relations</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="200" y="18" text-anchor="middle" class="lbl">Born Thermodynamic Square (S–P–T–V / U–F–G–H)</text>
+    <rect x="115" y="45" width="170" height="110" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="102" y="48" text-anchor="end" class="lbl" style="fill:#dc2626">S</text>
+    <text x="298" y="48" class="lbl" style="fill:#dc2626">P</text>
+    <text x="102" y="158" text-anchor="end" class="lbl" style="fill:#059669">V</text>
+    <text x="298" y="158" class="lbl" style="fill:#059669">T</text>
+    <text x="200" y="40" text-anchor="middle" class="eq">H(S, P)</text>
+    <text x="200" y="170" text-anchor="middle" class="eq">F(T, V)</text>
+    <text x="102" y="104" text-anchor="end" class="eq">U(S, V)</text>
+    <text x="298" y="104" class="eq">G(T, P)</text>
+    <line x1="115" y1="45" x2="285" y2="155" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="285" y1="45" x2="115" y2="155" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="200" y="188" text-anchor="middle" class="sm">Arrows: S→T and V→P  |  dU = TdS − PdV, dG = −SdT + VdP</text>
+    </svg>

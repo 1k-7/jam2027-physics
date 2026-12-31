@@ -12,7 +12,7 @@ A particle moves along a circular path with uniform speed v. While moving from p
 - (C) 2v sin(θ/2)
 - (D) v cos(θ/2)
 
-![polar](../assets/svg/polar.svg)
+![circ_vel_dv](../assets/svg/circ_vel_dv.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -81,6 +81,8 @@ A particle of mass m in a rotating frame has force written as F = (F₁ + F₂) 
 
 A particle moves in a plane with constant angular velocity θ̇ = 2 rad/s. Its radial distance varies as r = r₀ e^{2βt}, where r₀ and β are positive constants. The radial component of acceleration vanishes for β = ____ rad/s. (Integer)
 
+![polar](../assets/svg/polar.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1`
@@ -107,6 +109,8 @@ A particle moves in a plane with constant angular velocity θ̇ = 2 rad/s. Its r
 
 A planet orbits a star in an ellipse with the star at one focus. The distance from the center of the ellipse to either focus is half the semi-major axis (ae = a/2). The ratio of the planet's speed at perihelion to its speed at aphelion is ____. (Integer)
 
+![kepler_ellipse](../assets/svg/kepler_ellipse.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `3`
@@ -132,6 +136,8 @@ A planet orbits a star in an ellipse with the star at one focus. The distance fr
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A spacecraft is in a circular orbit 200 km above Earth (R = 6400 km, M = 6×10²⁴ kg, G = 6.67×10⁻¹¹ N·m²/kg²). The minimum speed boost Δv required to place it into a parabolic (escape) orbit is ____ km/s. (Round to 1 decimal place)
+
+![eff_potential](../assets/svg/eff_potential.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -198,6 +204,8 @@ A horizontal rod of mass M, length L, and non-uniform linear density λ(x) = 3Mx
 - (C) Initial torque about the pivot is (3/4)MgL
 - (D) The point at distance (2/3)L from the pivot falls with acceleration g
 
+![moi_shapes](../assets/svg/moi_shapes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,C`
@@ -232,6 +240,8 @@ Water exits a tank bottom hole at speed v₀ = 5 m/s, falls vertically h = 0.1 m
 - (B) 27.0 kN/m²
 - (C) 17.6 kN/m²
 - (D) 6.8 kN/m²
+
+![torricelli_jet](../assets/svg/torricelli_jet.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -268,6 +278,8 @@ A mass m is attached to a massless spring (k) fixed to a wall on a frictionless 
 - (C) √(E / 5k)
 - (D) √(E / 7k)
 
+![collision_2d](../assets/svg/collision_2d.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -303,6 +315,8 @@ A tank on the ground holds water up to height h. A small hole is punched at heig
 - (C) D is maximum when h₁ = 2h/3
 - (D) The maximum value of D is h
 
+![torricelli_jet](../assets/svg/torricelli_jet.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `D`
@@ -333,6 +347,8 @@ A tank on the ground holds water up to height h. A small hole is punched at heig
 **Tags:** Tier `T1` · Difficulty `Hard` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A rigid body's inertia tensor (in kg·m²) about the origin is I = [[5, −2, 0], [−2, 5, 0], [0, 0, 8]]. The LARGEST principal moment of inertia (in kg·m²) is ____. (Integer)
+
+![moi_shapes](../assets/svg/moi_shapes.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -365,6 +381,8 @@ A particle of mass m and angular momentum L moves in the central potential U(r) 
 - (C) (2L²/mk)^{1/4}
 - (D) (4L²/mk)^{1/4}
 
+![eff_potential](../assets/svg/eff_potential.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -394,6 +412,8 @@ A particle of mass m and angular momentum L moves in the central potential U(r) 
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A 1D particle of mass m undergoes periodic motion with total conserved energy E = ½mẋ² + ¼kx⁴ (k > 0). The time period scales as T ∝ E^{−1/n}. The integer n is ____.
+
+![sho_qc](../assets/svg/sho_qc.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -425,6 +445,8 @@ A particle of mass m moves in the potential V(x,y,z) = −ky / (x² + y² + z²)
 - (B) Angular momentum of the system is not conserved
 - (C) Linear momentum along the y-direction is conserved
 - (D) Energy of the system is not conserved
+
+![eff_potential](../assets/svg/eff_potential.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -559,6 +581,8 @@ Masses M₁ and M₂ are joined by a massless spring (k) on a frictionless floor
 
 Two solid cylinders of identical density have the same moment of inertia about their central axes. Cylinder 2 has length L₂ = 16 L₁. If radius R₁ = 4 cm, then radius R₂ = ____ cm. (Integer)
 
+![moi_shapes](../assets/svg/moi_shapes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `2`
@@ -587,6 +611,8 @@ Particle 1 (mass m, speed v) collides elastically with identical stationary part
 - (B) Kinetic energy of particle 2 is 25% of total energy
 - (C) Angle between the two outgoing velocities is 90°
 - (D) Kinetic energy of the center of mass decreases
+
+![collision_2d](../assets/svg/collision_2d.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -620,6 +646,8 @@ For a particle moving in ANY general central force field F(r) = f(r)r̂, which s
 - (B) Kepler's second law (equal areas in equal times) is valid
 - (C) The motion is confined to a single plane
 - (D) Kepler's third law (T² ∝ a³) is valid
+
+![eff_potential](../assets/svg/eff_potential.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -681,6 +709,8 @@ Let r̂ and θ̂ be plane polar unit vectors. Which of the following identities 
 - (C) dθ̂/dθ = −r̂
 - (D) dθ̂/dr = r̂
 
+![polar](../assets/svg/polar.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,C`
@@ -715,6 +745,8 @@ A square sheet of side a and total mass M lies from x = 0 to x = a (and y = −a
 - (C) Ma²/6
 - (D) Ma²/12
 
+![moi_shapes](../assets/svg/moi_shapes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C`
@@ -748,6 +780,8 @@ A planet (mass m ≪ M_Sun) orbits the Sun in an ellipse with maximum distance R
 - (B) m√[GMRr/(R+r)²]
 - (C) m√[GMRr/(R+r)]
 - (D) m√[2GMRr/(R+r)²]
+
+![kepler_ellipse](../assets/svg/kepler_ellipse.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -809,6 +843,8 @@ A thin circular disc (radius R) in the xy-plane has surface mass density σ(r) =
 - (C) σ₀R⁴
 - (D) 2πσ₀R⁴
 
+![moi_shapes](../assets/svg/moi_shapes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -837,6 +873,8 @@ A thin circular disc (radius R) in the xy-plane has surface mass density σ(r) =
 
 A satellite orbits Earth (R_E = 6500 km) with perigee altitude 2500 km and apogee altitude 4500 km. The eccentricity e of the orbit is ____. (Round to 1 decimal place)
 
+![kepler_ellipse](../assets/svg/kepler_ellipse.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.1`
@@ -860,6 +898,8 @@ A satellite orbits Earth (R_E = 6500 km) with perigee altitude 2500 km and apoge
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★`
 
 A particle's angular momentum varies as L(t) = (4 x̂ + a t² ŷ) kg·m²/s, where a = 1 kg·m²/s³. The angle between L and torque τ = dL/dt becomes 45° at time t = ____ s.
+
+![polar](../assets/svg/polar.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

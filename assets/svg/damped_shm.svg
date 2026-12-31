@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 185" width="100%" style="max-width:440px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Damped Harmonic Oscillator Regimes"><title>Damped Harmonic Oscillator Regimes</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="220" y="18" text-anchor="middle" class="lbl">Damped SHM: ẍ + 2γẋ + ω₀²x = 0  (γ = b/2m)</text>
+    <line x1="46" y1="100" x2="412" y2="100" class="ax"/>
+    <line x1="46" y1="30" x2="46" y2="165" class="ax"/>
+    <text x="410" y="114" class="sm">t</text><text x="26" y="40" class="sm">x(t)</text>
+    <!-- Underdamped -->
+    <path d="M46,42 Q76,42 96,138 T156,74 T216,118 T276,88 T336,106 T396,97" class="cv"/>
+    <!-- Critically damped -->
+    <path d="M46,42 Q98,42 150,85 T265,99 T396,100" class="ok"/>
+    <!-- Overdamped -->
+    <path d="M46,42 Q125,44 210,76 T396,95" class="cv2"/>
+    <text x="252" y="48" class="sm" style="fill:#1d4ed8;font-weight:700">— Underdamped (γ &lt; ω₀)</text>
+    <text x="252" y="64" class="sm" style="fill:#059669;font-weight:700">— Critical (γ = ω₀, b² = 4mk)</text>
+    <text x="252" y="80" class="sm" style="fill:#dc2626;font-weight:700">-- Overdamped (γ &gt; ω₀)</text>
+    <text x="220" y="176" text-anchor="middle" class="eq">Quality Factor Q = ω₀ / (2γ) = √(km) / b</text>
+    </svg>

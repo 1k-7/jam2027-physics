@@ -2,16 +2,6 @@
 
 > **Organizing Institute:** IIT Kharagpur ([jam.iitkgp.ac.in](https://jam.iitkgp.ac.in)) &nbsp;|&nbsp; **Exam Date:** Sunday, February 14, 2027 &nbsp;|&nbsp; **Admit Card:** January 5, 2027 &nbsp;|&nbsp; **Result:** March 18, 2027
 
-### Instant One-Command Launch (No Files Needed!)
-```bash
-curl -fsSL https://raw.githubusercontent.com/1k-7/jam2027-physics/main/scripts/jam2027_deploy.py | python3 -
-```
-Or extract a single offline HTML file:
-```bash
-curl -fsSL https://raw.githubusercontent.com/1k-7/jam2027-physics/main/scripts/jam2027_deploy.py | python3 - --extract-only
-```
-> **GitHub Pages:** In repo **Settings → Pages**, set **Source** = `Deploy from a branch`, **Branch** = `main` / `/ (root)` — the root `index.html` automatically launches the full portal at `https://1k-7.github.io/jam2027-physics/`.
-
 ## Downloadable Books, Bundle & Single-Command Deploy
 
 | Deliverable | Path | Contents |
@@ -26,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/1k-7/jam2027-physics/main/scripts/j
 | **10,000 Verified Mastery Drills (MD + JSON)** | [`drills-md/`](drills-md/) & [`data/drills/`](data/drills/) | **1,250 UNIQUE Python-verified problems per module (10,000 total!)** |
 | **Deep Dual-Mode Notes Book (MD)** | [`notes/`](notes/) | All 8 modules ordered by weightage & difficulty with deep addenda |
 | **9-Year Weightage & Cutoff Analytics** | [`analytics/weightage-and-cutoffs.md`](analytics/weightage-and-cutoffs.md) | 29 chapters × 9 official papers (2018–2026, n=540 Q), cutoffs 2019–2026, AIR target table |
-| **29 Standalone SVG Visuals** | [`assets/svg/`](assets/svg/) | Resolution-independent physics diagrams, circuits, phase plots & analytics charts |
+| **59 Standalone SVG Visuals** | [`assets/svg/`](assets/svg/) | Resolution-independent physics diagrams, circuits, phase plots & analytics charts |
 
 ## Honest Sourcing & Scope Note
 - Official PYQs are drawn directly from authentic 2020–2026 IIT JAM PH papers (`jam.iitkgp.ac.in`, `jam2026.iitb.ac.in`, `physicsbyfiziks.com`, `snboseplc.com`) and independently verified mathematically.

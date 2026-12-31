@@ -12,6 +12,8 @@ The total number of Na⁺ and Cl⁻ ions per conventional unit cell of the NaCl 
 - (C) 8
 - (D) 16
 
+![crystal_cells](../assets/svg/crystal_cells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C`
@@ -46,6 +48,8 @@ For a BCC lattice with one atom per lattice point, the maximum atomic packing fr
 - (C) 74%
 - (D) 81%
 
+![crystal_cells](../assets/svg/crystal_cells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -79,6 +83,8 @@ An n-type silicon sample has fully ionized donor density N_d = 10¹⁷ cm⁻³ a
 - (B) 1.55×10³
 - (C) 3.01×10³
 - (D) 4.52×10³
+
+![ln_sigma_inv_t](../assets/svg/ln_sigma_inv_t.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -139,6 +145,8 @@ A crystal plane intercepts the axes a₁, a₂, a₃ at 3a₁, 4a₂, and 2a₃,
 - (C) (634)
 - (D) (243)
 
+![miller_planes](../assets/svg/miller_planes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -173,6 +181,8 @@ The number of atoms in the basis of a primitive unit cell of the hexagonal close
 - (C) 3
 - (D) 4
 
+![crystal_cells](../assets/svg/crystal_cells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -201,6 +211,8 @@ The number of atoms in the basis of a primitive unit cell of the hexagonal close
 **Tags:** Tier `T2` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★★`
 
 Copper (FCC, atomic mass M = 63.55 g/mol) has density ρ = 8.91 g/cm³. Using N_A = 6.023×10²³ mol⁻¹, the lattice constant a (in Å) is ____. (Round to 2 decimal places)
+
+![crystal_cells](../assets/svg/crystal_cells.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -232,6 +244,8 @@ For a body-centered cubic (BCC) crystal, X-ray diffraction peaks are observed fo
 - (C) 5
 - (D) 7
 
+![bragg](../assets/svg/bragg.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -261,6 +275,8 @@ For a body-centered cubic (BCC) crystal, X-ray diffraction peaks are observed fo
 
 Cu (FCC, a = 3.61 Å) is probed by X-rays of wavelength λ = 0.090 nm (= 0.90 Å) on the {110} family of planes. The highest diffraction order n_max present is ____. (Integer)
 
+![bragg](../assets/svg/bragg.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `5`
@@ -286,6 +302,8 @@ Cu (FCC, a = 3.61 Å) is probed by X-rays of wavelength λ = 0.090 nm (= 0.90 Å
 
 In an orthorhombic crystal with lattice constants a = 3.0 Å, b = 3.2 Å, c = 4.0 Å, the spacing d₁₀₁ between successive (101) planes is ____ Å. (Round to 1 decimal place)
 
+![miller_planes](../assets/svg/miller_planes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `2.4`
@@ -308,6 +326,8 @@ In an orthorhombic crystal with lattice constants a = 3.0 Å, b = 3.2 Å, c = 4.
 **Tags:** Tier `T2` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★★`
 
 Two metals A and B have Fermi energies ε_A and ε_B. If the free-electron number density of A is 64 times that of B (n_A = 64 n_B), the ratio ε_A / ε_B is ____. (Round to 2 decimal places)
+
+![fermi_dos_3d](../assets/svg/fermi_dos_3d.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -393,6 +413,8 @@ For a simple cubic crystal with lattice constant a, the ratio of the interplanar
 
 Identical hard discs of radius R are close-packed in a 2D hexagonal (triangular) lattice. The atomic packing fraction (area fraction covered by discs) is ____. (Round to 2 decimal places)
 
+![crystal_cells](../assets/svg/crystal_cells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.91`
@@ -423,6 +445,8 @@ In a cubic crystal, two planes (h₁k₁l₁) and (h₂k₂l₂) are perpendicul
 - (C) (210) and (12̄1)
 - (D) (110) and (111)
 
+![miller_planes](../assets/svg/miller_planes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,B,C`
@@ -450,6 +474,8 @@ In a cubic crystal, two planes (h₁k₁l₁) and (h₂k₂l₂) are perpendicul
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★`
 
 A monoclinic crystal has a = b = c and β = 120° (α = γ = 90°). It undergoes a phase transition to a tetragonal crystal with the SAME edge lengths a, b, c (α = β = γ = 90°). The fractional volume increase (V_tet − V_mono) / V_mono is ____. (Round to 2 decimal places)
+
+![crystal_cells](../assets/svg/crystal_cells.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -480,6 +506,8 @@ At very low temperatures (T ≪ Θ_D), the total molar specific heat C_V of a si
 - (C) Slope is 3β and y-intercept is 0
 - (D) Curve is parabolic with zero intercept
 
+![cv_low_t](../assets/svg/cv_low_t.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -508,6 +536,8 @@ At very low temperatures (T ≪ Θ_D), the total molar specific heat C_V of a si
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 Sodium crystallizes in a BCC lattice (Z = 2 atoms/cell) with atomic mass M = 23 g/mol and density ρ = 0.97 g/cm³. Using N_A = 6.022 × 10²³ mol⁻¹, the lattice constant a (in Å) is ____. (Round to 2 decimal places)
+
+![crystal_cells](../assets/svg/crystal_cells.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -538,6 +568,8 @@ A crystal plane intercepts the crystallographic axes at (a/2, b, ∞). Its Mille
 - (C) (201)
 - (D) (½ 1 0)
 
+![miller_planes](../assets/svg/miller_planes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -567,6 +599,8 @@ A crystal plane intercepts the crystallographic axes at (a/2, b, ∞). Its Mille
 
 X-rays of wavelength λ = 1.54 Å diffract from an FCC metal with lattice constant a = 4.00 Å. What is the FIRST-ORDER Bragg angle θ (in degrees) for the (111) plane? (Round to 1 decimal place)
 
+![bragg](../assets/svg/bragg.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `19.5`
@@ -595,6 +629,8 @@ In powder X-ray diffraction of a BCC crystal, the sequence of allowed values of 
 - (B) 1, 2, 3, 4, 5, 6
 - (C) 3, 4, 8, 11, 12, 16
 - (D) 3, 8, 11, 16, 19, 24
+
+![bragg](../assets/svg/bragg.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -630,6 +666,8 @@ If a crystal has real-space primitive cell volume V_p, its reciprocal lattice pr
 - (C) 1 / V_p
 - (D) (2π)³ V_p
 
+![miller_planes](../assets/svg/miller_planes.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -658,6 +696,8 @@ If a crystal has real-space primitive cell volume V_p, its reciprocal lattice pr
 
 Aluminum is FCC with lattice constant a = 4.05 Å. Its atomic radius R (in Å) is ____. (Round to 2 decimal places)
 
+![crystal_cells](../assets/svg/crystal_cells.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1.43`
@@ -680,6 +720,8 @@ Aluminum is FCC with lattice constant a = 4.05 Å. Its atomic radius R (in Å) i
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A p-type semiconductor slab of thickness t = 1 mm carries current I = 10 mA in a transverse magnetic field B = 0.5 T. The measured Hall voltage is V_H = +2.5 mV. The hole concentration p is ____ × 10²¹ m⁻³. (Take e = 1.6 × 10⁻¹⁹ C; round to 1 decimal place)
+
+![hall_effect](../assets/svg/hall_effect.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -705,6 +747,8 @@ A p-type semiconductor slab of thickness t = 1 mm carries current I = 10 mA in a
 
 A 3D free-electron gas has Fermi energy E_F = 4.0 eV. If the electron number density n is increased by a factor of 8, the new Fermi energy (in eV) is ____. (Integer)
 
+![fermi_dos_3d](../assets/svg/fermi_dos_3d.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `16`
@@ -727,6 +771,8 @@ A 3D free-electron gas has Fermi energy E_F = 4.0 eV. If the electron number den
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 The K_α X-ray wavelength of copper (Z = 29) is 1.54 Å. Using Moseley's law √(1/λ) ∝ (Z − 1), the K_α wavelength of molybdenum (Z = 42) is ____ Å. (Round to 2 decimal places)
+
+![compton_scatter](../assets/svg/compton_scatter.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -751,6 +797,8 @@ The K_α X-ray wavelength of copper (Z = 29) is 1.54 Å. Using Moseley's law √
 **Tags:** Tier `T2` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★`
 
 A Type-I superconductor has critical temperature T_c = 7.2 K and zero-temperature critical field B_c(0) = 0.080 T. Using the parabolic law B_c(T) = B_c(0)[1 − (T/T_c)²], the critical field at T = 3.6 K (in T) is ____. (Round to 2 decimal places)
+
+![sc_bc_curve](../assets/svg/sc_bc_curve.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -779,6 +827,8 @@ Which of the following crystal structure statements is/are TRUE?
 - (B) Diamond cubic has 8 atoms per conventional unit cell and coordination number 4
 - (C) BCC has coordination number 8 and packing fraction 0.68
 - (D) Simple cubic (SC) has packing fraction π/3 ≈ 1.05
+
+![crystal_cells](../assets/svg/crystal_cells.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

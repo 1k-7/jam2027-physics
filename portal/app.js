@@ -39,6 +39,35 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  // Offline Textbook Math Formatter (HTML-escapes first → 100% XSS-safe)
+  const UNI_SUP = { "⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"−","ⁿ":"n" };
+  const UNI_SUB = { "₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","₊":"+","₋":"−","ₙ":"n","ᵢ":"i","ᵣ":"r" };
+  function fmtMath(s) {
+    let t = esc(s);
+    // Normalize combining accents to clean CSS-centered spans (fixes shifted dots on Android/Termux!)
+    t = t.replace(/([A-Za-zΑ-Ωα-ω])\u0308/g, '<span class="m-acc m-ddot">$1</span>');
+    t = t.replace(/([A-Za-zΑ-Ωα-ω])\u0307/g, '<span class="m-acc m-dot">$1</span>');
+    t = t.replace(/([A-Za-zΑ-Ωα-ω])\u0302/g, '<span class="m-acc m-hat">$1</span>');
+    t = t.replace(/([A-Za-z0-9])\u0304/g, '<span class="m-acc m-bar">$1</span>');
+    // Convert Unicode superscripts/subscripts into crisp, uniform <sup>/<sub>
+    t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ]+/g, m => `<sup>${m.split("").map(c => UNI_SUP[c] || c).join("")}</sup>`);
+    t = t.replace(/[₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢᵣ]+/g, m => `<sub>${m.split("").map(c => UNI_SUB[c] || c).join("")}</sub>`);
+    // Braced & parenthesized superscripts/subscripts: e^{...}, e^(14βt), A^(1/3), x_{max}
+    t = t.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
+    t = t.replace(/\^\(([^()]+)\)/g, '<sup>$1</sup>');
+    t = t.replace(/\_\{([^{}]+)\}/g, '<sub>$1</sub>');
+    // Simple exponents: 10^16, x^2, A^p, e^x, e^-5
+    t = t.replace(/([A-Za-z0-9α-ωΑ-Ω°\)\]])\^(-?[A-Za-z0-9]+(?:\.[0-9]+)?)/g, '$1<sup>$2</sup>');
+    // Physics subscripts: a_r, R_B,max, V_CE,sat, n_i, k_B, λ_Mo, d_101, I_0, V_r(pp), ΔS_univ
+    t = t.replace(/([A-Za-zα-ωΑ-ΩΔ∂σπεμβλρταγΦΨ])_([A-Za-z0-9]+(?:,[A-Za-z0-9]+)?(?:\([a-z]+\))?)/g, '$1<sub>$2</sub>');
+    // Clean square-root bars for √[...] and √(...)
+    t = t.replace(/√\[([^\[\]]+)\]/g, '<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">$1</span></span>');
+    t = t.replace(/√\(([^()]+)\)/g, '<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">$1</span></span>');
+    // Merge adjacent </sup><sup> or </sub><sub> cleanly
+    t = t.replace(/<\/sup><sup>/g, "").replace(/<\/sub><sub>/g, "");
+    return t;
+  }
+
   // Countdown to Feb 14, 2027
   function updateCountdown() {
     const target = new Date("2027-02-14T09:30:00+05:30").getTime();
@@ -152,7 +181,7 @@
       interactionHtml = `<div class="opt-list" data-qid="${q.id}" data-type="${q.qtype}" data-ans="${esc(q.answer)}">` +
         q.options.map(opt => {
           const letter = opt.charAt(1);
-          return `<button type="button" class="opt-btn" data-opt="${letter}">${esc(opt)}</button>`;
+          return `<button type="button" class="opt-btn" data-opt="${letter}">${fmtMath(opt)}</button>`;
         }).join("") +
         `</div>` +
         (multi ? `<div class="nat-row"><button type="button" class="btn btn-primary btn-sm" data-check-msq="${q.id}">Check MSQ Answer</button><span style="font-size:0.78rem;color:#64748b">Select ALL correct options (no partial marks).</span></div>` : "") +
@@ -167,7 +196,7 @@
 
     const elimHtml = q.eliminations && Object.keys(q.eliminations).length
       ? `<div style="margin-top:8px;font-size:0.84rem;"><strong>Why Wrong Options Fail:</strong><ul style="margin:4px 0 0;padding-left:18px;">` +
-        Object.entries(q.eliminations).map(([k,v]) => `<li><strong>(${esc(k)})</strong> ${esc(v)}</li>`).join("") + `</ul></div>`
+        Object.entries(q.eliminations).map(([k,v]) => `<li><strong>(${esc(k)})</strong> ${fmtMath(v)}</li>`).join("") + `</ul></div>`
       : "";
 
     return `<article class="q-card" id="card-${q.id}">
@@ -182,25 +211,27 @@
         </div>
         <span style="font-size:0.75rem;color:#64748b">Relevance: ${"★".repeat(q.relevance)}${"☆".repeat(5-q.relevance)}</span>
       </div>
-      <div style="font-size:0.78rem;color:#475569;font-weight:600;margin-bottom:4px;">${esc(q.subtopic)}</div>
-      <div class="q-text">${esc(q.question)}</div>
+      <div style="font-size:0.78rem;color:#475569;font-weight:600;margin-bottom:4px;">${fmtMath(q.subtopic)}</div>
+      <div class="q-text">${fmtMath(q.question)}</div>
+      ${svgHtml ? `<div class="sol-box" id="diag-${q.id}" style="border-top:none;padding-top:4px;margin-top:4px;">${svgHtml}</div>` : ""}
       ${interactionHtml}
       <div class="q-actions">
         <button type="button" class="btn btn-sm" data-toggle-sol="${q.id}">Show Detailed Solution &amp; Reasoning</button>
+        ${svgHtml ? `<button type="button" class="btn btn-sm" data-toggle-diag="${q.id}">📐 Show Diagram</button>` : ""}
         <button type="button" class="btn btn-sm ${isSolved ? 'btn-ok' : ''}" data-mark-solved="${q.id}">${isSolved ? "✓ Mastered" : "Mark Mastered"}</button>
         <button type="button" class="btn btn-sm" data-bookmark="${q.id}">${isBook ? "★ Saved" : "☆ Save"}</button>
         <button type="button" class="btn btn-sm ${state.blackbook[q.id] ? 'btn-danger' : ''}" data-bb="${q.id}">${state.blackbook[q.id] ? "⚑ In Blackbook" : "⚐ Log Mistake"}</button>
       </div>
       <div class="sol-box" id="sol-${q.id}">
-        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:#0f172a;">Verified Answer: <span style="color:#059669">${esc(q.answer)}</span></div>
-        <div class="box-simple"><span class="box-lbl">Core Intuition (Why This Works)</span>${esc(q.why_core)}</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:#0f172a;">Verified Answer: <span style="color:#059669">${fmtMath(q.answer)}</span></div>
+        <div class="box-simple"><span class="box-lbl">Core Intuition (Why This Works)</span>${fmtMath(q.why_core)}</div>
         ${svgHtml}
         <div style="margin-top:8px;font-size:0.86rem;"><strong>Step-by-Step Reasoning:</strong>
-          <ol class="sol-steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+          <ol class="sol-steps">${q.steps.map(s => `<li>${fmtMath(s)}</li>`).join("")}</ol>
         </div>
         ${elimHtml}
-        <div class="box-trap"><span class="box-lbl">⚠ Exam Trap to Avoid</span>${esc(q.trap)}</div>
-        <div class="box-short"><span class="box-lbl">⚡ AIR-1 Speed Shortcut</span>${esc(q.shortcut)}</div>
+        <div class="box-trap"><span class="box-lbl">⚠ Exam Trap to Avoid</span>${fmtMath(q.trap)}</div>
+        <div class="box-short"><span class="box-lbl">⚡ AIR-1 Speed Shortcut</span>${fmtMath(q.shortcut)}</div>
       </div>
     </article>`;
   }
@@ -320,6 +351,14 @@
         btn.textContent = open ? "Hide Solution" : "Show Detailed Solution & Reasoning";
       });
     });
+    root.querySelectorAll("[data-toggle-diag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = root.querySelector("#diag-" + btn.dataset.toggleDiag);
+        if (!box) return;
+        const open = box.classList.toggle("open");
+        btn.textContent = open ? "Hide Diagram" : "📐 Show Diagram";
+      });
+    });
     root.querySelectorAll("[data-mark-solved]").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.markSolved;
@@ -384,19 +423,19 @@
     const svgs = (n.svg_keys || []).map(k => D.svgs[k] || "").join("");
     const conceptsHtml = n.concepts.map((c, idx) => `
       <div class="card">
-        <h3>${idx+1}. ${esc(c.topic)}</h3>
+        <h3>${idx+1}. ${fmtMath(c.topic)}</h3>
         <div class="dual-grid">
-          <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>${esc(c.simple)}</div>
-          <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>${esc(c.standard)}</div>
+          <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>${fmtMath(c.simple)}</div>
+          <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>${fmtMath(c.standard)}</div>
         </div>
-        <div class="box-trap"><span class="box-lbl">⚠ JAM Trap / Edge Case</span>${esc(c.trap)}</div>
+        <div class="box-trap"><span class="box-lbl">⚠ JAM Trap / Edge Case</span>${fmtMath(c.trap)}</div>
       </div>`).join("");
     const tablesHtml = (n.tables || []).map(t => `
       <div class="card">
         <h3>${esc(t.caption)}</h3>
         <div class="table-wrap"><table>
           <thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-          <tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
+          <tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${fmtMath(v)}</td>`).join("")}</tr>`).join("")}</tbody>
         </table></div>
       </div>`).join("");
     area.innerHTML = `
@@ -407,7 +446,7 @@
           <span class="badge">${esc(m.difficulty)}</span>
         </div>
         <h2>${esc(m.title)}</h2>
-        <p style="margin:6px 0 8px;color:#334155;">${esc(n.summary)}</p>
+        <p style="margin:6px 0 8px;color:#334155;">${fmtMath(n.summary)}</p>
         <p style="margin:0;font-size:0.8rem;color:#64748b;"><strong>Official Syllabus:</strong> ${esc(m.syllabus)}</p>
         <p style="margin:4px 0 0;font-size:0.8rem;color:#64748b;"><strong>Best Textbook:</strong> ${esc(m.recommended_book)}</p>
       </div>
@@ -416,7 +455,7 @@
       ${tablesHtml}
       <div class="card">
         <h3>⚡ Formula Lock Card — ${esc(m.short)}</h3>
-        <ul class="formula-list">${n.formula_card.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <ul class="formula-list">${n.formula_card.map(f => `<li>${fmtMath(f)}</li>`).join("")}</ul>
       </div>`;
   }
 
@@ -510,6 +549,24 @@
     ]
   };
 
+  const DRILL_SVG_MAP = {
+    "Polar Coordinates":"polar","Kepler Orbits":"kepler_ellipse","Rigid Body MOI":"moi_shapes",
+    "Fluid Mechanics":"torricelli_jet","Gravitation":"eff_potential","Coriolis Force":"polar",
+    "Optical Rotation":"malus_brewster","Michelson":"thin_film_wedge","Rayleigh Criterion":"fraunhofer",
+    "Damped SHM":"damped_shm","Malus's Law":"malus_brewster","Thin Lens":"thin_lens_4f",
+    "Doppler Effect":"doppler_shift","Grating Resolving Power":"fraunhofer",
+    "Dielectric Energy":"gauss_sphere","EM Waves":"em_wave_triad","AC LCR":"rlc_phasor",
+    "Displacement Current":"em_bc","Poynting Theorem":"em_wave_triad","Fresnel":"em_bc","RL Transient":"rl_transient",
+    "Error Analysis":"error_bell","Error Quadrature":"error_bell","Divergence Thm":"vec_thms","Green's Thm":"vec_thms",
+    "Entropy Mixing":"carnot","Carnot Engine":"carnot","Mean Free Path":"mb_dist","MB Speeds":"mb_dist",
+    "Clausius–Clapeyron":"phase1","van der Waals":"vdw_isotherm","Partition Function":"mb_dist",
+    "1D SHO":"sho_qc","1D Box":"inf_well","Step Potential":"step_above","Special Relativity":"minkowski",
+    "Compton":"compton_scatter","Nuclear Radius":"binding_curve",
+    "Zener Regulator":"zener","Op-Amp CMRR":"opamp","Ideal Op-Amp":"opamp","Diode r_ac":"pn_junction_e",
+    "BJT Saturation":"bjt_ce",
+    "Mass-Action":"ln_sigma_inv_t","Bragg's Law":"bragg","XRD Max Order":"bragg",
+    "Orthorhombic d":"miller_planes","Fermi Energy":"fermi_dos_3d","Crystal Density":"crystal_cells","Moseley's Law":"compton_scatter"
+  };
   let drillCache = {};
   let drillPage = 1;
   const DRILL_PAGE_SIZE = 20;
@@ -543,9 +600,9 @@
     document.getElementById("dList").innerHTML = slice.map(d => `
       <div class="q-card">
         <div class="q-meta">
-          <div><span class="q-id">${d.id}</span> <span class="badge badge-drill">Verified Drill</span> <span class="badge">${esc(d.sub)}</span> <span class="badge badge-easy">${d.diff}</span></div>
+          <div><span class="q-id">${d.id}</span> <span class="badge badge-drill">Verified Drill</span> <span class="badge">${fmtMath(d.sub)}</span> <span class="badge badge-easy">${d.diff}</span></div>
         </div>
-        <div class="q-text">${esc(d.q)}</div>
+        <div class="q-text">${fmtMath(d.q)}</div>
         <div class="nat-row">
           <input type="text" class="nat-input" id="dn-${d.id}" placeholder="Your answer...">
           <button type="button" class="btn btn-primary btn-sm" data-dc="${d.id}" data-da="${esc(d.ans)}">Check</button>
@@ -553,8 +610,9 @@
         </div>
         <div class="feedback" id="dfb-${d.id}"></div>
         <div class="sol-box" id="dsol-${d.id}">
-          <div style="font-weight:700;color:#059669;margin-bottom:4px;">Answer: ${esc(d.ans)}</div>
-          <div style="font-size:0.87rem;">${esc(d.sol)}</div>
+          <div style="font-weight:700;color:#059669;margin-bottom:4px;">Answer: ${fmtMath(d.ans)}</div>
+          <div style="font-size:0.9rem;font-family:Georgia,serif;">${fmtMath(d.sol)}</div>
+          ${DRILL_SVG_MAP[d.sub] && D.svgs[DRILL_SVG_MAP[d.sub]] ? D.svgs[DRILL_SVG_MAP[d.sub]] : ""}
         </div>
       </div>`).join("");
     document.getElementById("dPageInfo").textContent = `Page ${drillPage} / ${totalPages}`;
@@ -608,10 +666,10 @@
       mockItems.map((q, i) => `
         <div class="q-card" data-mq="${q.id}">
           <div class="q-meta"><span class="q-id">Q${i+1} · ${q.id}</span> <span class="badge badge-pyq">${esc(q.qtype)} · ${q.marks}M</span> <span class="badge">${esc(q.source)}</span></div>
-          <div class="q-text">${esc(q.question)}</div>
+          <div class="q-text">${fmtMath(q.question)}</div>
           ${q.qtype === "NAT"
             ? `<input type="text" class="nat-input" data-mnat="${q.id}" placeholder="Numeric answer">`
-            : `<div class="opt-list">${q.options.map(o => `<label style="display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border:1px solid #dfdace;border-radius:6px;cursor:pointer;font-size:0.86rem;"><input type="${q.qtype==='MSQ'?'checkbox':'radio'}" name="m-${q.id}" value="${o.charAt(1)}"> ${esc(o)}</label>`).join("")}</div>`}
+            : `<div class="opt-list">${q.options.map(o => `<label style="display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border:1px solid #dfdace;border-radius:6px;cursor:pointer;font-size:0.86rem;"><input type="${q.qtype==='MSQ'?'checkbox':'radio'}" name="m-${q.id}" value="${o.charAt(1)}"> ${fmtMath(o)}</label>`).join("")}</div>`}
         </div>`).join("");
     document.getElementById("mockGradeBtn").addEventListener("click", gradeMock);
   }
@@ -702,11 +760,11 @@
           <div><span class="q-id">${esc(qid)}</span> <span class="badge badge-t1">${esc(info.tag)}</span> <span class="badge">${esc(m.short)}</span> <span class="badge">${esc(info.ts || "")}</span></div>
           <button type="button" class="btn btn-sm btn-danger" data-bb-del="${esc(qid)}">Remove</button>
         </div>
-        <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">${esc(info.subtopic || q.subtopic || "")} — ${esc(info.source || q.source || "")}</div>
-        <div style="font-size:0.88rem;margin-bottom:6px;color:#334155;">${esc(q.question || "")}</div>
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">${fmtMath(info.subtopic || q.subtopic || "")} — ${esc(info.source || q.source || "")}</div>
+        <div style="font-size:0.88rem;margin-bottom:6px;color:#334155;font-family:Georgia,serif;">${fmtMath(q.question || "")}</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem;">
           <label>Root Cause: <select data-bb-tag="${esc(qid)}">${BB_TAGS.map(t => `<option ${t===info.tag?'selected':''}>${esc(t)}</option>`).join("")}</select></label>
-          <span style="color:#059669;font-weight:600;">Key: ${esc(q.answer || "")}</span>
+          <span style="color:#059669;font-weight:600;">Key: ${fmtMath(q.answer || "")}</span>
         </div>
         <textarea class="bb-note" rows="2" placeholder="Write your personal takeaway / rule so you never fall for this trap again..." data-bb-note="${esc(qid)}">${esc(info.note || "")}</textarea>
       </div>`;
@@ -729,7 +787,7 @@
       const m = MOD_MAP[n.module_id];
       return `<div class="card">
         <h3>#${m.num} ${esc(m.title)} <span class="badge badge-pyq">${m.share_pct}%</span></h3>
-        <ul class="formula-list">${n.formula_card.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <ul class="formula-list">${n.formula_card.map(f => `<li>${fmtMath(f)}</li>`).join("")}</ul>
       </div>`;
     }).join("");
   }

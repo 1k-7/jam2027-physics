@@ -12,6 +12,8 @@ Light of wavelength λ = 632 nm passes through an optically active medium of thi
 - (C) 3.62×10⁻⁵
 - (D) 6.32×10⁻⁷
 
+![malus_brewster](../assets/svg/malus_brewster.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -43,6 +45,8 @@ Light of wavelength λ = 632 nm passes through an optically active medium of thi
 
 A light source with spectral linewidth Δν = 10¹⁰ Hz is used in a Michelson interferometer (c = 3×10⁸ m/s). Initially both arms are equal. The minimum distance d that mirror M₁ must be moved for the interference pattern to completely disappear is ____ cm. (Round to 1 decimal place)
 
+![thin_film_wedge](../assets/svg/thin_film_wedge.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1.5`
@@ -67,6 +71,8 @@ A light source with spectral linewidth Δν = 10¹⁰ Hz is used in a Michelson 
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 On a thin water film (n = 1.33) in air, two beams λ₁ = 0.64 μm and λ₂ = 0.40 μm are incident at angle i = 30°. λ₁ shows maximum reflection while λ₂ shows zero reflection. The minimum thickness t of the film (in μm) is ____. (Round to 2 decimal places)
+
+![thin_film_wedge](../assets/svg/thin_film_wedge.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -93,6 +99,8 @@ On a thin water film (n = 1.33) in air, two beams λ₁ = 0.64 μm and λ₂ = 0
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★★`
 
 Taking the human eye pupil diameter D = 2 mm and light wavelength λ = 500 nm, the angular resolution θ_min of the eye in minutes of arc is ____. (Round to 2 decimal places)
+
+![fraunhofer](../assets/svg/fraunhofer.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -157,6 +165,8 @@ A plane EM wave hits an interface between media n₁ = 1.5 and n₂ = 2.0 at Bre
 - (C) 90°
 - (D) 74°
 
+![malus_brewster](../assets/svg/malus_brewster.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C`
@@ -187,6 +197,8 @@ A plane EM wave hits an interface between media n₁ = 1.5 and n₂ = 2.0 at Bre
 
 A spring-mass system has mass m₀ = 0.5 kg, spring constant k = 2 N/m, and drag coefficient b = 3 kg/s. The additional mass Δm required to make the motion critically damped is ____ kg. (Round to 3 decimal places)
 
+![damped_shm](../assets/svg/damped_shm.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.625`
@@ -215,6 +227,8 @@ Unpolarized light of intensity I₀ passes through 4 identical linear polarizers
 - (B) 9/16
 - (C) 27/64
 - (D) 27/128
+
+![malus_brewster](../assets/svg/malus_brewster.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -289,6 +303,8 @@ If the primary maximum intensity of a 2-slit interference pattern is I₂ and th
 - (C) 2/3
 - (D) 4/9
 
+![fraunhofer](../assets/svg/fraunhofer.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `D`
@@ -318,6 +334,8 @@ If the primary maximum intensity of a 2-slit interference pattern is I₂ and th
 
 A rectangular pulse of width w₁ = 0.5 cm travels on a taut string of linear mass density μ₁ into an attached string of density μ₂ at the same tension T. The transmitted pulse width is w₂ = 0.7 cm. The ratio μ₁ / μ₂ is ____. (Round to 2 decimal places)
 
+![standing_pipe](../assets/svg/standing_pipe.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1.96`
@@ -342,6 +360,8 @@ A rectangular pulse of width w₁ = 0.5 cm travels on a taut string of linear ma
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★`
 
 The shortest distance between an object and its real image formed by a thin convex lens of focal length f = 20 cm is ____ cm. (Integer)
+
+![thin_lens_4f](../assets/svg/thin_lens_4f.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -372,6 +392,8 @@ Two waves E₁ = î A₁ cos(kz − ωt) and E₂ = ĵ A₂ sin(kz − ωt + �
 - (B) φ = π/2 and A₁ = A₂
 - (C) φ = π/2 and A₁ ≠ A₂
 - (D) φ = 0 and A₁ = A₂
+
+![malus_brewster](../assets/svg/malus_brewster.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -443,6 +465,8 @@ A mass hung from a vertical massless spring stretches it statically by Δx and o
 - (C) 4
 - (D) 1
 
+![damped_shm](../assets/svg/damped_shm.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `D`
@@ -477,6 +501,8 @@ A standing wave on a string is y(x,t) = 2A cos(kx) sin(ωt), where k = 2π/λ. W
 - (C) Nodes are at x = (n + 1/2)λ/2
 - (D) Antinodes are at x = nλ/2
 
+![standing_pipe](../assets/svg/standing_pipe.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C,D`
@@ -508,6 +534,8 @@ Two coherent plane waves with k₁ = (2π/λ)(½î − (√3/2)ĵ) and k₂ = 
 - (B) 2λ
 - (C) (√3/2)λ
 - (D) λ
+
+![thin_film_wedge](../assets/svg/thin_film_wedge.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -574,6 +602,8 @@ Two orthogonal SHMs are y₁ = a cos(2ωt) and y₂ = b cos(ωt + φ). If φ = �
 
 A beam E = 4 sin(kz−ωt) î + 2 sin(kz−ωt + π/6) ĵ (V/m) passes through an ideal linear polarizer whose axis makes 60° with the +x-axis. The emerging electric field amplitude (in V/m) is ____. (Round to 2 decimal places)
 
+![malus_brewster](../assets/svg/malus_brewster.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `3.61`
@@ -599,6 +629,8 @@ A beam E = 4 sin(kz−ωt) î + 2 sin(kz−ωt + π/6) ĵ (V/m) passes through
 
 A wedge-shaped soap film (n = 1.25) illuminated normally by λ = 600 nm shows 10 fringes per cm. The wedge angle θ is ____ ×10⁻⁵ rad. (Integer)
 
+![thin_film_wedge](../assets/svg/thin_film_wedge.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `24`
@@ -622,6 +654,8 @@ A wedge-shaped soap film (n = 1.25) illuminated normally by λ = 600 nm shows 10
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★`
 
 A pipe of length L = 1 m closed at one end resonates at f = 400 Hz (speed of sound v = 320 m/s). The number of displacement nodes in the standing wave inside the pipe is ____. (Integer)
+
+![standing_pipe](../assets/svg/standing_pipe.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -652,6 +686,8 @@ In a Newton's rings experiment (λ = 580 nm), there is a small air gap d between
 - (B) 290
 - (C) 580
 - (D) 72.5
+
+![newtons_rings](../assets/svg/newtons_rings.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -687,6 +723,8 @@ Linearly polarized light (λ₀ = 600 nm) hits a retarder plate (n_e − n_o = 0
 - (C) 2
 - (D) 1
 
+![malus_brewster](../assets/svg/malus_brewster.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -716,6 +754,8 @@ Linearly polarized light (λ₀ = 600 nm) hits a retarder plate (n_e − n_o = 0
 
 A crystal in air has critical angle θ_c = 30°. Its Brewster polarizing angle θ_B (in degrees, nearest integer) is ____.
 
+![malus_brewster](../assets/svg/malus_brewster.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `63`
@@ -743,6 +783,8 @@ A uniform stick of length l pivoted at its top end oscillates with small-angle f
 - (B) √(3/2)
 - (C) √2
 - (D) 1/√3
+
+![damped_shm](../assets/svg/damped_shm.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -812,6 +854,8 @@ A particle executes SHM with period T. Let x, v, a be displacement, velocity, an
 - (C) x and v are related by a straight line
 - (D) v and a are related by an ellipse
 
+![damped_shm](../assets/svg/damped_shm.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A,D`
@@ -840,6 +884,8 @@ A particle executes SHM with period T. Let x, v, a be displacement, velocity, an
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A diffraction grating is used in 2nd order (m = 2) to just resolve the sodium doublet λ₁ = 589.0 nm and λ₂ = 589.6 nm. The minimum total number of slits (lines) N that must be illuminated is ____. (Integer)
+
+![fraunhofer](../assets/svg/fraunhofer.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

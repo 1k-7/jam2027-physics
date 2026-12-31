@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 175" width="100%" style="max-width:460px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Standard Moment of Inertia Shapes"><title>Standard Moment of Inertia Shapes</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="230" y="18" text-anchor="middle" class="lbl">Core MOI Table + Parallel Axis: I = I_cm + Md²</text>
+    <!-- Ring -->
+    <circle cx="65" cy="82" r="32" fill="none" stroke="#1d4ed8" stroke-width="6"/>
+    <text x="65" y="135" text-anchor="middle" class="sm" style="font-weight:700">Ring</text>
+    <text x="65" y="152" text-anchor="middle" class="eq">MR²</text>
+    <!-- Disc -->
+    <circle cx="165" cy="82" r="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="165" y="135" text-anchor="middle" class="sm" style="font-weight:700">Disc / Cyl</text>
+    <text x="165" y="152" text-anchor="middle" class="eq">½ MR²</text>
+    <!-- Solid sphere -->
+    <circle cx="270" cy="82" r="32" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+    <ellipse cx="270" cy="82" rx="32" ry="9" fill="none" stroke="#1e3a8a" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="270" y="135" text-anchor="middle" class="sm" style="font-weight:700">Solid Sphere</text>
+    <text x="270" y="152" text-anchor="middle" class="eq">⅖ MR²</text>
+    <!-- Hollow sphere -->
+    <circle cx="380" cy="82" r="32" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+    <ellipse cx="380" cy="82" rx="32" ry="9" fill="none" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="380" y="135" text-anchor="middle" class="sm" style="font-weight:700">Shell</text>
+    <text x="380" y="152" text-anchor="middle" class="eq">⅔ MR²</text>
+    <text x="230" y="168" text-anchor="middle" class="sm">Rod: ML²/12 (center), ML²/3 (end)  |  Perp Axis (2D lamina): I_z = I_x + I_y</text>
+    </svg>

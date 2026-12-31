@@ -368,6 +368,44 @@ td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
 .btn-danger { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
 .btn-danger:hover { background: #fee2e2; }
 
+/* Offline Textbook Math Typography (Zero CDN Needed — Works Perfectly on Android/Termux) */
+.m-sub, .m-sup, sub, sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.45em; }
+sub { bottom: -0.22em; }
+.m-acc {
+  display: inline-block;
+  position: relative;
+  font-style: italic;
+  line-height: 1.05;
+  padding-top: 0.24em;
+}
+.m-acc::before {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -0.18em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  font-size: 0.85em;
+  pointer-events: none;
+}
+.m-dot::before { content: "\02d9"; top: -0.16em; font-size: 1.05em; }
+.m-ddot::before { content: "\00a8"; top: -0.12em; font-size: 0.92em; letter-spacing: -0.05em; }
+.m-hat::before { content: "\02c6"; top: -0.14em; font-size: 0.95em; }
+.m-bar::before { content: "\00af"; top: -0.05em; font-size: 0.92em; }
+.m-sqrt { display: inline-flex; align-items: stretch; vertical-align: baseline; }
+.m-sqrt-sym { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 1.05em; line-height: 1.1; margin-right: 0.05em; }
+.m-sqrt-body { border-top: 1.35px solid currentColor; padding: 0 0.14em; line-height: 1.18; }
+.q-text { font-family: Georgia, "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.02rem; line-height: 1.68; letter-spacing: 0.004em; }
+.formula-list li { font-family: Georgia, "Cambria Math", "STIX Two Math", serif; font-size: 0.93rem; line-height: 1.6; letter-spacing: 0.01em; }
+.opt-btn, .sol-steps li, .box-simple, .box-std, .box-trap, .box-short { line-height: 1.62; }
+
 /* Print Styles */
 @media print {
   .topbar, .nav-bar, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
@@ -384,27 +422,27 @@ td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
       <p class="lead">Final-48-hour rapid revision sheet across all 8 priority-ordered modules. Organizing Institute: IIT Kharagpur · Exam: Sunday, Feb 14, 2027.</p>
       <div class="grid-2"><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#1 Mechanics &amp; General Properties of Matter <span class="badge badge-pyq">16.1%</span></h3>
-      <ul class="formula-list"><li>a_polar = (r̈ − rθ̇²) r̂ + (rθ̈ + 2ṙθ̇) θ̂</li><li>F_cor = −2m(Ω × v_rot),  F_cent = −mΩ × (Ω × r)</li><li>U_eff(r) = U(r) + L²/(2mr²),  T² = (4π²/GM) a³</li><li>e = (r_max − r_min)/(r_max + r_min),  L = m√(2GM r_min r_max/(r_min + r_max))</li><li>P + ½ρv² + ρgh = const  |  v_efflux = √(2gΔh)  |  D_max = H (at h = H/2)</li><li>Chain lift at const v: F = ρ(gH + v²)  |  Jet pressure on flat wall: P = ρv²</li></ul>
+      <ul class="formula-list"><li>a<sub>polar</sub> = (<span class="m-acc m-ddot">r</span> − r<span class="m-acc m-dot">θ</span><sup>2</sup>) <span class="m-acc m-hat">r</span> + (r<span class="m-acc m-ddot">θ</span> + 2<span class="m-acc m-dot">r</span><span class="m-acc m-dot">θ</span>) <span class="m-acc m-hat">θ</span></li><li>F<sub>cor</sub> = −2m(Ω × v<sub>rot</sub>),  F<sub>cent</sub> = −mΩ × (Ω × r)</li><li>U<sub>eff(r)</sub> = U(r) + L<sup>2</sup>/(2mr<sup>2</sup>),  T<sup>2</sup> = (4π<sup>2</sup>/GM) a<sup>3</sup></li><li>e = (r<sub>max</sub> − r<sub>min</sub>)/(r<sub>max</sub> + r<sub>min</sub>),  L = m√(2GM r<sub>min</sub> r<sub>max</sub>/(r<sub>min</sub> + r<sub>max</sub>))</li><li>P + ½ρv<sup>2</sup> + ρgh = const  |  v<sub>efflux</sub> = <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">2gΔh</span></span>  |  D<sub>max</sub> = H (at h = H/2)</li><li>Chain lift at const v: F = ρ(gH + v<sup>2</sup>)  |  Jet pressure on flat wall: P = ρv<sup>2</sup></li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#2 Oscillations, Waves &amp; Optics <span class="badge badge-pyq">15.6%</span></h3>
-      <ul class="formula-list"><li>Damped SHM: ω_d = √(ω₀² − γ²),  Critical: b² = 4km,  Q = ω₀m/b</li><li>v_p = ω/k,  v_g = dω/dk  |  N-slit max: I_N = N² I₁</li><li>Thin film (n_air &lt; n_film &gt; n_sub) bright: 2μt cos r = (m + ½)λ</li><li>Michelson coherence: L_c = c/Δν,  vanishing shift d = c/(2Δν)</li><li>Rayleigh: θ_min = 1.22λ/D (circle)  |  Grating RP = λ/Δλ = mN</li><li>Brewster: tan θ_B = n₂/n₁  |  Optical rot: θ(rad) = (πd/λ)|n_L − n_R|</li></ul>
+      <ul class="formula-list"><li>Damped SHM: ω<sub>d</sub> = <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">ω<sub>0</sub><sup>2</sup> − γ<sup>2</sup></span></span>,  Critical: b<sup>2</sup> = 4km,  Q = ω<sub>0</sub>m/b</li><li>v<sub>p</sub> = ω/k,  v<sub>g</sub> = dω/dk  |  N-slit max: I<sub>N</sub> = N<sup>2</sup> I<sub>1</sub></li><li>Thin film (n<sub>air</sub> &lt; n<sub>film</sub> &gt; n<sub>sub</sub>) bright: 2μt cos r = (m + ½)λ</li><li>Michelson coherence: L<sub>c</sub> = c/Δν,  vanishing shift d = c/(2Δν)</li><li>Rayleigh: θ<sub>min</sub> = 1.22λ/D (circle)  |  Grating RP = λ/Δλ = mN</li><li>Brewster: tan θ<sub>B</sub> = n<sub>2</sub>/n<sub>1</sub>  |  Optical rot: θ(rad) = (πd/λ)|n<sub>L</sub> − n<sub>R</sub>|</li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#3 Electricity &amp; Magnetism <span class="badge badge-pyq">15.0%</span></h3>
-      <ul class="formula-list"><li>U_in/U_out (uniform dielectric sphere) = 1/(5ε_r)</li><li>ρ_b = −∇·P,  σ_b = P·n̂  |  E₁∥ = E₂∥,  D₁⊥ = D₂⊥ (σ_f = 0)</li><li>μ_m/L = q/(2m)  |  |B₂∥ − B₁∥| = μ₀K  |  σ = ωε₀ε_r (J_c = J_d)</li><li>Z = √(R² + (ωL − 1/ωC)²),  ω₀ = 1/√(LC),  ⟨P⟩ = V_rms² R / Z²</li><li>I = ½cε₀E₀² = ½(c/μ₀)B₀²  |  R_normal = [(n₁−n₂)/(n₁+n₂)]²</li></ul>
+      <ul class="formula-list"><li>U<sub>in</sub>/U<sub>out</sub> (uniform dielectric sphere) = 1/(5ε<sub>r</sub>)</li><li>ρ<sub>b</sub> = −∇·P,  σ<sub>b</sub> = P·<span class="m-acc m-hat">n</span>  |  E<sub>1</sub>∥ = E<sub>2</sub>∥,  D<sub>1</sub>⊥ = D<sub>2</sub>⊥ (σ<sub>f</sub> = 0)</li><li>μ<sub>m</sub>/L = q/(2m)  |  |B<sub>2</sub>∥ − B<sub>1</sub>∥| = μ<sub>0</sub>K  |  σ = ωε<sub>0</sub>ε<sub>r</sub> (J<sub>c</sub> = J<sub>d</sub>)</li><li>Z = √(R<sup>2</sup> + (ωL − 1/ωC)<sup>2</sup>),  ω<sub>0</sub> = 1/<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">LC</span></span>,  ⟨P⟩ = V<sub>rms</sub><sup>2</sup> R / Z<sup>2</sup></li><li>I = ½cε<sub>0</sub>E<sub>0</sub><sup>2</sup> = ½(c/μ<sub>0</sub>)B<sub>0</sub><sup>2</sup>  |  R<sub>normal</sub> = [(n<sub>1</sub>−n<sub>2</sub>)/(n<sub>1</sub>+n<sub>2</sub>)]<sup>2</sup></li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#4 Mathematical Methods &amp; Error Analysis <span class="badge badge-pyq">13.7%</span></h3>
-      <ul class="formula-list"><li>Tr(A) = ∑λᵢ,  det(A) = ∏λᵢ,  det(A⁻¹) = 1/det(A)</li><li>λ² − Tr(A)λ + det(A) = 0  (2×2 fast eigenvalues)</li><li>∯ r·n̂ dS = 3V  |  ∇·(rⁿ r) = (n+3)rⁿ  |  ∇×(∇×V) = ∇(∇·V) − ∇²V</li><li>Even f: bₙ = 0  |  Odd f: a₀ = aₙ = 0  |  zⁿ = rⁿ(cos nθ + i sin nθ)</li><li>Z = AᵃBᵇ/Cᶜ ⇒ ΔZ/Z = |a|ΔA/A + |b|ΔB/B + |c|ΔC/C</li></ul>
+      <ul class="formula-list"><li>Tr(A) = ∑λ<sub>i</sub>,  det(A) = ∏λ<sub>i</sub>,  det(A<sup>−1</sup>) = 1/det(A)</li><li>λ<sup>2</sup> − Tr(A)λ + det(A) = 0  (2×2 fast eigenvalues)</li><li>∯ r·<span class="m-acc m-hat">n</span> dS = 3V  |  ∇·(r<sup>n</sup> r) = (n+3)r<sup>n</sup>  |  ∇×(∇×V) = ∇(∇·V) − ∇<sup>2</sup>V</li><li>Even f: b<sub>n</sub> = 0  |  Odd f: a<sub>0</sub> = a<sub>n</sub> = 0  |  z<sup>n</sup> = r<sup>n</sup>(cos nθ + i sin nθ)</li><li>Z = AᵃBᵇ/Cᶜ ⇒ ΔZ/Z = |a|ΔA/A + |b|ΔB/B + |c|ΔC/C</li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#5 Kinetic Theory, Thermodynamics &amp; Stat Mech <span class="badge badge-pyq">13.3%</span></h3>
-      <ul class="formula-list"><li>v_p : v_avg : v_rms = √2 : √(8/π) : √3  |  λ = k_BT/(√2 π d² P)</li><li>η_gas = ⅓ρv_avg λ ∝ √T (indep of P)  |  vdW: Z_c = 3/8, T_c = 8a/(27Rb)</li><li>ΔS = nC_V ln(T₂/T₁) + nR ln(V₂/V₁)  |  Carnot η = 1 − T_L/T_H</li><li>dP/dT = L/[T(V₂−V₁)]  |  C_P − C_V = TVβ²/κ_T  |  (∂β/∂P)_T = −(∂κ_T/∂T)_P</li><li>⟨E⟩ = −∂ln Z/∂β  |  u(λ) = (c/λ²)u(ν)  |  P_FD &gt; P_MB &gt; P_BE</li></ul>
+      <ul class="formula-list"><li>v<sub>p</sub> : v<sub>avg</sub> : v<sub>rms</sub> = √2 : <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">8/π</span></span> : √3  |  λ = k<sub>BT</sub>/(√2 π d<sup>2</sup> P)</li><li>η<sub>gas</sub> = ⅓ρv<sub>avg</sub> λ ∝ √T (indep of P)  |  vdW: Z<sub>c</sub> = 3/8, T<sub>c</sub> = 8a/(27Rb)</li><li>ΔS = nC<sub>V</sub> ln(T<sub>2</sub>/T<sub>1</sub>) + nR ln(V<sub>2</sub>/V<sub>1</sub>)  |  Carnot η = 1 − T<sub>L</sub>/T<sub>H</sub></li><li>dP/dT = L/[T(V<sub>2</sub>−V<sub>1</sub>)]  |  C<sub>P</sub> − C<sub>V</sub> = TVβ<sup>2</sup>/κ<sub>T</sub>  |  (∂β/∂P)_T = −(∂κ<sub>T</sub>/∂T)_P</li><li>⟨E⟩ = −∂ln Z/∂β  |  u(λ) = (c/λ<sup>2</sup>)u(ν)  |  P<sub>FD</sub> &gt; P<sub>MB</sub> &gt; P<sub>BE</sub></li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#6 Quantum Mechanics &amp; Modern Physics <span class="badge badge-pyq">10.6%</span></h3>
-      <ul class="formula-list"><li>γ = 1/√(1−β²),  E² = p²c² + m²c⁴,  Δs² = c²Δt² − Δr²</li><li>Δλ = (h/m_e c)(1 − cos θ)  |  K_α: 1/λ = R(Z−1)²(3/4)</li><li>1D Box: Eₙ = n²π²ℏ²/(2mL²)  |  SHO: Eₙ = (n + ½)ℏω</li><li>Step E&gt;V₀: R = [(k₁−k₂)/(k₁+k₂)]²  |  E&lt;V₀: |ψ|² ∝ e^{−2κx}</li><li>R = R₀A^{1/3}  |  N = N₀e^{−λt}, T_{1/2} = ln2/λ  |  Secular: N_B/N_A = λ_A/λ_B</li></ul>
+      <ul class="formula-list"><li>γ = 1/<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">1−β<sup>2</sup></span></span>,  E<sup>2</sup> = p<sup>2</sup>c<sup>2</sup> + m<sup>2</sup>c<sup>4</sup>,  Δs<sup>2</sup> = c<sup>2</sup>Δt<sup>2</sup> − Δr<sup>2</sup></li><li>Δλ = (h/m<sub>e</sub> c)(1 − cos θ)  |  K_α: 1/λ = R(Z−1)<sup>2</sup>(3/4)</li><li>1D Box: E<sub>n</sub> = n<sup>2</sup>π<sup>2</sup>ℏ<sup>2</sup>/(2mL<sup>2</sup>)  |  SHO: E<sub>n</sub> = (n + ½)ℏω</li><li>Step E&gt;V<sub>0</sub>: R = [(k<sub>1</sub>−k<sub>2</sub>)/(k<sub>1</sub>+k<sub>2</sub>)]<sup>2</sup>  |  E&lt;V<sub>0</sub>: |ψ|<sup>2</sup> ∝ e<sup>−2κx</sup></li><li>R = R<sub>0</sub>A<sup>1/3</sup>  |  N = N<sub>0</sub>e<sup>−λt</sup>, T<sub>1/2</sub> = ln2/λ  |  Secular: N<sub>B</sub>/N<sub>A</sub> = λ<sub>A</sub>/λ<sub>B</sub></li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#7 Semiconductor Devices &amp; Electronics <span class="badge badge-pyq">8.7%</span></h3>
-      <ul class="formula-list"><li>r_ac = ηV_T/I (V_T ≈ 26 mV)  |  Zener: V_i,min = V_Z(1+R_S/R_L), V_i,max = V_Z+R_S(I_L+I_ZM)</li><li>BJT: I_C = βI_B, I_E = (β+1)I_B  |  Barkhausen: Aβ = 1∠0°</li><li>Op-Amp: V₊ = V₋, I₊ = I₋ = 0  |  V_out = A_d(V_d + V_cm/CMRR)</li><li>De Morgan: (AB)&#x27; = A&#x27; + B&#x27;, (A+B)&#x27; = A&#x27;B&#x27;  |  XOR = A&#x27;B + AB&#x27;</li></ul>
+      <ul class="formula-list"><li>r<sub>ac</sub> = ηV<sub>T</sub>/I (V<sub>T</sub> ≈ 26 mV)  |  Zener: V<sub>i,min</sub> = V<sub>Z</sub>(1+R<sub>S</sub>/R<sub>L</sub>), V<sub>i,max</sub> = V<sub>Z</sub>+R<sub>S</sub>(I<sub>L</sub>+I<sub>ZM</sub>)</li><li>BJT: I<sub>C</sub> = βI<sub>B</sub>, I<sub>E</sub> = (β+1)I<sub>B</sub>  |  Barkhausen: Aβ = 1∠0°</li><li>Op-Amp: V<sub>+</sub> = V<sub>−</sub>, I<sub>+</sub> = I<sub>−</sub> = 0  |  V<sub>out</sub> = A<sub>d</sub>(V<sub>d</sub> + V<sub>cm</sub>/CMRR)</li><li>De Morgan: (AB)&#x27; = A&#x27; + B&#x27;, (A+B)&#x27; = A&#x27;B&#x27;  |  XOR = A&#x27;B + AB&#x27;</li></ul>
     </div><div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#8 Solid State Physics <span class="badge badge-pyq">7.0%</span></h3>
-      <ul class="formula-list"><li>ρ = nM / (N_A a³)  |  d_hkl = a / √(h²+k²+l²)  |  2d sin θ = nλ</li><li>SC: APF 52% | BCC: 68% (h+k+l even) | FCC: 74% (all even/odd)</li><li>np = n_i²  |  p ≈ n_i²/N_d  |  E_F(3D metal) ∝ n^{2/3}</li><li>Intrinsic ln σ slope = −E_g/(2k_B)  |  n_max = ⌊2d/λ⌋</li></ul>
+      <ul class="formula-list"><li>ρ = nM / (N<sub>A</sub> a<sup>3</sup>)  |  d<sub>hkl</sub> = a / <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">h<sup>2</sup>+k<sup>2</sup>+l<sup>2</sup></span></span>  |  2d sin θ = nλ</li><li>SC: APF 52% | BCC: 68% (h+k+l even) | FCC: 74% (all even/odd)</li><li>np = n<sub>i</sub><sup>2</sup>  |  p ≈ n<sub>i</sub><sup>2</sup>/N<sub>d</sub>  |  E<sub>F</sub>(3D metal) ∝ n<sup>2/3</sup></li><li>Intrinsic ln σ slope = −E<sub>g</sub>/(2k<sub>B</sub>)  |  n<sub>max</sub> = ⌊2d/λ⌋</li></ul>
     </div></div>
     </main></body></html>

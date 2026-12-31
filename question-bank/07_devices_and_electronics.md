@@ -425,6 +425,8 @@ An NPN silicon transistor (β = 100, V_BE = 0.7 V, V_CE,sat = 0.2 V) drives a co
 
 A Zener diode regulator has V_in = 15 V, series resistor R_s = 200 Ω, Zener voltage V_Z = 5 V, minimum Zener current I_Z,min = 10 mA, and maximum Zener current I_Z,max = 40 mA. The ratio of maximum to minimum load resistance R_L,max / R_L,min is ____. (Round to 1 decimal place)
 
+![zener](../assets/svg/zener.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `4.0`
@@ -454,6 +456,8 @@ An ideal inverting Op-Amp differentiator has input capacitor C = 1 μF and feedb
 - (B) +0.2 V
 - (C) −2.0 V
 - (D) Linearly rising ramp
+
+![opamp](../assets/svg/opamp.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -489,6 +493,8 @@ The Boolean expression Y = (A·B)' + A'·B simplifies identically to:
 - (C) A'·B'
 - (D) A + B
 
+![logic_nand_xor](../assets/svg/logic_nand_xor.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -523,6 +529,8 @@ The MINIMUM number of 2-input NAND gates required to implement a 2-input XOR gat
 - (B) 4
 - (C) 5
 - (D) 6
+
+![logic_nand_xor](../assets/svg/logic_nand_xor.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -582,6 +590,8 @@ An input V_in = 10 sin(ωt) V passes through a series resistor R to the output t
 - (C) +2.3 V
 - (D) +10.0 V
 
+![diode_clipper](../assets/svg/diode_clipper.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -612,6 +622,8 @@ An input V_in = 10 sin(ωt) V passes through a series resistor R to the output t
 
 Two ideal inverting Op-Amp stages are cascaded. Stage 1 has R₁ = 2 kΩ, R_f1 = 10 kΩ. Stage 2 has R₂ = 5 kΩ, R_f2 = 15 kΩ. If V_in = +0.5 V, the final output V_out (in V) is ____. (Round to 1 decimal place)
 
+![opamp](../assets/svg/opamp.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `7.5`
@@ -636,6 +648,8 @@ Two ideal inverting Op-Amp stages are cascaded. Stage 1 has R₁ = 2 kΩ, R_f1 =
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 A BJT uses voltage-divider bias with V_CC = 12 V, R₁ = 30 kΩ (top), R₂ = 10 kΩ (bottom), R_E = 1.1 kΩ, R_C = 2 kΩ, V_BE = 0.7 V, and very large β (I_B ≈ 0). The collector voltage V_C with respect to ground (in V) is ____. (Round to 1 decimal place)
+
+![bjt_divider](../assets/svg/bjt_divider.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -666,6 +680,8 @@ As temperature T is raised from 300 K toward the intrinsic regime (very high T),
 - (B) Moves upward into the conduction band
 - (C) Remains strictly fixed at E_C − 0.05 eV
 - (D) Moves downward into the valence band
+
+![pn_junction_e](../assets/svg/pn_junction_e.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -757,6 +773,8 @@ A plot of ln(σ) versus 1/T (with T in Kelvin) for an intrinsic semiconductor is
 
 A full-wave bridge rectifier driven by a 50 Hz AC supply feeds a load R_L = 1 kΩ with a filter capacitor C = 500 μF. Assuming peak voltage V_p = 10 V, the approximate peak-to-peak ripple voltage V_r(pp) (in V) is ____. (Round to 2 decimal places)
 
+![diode_clipper](../assets/svg/diode_clipper.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.20`
@@ -781,6 +799,8 @@ A full-wave bridge rectifier driven by a 50 Hz AC supply feeds a load R_L = 1 k�
 
 An ideal non-inverting Op-Amp has R₁ = 4 kΩ (to ground) and R_f = 12 kΩ (feedback). If the output is V_out = 8 V, the input voltage V_in (in V) is ____. (Round to 1 decimal place)
 
+![opamp](../assets/svg/opamp.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `2.0`
@@ -804,6 +824,8 @@ An ideal non-inverting Op-Amp has R₁ = 4 kΩ (to ground) and R_f = 12 kΩ (fee
 
 A BJT has common-base current gain α = 0.98. Its common-emitter current gain β is ____. (Integer)
 
+![bjt_ce](../assets/svg/bjt_ce.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `49`
@@ -825,6 +847,8 @@ A BJT has common-base current gain α = 0.98. Its common-emitter current gain β
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `1M` · Relevance `★★★★★`
 
 Silicon at 300 K has intrinsic carrier concentration n_i = 1.5 × 10¹⁰ cm⁻³. It is doped with N_d = 4.5 × 10¹⁶ cm⁻³ donor atoms (fully ionized). The equilibrium hole concentration p₀ is ____ × 10³ cm⁻³. (Integer)
+
+![ln_sigma_inv_t](../assets/svg/ln_sigma_inv_t.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

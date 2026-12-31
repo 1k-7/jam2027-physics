@@ -7,6 +7,8 @@
 
 A 1D quantum harmonic oscillator is in the normalized state ψ(x) = ∑_{n=0}^∞ (1/√2)^{n+1} φ_n(x), where {φ_n} are orthonormal energy eigenstates. The expectation value of energy ⟨E⟩, in units of h√(k/m)/π (= 2ℏω), is ____. (Round to 2 decimal places)
 
+![sho_qc](../assets/svg/sho_qc.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.75`
@@ -38,6 +40,8 @@ A quantum harmonic oscillator potential is changed from V₁(x) = ½kx² to V₂
 - (B) −6
 - (C) −12
 - (D) −18
+
+![sho_qc](../assets/svg/sho_qc.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -105,6 +109,8 @@ The ground-state energy of a particle in a 1D infinite well of width L₁ equals
 
 An electron (m = 9.1×10⁻³¹ kg) is trapped in a 1D infinite box of width L = 10 Å. It drops from the first excited state (n = 2) to the ground state (n = 1). Using h = 6.625×10⁻³⁴ J·s and c = 3×10⁸ m/s, the emitted photon wavelength (in μm) is ____. (Round to 1 decimal place)
 
+![inf_well](../assets/svg/inf_well.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1.1 (range 0.9–1.3)`
@@ -134,6 +140,8 @@ A particle is trapped in a 3D cubic infinite potential well of side a. The degen
 - (B) 3
 - (C) 6
 - (D) 9
+
+![inf_well](../assets/svg/inf_well.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -194,6 +202,8 @@ Neutrons of energy E = 8 MeV hit a potential step of height V₀ = 48 MeV. Using
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 An electron of energy E moves toward a finite potential step of height U₀ with reflection coefficient R = [(p₁ − p₂)/(p₁ + p₂)]². In the high-energy limit E ≫ U₀, R ≈ U₀² / (n E²). The integer n is ____.
+
+![step_above](../assets/svg/step_above.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -284,6 +294,8 @@ Muons have proper lifetime τ₀ = 2.2×10⁻⁶ s. To travel a ground-frame dis
 
 A fission device at rest explodes into two fragments of rest masses m and 0.5m moving apart with speeds c/3 and c/2, respectively. If the original rest mass was f·m, the value of f is ____. (Round to 2 decimal places)
 
+![minkowski](../assets/svg/minkowski.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `1.62 (range 1.60–1.64)`
@@ -339,6 +351,8 @@ In the decay chain A → B → C with half-lives (T₁/₂)_B < (T₁/₂)_A (de
 - (C) λ_A / λ_B
 - (D) λ_B / (λ_B − λ_A)
 
+![radio_decay](../assets/svg/radio_decay.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -374,6 +388,8 @@ A particle in 0 ≤ x ≤ 2 has normalized wavefunction ψ(x) = (1/√5)[cos(2π
 - (C) 4
 - (D) 5
 
+![inf_well](../assets/svg/inf_well.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `C`
@@ -408,6 +424,8 @@ A harmonic oscillator is in ψ = c₀φ₀ + c₁φ₁, where c₀ and c₁ are 
 - (B) Purely real
 - (C) Zero
 - (D) Complex with non-zero real & imaginary parts
+
+![sho_qc](../assets/svg/sho_qc.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -535,6 +553,8 @@ A particle (m = 10⁻²⁰ kg) orbits in a circle of radius r = 1 nm with speed 
 
 An electron accelerated through V = 200 V passes normally through a slit of width Δx = 1.0 nm. Taking Δx Δp_x ≈ ℏ/2 (ℏ = 1.054×10⁻³⁴ J·s, m = 9.11×10⁻³¹ kg, e = 1.6×10⁻¹⁹ C), the max scattering angle θ ≈ Δp_x / p is α×10⁻³ rad. Find integer α.
 
+![fraunhofer](../assets/svg/fraunhofer.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `7`
@@ -599,6 +619,8 @@ A relativistic particle (rest mass 2m, speed v = βc along +x) collides head-on 
 - (C) (m/2) √[(9 − β²) / (2 − β²)]
 - (D) (m/4) √[(1 − β²) / (2 − β²)]
 
+![minkowski](../assets/svg/minkowski.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `A`
@@ -633,6 +655,8 @@ A particle of mass m has wavefunction ψ(x,t) = α x² e^{−βx} e^{−iγt/ℏ
 - (B) −γ + (ℏ²/2m)[2/x² + 4β/x + β²]
 - (C) γ + (ℏ²/2m)[2/x² + 4β/x − β²]
 - (D) γ + (ℏ²/2m)[−2/x² − 4β/x + β²]
+
+![step_pot](../assets/svg/step_pot.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -670,6 +694,8 @@ Using SEMF B(A, Z) = a₁A − a₂A^{2/3} − a₃Z²/A^{1/3} − a₄(A−2Z)�
 - (C) proportional to N²
 - (D) constant
 
+![binding_curve](../assets/svg/binding_curve.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B`
@@ -699,6 +725,8 @@ Using SEMF B(A, Z) = a₁A − a₂A^{2/3} − a₃Z²/A^{1/3} − a₄(A−2Z)�
 
 Frames F₁ moves at c/2 w.r.t. F₀, F₂ moves at c/2 w.r.t. F₁, and a particle moves at c/2 w.r.t. F₂ (all along +x). The particle's speed w.r.t. F₀ is f·c. Find f. (Round to 2 decimal places)
 
+![minkowski](../assets/svg/minkowski.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `0.93`
@@ -722,6 +750,8 @@ Frames F₁ moves at c/2 w.r.t. F₀, F₂ moves at c/2 w.r.t. F₁, and a parti
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★`
 
 1 g of ²³²Th (T₁/₂ = 4.4×10¹⁷ s, N_A = 6.023×10²³) shows an average measured α-count rate of 3000 s⁻¹. The detector efficiency is ____. (Round to 2 decimal places)
+
+![radio_decay](../assets/svg/radio_decay.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -753,6 +783,8 @@ Five non-interacting spin-½ electrons sit in a 1D infinite well of width a at T
 - (C) 5π²ℏ²/(2ma²)
 - (D) 9π²ℏ²/(2ma²)
 
+![inf_well](../assets/svg/inf_well.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `D`
@@ -782,6 +814,8 @@ Five non-interacting spin-½ electrons sit in a 1D infinite well of width a at T
 **Tags:** Tier `T1` · Difficulty `Medium` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 Twenty (20) non-interacting spin-½ particles sit in a 3D isotropic harmonic oscillator potential of frequency ω. The total ground-state energy of the system, in units of ℏω, is ____. (Integer)
+
+![sho_qc](../assets/svg/sho_qc.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
@@ -813,6 +847,8 @@ In Compton scattering of incident photons of wavelength λ off stationary electr
 - (C) Δλ = 0 for all scattering angles
 - (D) Δλ / λ increases with increasing scattering angle θ (from 0° to 180°)
 
+![compton_scatter](../assets/svg/compton_scatter.svg)
+
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 
 **Verified Answer:** `B,D`
@@ -840,6 +876,8 @@ In Compton scattering of incident photons of wavelength λ off stationary electr
 **Tags:** Tier `T1` · Difficulty `Easy` · Type `NAT` · `2M` · Relevance `★★★★★`
 
 Calculate the wavelength of characteristic K_α X-ray photons emitted by Molybdenum (Z = 42). Use Rydberg constant R = 1.09×10⁷ m⁻¹. Answer in Å (round to 2 decimal places).
+
+![compton_scatter](../assets/svg/compton_scatter.svg)
 
 <details><summary><strong>Show Detailed Solution &amp; Reasoning</strong></summary>
 

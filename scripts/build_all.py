@@ -19,7 +19,9 @@ sys.path.insert(0, str(BASE / "scripts"))
 from copy import deepcopy
 from data_metadata import EXAM_INFO, CUTOFFS, AIR_TARGETS, MODULES, YEARS, SPRINT_45_DAY_PLAN
 from svg_lib import chart_unit_weightage, chart_cutoffs, DIAGRAMS
+import re
 from svg_extra import EXTRA_DIAGRAMS
+from svg_more import MORE_DIAGRAMS
 from build_notes import NOTES_MODULES
 from build_notes_deep import DEEP_NOTES_ADDENDUM
 from build_questions_part1 import QUESTIONS_PART1
@@ -55,6 +57,100 @@ ALL_QUESTIONS = (
 def esc(s):
     return html.escape(str(s if s is not None else ""))
 
+# Attach specific, relevant diagrams everywhere applicable (total 59 SVGs!)
+EXPLICIT_SVG_MAP = {
+    "PH-MECH-001": "circ_vel_dv",
+    "PH-MECH-003": "polar", "PH-MECH-022": "polar",
+    "PH-MECH-004": "kepler_ellipse", "PH-MECH-024": "kepler_ellipse", "PH-MECH-027": "kepler_ellipse",
+    "PH-MECH-005": "eff_potential", "PH-MECH-012": "eff_potential", "PH-MECH-014": "eff_potential", "PH-MECH-020": "eff_potential",
+    "PH-MECH-007": "moi_shapes", "PH-MECH-011": "moi_shapes", "PH-MECH-018": "moi_shapes", "PH-MECH-023": "moi_shapes", "PH-MECH-026": "moi_shapes",
+    "PH-MECH-008": "torricelli_jet", "PH-MECH-010": "torricelli_jet",
+    "PH-MECH-009": "collision_2d", "PH-MECH-019": "collision_2d",
+    "PH-MECH-013": "sho_qc", "PH-MECH-028": "polar",
+    "PH-OPT-001": "malus_brewster", "PH-OPT-006": "malus_brewster", "PH-OPT-008": "malus_brewster", "PH-OPT-013": "malus_brewster", "PH-OPT-019": "malus_brewster", "PH-OPT-023": "malus_brewster", "PH-OPT-024": "malus_brewster",
+    "PH-OPT-002": "thin_film_wedge", "PH-OPT-003": "thin_film_wedge", "PH-OPT-017": "thin_film_wedge", "PH-OPT-020": "thin_film_wedge",
+    "PH-OPT-022": "newtons_rings",
+    "PH-OPT-004": "fraunhofer", "PH-OPT-010": "fraunhofer", "PH-OPT-028": "fraunhofer",
+    "PH-OPT-007": "damped_shm", "PH-OPT-015": "damped_shm", "PH-OPT-025": "damped_shm", "PH-OPT-027": "damped_shm",
+    "PH-OPT-011": "standing_pipe", "PH-OPT-016": "standing_pipe", "PH-OPT-021": "standing_pipe",
+    "PH-OPT-012": "thin_lens_4f",
+    "PH-EM-001": "concentric_shells", "PH-EM-027": "concentric_shells",
+    "PH-EM-003": "gauss_sphere", "PH-EM-014": "gauss_sphere", "PH-EM-022": "gauss_sphere",
+    "PH-EM-005": "em_wave_triad", "PH-EM-010": "em_wave_triad", "PH-EM-016": "em_wave_triad", "PH-EM-019": "em_wave_triad",
+    "PH-EM-006": "rlc_phasor", "PH-EM-013": "rlc_phasor", "PH-EM-023": "rlc_phasor",
+    "PH-EM-008": "em_bc", "PH-EM-009": "em_bc",
+    "PH-EM-024": "rl_transient",
+    "PH-EM-028": "image_charge",
+    "PH-MATH-001": "error_bell", "PH-MATH-012": "error_bell", "PH-MATH-028": "error_bell",
+    "PH-MATH-005": "complex_plane", "PH-MATH-017": "complex_plane", "PH-MATH-018": "complex_plane",
+    "PH-MATH-007": "vec_thms", "PH-MATH-009": "vec_thms", "PH-MATH-019": "vec_thms", "PH-MATH-027": "vec_thms",
+    "PH-MATH-008": "fourier_parity", "PH-MATH-022": "fourier_parity",
+    "PH-MATH-010": "damped_shm", "PH-MATH-013": "damped_shm",
+    "PH-THM-001": "carnot", "PH-THM-014": "carnot", "PH-THM-015": "carnot", "PH-THM-020": "carnot", "PH-THM-021": "carnot", "PH-THM-023": "carnot", "PH-THM-024": "carnot", "PH-THM-025": "carnot", "PH-THM-026": "carnot",
+    "PH-THM-003": "thermo_square", "PH-THM-004": "thermo_square", "PH-THM-027": "thermo_square",
+    "PH-THM-006": "mb_dist", "PH-THM-008": "mb_dist", "PH-THM-016": "mb_dist", "PH-THM-022": "mb_dist",
+    "PH-THM-011": "blackbody_wien", "PH-THM-019": "blackbody_wien",
+    "PH-THM-012": "phase1",
+    "PH-THM-010": "fermi_p",
+    "PH-QM-001": "sho_qc", "PH-QM-002": "sho_qc", "PH-QM-014": "sho_qc", "PH-QM-026": "sho_qc",
+    "PH-QM-004": "inf_well", "PH-QM-005": "inf_well", "PH-QM-013": "inf_well", "PH-QM-025": "inf_well",
+    "PH-QM-007": "step_above", "PH-QM-021": "step_pot",
+    "PH-QM-010": "minkowski", "PH-QM-020": "minkowski", "PH-QM-023": "minkowski",
+    "PH-QM-012": "radio_decay", "PH-QM-024": "radio_decay",
+    "PH-QM-018": "fraunhofer",
+    "PH-QM-022": "binding_curve",
+    "PH-QM-027": "compton_scatter", "PH-QM-028": "compton_scatter",
+    "PH-EL-013": "bjt_ce", "PH-EL-021": "bjt_divider", "PH-EL-027": "bjt_ce",
+    "PH-EL-014": "zener",
+    "PH-EL-015": "opamp", "PH-EL-020": "opamp", "PH-EL-026": "opamp",
+    "PH-EL-016": "logic_nand_xor", "PH-EL-017": "logic_nand_xor",
+    "PH-EL-019": "diode_clipper", "PH-EL-025": "diode_clipper",
+    "PH-EL-022": "pn_junction_e", "PH-EL-023": "pn_junction_e",
+    "PH-EL-024": "ln_sigma_inv_t", "PH-EL-028": "ln_sigma_inv_t",
+    "PH-SSP-001": "crystal_cells", "PH-SSP-002": "crystal_cells", "PH-SSP-006": "crystal_cells", "PH-SSP-007": "crystal_cells", "PH-SSP-014": "crystal_cells", "PH-SSP-016": "crystal_cells", "PH-SSP-018": "crystal_cells", "PH-SSP-023": "crystal_cells", "PH-SSP-028": "crystal_cells",
+    "PH-SSP-005": "miller_planes", "PH-SSP-010": "miller_planes", "PH-SSP-015": "miller_planes", "PH-SSP-019": "miller_planes", "PH-SSP-022": "miller_planes",
+    "PH-SSP-008": "bragg", "PH-SSP-009": "bragg", "PH-SSP-020": "bragg", "PH-SSP-021": "bragg",
+    "PH-SSP-011": "fermi_dos_3d", "PH-SSP-025": "fermi_dos_3d",
+    "PH-SSP-017": "cv_low_t",
+    "PH-SSP-024": "hall_effect",
+    "PH-SSP-026": "compton_scatter",
+    "PH-SSP-027": "sc_bc_curve",
+    "PH-SSP-003": "ln_sigma_inv_t",
+}
+
+def apply_svg_map(questions):
+    out = []
+    for q in questions:
+        qc = dict(q)
+        if qc["id"] in EXPLICIT_SVG_MAP:
+            qc["svg_key"] = EXPLICIT_SVG_MAP[qc["id"]]
+        out.append(qc)
+    return out
+
+ALL_QUESTIONS = apply_svg_map(ALL_QUESTIONS)
+
+_UNI_SUP = str.maketrans({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"−","ⁿ":"n"})
+_UNI_SUB = str.maketrans({"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","₊":"+","₋":"−","ₙ":"n","ᵢ":"i","ᵣ":"r"})
+
+def fmt_math_html(s):
+    t = esc(s)
+    t = re.sub(r"([A-Za-zΑ-Ωα-ω])\u0308", r'<span class="m-acc m-ddot">\1</span>', t)
+    t = re.sub(r"([A-Za-zΑ-Ωα-ω])\u0307", r'<span class="m-acc m-dot">\1</span>', t)
+    t = re.sub(r"([A-Za-zΑ-Ωα-ω])\u0302", r'<span class="m-acc m-hat">\1</span>', t)
+    t = re.sub(r"([A-Za-z0-9])\u0304", r'<span class="m-acc m-bar">\1</span>', t)
+    t = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ]+", lambda m: f"<sup>{m.group(0).translate(_UNI_SUP)}</sup>", t)
+    t = re.sub(r"[₀₁₂₃₄₅₆₇₈₉₊₋ₙᵢᵣ]+", lambda m: f"<sub>{m.group(0).translate(_UNI_SUB)}</sub>", t)
+    t = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", t)
+    t = re.sub(r"\^\(([^()]+)\)", r"<sup>\1</sup>", t)
+    t = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", t)
+    t = re.sub(r"([A-Za-z0-9α-ωΑ-Ω°\)\]])\^(-?[A-Za-z0-9]+(?:\.[0-9]+)?)", r"\1<sup>\2</sup>", t)
+    t = re.sub(r"([A-Za-zα-ωΑ-ΩΔ∂σπεμβλρταγΦΨ])_([A-Za-z0-9]+(?:,[A-Za-z0-9]+)?(?:\([a-z]+\))?)", r"\1<sub>\2</sub>", t)
+    t = re.sub(r"√\[([^\[\]]+)\]", r'<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">\1</span></span>', t)
+    t = re.sub(r"√\(([^()]+)\)", r'<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">\1</span></span>', t)
+    t = t.replace("</sup><sup>", "").replace("</sub><sub>", "")
+    return t
+
+
 def build_svgs():
     svg_dir = BASE / "assets" / "svg"
     svg_dir.mkdir(parents=True, exist_ok=True)
@@ -65,6 +161,8 @@ def build_svgs():
     for k, fn in DIAGRAMS.items():
         svgs[k] = fn()
     for k, fn in EXTRA_DIAGRAMS.items():
+        svgs[k] = fn()
+    for k, fn in MORE_DIAGRAMS.items():
         svgs[k] = fn()
     for k, content in svgs.items():
         (svg_dir / f"{k}.svg").write_text(content, encoding="utf-8")
@@ -588,13 +686,13 @@ def build_portals_and_printable(meta, questions, svgs):
           <div class="card">
             <h3>{i}. {esc(c['topic'])}</h3>
             <div class="dual-grid">
-              <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>{esc(c['simple'])}</div>
-              <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>{esc(c['standard'])}</div>
+              <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>{fmt_math_html(c['simple'])}</div>
+              <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>{fmt_math_html(c['standard'])}</div>
             </div>
-            <div class="box-trap"><span class="box-lbl">⚠ Trap</span>{esc(c['trap'])}</div>
+            <div class="box-trap"><span class="box-lbl">⚠ Trap</span>{fmt_math_html(c['trap'])}</div>
           </div>""" for i, c in enumerate(n["concepts"], 1))
-        t_html = "".join(f"""<div class="card"><h3>{esc(t['caption'])}</h3><table><thead><tr>{"".join(f"<th>{esc(h)}</th>" for h in t['headers'])}</tr></thead><tbody>{"".join("<tr>"+"".join(f"<td>{esc(v)}</td>" for v in r)+"</tr>" for r in t['rows'])}</tbody></table></div>""" for t in n.get("tables", []))
-        f_html = "".join(f"<li>{esc(f)}</li>" for f in n["formula_card"])
+        t_html = "".join(f"""<div class="card"><h3>{esc(t['caption'])}</h3><table><thead><tr>{"".join(f"<th>{esc(h)}</th>" for h in t['headers'])}</tr></thead><tbody>{"".join("<tr>"+"".join(f"<td>{fmt_math_html(v)}</td>" for v in r)+"</tr>" for r in t['rows'])}</tbody></table></div>""" for t in n.get("tables", []))
+        f_html = "".join(f"<li>{fmt_math_html(f)}</li>" for f in n["formula_card"])
         n_blocks.append(f"""<section style="page-break-before:always;">
           <h2>Priority #{m['num']}: {esc(m['title'])} ({m['share_pct']}% · {esc(m['difficulty'])})</h2>
           <p class="lead">{esc(n['summary'])}</p>
@@ -616,21 +714,21 @@ def build_portals_and_printable(meta, questions, svgs):
         qs = [q for q in questions if q["module_id"] == m["id"]]
         items = []
         for q in qs:
-            opts = "".join(f"<li>{esc(o)}</li>" for o in q.get("options", []))
-            steps = "".join(f"<li>{esc(s)}</li>" for s in q["steps"])
-            elim = "".join(f"<li><strong>({esc(k)})</strong> {esc(v)}</li>" for k, v in (q.get("eliminations") or {}).items())
+            opts = "".join(f"<li>{fmt_math_html(o)}</li>" for o in q.get("options", []))
+            steps = "".join(f"<li>{fmt_math_html(s)}</li>" for s in q["steps"])
+            elim = "".join(f"<li><strong>({esc(k)})</strong> {fmt_math_html(v)}</li>" for k, v in (q.get("eliminations") or {}).items())
             svg_h = svgs.get(q.get("svg_key",""), "") if q.get("svg_key") else ""
             items.append(f"""<div class="q-card">
               <div class="q-meta"><strong>{esc(q['id'])}</strong> · <span class="badge badge-pyq">{esc(q['source'])}</span> <span class="badge">{esc(q['difficulty'])}</span> <span class="badge">{esc(q['qtype'])} {q['marks']}M</span></div>
-              <p><strong>{esc(q['subtopic'])}:</strong> {esc(q['question'])}</p>
+              <p><strong>{esc(q['subtopic'])}:</strong> {fmt_math_html(q['question'])}</p>
               {f'<ul>{opts}</ul>' if opts else ''}
               {svg_h}
               <p><strong>Answer:</strong> <span style="color:#059669;font-weight:700">{esc(q['answer'])}</span></p>
-              <div class="box-simple"><span class="box-lbl">Core Intuition</span>{esc(q['why_core'])}</div>
+              <div class="box-simple"><span class="box-lbl">Core Intuition</span>{fmt_math_html(q['why_core'])}</div>
               <ol class="sol-steps">{steps}</ol>
               {f'<ul style="font-size:0.84rem;">{elim}</ul>' if elim else ''}
-              <div class="box-trap"><span class="box-lbl">Trap</span>{esc(q['trap'])}</div>
-              <div class="box-short"><span class="box-lbl">Shortcut</span>{esc(q['shortcut'])}</div>
+              <div class="box-trap"><span class="box-lbl">Trap</span>{fmt_math_html(q['trap'])}</div>
+              <div class="box-short"><span class="box-lbl">Shortcut</span>{fmt_math_html(q['shortcut'])}</div>
             </div>""")
         q_blocks.append(f'<section style="page-break-before:always;"><h2>#{m["num"]} {esc(m["title"])} ({len(qs)} Core Questions)</h2>{"".join(items)}</section>')
     qbank_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Core Question Bank ({len(questions)} Solved)</title><style>{PORTAL_CSS} body{{background:#fff;}}</style></head>
@@ -645,7 +743,7 @@ def build_portals_and_printable(meta, questions, svgs):
     # Printable Formula Vault (PDF-ready source)
     v_blocks = "".join(f"""<div class="card" style="break-inside:avoid;">
       <h3 style="margin-bottom:4px;">#{mod_map[n['module_id']]['num']} {esc(mod_map[n['module_id']]['title'])} <span class="badge badge-pyq">{mod_map[n['module_id']]['share_pct']}%</span></h3>
-      <ul class="formula-list">{"".join(f"<li>{esc(f)}</li>" for f in n['formula_card'])}</ul>
+      <ul class="formula-list">{"".join(f"<li>{fmt_math_html(f)}</li>" for f in n['formula_card'])}</ul>
     </div>""" for n in NOTES_DEEP)
     vault_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Formula Lock Vault</title><style>{PORTAL_CSS} body{{background:#fff;font-size:9.5pt;}} .formula-list li{{padding:4px 8px;font-size:0.78rem;}}</style></head>
     <body><main class="container">

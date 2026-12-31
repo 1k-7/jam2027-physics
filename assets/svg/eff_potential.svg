@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 195" width="100%" style="max-width:430px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Effective Potential U_eff(r)"><title>Effective Potential U_eff(r)</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="215" y="18" text-anchor="middle" class="lbl">Effective Potential U_eff(r) = L²/(2mr²) − GMm/r</text>
+    <line x1="48" y1="92" x2="400" y2="92" class="ax"/>
+    <line x1="48" y1="26" x2="48" y2="176" class="ax"/>
+    <text x="394" y="106" class="sm">r</text><text x="20" y="34" class="sm">U_eff</text>
+    <path d="M62,28 Q78,162 118,158 T230,114 Q310,98 392,95" class="cv"/>
+    <line x1="48" y1="130" x2="380" y2="130" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="315" y="125" class="sm" style="fill:#059669">Bound (E &lt; 0)</text>
+    <line x1="48" y1="68" x2="380" y2="68" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="312" y="63" class="sm" style="fill:#dc2626">Hyperbola (E &gt; 0)</text>
+    <circle cx="118" cy="158" r="4.5" fill="#1d4ed8"/>
+    <line x1="118" y1="158" x2="118" y2="92" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <text x="118" y="86" text-anchor="middle" class="eq">r₀</text>
+    <text x="118" y="175" text-anchor="middle" class="sm">Circular orbit min (U_eff' = 0)</text>
+    <text x="280" y="160" class="sm">E = 0 → Parabola (escape)</text>
+    </svg>

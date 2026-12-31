@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" width="100%" style="max-width:420px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Hall Effect Slab Schematic"><title>Hall Effect Slab Schematic</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="210" y="18" text-anchor="middle" class="lbl">Hall Effect — Transverse Voltage V_H = IB / (net)</text>
+    <rect x="105" y="56" width="210" height="72" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="45" y1="92" x2="105" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="315" y1="92" x2="375" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="68" y="84" text-anchor="middle" class="sm" style="fill:#dc2626;font-weight:700">Current I</text>
+    <text x="210" y="96" text-anchor="middle" class="lbl">B ⊗ (into page, thickness t)</text>
+    <text x="210" y="48" text-anchor="middle" class="sm" style="fill:#059669;font-weight:700">+ + + + +  (p-type top)</text>
+    <text x="210" y="144" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700">− − − − −  (Hall V_H across width)</text>
+    <text x="210" y="170" text-anchor="middle" class="eq">R_H = 1/(nq)  |  p-type: R_H &gt; 0  |  n-type: R_H &lt; 0</text>
+    </svg>

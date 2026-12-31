@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" width="100%" style="max-width:420px;height:auto;display:block;margin:10px auto;background:#ffffff;border:1px solid #dfdace;border-radius:8px;padding:6px;" role="img" aria-label="Low Temperature Specific Heat Cv/T vs T^2"><title>Low Temperature Specific Heat Cv/T vs T^2</title><style>text{font-family:Georgia,"Segoe UI",sans-serif;fill:#1e293b;}.lbl{font-size:11.5px;font-weight:700;fill:#0f172a;}.sm{font-size:10.5px;fill:#475569;}.eq{font-size:11px;font-weight:700;fill:#1d4ed8;}.ax{stroke:#64748b;stroke-width:1.4;fill:none;}.cv{stroke:#1d4ed8;stroke-width:2.3;fill:none;stroke-linecap:round;}.cv2{stroke:#dc2626;stroke-width:2;fill:none;stroke-dasharray:5,3;}.ok{stroke:#059669;stroke-width:2.1;fill:none;}</style>
+    <text x="210" y="18" text-anchor="middle" class="lbl">Metal Specific Heat at T ≪ Θ_D: C_V/T = γ + βT²</text>
+    <line x1="58" y1="138" x2="385" y2="138" class="ax"/>
+    <line x1="58" y1="138" x2="58" y2="34" class="ax"/>
+    <line x1="58" y1="104" x2="345" y2="42" class="cv"/>
+    <line x1="58" y1="138" x2="345" y2="76" class="cv2"/>
+    <circle cx="58" cy="104" r="4" fill="#1d4ed8"/>
+    <text x="48" y="106" text-anchor="end" class="eq">γ</text>
+    <text x="215" y="64" class="sm" style="fill:#1d4ed8;font-weight:700">Metal (slope = β, intercept = γ)</text>
+    <text x="225" y="116" class="sm" style="fill:#dc2626">Insulator (γ = 0)</text>
+    <text x="378" y="152" text-anchor="end" class="sm">T²</text>
+    <text x="24" y="42" class="sm">C_V/T</text>
+    <text x="210" y="171" text-anchor="middle" class="eq">γT = free electrons (Sommerfeld)  |  βT³ = phonons (Debye)</text>
+    </svg>
