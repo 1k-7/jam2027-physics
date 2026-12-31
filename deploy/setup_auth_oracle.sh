@@ -59,7 +59,9 @@ caddy fmt --overwrite "$tmp_cf" >/dev/null
 caddy validate --config "$tmp_cf" --adapter caddyfile >/dev/null
 install -m 644 "$tmp_cf" "$CADDYFILE"
 rm -f "$tmp_cf"
-systemctl reload caddy
+systemctl restart caddy
+sleep 1
+systemctl is-active --quiet caddy || { journalctl -u caddy -n 25 --no-pager; exit 1; }
 
 echo "[5/5] Running health checks..."
 curl -fsS http://127.0.0.1:8787/api/health && echo ""

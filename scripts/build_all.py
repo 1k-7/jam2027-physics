@@ -819,7 +819,7 @@ def build_portals_and_printable(meta, questions, svgs):
               <p><strong>{esc(q['subtopic'])}:</strong> {fmt_math_html(q['question'])}</p>
               {f'<ul>{opts}</ul>' if opts else ''}
               {svg_h}
-              <p><strong>Answer:</strong> <span style="color:#059669;font-weight:700">{esc(q['answer'])}</span></p>
+              <p><strong>Answer:</strong> <span style="color:#14532d;font-weight:700">{esc(q['answer'])}</span></p>
               <div class="dual-grid"><div class="box-simple"><span class="box-lbl">Simple explanation</span>{fmt_math_html(q.get('simple_exp', q['why_core']))}</div><div class="box-std"><span class="box-lbl">Standard formulation</span>{fmt_math_html(q.get('standard_exp', q['why_core']))}</div></div>
               <ol class="sol-steps">{steps}</ol>
               {f'<ul style="font-size:0.84rem;">{elim}</ul>' if elim else ''}
