@@ -1029,16 +1029,34 @@ sub { bottom: -0.22em; }
   .page-head { margin-bottom: 16px; }
 }
 
-/* ── Print Styles (Pure-Black High-Contrast, Dark-Mode Safe) ──────────────── */
-@page { margin: 13mm 11mm; }
+/* ── Print Styles (Textbook-Grade A4, Pure-Black, Dark-Mode Safe) ─────────── */
+@page {
+  size: A4 portrait;
+  margin: 15mm 13mm 16mm 13mm;
+  @top-right {
+    content: "IIT JAM 2027 Physics (PH)";
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 7.2pt;
+    color: #52525b;
+  }
+  @bottom-center {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 7.4pt;
+    color: #52525b;
+  }
+}
+@page :first {
+  @top-right { content: none; }
+}
 @media print {
   :root, [data-theme="dark"], html, body {
     --bg: #ffffff !important;
     --surface: #ffffff !important;
-    --surface-2: #f3f4f6 !important;
-    --surface-hover: #f9fafb !important;
-    --border: #94a3b8 !important;
-    --border-strong: #475569 !important;
+    --surface-2: #f4f5f7 !important;
+    --surface-hover: #fafafa !important;
+    --border: #cbd5e1 !important;
+    --border-strong: #94a3b8 !important;
     --ink: #000000 !important;
     --ink-2: #000000 !important;
     --ink-muted: #000000 !important;
@@ -1046,72 +1064,205 @@ sub { bottom: -0.22em; }
     --accent: #0f2e7a !important;
     --accent-hover: #0f2e7a !important;
     --accent-soft: #eff6ff !important;
-    --accent-border: #60a5fa !important;
-    --simple-accent: #0f4c24 !important;
+    --accent-border: #93c5fd !important;
+    --simple-accent: #14532d !important;
     --simple-bg: #f4faf6 !important;
     --std-accent: #0f2e7a !important;
     --std-bg: #f4f7ff !important;
-    --trap-accent: #6c2e0a !important;
+    --trap-accent: #78350f !important;
     --trap-bg: #fffaf0 !important;
-    --short-accent: #000000 !important;
-    --short-bg: #f3f4f6 !important;
-    --ok: #0f4c24 !important;
+    --short-accent: #111827 !important;
+    --short-bg: #f4f5f7 !important;
+    --ok: #14532d !important;
     --ok-soft: #f0fdf4 !important;
-    --ok-border: #4ade80 !important;
+    --ok-border: #86efac !important;
     --bad: #7f1d1d !important;
     --bad-soft: #fef2f2 !important;
-    --bad-border: #f87171 !important;
-    --warn: #6c2e0a !important;
+    --bad-border: #fca5a5 !important;
+    --warn: #78350f !important;
     --warn-soft: #fefce8 !important;
-    --warn-border: #fbbf24 !important;
+    --warn-border: #fcd34d !important;
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 9.8pt;
+    font-size: 8.8pt !important;
+    line-height: 1.42 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
   .sidebar, .mobile-header, .top-bar, .auth-backdrop, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
-  .app-shell { display: block; }
-  .container { max-width: 100%; padding: 0; }
-  .tab-panel { display: block !important; }
+  .app-shell { display: block !important; }
+  .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .tab-panel { display: none !important; }
+  .tab-panel.active { display: block !important; }
   .sol-box { display: block !important; }
-  h1, h2, h3, h4, p, li, span, div, td, th, strong, code, .kpi-val, .est-big,
+
+  h1, h2, h3, h4 {
+    color: #000000 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  h1 { font-size: 16pt !important; line-height: 1.2 !important; margin: 0 0 4pt !important; }
+  h2 { font-size: 12pt !important; line-height: 1.25 !important; margin: 0 0 6pt !important; border-bottom: 1.2pt solid #000000; padding-bottom: 3pt; }
+  h3 { font-size: 9.8pt !important; line-height: 1.28 !important; margin: 0 0 4pt !important; }
+  p, li { orphans: 3; widows: 3; }
+
+  p, li, span, div, td, th, strong, code, .kpi-val, .est-big,
   .q-text, .q-sub, .q-id, .sol-steps, .sol-steps li, .opt-btn,
   .box-simple, .box-std, .box-trap, .box-short, .formula-list li,
   .notice-honest, .lead, .muted, .kpi-sub, .kpi-lbl, .dl-meta, .mastery-head {
     color: #000000 !important;
   }
-  .box-simple .box-lbl { color: #0f4c24 !important; }
-  .box-std .box-lbl { color: #0f2e7a !important; }
-  .box-trap .box-lbl { color: #6c2e0a !important; }
-  .box-short .box-lbl { color: #000000 !important; }
-  .badge { color: #000000 !important; border-color: #64748b !important; background: #f3f4f6 !important; }
-  .badge-pyq { color: #0f2e7a !important; border-color: #60a5fa !important; background: #eff6ff !important; }
-  .badge-easy { color: #0f4c24 !important; border-color: #4ade80 !important; background: #f0fdf4 !important; }
-  .badge-medium, .badge-exp { color: #6c2e0a !important; border-color: #fbbf24 !important; background: #fefce8 !important; }
-  .badge-hard { color: #7f1d1d !important; border-color: #f87171 !important; background: #fef2f2 !important; }
+  .lead { font-size: 8.6pt !important; max-width: 100% !important; line-height: 1.38 !important; }
+
+  /* Preserve clean multi-column grids even though A4 content width < 720px */
+  .dual-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+    margin: 5pt 0 !important;
+  }
+  .grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7pt !important;
+  }
+  .grid-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+  }
+  .opt-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2.5pt 10pt !important;
+    margin: 4pt 0 !important;
+  }
+
+  /* Refined single-hairline cards (no heavy nested boxes!) */
   .card, .q-card, .kpi, .mastery-item, .dl-card {
     background: #ffffff !important;
-    border-color: #64748b !important;
+    border: 0.6pt solid #cbd5e1 !important;
+    border-radius: 4pt !important;
+    padding: 7pt 9pt !important;
+    margin: 0 0 7pt !important;
     box-shadow: none !important;
-    break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
+
+  /* Editorial left-bar callouts (no heavy 4-sided borders!) */
   .box-simple, .box-std, .box-trap, .box-short, .notice-honest {
-    border-color: #64748b !important;
+    border: none !important;
+    border-left: 2.2pt solid #475569 !important;
+    border-radius: 0 3pt 3pt 0 !important;
+    padding: 4.5pt 7pt !important;
+    margin: 4pt 0 !important;
+    font-size: 8.2pt !important;
+    line-height: 1.38 !important;
   }
-  .q-meta { justify-content: flex-start !important; gap: 6px !important; }
-  table th { background: #e5e7eb !important; color: #000000 !important; border-color: #64748b !important; }
-  table td { background: #ffffff !important; color: #000000 !important; border-color: #94a3b8 !important; }
-  svg[role="img"] { background: #fff !important; border-color: #64748b !important; opacity: 1 !important; }
+  .box-simple { background: #f4faf6 !important; border-left-color: #14532d !important; }
+  .box-std { background: #f4f7ff !important; border-left-color: #0f2e7a !important; }
+  .box-trap { background: #fffaf0 !important; border-left-color: #78350f !important; }
+  .box-short { background: #f4f5f7 !important; border-left-color: #334155 !important; }
+  .box-lbl { font-size: 6.8pt !important; letter-spacing: 0.05em !important; margin-bottom: 1.5pt !important; }
+  .box-simple .box-lbl { color: #14532d !important; }
+  .box-std .box-lbl { color: #0f2e7a !important; }
+  .box-trap .box-lbl { color: #78350f !important; }
+  .box-short .box-lbl { color: #111827 !important; }
+
+  .badge {
+    font-size: 6.8pt !important;
+    padding: 1pt 4.5pt !important;
+    border-radius: 3pt !important;
+    color: #000000 !important;
+    border: 0.5pt solid #94a3b8 !important;
+    background: #f4f5f7 !important;
+    white-space: nowrap !important;
+  }
+  .badge-pyq { color: #0f2e7a !important; border-color: #93c5fd !important; background: #eff6ff !important; }
+  .badge-easy { color: #14532d !important; border-color: #86efac !important; background: #f0fdf4 !important; }
+  .badge-medium, .badge-exp { color: #78350f !important; border-color: #fcd34d !important; background: #fefce8 !important; }
+  .badge-hard { color: #7f1d1d !important; border-color: #fca5a5 !important; background: #fef2f2 !important; }
+
+  .q-meta { justify-content: flex-start !important; gap: 5pt !important; margin-bottom: 4pt !important; }
+  .sol-steps { margin: 4pt 0 !important; padding-left: 15pt !important; font-size: 8.2pt !important; line-height: 1.38 !important; }
+  .sol-steps li { margin-bottom: 2pt !important; }
+
+  /* Tables & formulas */
+  table { width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; margin: 4pt 0 !important; }
+  table th { background: #eef1f5 !important; color: #000000 !important; border: 0.5pt solid #94a3b8 !important; padding: 3.5pt 5pt !important; text-align: left !important; }
+  table td { background: #ffffff !important; color: #000000 !important; border: 0.5pt solid #cbd5e1 !important; padding: 3pt 5pt !important; }
+  .formula-list { gap: 3pt !important; margin-top: 4pt !important; }
+  .formula-list li {
+    background: #f6f7f9 !important;
+    border: none !important;
+    border-left: 1.6pt solid #475569 !important;
+    border-radius: 0 2pt 2pt 0 !important;
+    padding: 3pt 6pt !important;
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Kill double borders around inline SVGs! */
+  svg[role="img"] {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    max-height: 190pt !important;
+    width: auto !important;
+    height: auto !important;
+    display: block !important;
+    margin: 5pt auto !important;
+    opacity: 1 !important;
+  }
 }
- :root{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;} .sol-box{display:block!important;} body{background:#fff;color:#000;}</style></head>
+
+      :root { --ink:#000; --ink-2:#000; --ink-muted:#000; --ink-subtle:#111; }
+      body { background:#fff; color:#000; }
+      .pdf-cover-head { border-bottom: 1.8pt solid #000; padding-bottom: 9pt; margin-bottom: 11pt; }
+      .pdf-eyebrow { font-size: 7.4pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #334155 !important; margin-bottom: 3pt; }
+      .pdf-cover-head h1 { font-size: 18pt; margin: 0 0 4pt; letter-spacing: -0.02em; color: #000; }
+      .pdf-chapter { page-break-before: always; break-before: page; }
+      .pdf-chapter-head { border-bottom: 1.4pt solid #000; padding-bottom: 3pt; margin: 0 0 6pt; break-after: avoid; page-break-after: avoid; }
+      .pdf-chapter-head h2 { border: none !important; padding: 0 !important; margin: 0 0 2pt !important; font-size: 12pt !important; }
+      .pdf-chapter-head .lead { margin: 0; font-size: 8.1pt !important; }
+      .pdf-toc-table { width: 100%; border-collapse: collapse; margin: 8pt 0 11pt; font-size: 8pt; }
+      .pdf-toc-table th { background: #eef1f5; font-weight: 700; border: 0.5pt solid #94a3b8; padding: 4pt 6pt; text-align: left; }
+      .pdf-toc-table td { border: 0.5pt solid #cbd5e1; padding: 3.5pt 6pt; }
+      .pdf-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2pt 12pt; margin: 3pt 0 4pt; padding-left: 14pt; font-size: 8pt; }
+      .pdf-elim { margin: 3pt 0 4pt; padding-left: 14pt; font-size: 7.7pt; line-height: 1.32; }
+      .pdf-elim li { margin-bottom: 1pt; }
+      .pdf-ans { margin: 3pt 0 4pt; font-size: 8.2pt; }
+      .pdf-qtext { margin: 2pt 0 3pt; font-size: 8.3pt; line-height: 1.36; }
+      .pdf-chart-grid { display: grid; grid-template-columns: 1fr; gap: 8pt; margin-top: 6pt; }
+      .pdf-chart-grid svg[role="img"] { max-height: 195pt !important; }
+      @media print {
+        .q-card { padding: 6pt 8pt !important; margin: 0 0 6pt !important; }
+        .q-card svg[role="img"] { max-height: 132pt !important; margin: 3pt auto !important; }
+        .q-card .box-simple, .q-card .box-std, .q-card .box-trap, .q-card .box-short { padding: 3.5pt 6pt !important; margin: 2.5pt 0 !important; font-size: 7.7pt !important; line-height: 1.32 !important; }
+        .q-card .sol-steps { margin: 3pt 0 !important; padding-left: 14pt !important; font-size: 7.7pt !important; line-height: 1.32 !important; }
+        .q-card .sol-steps li { margin-bottom: 1pt !important; }
+        .q-card .dual-grid { gap: 5pt !important; margin: 3pt 0 !important; }
+      }
+     .sol-box{display:block!important;}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
-      <h1>IIT JAM 2027 Physics (PH) — Deep Dual-Mode Notes Book</h1>
-      <p class="lead">All 8 modules ordered by official 9-year weightage &amp; priority. Every concept in BOTH Ultra-Simple Intuition and Standard Exam Wording, with 59 scientific SVG diagrams.</p>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="100%" style="max-width:680px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Official JAM PH weightage by module"><title>Official JAM PH weightage by module</title><rect width="680" height="310" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/><text x="20" y="26" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="#1b2430">Official PYQ Weightage by Module (2018–2026, n = 540 Questions)</text><line x1="235.0" y1="40" x2="235.0" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="235.0" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">0%</text><line x1="339.2" y1="40" x2="339.2" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="339.2" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">5%</text><line x1="443.3" y1="40" x2="443.3" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="443.3" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">10%</text><line x1="547.5" y1="40" x2="547.5" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="547.5" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">15%</text><text x="225" y="59" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Mechanics</text><rect x="235" y="44" width="335.4" height="22" rx="5" fill="#1d4ed8" opacity="0.9"/><text x="578.4" y="59" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">16.1% (87 Q) ↑</text><text x="225" y="90" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Waves &amp; Optics</text><rect x="235" y="75" width="325.0" height="22" rx="5" fill="#0f766e" opacity="0.9"/><text x="568.0" y="90" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">15.6% (84 Q) •</text><text x="225" y="121" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">E&amp;M</text><rect x="235" y="106" width="312.5" height="22" rx="5" fill="#b45309" opacity="0.9"/><text x="555.5" y="121" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">15.0% (81 Q) ↑</text><text x="225" y="152" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Math Methods</text><rect x="235" y="137" width="285.4" height="22" rx="5" fill="#4338ca" opacity="0.9"/><text x="528.4" y="152" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">13.7% (74 Q) •</text><text x="225" y="183" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Thermo &amp; Stat Mech</text><rect x="235" y="168" width="277.1" height="22" rx="5" fill="#dc2626" opacity="0.9"/><text x="520.1" y="183" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">13.3% (72 Q) •</text><text x="225" y="214" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Quantum &amp; Modern</text><rect x="235" y="199" width="220.8" height="22" rx="5" fill="#0284c7" opacity="0.9"/><text x="463.8" y="214" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">10.6% (57 Q) ↑</text><text x="225" y="245" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Electronics</text><rect x="235" y="230" width="181.2" height="22" rx="5" fill="#059669" opacity="0.9"/><text x="424.2" y="245" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">8.7% (47 Q) •</text><text x="225" y="276" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Solid State</text><rect x="235" y="261" width="145.8" height="22" rx="5" fill="#7c2d12" opacity="0.9"/><text x="388.8" y="276" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">7.0% (38 Q) ↑</text><text x="20" y="300" font-size="9.5" fill="#64748b" font-family="Inter,sans-serif">Source: 9 official IIT JAM PH papers (2018–2026). ↑ = growing share in latest 3 years.</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 278" width="100%" style="max-width:680px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Official JAM PH cutoffs 2019-2026"><title>Official JAM PH cutoffs 2019-2026</title><rect width="680" height="278" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/><text x="20" y="24" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#1b2430">Official JAM Physics (PH) Qualifying Cutoffs (2019–2026, out of 100)</text><line x1="52" y1="236.0" x2="654" y2="236.0" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="240.0" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">0</text><line x1="52" y1="178.7" x2="654" y2="178.7" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="182.7" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">10</text><line x1="52" y1="121.3" x2="654" y2="121.3" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="125.3" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">20</text><line x1="52" y1="64.0" x2="654" y2="64.0" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="68.0" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">30</text><polyline fill="none" stroke="#1d4ed8" stroke-width="2.4" points="52.0,92.7 138.0,111.6 224.0,121.8 310.0,86.6 396.0,130.3 482.0,123.5 568.0,151.9 654.0,167.0"/><circle cx="52.0" cy="92.7" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="52.0" y="83.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">24.99</text><circle cx="138.0" cy="111.6" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="138.0" y="102.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">21.70</text><circle cx="224.0" cy="121.8" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="224.0" y="112.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">19.91</text><circle cx="310.0" cy="86.6" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="310.0" y="77.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">26.05</text><circle cx="396.0" cy="130.3" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="396.0" y="121.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">18.44</text><circle cx="482.0" cy="123.5" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="482.0" y="114.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">19.63</text><circle cx="568.0" cy="151.9" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="568.0" y="142.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">14.66</text><circle cx="654.0" cy="167.0" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="654.0" y="158.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">12.04</text><polyline fill="none" stroke="#d97706" stroke-width="2.4" points="52.0,107.1 138.0,124.0 224.0,133.3 310.0,101.6 396.0,140.8 482.0,134.7 568.0,160.4 654.0,173.9"/><circle cx="52.0" cy="107.1" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="138.0" cy="124.0" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="224.0" cy="133.3" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="310.0" cy="101.6" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="396.0" cy="140.8" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="482.0" cy="134.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="568.0" cy="160.4" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="654.0" cy="173.9" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><polyline fill="none" stroke="#059669" stroke-width="2.4" points="52.0,164.3 138.0,173.8 224.0,178.9 310.0,161.3 396.0,183.1 482.0,179.8 568.0,194.0 654.0,201.5"/><circle cx="52.0" cy="164.3" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="138.0" cy="173.8" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="224.0" cy="178.9" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="310.0" cy="161.3" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="396.0" cy="183.1" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="482.0" cy="179.8" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="568.0" cy="194.0" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="654.0" cy="201.5" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><text x="52.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2019</text><text x="138.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2020</text><text x="224.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2021</text><text x="310.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2022</text><text x="396.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2023</text><text x="482.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2024</text><text x="568.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2025</text><text x="654.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2026</text><line x1="22" y1="43" x2="38" y2="43" stroke="#1d4ed8" stroke-width="2.6"/><text x="43" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">General</text><line x1="146" y1="43" x2="162" y2="43" stroke="#d97706" stroke-width="2.6"/><text x="167" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">OBC-NCL / EWS</text><line x1="270" y1="43" x2="286" y2="43" stroke="#059669" stroke-width="2.6"/><text x="291" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">SC / ST / PwD</text><text x="20" y="270" font-size="9.5" fill="#64748b" font-family="Inter,sans-serif">Note: Lower cutoff = tougher paper (2026 GEN cutoff hit 12.04). Qualifying ≠ IIT seat; target 55–70+ for Top 100.</text></svg><section style="page-break-before:always;">
-          <h2>Priority #1: Mechanics &amp; General Properties of Matter (16.1% · Medium)</h2>
-          <p class="lead">Highest volume unit in JAM Physics (16.1%, ~9.7 Q/paper). Master coordinate kinematics, central forces, variable mass, collisions, rigid-body moments of inertia, and fluid mechanics.</p>
+      <div class="no-print" style="margin-bottom:14px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
+      <div class="pdf-cover-head">
+        <div class="pdf-eyebrow">IIT JAM 2027 · Physics (PH) · Organizing Institute: IIT Kharagpur</div>
+        <h1>Deep Dual-Mode Notes Book</h1>
+        <p class="lead">All 8 syllabus modules ordered by 9-year official weightage (2018–2026, n = 540 questions). Every concept is written in both plain intuition and standard exam wording, accompanied by 59 vector diagrams.</p>
+      </div>
+      <table class="pdf-toc-table">
+        <thead><tr><th>Priority</th><th>Module</th><th style="text-align:center">Weightage</th><th style="text-align:center">Difficulty</th><th style="text-align:center">Coverage</th></tr></thead>
+        <tbody><tr><td><strong>#1</strong></td><td><strong>Mechanics &amp; General Properties of Matter</strong></td><td style='text-align:center'>16.1%</td><td style='text-align:center'>Medium</td><td style='text-align:center'>7 concepts</td></tr><tr><td><strong>#2</strong></td><td><strong>Oscillations, Waves &amp; Optics</strong></td><td style='text-align:center'>15.6%</td><td style='text-align:center'>Easy–Med</td><td style='text-align:center'>7 concepts</td></tr><tr><td><strong>#3</strong></td><td><strong>Electricity &amp; Magnetism</strong></td><td style='text-align:center'>15.0%</td><td style='text-align:center'>Med–Hard</td><td style='text-align:center'>6 concepts</td></tr><tr><td><strong>#4</strong></td><td><strong>Mathematical Methods &amp; Error Analysis</strong></td><td style='text-align:center'>13.7%</td><td style='text-align:center'>Easy–Med</td><td style='text-align:center'>6 concepts</td></tr><tr><td><strong>#5</strong></td><td><strong>Kinetic Theory, Thermodynamics &amp; Stat Mech</strong></td><td style='text-align:center'>13.3%</td><td style='text-align:center'>Easy–Med</td><td style='text-align:center'>6 concepts</td></tr><tr><td><strong>#6</strong></td><td><strong>Quantum Mechanics &amp; Modern Physics</strong></td><td style='text-align:center'>10.6%</td><td style='text-align:center'>Medium</td><td style='text-align:center'>6 concepts</td></tr><tr><td><strong>#7</strong></td><td><strong>Semiconductor Devices &amp; Electronics</strong></td><td style='text-align:center'>8.7%</td><td style='text-align:center'>Easy–Med</td><td style='text-align:center'>5 concepts</td></tr><tr><td><strong>#8</strong></td><td><strong>Solid State Physics</strong></td><td style='text-align:center'>7.0%</td><td style='text-align:center'>Easy</td><td style='text-align:center'>4 concepts</td></tr></tbody>
+      </table>
+      <div class="pdf-chart-grid"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 334" width="100%" style="max-width:680px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Official JAM PH weightage by module"><title>Official JAM PH weightage by module</title><rect width="680" height="334" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/><text x="20" y="26" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="#1b2430">Official PYQ Weightage by Module (2018–2026, n = 540 Questions)</text><line x1="235.0" y1="40" x2="235.0" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="235.0" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">0%</text><line x1="339.2" y1="40" x2="339.2" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="339.2" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">5%</text><line x1="443.3" y1="40" x2="443.3" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="443.3" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">10%</text><line x1="547.5" y1="40" x2="547.5" y2="292" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="547.5" y="308" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">15%</text><text x="225" y="59" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Mechanics</text><rect x="235" y="44" width="335.4" height="22" rx="5" fill="#1d4ed8" opacity="0.9"/><text x="578.4" y="59" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">16.1% (87 Q) ↑</text><text x="225" y="90" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Waves &amp; Optics</text><rect x="235" y="75" width="325.0" height="22" rx="5" fill="#0f766e" opacity="0.9"/><text x="568.0" y="90" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">15.6% (84 Q) •</text><text x="225" y="121" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">E&amp;M</text><rect x="235" y="106" width="312.5" height="22" rx="5" fill="#b45309" opacity="0.9"/><text x="555.5" y="121" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">15.0% (81 Q) ↑</text><text x="225" y="152" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Math Methods</text><rect x="235" y="137" width="285.4" height="22" rx="5" fill="#4338ca" opacity="0.9"/><text x="528.4" y="152" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">13.7% (74 Q) •</text><text x="225" y="183" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Thermo &amp; Stat Mech</text><rect x="235" y="168" width="277.1" height="22" rx="5" fill="#dc2626" opacity="0.9"/><text x="520.1" y="183" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">13.3% (72 Q) •</text><text x="225" y="214" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Quantum &amp; Modern</text><rect x="235" y="199" width="220.8" height="22" rx="5" fill="#0284c7" opacity="0.9"/><text x="463.8" y="214" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">10.6% (57 Q) ↑</text><text x="225" y="245" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Electronics</text><rect x="235" y="230" width="181.2" height="22" rx="5" fill="#059669" opacity="0.9"/><text x="424.2" y="245" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">8.7% (47 Q) •</text><text x="225" y="276" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b" font-family="Inter,sans-serif">Solid State</text><rect x="235" y="261" width="145.8" height="22" rx="5" fill="#7c2d12" opacity="0.9"/><text x="388.8" y="276" font-size="11" font-weight="600" fill="#334155" font-family="Inter,sans-serif">7.0% (38 Q) ↑</text><text x="20" y="324" font-size="9.5" fill="#64748b" font-family="Inter,sans-serif">Source: 9 official IIT JAM PH papers (2018–2026). ↑ = growing share in latest 3 years.</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 278" width="100%" style="max-width:680px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Official JAM PH cutoffs 2019-2026"><title>Official JAM PH cutoffs 2019-2026</title><rect width="680" height="278" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/><text x="20" y="24" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#1b2430">Official JAM Physics (PH) Qualifying Cutoffs (2019–2026, out of 100)</text><line x1="52" y1="236.0" x2="654" y2="236.0" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="240.0" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">0</text><line x1="52" y1="178.7" x2="654" y2="178.7" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="182.7" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">10</text><line x1="52" y1="121.3" x2="654" y2="121.3" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="125.3" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">20</text><line x1="52" y1="64.0" x2="654" y2="64.0" stroke="#e8e6df" stroke-dasharray="3,3"/><text x="44" y="68.0" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter,sans-serif">30</text><polyline fill="none" stroke="#1d4ed8" stroke-width="2.4" points="52.0,92.7 138.0,111.6 224.0,121.8 310.0,86.6 396.0,130.3 482.0,123.5 568.0,151.9 654.0,167.0"/><circle cx="52.0" cy="92.7" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="52.0" y="83.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">24.99</text><circle cx="138.0" cy="111.6" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="138.0" y="102.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">21.70</text><circle cx="224.0" cy="121.8" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="224.0" y="112.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">19.91</text><circle cx="310.0" cy="86.6" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="310.0" y="77.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">26.05</text><circle cx="396.0" cy="130.3" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="396.0" y="121.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">18.44</text><circle cx="482.0" cy="123.5" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="482.0" y="114.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">19.63</text><circle cx="568.0" cy="151.9" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="568.0" y="142.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">14.66</text><circle cx="654.0" cy="167.0" r="3.6" fill="#1d4ed8" stroke="#fff" stroke-width="1"/><text x="654.0" y="158.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">12.04</text><polyline fill="none" stroke="#d97706" stroke-width="2.4" points="52.0,107.1 138.0,124.0 224.0,133.3 310.0,101.6 396.0,140.8 482.0,134.7 568.0,160.4 654.0,173.9"/><circle cx="52.0" cy="107.1" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="138.0" cy="124.0" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="224.0" cy="133.3" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="310.0" cy="101.6" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="396.0" cy="140.8" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="482.0" cy="134.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="568.0" cy="160.4" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><circle cx="654.0" cy="173.9" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1"/><polyline fill="none" stroke="#059669" stroke-width="2.4" points="52.0,164.3 138.0,173.8 224.0,178.9 310.0,161.3 396.0,183.1 482.0,179.8 568.0,194.0 654.0,201.5"/><circle cx="52.0" cy="164.3" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="138.0" cy="173.8" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="224.0" cy="178.9" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="310.0" cy="161.3" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="396.0" cy="183.1" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="482.0" cy="179.8" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="568.0" cy="194.0" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><circle cx="654.0" cy="201.5" r="3.6" fill="#059669" stroke="#fff" stroke-width="1"/><text x="52.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2019</text><text x="138.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2020</text><text x="224.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2021</text><text x="310.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2022</text><text x="396.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2023</text><text x="482.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2024</text><text x="568.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2025</text><text x="654.0" y="254" text-anchor="middle" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">2026</text><line x1="22" y1="43" x2="38" y2="43" stroke="#1d4ed8" stroke-width="2.6"/><text x="43" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">General</text><line x1="146" y1="43" x2="162" y2="43" stroke="#d97706" stroke-width="2.6"/><text x="167" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">OBC-NCL / EWS</text><line x1="270" y1="43" x2="286" y2="43" stroke="#059669" stroke-width="2.6"/><text x="291" y="46.5" font-size="10.5" fill="#334155" font-family="Inter,sans-serif">SC / ST / PwD</text><text x="20" y="270" font-size="9.5" fill="#64748b" font-family="Inter,sans-serif">Note: Lower cutoff = tougher paper (2026 GEN cutoff hit 12.04). Qualifying ≠ IIT seat; target 55–70+ for Top 100.</text></svg></div>
+      <section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #1: Mechanics &amp; General Properties of Matter &nbsp;<span class="badge badge-pyq">16.1%</span> <span class="badge">Medium</span></h2>
+            <p class="lead">Highest volume unit in JAM Physics (16.1%, ~9.7 Q/paper). Master coordinate kinematics, central forces, variable mass, collisions, rigid-body moments of inertia, and fluid mechanics.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 195" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Plane polar coordinates and unit vectors"><title>Plane polar coordinates and unit vectors</title><rect width="440" height="195" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Plane Polar Coordinates: Rotating Unit Vectors r̂(θ), θ̂(θ)</text>
     <line x1="65" y1="152" x2="260" y2="152" stroke="#334155" stroke-width="1.3"/>
@@ -1186,9 +1337,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>In JAM 2026 Q51 (E = ½m<span class="m-acc m-dot">x</span><sup>2</sup> + ¼kx<sup>4</sup>), dimensional scaling instantly gives T ∝ E<sup>−1/4</sup> (n = 4) without evaluating a single elliptic integral!</div>
           </div><div class="card"><h3>Quick-Recall Moments of Inertia (about CM, mass M)</h3><table><thead><tr><th>Body</th><th>Axis</th><th>I_cm</th><th>Roll Factor I/(MR²)</th></tr></thead><tbody><tr><td>Thin Rod (L)</td><td>Perp. center / end</td><td>ML<sup>2</sup>/12  |  ML<sup>2</sup>/3</td><td>—</td></tr><tr><td>Ring / Hollow Cylinder (R)</td><td>Symmetry axis</td><td>MR<sup>2</sup></td><td>1</td></tr><tr><td>Disc / Solid Cylinder (R)</td><td>Symmetry axis</td><td>MR<sup>2</sup>/2</td><td>1/2</td></tr><tr><td>Hollow Sphere (R)</td><td>Diameter</td><td>2MR<sup>2</sup>/3</td><td>2/3</td></tr><tr><td>Solid Sphere (R)</td><td>Diameter</td><td>2MR<sup>2</sup>/5</td><td>2/5</td></tr><tr><td>Square Lamina (a)</td><td>Perp. center / edge</td><td>Ma<sup>2</sup>/6  |  Ma<sup>2</sup>/3 (about y-axis at side)</td><td>—</td></tr></tbody></table></div><div class="card"><h3>Velocity &amp; Acceleration Across Coordinate Systems</h3><table><thead><tr><th>System</th><th>Position r</th><th>Velocity v</th><th>Radial / Transverse a</th></tr></thead><tbody><tr><td>Cartesian (x,y,z)</td><td>x<span class="m-acc m-hat">i</span> + y<span class="m-acc m-hat">j</span> + z<span class="m-acc m-hat">k</span></td><td><span class="m-acc m-dot">x</span><span class="m-acc m-hat">i</span> + <span class="m-acc m-dot">y</span><span class="m-acc m-hat">j</span> + <span class="m-acc m-dot">z</span><span class="m-acc m-hat">k</span></td><td><span class="m-acc m-ddot">x</span><span class="m-acc m-hat">i</span> + <span class="m-acc m-ddot">y</span><span class="m-acc m-hat">j</span> + <span class="m-acc m-ddot">z</span><span class="m-acc m-hat">k</span></td></tr><tr><td>Polar (r,θ)</td><td>r <span class="m-acc m-hat">r</span></td><td><span class="m-acc m-dot">r</span> <span class="m-acc m-hat">r</span> + r<span class="m-acc m-dot">θ</span> <span class="m-acc m-hat">θ</span></td><td>(<span class="m-acc m-ddot">r</span> − r<span class="m-acc m-dot">θ</span><sup>2</sup>)<span class="m-acc m-hat">r</span> + (r<span class="m-acc m-ddot">θ</span> + 2<span class="m-acc m-dot">r</span><span class="m-acc m-dot">θ</span>)<span class="m-acc m-hat">θ</span></td></tr><tr><td>Cylindrical (ρ,φ,z)</td><td>ρ <span class="m-acc m-hat">ρ</span> + z <span class="m-acc m-hat">z</span></td><td><span class="m-acc m-dot">ρ</span> <span class="m-acc m-hat">ρ</span> + ρ<span class="m-acc m-dot">φ</span> <span class="m-acc m-hat">φ</span> + <span class="m-acc m-dot">z</span> <span class="m-acc m-hat">z</span></td><td>(<span class="m-acc m-ddot">ρ</span> − ρ<span class="m-acc m-dot">φ</span><sup>2</sup>)<span class="m-acc m-hat">ρ</span> + (ρ<span class="m-acc m-ddot">φ</span> + 2<span class="m-acc m-dot">ρ</span><span class="m-acc m-dot">φ</span>)<span class="m-acc m-hat">φ</span> + <span class="m-acc m-ddot">z</span> <span class="m-acc m-hat">z</span></td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>a<sub>polar</sub> = (<span class="m-acc m-ddot">r</span> − r<span class="m-acc m-dot">θ</span><sup>2</sup>) <span class="m-acc m-hat">r</span> + (r<span class="m-acc m-ddot">θ</span> + 2<span class="m-acc m-dot">r</span><span class="m-acc m-dot">θ</span>) <span class="m-acc m-hat">θ</span></li><li>F<sub>cor</sub> = −2m(Ω × v<sub>rot</sub>),  F<sub>cent</sub> = −mΩ × (Ω × r)</li><li>U<sub>eff(r)</sub> = U(r) + L<sup>2</sup>/(2mr<sup>2</sup>),  T<sup>2</sup> = (4π<sup>2</sup>/GM) a<sup>3</sup></li><li>e = (r<sub>max</sub> − r<sub>min</sub>)/(r<sub>max</sub> + r<sub>min</sub>),  L = m√(2GM r<sub>min</sub> r<sub>max</sub>/(r<sub>min</sub> + r<sub>max</sub>))</li><li>P + ½ρv<sup>2</sup> + ρgh = const  |  v<sub>efflux</sub> = <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">2gΔh</span></span>  |  D<sub>max</sub> = H (at h = H/2)</li><li>Chain lift at const v: F = ρ(gH + v<sup>2</sup>)  |  Jet pressure on flat wall: P = ρv<sup>2</sup></li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #2: Oscillations, Waves &amp; Optics (15.6% · Easy–Med)</h2>
-          <p class="lead">2nd largest unit (15.6%, ~9.3 Q/paper) and one of the easiest to score fast! Focus on damped/forced SHM, Lissajous, phase vs group velocity, thin films, Michelson, Fraunhofer, gratings, and polarization/retarders.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #2: Oscillations, Waves &amp; Optics &nbsp;<span class="badge badge-pyq">15.6%</span> <span class="badge">Easy–Med</span></h2>
+            <p class="lead">2nd largest unit (15.6%, ~9.3 Q/paper) and one of the easiest to score fast! Focus on damped/forced SHM, Lissajous, phase vs group velocity, thin films, Michelson, Fraunhofer, gratings, and polarization/retarders.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Single-slit Fraunhofer diffraction intensity curve"><title>Single-slit Fraunhofer diffraction intensity curve</title><rect width="440" height="200" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="22" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Single-Slit Fraunhofer Diffraction: I(β) = I₀ (sin β / β)²</text>
     <line x1="28" y1="162" x2="412" y2="162" stroke="#334155" stroke-width="1.3"/>
@@ -1302,9 +1455,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>In cos ω<sub>1</sub>t · cos ω<sub>2</sub>t, the original carrier frequencies ω<sub>1</sub>, ω<sub>2</sub> vanish unless there is a &#x27;1 +&#x27; DC term — only ω<sub>2</sub> ± ω<sub>1</sub> survive!</div>
           </div><div class="card"><h3>Retarders &amp; Polarization Output (Incident Linear at angle α to Optic Axis)</h3><table><thead><tr><th>Element</th><th>Phase δ</th><th>Min Thickness t</th><th>α = 0° / 90°</th><th>α = 45°</th><th>Other α</th></tr></thead><tbody><tr><td>Quarter-Wave Plate (QWP)</td><td>π/2</td><td>λ / (4|nₑ−nₒ|)</td><td>Linear</td><td>Circular</td><td>Elliptical</td></tr><tr><td>Half-Wave Plate (HWP)</td><td>π</td><td>λ / (2|nₑ−nₒ|)</td><td>Linear</td><td>Linear (rotated 90°)</td><td>Linear (rotated 2α)</td></tr><tr><td>Full-Wave Plate</td><td>2π</td><td>λ / |nₑ−nₒ|</td><td>Linear</td><td>Linear</td><td>Linear</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>Damped SHM: ω<sub>d</sub> = <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">ω<sub>0</sub><sup>2</sup> − γ<sup>2</sup></span></span>,  Critical: b<sup>2</sup> = 4km,  Q = ω<sub>0</sub>m/b</li><li>v<sub>p</sub> = ω/k,  v<sub>g</sub> = dω/dk  |  N-slit max: I<sub>N</sub> = N<sup>2</sup> I<sub>1</sub></li><li>Thin film (n<sub>air</sub> &lt; n<sub>film</sub> &gt; n<sub>sub</sub>) bright: 2μt cos r = (m + ½)λ</li><li>Michelson coherence: L<sub>c</sub> = c/Δν,  vanishing shift d = c/(2Δν)</li><li>Rayleigh: θ<sub>min</sub> = 1.22λ/D (circle)  |  Grating RP = λ/Δλ = mN</li><li>Brewster: tan θ<sub>B</sub> = n<sub>2</sub>/n<sub>1</sub>  |  Optical rot: θ(rad) = (πd/λ)|n<sub>L</sub> − n<sub>R</sub>|</li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #3: Electricity &amp; Magnetism (15.0% · Med–Hard)</h2>
-          <p class="lead">Top mark-scoring pillar (15.0%, ~9.0 Q/paper; surged to 18 M in JAM 2025!). Electrostatics alone is the #2 most-asked chapter in ALL of JAM Physics (31 Q, 5.7%). Master Griffiths Ch. 1–9 essentials.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #3: Electricity &amp; Magnetism &nbsp;<span class="badge badge-pyq">15.0%</span> <span class="badge">Med–Hard</span></h2>
+            <p class="lead">Top mark-scoring pillar (15.0%, ~9.0 Q/paper; surged to 18 M in JAM 2025!). Electrostatics alone is the #2 most-asked chapter in ALL of JAM Physics (31 Q, 5.7%). Master Griffiths Ch. 1–9 essentials.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 180" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Electrostatic boundary conditions across two dielectrics"><title>Electrostatic boundary conditions across two dielectrics</title><rect width="440" height="180" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Electrostatic Boundary Conditions at Dielectric Interface (σ_f = 0)</text>
     <rect x="40" y="42" width="360" height="58" fill="rgba(29,78,216,0.06)"/>
@@ -1408,9 +1563,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>Energy of charge q above a grounded conducting plane is −q<sup>2</sup>/(16πε<sub>0</sub>d) — HALF of −q<sup>2</sup>/(8πε<sub>0</sub>d) because E = 0 inside the conductor!</div>
           </div><div class="card"><h3>Maxwell&#x27;s Equations (Differential &amp; Integral Forms)</h3><table><thead><tr><th>Law</th><th>Differential</th><th>Integral</th><th>Physical Meaning</th></tr></thead><tbody><tr><td>Gauss (E)</td><td>∇·E = ρ/ε<sub>0</sub></td><td>∯ E·dS = Q<sub>enc</sub>/ε<sub>0</sub></td><td>Charges make diverging E</td></tr><tr><td>Gauss (B)</td><td>∇·B = 0</td><td>∯ B·dS = 0</td><td>No magnetic monopoles</td></tr><tr><td>Faraday</td><td>∇×E = −∂B/∂t</td><td>∮ E·dl = −dΦ<sub>B</sub>/dt</td><td>Changing B curls E</td></tr><tr><td>Ampère–Maxwell</td><td>∇×B = μ<sub>0</sub>J + μ<sub>0</sub>ε<sub>0</sub>∂E/∂t</td><td>∮ B·dl = μ<sub>0</sub>(I<sub>enc</sub> + I<sub>d</sub>)</td><td>Current &amp; changing E curl B</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>U<sub>in</sub>/U<sub>out</sub> (uniform dielectric sphere) = 1/(5ε<sub>r</sub>)</li><li>ρ<sub>b</sub> = −∇·P,  σ<sub>b</sub> = P·<span class="m-acc m-hat">n</span>  |  E<sub>1</sub>∥ = E<sub>2</sub>∥,  D<sub>1</sub>⊥ = D<sub>2</sub>⊥ (σ<sub>f</sub> = 0)</li><li>μ<sub>m</sub>/L = q/(2m)  |  |B<sub>2</sub>∥ − B<sub>1</sub>∥| = μ<sub>0</sub>K  |  σ = ωε<sub>0</sub>ε<sub>r</sub> (J<sub>c</sub> = J<sub>d</sub>)</li><li>Z = √(R<sup>2</sup> + (ωL − 1/ωC)<sup>2</sup>),  ω<sub>0</sub> = 1/<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">LC</span></span>,  ⟨P⟩ = V<sub>rms</sub><sup>2</sup> R / Z<sup>2</sup></li><li>I = ½cε<sub>0</sub>E<sub>0</sub><sup>2</sup> = ½(c/μ<sub>0</sub>)B<sub>0</sub><sup>2</sup>  |  R<sub>normal</sub> = [(n<sub>1</sub>−n<sub>2</sub>)/(n<sub>1</sub>+n<sub>2</sub>)]<sup>2</sup></li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #4: Mathematical Methods &amp; Error Analysis (13.7% · Easy–Med)</h2>
-          <p class="lead">13.7% direct (~8.2 Q/paper) — AND the toolkit for ALL 7 other units! Study this FIRST if rebuilding basics. Includes the NEW JAM 2026/2027 topic: Error Analysis of Experimental Data.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #4: Mathematical Methods &amp; Error Analysis &nbsp;<span class="badge badge-pyq">13.7%</span> <span class="badge">Easy–Med</span></h2>
+            <p class="lead">13.7% direct (~8.2 Q/paper) — AND the toolkit for ALL 7 other units! Study this FIRST if rebuilding basics. Includes the NEW JAM 2026/2027 topic: Error Analysis of Experimental Data.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Fundamental vector calculus theorems comparison"><title>Fundamental vector calculus theorems comparison</title><rect width="440" height="170" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">The Three Fundamental Integral Theorems (One Unified Idea!)</text>
     <rect x="18" y="40" width="128" height="104" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
@@ -1479,9 +1636,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>For f(x) = |x|<sup>3</sup>, f&#x27;&#x27;(0) = 6|x| is continuous and only f&#x27;&#x27;&#x27; jumps! Always differentiate piecewise (x &gt; 0 vs x &lt; 0) carefully!</div>
           </div><div class="card"><h3>Special Matrices Cheat Sheet (Must Memorize!)</h3><table><thead><tr><th>Type</th><th>Definition</th><th>Eigenvalues</th><th>Key Property</th></tr></thead><tbody><tr><td>Hermitian</td><td>A† = A</td><td>Always Real</td><td>Orthogonal eigenvectors; observables</td></tr><tr><td>Skew-Hermitian</td><td>A† = −A</td><td>Purely Imaginary or 0</td><td>iA is Hermitian</td></tr><tr><td>Unitary</td><td>A†A = I</td><td>|λ| = 1 (e<sup>iφ</sup>)</td><td>Preserves norm; |det A| = 1</td></tr><tr><td>Orthogonal</td><td>AᵀA = I (real)</td><td>|λ| = 1</td><td>det A = ±1 (rotation=+1)</td></tr><tr><td>Idempotent</td><td>A<sup>2</sup> = A</td><td>0 or 1</td><td>Projection operator</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>Tr(A) = ∑λ<sub>i</sub>,  det(A) = ∏λ<sub>i</sub>,  det(A<sup>−1</sup>) = 1/det(A)</li><li>λ<sup>2</sup> − Tr(A)λ + det(A) = 0  (2×2 fast eigenvalues)</li><li>∯ r·<span class="m-acc m-hat">n</span> dS = 3V  |  ∇·(r<sup>n</sup> r) = (n+3)r<sup>n</sup>  |  ∇×(∇×V) = ∇(∇·V) − ∇<sup>2</sup>V</li><li>Even f: b<sub>n</sub> = 0  |  Odd f: a<sub>0</sub> = a<sub>n</sub> = 0  |  z<sup>n</sup> = r<sup>n</sup>(cos nθ + i sin nθ)</li><li>Z = AᵃBᵇ/Cᶜ ⇒ ΔZ/Z = |a|ΔA/A + |b|ΔB/B + |c|ΔC/C</li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #5: Kinetic Theory, Thermodynamics &amp; Stat Mech (13.3% · Easy–Med)</h2>
-          <p class="lead">Thermodynamics is the #1 MOST-ASKED CHAPTER in ALL of JAM Physics (40 Q, 7.4%, in every paper!). Combine with KTG &amp; Stat Mech = 13.3% (~8 Q/paper) of super clean, formula-driven marks.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #5: Kinetic Theory, Thermodynamics &amp; Stat Mech &nbsp;<span class="badge badge-pyq">13.3%</span> <span class="badge">Easy–Med</span></h2>
+            <p class="lead">Thermodynamics is the #1 MOST-ASKED CHAPTER in ALL of JAM Physics (40 Q, 7.4%, in every paper!). Combine with KTG &amp; Stat Mech = 13.3% (~8 Q/paper) of super clean, formula-driven marks.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Carnot cycle PV and TS diagrams"><title>Carnot cycle PV and TS diagrams</title><rect width="440" height="200" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Carnot Cycle: P–V Diagram (Left) vs T–S Diagram (Right)</text>
     <!-- P-V -->
@@ -1624,9 +1783,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>When mixing 1 mol (γ = 1.6) + 1 mol (γ = 1.4), C<sub>V1</sub> = R/0.6 = 1.67R and C<sub>V2</sub> = R/0.4 = 2.50R ⇒ C<sub>V,mix</sub> = 2.08R, C<sub>P,mix</sub> = 3.08R, γ<sub>mix</sub> = 1.48 (NOT 1.50! — JAM 2020 Q38!).</div>
           </div><div class="card"><h3>Maxwell Relations &amp; Thermodynamic Potentials Master Table</h3><table><thead><tr><th>Potential</th><th>Natural Vars</th><th>Differential</th><th>Maxwell Relation</th></tr></thead><tbody><tr><td>Internal Energy U</td><td>(S, V)</td><td>dU = TdS − PdV</td><td>(∂T/∂V)_S = −(∂P/∂S)_V</td></tr><tr><td>Enthalpy H = U+PV</td><td>(S, P)</td><td>dH = TdS + VdP</td><td>(∂T/∂P)_S = +(∂V/∂S)_P</td></tr><tr><td>Helmholtz F = U−TS</td><td>(T, V)</td><td>dF = −SdT − PdV</td><td>(∂S/∂V)_T = +(∂P/∂T)_V</td></tr><tr><td>Gibbs G = H−TS</td><td>(T, P)</td><td>dG = −SdT + VdP</td><td>(∂S/∂P)_T = −(∂V/∂T)_P</td></tr></tbody></table></div><div class="card"><h3>Classical vs Quantum Statistics Comparison</h3><table><thead><tr><th>Property</th><th>Maxwell–Boltzmann (MB)</th><th>Fermi–Dirac (FD)</th><th>Bose–Einstein (BE)</th></tr></thead><tbody><tr><td>Particles</td><td>Distinguishable (classical)</td><td>Indistinguishable, half-int spin</td><td>Indistinguishable, int spin</td></tr><tr><td>Occupation n(ε)</td><td>e<sup>−β(ε−μ)</sup></td><td>1 / (e<sup>β(ε−μ)</sup> + 1)</td><td>1 / (e<sup>β(ε−μ)</sup> − 1)</td></tr><tr><td>Max per state</td><td>Unlimited</td><td>1 (Pauli exclusion)</td><td>Unlimited</td></tr><tr><td>Pressure ranking</td><td>Middle (P<sub>MB</sub>)</td><td>HIGHEST (P<sub>FD</sub>)</td><td>LOWEST (P<sub>BE</sub>)</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>v<sub>p</sub> : v<sub>avg</sub> : v<sub>rms</sub> = √2 : <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">8/π</span></span> : √3  |  λ = k<sub>BT</sub>/(√2 π d<sup>2</sup> P)</li><li>η<sub>gas</sub> = ⅓ρv<sub>avg</sub> λ ∝ √T (indep of P)  |  vdW: Z<sub>c</sub> = 3/8, T<sub>c</sub> = 8a/(27Rb)</li><li>ΔS = nC<sub>V</sub> ln(T<sub>2</sub>/T<sub>1</sub>) + nR ln(V<sub>2</sub>/V<sub>1</sub>)  |  Carnot η = 1 − T<sub>L</sub>/T<sub>H</sub></li><li>dP/dT = L/[T(V<sub>2</sub>−V<sub>1</sub>)]  |  C<sub>P</sub> − C<sub>V</sub> = TVβ<sup>2</sup>/κ<sub>T</sub>  |  (∂β/∂P)_T = −(∂κ<sub>T</sub>/∂T)_P</li><li>⟨E⟩ = −∂ln Z/∂β  |  u(λ) = (c/λ<sup>2</sup>)u(ν)  |  P<sub>FD</sub> &gt; P<sub>MB</sub> &gt; P<sub>BE</sub></li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #6: Quantum Mechanics &amp; Modern Physics (10.6% · Medium)</h2>
-          <p class="lead">Fastest-growing unit! Exploded to 13 Q / 21 marks in JAM 2026 alone! Covers Special Relativity, Early Quantum (Photoelectric, Compton, Bohr, X-rays), Schrödinger equation (1D/2D/3D Box, SHO, Step), and Nuclear Physics.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #6: Quantum Mechanics &amp; Modern Physics &nbsp;<span class="badge badge-pyq">10.6%</span> <span class="badge">Medium</span></h2>
+            <p class="lead">Fastest-growing unit! Exploded to 13 Q / 21 marks in JAM 2026 alone! Covers Special Relativity, Early Quantum (Photoelectric, Compton, Bohr, X-rays), Schrödinger equation (1D/2D/3D Box, SHO, Step), and Nuclear Physics.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 225" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="1D infinite square well eigenstates"><title>1D infinite square well eigenstates</title><rect width="440" height="225" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/><text x="16" y="22" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">1D Infinite Potential Well: Eigenstates ψₙ(x) &amp; Energies Eₙ ∝ n²</text><line x1="90" y1="36" x2="90" y2="195" stroke="#1e293b" stroke-width="3"/><line x1="350" y1="36" x2="350" y2="195" stroke="#1e293b" stroke-width="3"/><line x1="90" y1="195" x2="350" y2="195" stroke="#1e293b" stroke-width="2.5"/><text x="90" y="210" text-anchor="middle" font-size="10.5" fill="#334155">0</text><text x="350" y="210" text-anchor="middle" font-size="10.5" fill="#334155">L</text><text x="48" y="115" text-anchor="middle" font-size="10.5" fill="#64748b">V = ∞</text><text x="392" y="115" text-anchor="middle" font-size="10.5" fill="#64748b">V = ∞</text><line x1="90" y1="178" x2="350" y2="178" stroke="#cbd5e1" stroke-dasharray="4,3"/><polyline fill="none" stroke="#0284c7" stroke-width="2.3" points="90.0,178.0 92.6,177.2 95.2,176.5 97.8,175.7 100.4,175.0 103.0,174.2 105.6,173.5 108.2,172.8 110.8,172.0 113.4,171.3 116.0,170.6 118.6,169.9 121.2,169.2 123.8,168.5 126.4,167.8 129.0,167.1 131.6,166.4 134.2,165.8 136.8,165.1 139.4,164.5 142.0,163.9 144.6,163.3 147.2,162.7 149.8,162.1 152.4,161.6 155.0,161.0 157.6,160.5 160.2,160.0 162.8,159.5 165.4,159.0 168.0,158.6 170.6,158.2 173.2,157.7 175.8,157.3 178.4,157.0 181.0,156.6 183.6,156.3 186.2,156.0 188.8,155.7 191.4,155.4 194.0,155.2 196.6,155.0 199.2,154.8 201.8,154.6 204.4,154.4 207.0,154.3 209.6,154.2 212.2,154.1 214.8,154.0 217.4,154.0 220.0,154.0 222.6,154.0 225.2,154.0 227.8,154.1 230.4,154.2 233.0,154.3 235.6,154.4 238.2,154.6 240.8,154.8 243.4,155.0 246.0,155.2 248.6,155.4 251.2,155.7 253.8,156.0 256.4,156.3 259.0,156.6 261.6,157.0 264.2,157.3 266.8,157.7 269.4,158.2 272.0,158.6 274.6,159.0 277.2,159.5 279.8,160.0 282.4,160.5 285.0,161.0 287.6,161.6 290.2,162.1 292.8,162.7 295.4,163.3 298.0,163.9 300.6,164.5 303.2,165.1 305.8,165.8 308.4,166.4 311.0,167.1 313.6,167.8 316.2,168.5 318.8,169.2 321.4,169.9 324.0,170.6 326.6,171.3 329.2,172.0 331.8,172.8 334.4,173.5 337.0,174.2 339.6,175.0 342.2,175.7 344.8,176.5 347.4,177.2 350.0,178.0"/><text x="358" y="182" font-size="9.5" font-weight="600" fill="#0284c7">n=1: E₁ (0 nodes)</text><line x1="90" y1="134" x2="350" y2="134" stroke="#cbd5e1" stroke-dasharray="4,3"/><polyline fill="none" stroke="#0f766e" stroke-width="2.3" points="90.0,134.0 92.6,132.5 95.2,131.0 97.8,129.5 100.4,128.0 103.0,126.6 105.6,125.2 108.2,123.8 110.8,122.4 113.4,121.1 116.0,119.9 118.6,118.7 121.2,117.6 123.8,116.5 126.4,115.5 129.0,114.6 131.6,113.7 134.2,113.0 136.8,112.3 139.4,111.7 142.0,111.2 144.6,110.8 147.2,110.4 149.8,110.2 152.4,110.0 155.0,110.0 157.6,110.0 160.2,110.2 162.8,110.4 165.4,110.8 168.0,111.2 170.6,111.7 173.2,112.3 175.8,113.0 178.4,113.7 181.0,114.6 183.6,115.5 186.2,116.5 188.8,117.6 191.4,118.7 194.0,119.9 196.6,121.1 199.2,122.4 201.8,123.8 204.4,125.2 207.0,126.6 209.6,128.0 212.2,129.5 214.8,131.0 217.4,132.5 220.0,134.0 222.6,135.5 225.2,137.0 227.8,138.5 230.4,140.0 233.0,141.4 235.6,142.8 238.2,144.2 240.8,145.6 243.4,146.9 246.0,148.1 248.6,149.3 251.2,150.4 253.8,151.5 256.4,152.5 259.0,153.4 261.6,154.3 264.2,155.0 266.8,155.7 269.4,156.3 272.0,156.8 274.6,157.2 277.2,157.6 279.8,157.8 282.4,158.0 285.0,158.0 287.6,158.0 290.2,157.8 292.8,157.6 295.4,157.2 298.0,156.8 300.6,156.3 303.2,155.7 305.8,155.0 308.4,154.3 311.0,153.4 313.6,152.5 316.2,151.5 318.8,150.4 321.4,149.3 324.0,148.1 326.6,146.9 329.2,145.6 331.8,144.2 334.4,142.8 337.0,141.4 339.6,140.0 342.2,138.5 344.8,137.0 347.4,135.5 350.0,134.0"/><text x="358" y="138" font-size="9.5" font-weight="600" fill="#0f766e">n=2: 4E₁ (1 node)</text><line x1="90" y1="74" x2="350" y2="74" stroke="#cbd5e1" stroke-dasharray="4,3"/><polyline fill="none" stroke="#b45309" stroke-width="2.3" points="90.0,74.0 92.6,71.7 95.2,69.5 97.8,67.3 100.4,65.2 103.0,63.1 105.6,61.1 108.2,59.3 110.8,57.6 113.4,56.0 116.0,54.6 118.6,53.3 121.2,52.3 123.8,51.4 126.4,50.8 129.0,50.3 131.6,50.0 134.2,50.0 136.8,50.2 139.4,50.6 142.0,51.2 144.6,52.0 147.2,53.0 149.8,54.2 152.4,55.5 155.0,57.0 157.6,58.7 160.2,60.5 162.8,62.4 165.4,64.5 168.0,66.6 170.6,68.8 173.2,71.0 175.8,73.2 178.4,75.5 181.0,77.8 183.6,80.0 186.2,82.1 188.8,84.2 191.4,86.2 194.0,88.1 196.6,89.9 199.2,91.5 201.8,93.0 204.4,94.3 207.0,95.4 209.6,96.3 212.2,97.0 214.8,97.6 217.4,97.9 220.0,98.0 222.6,97.9 225.2,97.6 227.8,97.0 230.4,96.3 233.0,95.4 235.6,94.3 238.2,93.0 240.8,91.5 243.4,89.9 246.0,88.1 248.6,86.2 251.2,84.2 253.8,82.1 256.4,80.0 259.0,77.8 261.6,75.5 264.2,73.2 266.8,71.0 269.4,68.8 272.0,66.6 274.6,64.5 277.2,62.4 279.8,60.5 282.4,58.7 285.0,57.0 287.6,55.5 290.2,54.2 292.8,53.0 295.4,52.0 298.0,51.2 300.6,50.6 303.2,50.2 305.8,50.0 308.4,50.0 311.0,50.3 313.6,50.8 316.2,51.4 318.8,52.3 321.4,53.3 324.0,54.6 326.6,56.0 329.2,57.6 331.8,59.3 334.4,61.1 337.0,63.1 339.6,65.2 342.2,67.3 344.8,69.5 347.4,71.7 350.0,74.0"/><text x="358" y="78" font-size="9.5" font-weight="600" fill="#b45309">n=3: 9E₁ (2 nodes)</text></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="SHO quantum vs classical probability density"><title>SHO quantum vs classical probability density</title><rect width="440" height="220" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="22" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">1D Harmonic Oscillator: Ground State (n=0) vs Classical P(x)</text>
     <line x1="36" y1="185" x2="408" y2="185" stroke="#334155" stroke-width="1.4"/>
@@ -1747,9 +1908,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>In a 3D isotropic harmonic oscillator, level N = n<sub>x</sub>+n<sub>y</sub>+n<sub>z</sub> has orbital degeneracy g<sub>N</sub> = (N+1)(N+2)/2 (so 2 × g<sub>N</sub> for spin-½: N=0→2, N=1→6, N=2→12, total = 20 fermions! Directly solves JAM 2021 Q52!).</div>
           </div><div class="card"><h3>3D Cubic Box Energy Levels &amp; Degeneracy (Order Check!)</h3><table><thead><tr><th>Level</th><th>(nₓ, nᵧ, n_z)</th><th>nₓ²+nᵧ²+n_z²</th><th>Degeneracy</th></tr></thead><tbody><tr><td>Ground (0th)</td><td>(1,1,1)</td><td>3</td><td>1</td></tr><tr><td>1st excited</td><td>(2,1,1) perms</td><td>6</td><td>3</td></tr><tr><td>2nd excited</td><td>(2,2,1) perms</td><td>9</td><td>3</td></tr><tr><td>3rd excited</td><td>(3,1,1) perms</td><td>11</td><td>3</td></tr><tr><td>4th excited</td><td>(2,2,2)</td><td>12</td><td>1</td></tr><tr><td>5th excited</td><td>(3,2,1) perms</td><td>14</td><td>6  ← JAM 2022 Q6!</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>γ = 1/<span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">1−β<sup>2</sup></span></span>,  E<sup>2</sup> = p<sup>2</sup>c<sup>2</sup> + m<sup>2</sup>c<sup>4</sup>,  Δs<sup>2</sup> = c<sup>2</sup>Δt<sup>2</sup> − Δr<sup>2</sup></li><li>Δλ = (h/m<sub>e</sub> c)(1 − cos θ)  |  K_α: 1/λ = R(Z−1)<sup>2</sup>(3/4)</li><li>1D Box: E<sub>n</sub> = n<sup>2</sup>π<sup>2</sup>ℏ<sup>2</sup>/(2mL<sup>2</sup>)  |  SHO: E<sub>n</sub> = (n + ½)ℏω</li><li>Step E&gt;V<sub>0</sub>: R = [(k<sub>1</sub>−k<sub>2</sub>)/(k<sub>1</sub>+k<sub>2</sub>)]<sup>2</sup>  |  E&lt;V<sub>0</sub>: |ψ|<sup>2</sup> ∝ e<sup>−2κx</sup></li><li>R = R<sub>0</sub>A<sup>1/3</sup>  |  N = N<sub>0</sub>e<sup>−λt</sup>, T<sub>1/2</sub> = ln2/λ  |  Secular: N<sub>B</sub>/N<sub>A</sub> = λ<sub>A</sub>/λ<sub>B</sub></li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #7: Semiconductor Devices &amp; Electronics (8.7% · Easy–Med)</h2>
-          <p class="lead">8.7% (~5.2 Q/paper) — literally the BEST marks-per-hour investment in JAM! Five golden rules solve 95% of all questions: Diode drop, Zener ON bounds, BJT KVL, Ideal Op-Amp, and Boolean/De Morgan.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #7: Semiconductor Devices &amp; Electronics &nbsp;<span class="badge badge-pyq">8.7%</span> <span class="badge">Easy–Med</span></h2>
+            <p class="lead">8.7% (~5.2 Q/paper) — literally the BEST marks-per-hour investment in JAM! Five golden rules solve 95% of all questions: Diode drop, Zener ON bounds, BJT KVL, Ideal Op-Amp, and Boolean/De Morgan.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 175" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Zener diode voltage regulator circuit"><title>Zener diode voltage regulator circuit</title><rect width="440" height="175" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Zener Voltage Regulator: ON-State Bounds (V_in,min &amp; V_in,max)</text>
     <line x1="40" y1="62" x2="115" y2="62" stroke="#1e293b" stroke-width="2"/>
@@ -1883,9 +2046,11 @@ sub { bottom: -0.22em; }
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>In JAM 2025 Q10, a positive ramp fed into an inverting Op-Amp differentiator outputs a NEGATIVE constant step (NOT positive, and NOT a parabola!)!</div>
           </div><div class="card"><h3>BJT Modes Comparison</h3><table><thead><tr><th>Mode</th><th>Input / Output</th><th>Current Gain</th><th>Voltage Gain</th><th>Phase Shift</th></tr></thead><tbody><tr><td>CB (Common Base)</td><td>E → C</td><td>α &lt; 1 (~0.99)</td><td>High</td><td>0°</td></tr><tr><td>CE (Common Emitter)</td><td>B → C</td><td>β = α/(1−α) (high)</td><td>High</td><td>180° (inverting)</td></tr><tr><td>CC (Emitter Follower)</td><td>B → E</td><td>β + 1 (high)</td><td>≈ 1</td><td>0° (high Z<sub>in</sub>, low Z<sub>out</sub>)</td></tr></tbody></table></div><div class="card"><h3>Universal Logic Gates Truth Table Quick Check</h3><table><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>r<sub>ac</sub> = ηV<sub>T</sub>/I (V<sub>T</sub> ≈ 26 mV)  |  Zener: V<sub>i,min</sub> = V<sub>Z</sub>(1+R<sub>S</sub>/R<sub>L</sub>), V<sub>i,max</sub> = V<sub>Z</sub>+R<sub>S</sub>(I<sub>L</sub>+I<sub>ZM</sub>)</li><li>BJT: I<sub>C</sub> = βI<sub>B</sub>, I<sub>E</sub> = (β+1)I<sub>B</sub>  |  Barkhausen: Aβ = 1∠0°</li><li>Op-Amp: V<sub>+</sub> = V<sub>−</sub>, I<sub>+</sub> = I<sub>−</sub> = 0  |  V<sub>out</sub> = A<sub>d</sub>(V<sub>d</sub> + V<sub>cm</sub>/CMRR)</li><li>De Morgan: (AB)&#x27; = A&#x27; + B&#x27;, (A+B)&#x27; = A&#x27;B&#x27;  |  XOR = A&#x27;B + AB&#x27;</li></ul></div>
-        </section><section style="page-break-before:always;">
-          <h2>Priority #8: Solid State Physics (7.0% · Easy)</h2>
-          <p class="lead">Shortest syllabus in ALL of JAM (7.0%, ~4.2 Q/paper), and Crystal Structure &amp; XRD jumped 3.9% → 6.1% recently! Master this in 2 days for guaranteed marks.</p>
+        </section><section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #8: Solid State Physics &nbsp;<span class="badge badge-pyq">7.0%</span> <span class="badge">Easy</span></h2>
+            <p class="lead">Shortest syllabus in ALL of JAM (7.0%, ~4.2 Q/paper), and Crystal Structure &amp; XRD jumped 3.9% → 6.1% recently! Master this in 2 days for guaranteed marks.</p>
+          </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 190" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Bragg X-ray diffraction geometry"><title>Bragg X-ray diffraction geometry</title><rect width="440" height="190" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
     <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Bragg Diffraction: 2d sin θ = nλ (Path Difference = AB + BC)</text>
     <line x1="60" y1="88" x2="380" y2="88" stroke="#64748b" stroke-width="1.5"/>

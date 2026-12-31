@@ -26,7 +26,7 @@ def svg_wrap(w, h, body, title=""):
 # ─── ANALYTICS CHARTS ────────────────────────────────────────────────────────
 
 def chart_unit_weightage(modules):
-    w, h = 680, 310
+    w, h = 680, 334
     left, right, top = 235, 70, 44
     bar_h = 22
     gap = 9

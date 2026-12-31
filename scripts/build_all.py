@@ -774,8 +774,45 @@ def build_portals_and_printable(meta, questions, svgs):
 </html>"""
     ARTIFACT_PATH.write_text(standalone_html, encoding="utf-8")
 
-    # Printable Notes Book (PDF-ready source)
+    # Shared printable module index rows
     mod_map = {m["id"]: m for m in MODULES}
+    print_extra_css = """
+      :root { --ink:#000; --ink-2:#000; --ink-muted:#000; --ink-subtle:#111; }
+      body { background:#fff; color:#000; }
+      .pdf-cover-head { border-bottom: 1.8pt solid #000; padding-bottom: 9pt; margin-bottom: 11pt; }
+      .pdf-eyebrow { font-size: 7.4pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #334155 !important; margin-bottom: 3pt; }
+      .pdf-cover-head h1 { font-size: 18pt; margin: 0 0 4pt; letter-spacing: -0.02em; color: #000; }
+      .pdf-chapter { page-break-before: always; break-before: page; }
+      .pdf-chapter-head { border-bottom: 1.4pt solid #000; padding-bottom: 3pt; margin: 0 0 6pt; break-after: avoid; page-break-after: avoid; }
+      .pdf-chapter-head h2 { border: none !important; padding: 0 !important; margin: 0 0 2pt !important; font-size: 12pt !important; }
+      .pdf-chapter-head .lead { margin: 0; font-size: 8.1pt !important; }
+      .pdf-toc-table { width: 100%; border-collapse: collapse; margin: 8pt 0 11pt; font-size: 8pt; }
+      .pdf-toc-table th { background: #eef1f5; font-weight: 700; border: 0.5pt solid #94a3b8; padding: 4pt 6pt; text-align: left; }
+      .pdf-toc-table td { border: 0.5pt solid #cbd5e1; padding: 3.5pt 6pt; }
+      .pdf-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2pt 12pt; margin: 3pt 0 4pt; padding-left: 14pt; font-size: 8pt; }
+      .pdf-elim { margin: 3pt 0 4pt; padding-left: 14pt; font-size: 7.7pt; line-height: 1.32; }
+      .pdf-elim li { margin-bottom: 1pt; }
+      .pdf-ans { margin: 3pt 0 4pt; font-size: 8.2pt; }
+      .pdf-qtext { margin: 2pt 0 3pt; font-size: 8.3pt; line-height: 1.36; }
+      .pdf-chart-grid { display: grid; grid-template-columns: 1fr; gap: 8pt; margin-top: 6pt; }
+      .pdf-chart-grid svg[role="img"] { max-height: 195pt !important; }
+      @media print {
+        .q-card { padding: 6pt 8pt !important; margin: 0 0 6pt !important; }
+        .q-card svg[role="img"] { max-height: 132pt !important; margin: 3pt auto !important; }
+        .q-card .box-simple, .q-card .box-std, .q-card .box-trap, .q-card .box-short { padding: 3.5pt 6pt !important; margin: 2.5pt 0 !important; font-size: 7.7pt !important; line-height: 1.32 !important; }
+        .q-card .sol-steps { margin: 3pt 0 !important; padding-left: 14pt !important; font-size: 7.7pt !important; line-height: 1.32 !important; }
+        .q-card .sol-steps li { margin-bottom: 1pt !important; }
+        .q-card .dual-grid { gap: 5pt !important; margin: 3pt 0 !important; }
+      }
+    """
+
+    # Printable Notes Book (PDF-ready source)
+    notes_toc_rows = "".join(
+        f"<tr><td><strong>#{m['num']}</strong></td><td><strong>{esc(m['title'])}</strong></td>"
+        f"<td style='text-align:center'>{m['share_pct']}%</td><td style='text-align:center'>{esc(m['difficulty'])}</td>"
+        f"<td style='text-align:center'>{len(next(x for x in NOTES_DEEP if x['module_id']==m['id'])['concepts'])} concepts</td></tr>"
+        for m in MODULES
+    )
     n_blocks = []
     for n in NOTES_DEEP:
         m = mod_map[n["module_id"]]
@@ -791,25 +828,44 @@ def build_portals_and_printable(meta, questions, svgs):
           </div>""" for i, c in enumerate(n["concepts"], 1))
         t_html = "".join(f"""<div class="card"><h3>{esc(t['caption'])}</h3><table><thead><tr>{"".join(f"<th>{esc(h)}</th>" for h in t['headers'])}</tr></thead><tbody>{"".join("<tr>"+"".join(f"<td>{fmt_math_html(v)}</td>" for v in r)+"</tr>" for r in t['rows'])}</tbody></table></div>""" for t in n.get("tables", []))
         f_html = "".join(f"<li>{fmt_math_html(f)}</li>" for f in n["formula_card"])
-        n_blocks.append(f"""<section style="page-break-before:always;">
-          <h2>Priority #{m['num']}: {esc(m['title'])} ({m['share_pct']}% · {esc(m['difficulty'])})</h2>
-          <p class="lead">{esc(n['summary'])}</p>
+        n_blocks.append(f"""<section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>Priority #{m['num']}: {esc(m['title'])} &nbsp;<span class="badge badge-pyq">{m['share_pct']}%</span> <span class="badge">{esc(m['difficulty'])}</span></h2>
+            <p class="lead">{esc(n['summary'])}</p>
+          </div>
           {svg_html}{c_html}{t_html}
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list">{f_html}</ul></div>
         </section>""")
-    notes_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Deep Dual-Mode Notes Book</title><style>{PORTAL_CSS} :root{{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;}} .sol-box{{display:block!important;}} body{{background:#fff;color:#000;}}</style></head>
+    notes_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Deep Dual-Mode Notes Book</title><style>{PORTAL_CSS}{print_extra_css} .sol-box{{display:block!important;}}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
-      <h1>IIT JAM 2027 Physics (PH) — Deep Dual-Mode Notes Book</h1>
-      <p class="lead">All 8 modules ordered by official 9-year weightage &amp; priority. Every concept in BOTH Ultra-Simple Intuition and Standard Exam Wording, with {len(svgs)} scientific SVG diagrams.</p>
-      {svgs['chart_weightage']}{svgs['chart_cutoffs']}{"".join(n_blocks)}
+      <div class="no-print" style="margin-bottom:14px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
+      <div class="pdf-cover-head">
+        <div class="pdf-eyebrow">IIT JAM 2027 · Physics (PH) · Organizing Institute: IIT Kharagpur</div>
+        <h1>Deep Dual-Mode Notes Book</h1>
+        <p class="lead">All 8 syllabus modules ordered by 9-year official weightage (2018–2026, n = 540 questions). Every concept is written in both plain intuition and standard exam wording, accompanied by {len(svgs)} vector diagrams.</p>
+      </div>
+      <table class="pdf-toc-table">
+        <thead><tr><th>Priority</th><th>Module</th><th style="text-align:center">Weightage</th><th style="text-align:center">Difficulty</th><th style="text-align:center">Coverage</th></tr></thead>
+        <tbody>{notes_toc_rows}</tbody>
+      </table>
+      <div class="pdf-chart-grid">{svgs['chart_weightage']}{svgs['chart_cutoffs']}</div>
+      {"".join(n_blocks)}
     </main></body></html>"""
     (portal_dir / "notes-book-printable.html").write_text(notes_print, encoding="utf-8")
 
-    # Printable Question Bank (PDF-ready source, 224 Q)
+    # Printable Question Bank (PDF-ready source, 224 Q — compact ~2 Q per A4 page)
+    qbank_toc_rows = []
     q_blocks = []
     for m in MODULES:
         qs = [q for q in questions if q["module_id"] == m["id"]]
+        pyq_c = sum(1 for q in qs if "official pyq" in q["source"].lower())
+        exp_c = len(qs) - pyq_c
+        diag_c = sum(1 for q in qs if q.get("svg_key"))
+        qbank_toc_rows.append(
+            f"<tr><td><strong>#{m['num']}</strong></td><td><strong>{esc(m['title'])}</strong></td>"
+            f"<td style='text-align:center'>{len(qs)}</td><td style='text-align:center'>{pyq_c} PYQ / {exp_c} Exp</td>"
+            f"<td style='text-align:center'>{diag_c}</td><td style='text-align:center'>{m['share_pct']}%</td></tr>"
+        )
         items = []
         for q in qs:
             opts = "".join(f"<li>{fmt_math_html(o)}</li>" for o in q.get("options", []))
@@ -817,38 +873,76 @@ def build_portals_and_printable(meta, questions, svgs):
             elim = "".join(f"<li><strong>({esc(k)})</strong> {fmt_math_html(v)}</li>" for k, v in (q.get("eliminations") or {}).items())
             svg_h = svgs.get(q.get("svg_key",""), "") if q.get("svg_key") else ""
             items.append(f"""<div class="q-card">
-              <div class="q-meta"><strong>{esc(q['id'])}</strong> · <span class="badge badge-pyq">{esc(q['source'])}</span> <span class="badge">{esc(q['difficulty'])}</span> <span class="badge">{esc(q['qtype'])} {q['marks']}M</span></div>
-              <p><strong>{esc(q['subtopic'])}:</strong> {fmt_math_html(q['question'])}</p>
-              {f'<ul>{opts}</ul>' if opts else ''}
+              <div class="q-meta"><strong>{esc(q['id'])}</strong> <span class="badge badge-pyq">{esc(q['source'])}</span> <span class="badge">{esc(q['difficulty'])}</span> <span class="badge">{esc(q['qtype'])} {q['marks']}M</span></div>
+              <p class="pdf-qtext"><strong>{esc(q['subtopic'])}:</strong> {fmt_math_html(q['question'])}</p>
+              {f'<ul class="pdf-opts">{opts}</ul>' if opts else ''}
               {svg_h}
-              <p><strong>Answer:</strong> <span style="color:#000000;font-weight:700">{esc(q['answer'])}</span></p>
+              <p class="pdf-ans"><strong>Answer:</strong> <strong>{esc(q['answer'])}</strong></p>
               <div class="dual-grid"><div class="box-simple"><span class="box-lbl">Simple explanation</span>{fmt_math_html(q.get('simple_exp', q['why_core']))}</div><div class="box-std"><span class="box-lbl">Standard formulation</span>{fmt_math_html(q.get('standard_exp', q['why_core']))}</div></div>
               <ol class="sol-steps">{steps}</ol>
-              {f'<ul style="font-size:0.84rem;">{elim}</ul>' if elim else ''}
-              <div class="box-trap"><span class="box-lbl">Trap</span>{fmt_math_html(q['trap'])}</div>
-              <div class="box-short"><span class="box-lbl">Shortcut</span>{fmt_math_html(q['shortcut'])}</div>
+              {f'<ul class="pdf-elim">{elim}</ul>' if elim else ''}
+              <div class="dual-grid"><div class="box-trap"><span class="box-lbl">Trap</span>{fmt_math_html(q['trap'])}</div><div class="box-short"><span class="box-lbl">Shortcut</span>{fmt_math_html(q['shortcut'])}</div></div>
             </div>""")
-        q_blocks.append(f'<section style="page-break-before:always;"><h2>#{m["num"]} {esc(m["title"])} ({len(qs)} Core Questions)</h2>{"".join(items)}</section>')
-    qbank_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Core Question Bank ({len(questions)} Solved)</title><style>{PORTAL_CSS} :root{{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;}} body{{background:#fff;color:#000;}}</style></head>
+        q_blocks.append(f"""<section class="pdf-chapter">
+          <div class="pdf-chapter-head">
+            <h2>#{m['num']} {esc(m['title'])} &nbsp;<span class="badge badge-pyq">{len(qs)} Questions</span> <span class="badge">{m['share_pct']}%</span></h2>
+            <p class="lead">{pyq_c} official PYQs (2020–2026) + {exp_c} targeted expected problems · {diag_c} with diagrams.</p>
+          </div>
+          {"".join(items)}
+        </section>""")
+    qbank_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Core Question Bank ({len(questions)} Solved)</title><style>{PORTAL_CSS}{print_extra_css}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
-      <h1>IIT JAM 2027 Physics (PH) — Core Solved Question Bank ({len(questions)} Q)</h1>
-      <p class="lead">{len(questions)} ultra-detailed solved questions (Official PYQs 2020–2026 + JAM 2027 Expected). Includes diagrams, reasoning, distractor elimination, traps &amp; shortcuts.</p>
+      <div class="no-print" style="margin-bottom:14px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
+      <div class="pdf-cover-head">
+        <div class="pdf-eyebrow">IIT JAM 2027 · Physics (PH) · Exam: Feb 14, 2027</div>
+        <h1>Core Solved Question Bank ({len(questions)} Q)</h1>
+        <p class="lead">Complete solved collection combining 205 official 2020–2026 PYQs and 19 expected problems. Every question includes dual explanations (simple + standard), step-by-step derivation, option eliminations, common traps, and exam shortcuts.</p>
+      </div>
+      <div class="grid-4" style="margin-bottom:10pt;">
+        <div class="kpi"><div class="kpi-lbl">Total Core Qs</div><div class="kpi-val">{len(questions)}</div><div class="kpi-sub">28 per module</div></div>
+        <div class="kpi"><div class="kpi-lbl">Official PYQs</div><div class="kpi-val">{sum(1 for q in questions if 'official pyq' in q['source'].lower())}</div><div class="kpi-sub">2020–2026 papers</div></div>
+        <div class="kpi"><div class="kpi-lbl">Diagrams</div><div class="kpi-val">{sum(1 for q in questions if q.get('svg_key'))}</div><div class="kpi-sub">Vector SVGs inline</div></div>
+        <div class="kpi"><div class="kpi-lbl">Exam Format</div><div class="kpi-val">60 Q / 100 M</div><div class="kpi-sub">MCQ · MSQ · NAT</div></div>
+      </div>
+      <table class="pdf-toc-table">
+        <thead><tr><th>#</th><th>Module</th><th style="text-align:center">Total</th><th style="text-align:center">Breakdown</th><th style="text-align:center">Diagrams</th><th style="text-align:center">Weightage</th></tr></thead>
+        <tbody>{"".join(qbank_toc_rows)}</tbody>
+      </table>
+      <div class="notice-honest" style="margin-top:8pt;"><strong>How to use this book:</strong> Cover the Answer &amp; Solution section while attempting each question under exam timing (2 min for 1M, 3 min for 2M). Read both the <em>Simple explanation</em> (intuition check) and <em>Standard formulation</em> (exam terminology) after every attempt, and log recurring mistakes in your Error Log.</div>
+      {svgs['chart_weightage']}
       {"".join(q_blocks)}
     </main></body></html>"""
     (portal_dir / "question-bank-printable.html").write_text(qbank_print, encoding="utf-8")
 
-    # Printable Formula Vault (PDF-ready source)
-    v_blocks = "".join(f"""<div class="card" style="break-inside:avoid;">
-      <h3 style="margin-bottom:4px;">#{mod_map[n['module_id']]['num']} {esc(mod_map[n['module_id']]['title'])} <span class="badge badge-pyq">{mod_map[n['module_id']]['share_pct']}%</span></h3>
-      <ul class="formula-list">{"".join(f"<li>{fmt_math_html(f)}</li>" for f in n['formula_card'])}</ul>
+    # Printable Formula Vault (EXACT 1-page A4 rapid revision sheet!)
+    vault_css = """
+      @page { size: A4 portrait; margin: 8.5mm 9mm 8.5mm 9mm; @top-right { content: none; } @bottom-center { content: none; } }
+      body { background:#fff !important; color:#000 !important; font-size:7.6pt !important; line-height:1.28 !important; }
+      .vault-head { border-bottom: 1.5pt solid #000; padding-bottom: 4pt; margin-bottom: 7pt; display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+      .vault-head h1 { font-size: 13.5pt !important; margin: 0 !important; line-height: 1.15 !important; }
+      .vault-meta { font-size: 7pt; color: #000; white-space: nowrap; }
+      .vault-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6pt !important; }
+      .vault-card { border: 0.6pt solid #94a3b8; border-radius: 3.5pt; padding: 5.5pt 6.5pt; break-inside: avoid; background: #fff; }
+      .vault-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6pt; border-bottom: 0.6pt solid #cbd5e1; padding-bottom: 2.5pt; margin-bottom: 3.5pt; }
+      .vault-card-head h3 { font-size: 7.7pt !important; margin: 0 !important; line-height: 1.2 !important; color: #000 !important; }
+      .vault-card-head .badge { flex-shrink: 0; font-size: 6.4pt !important; padding: 0.8pt 3.5pt !important; }
+      .vault-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.2pt; }
+      .vault-list li { background: #f6f7f9; border-left: 1.6pt solid #334155; padding: 2.2pt 4.5pt; font-size: 6.95pt; line-height: 1.26; color: #000 !important; }
+      .vault-foot { margin-top: 6pt; border-top: 0.5pt solid #cbd5e1; padding-top: 3pt; display: flex; justify-content: space-between; font-size: 6.5pt; color: #334155; }
+    """
+    v_blocks = "".join(f"""<div class="vault-card">
+      <div class="vault-card-head"><h3>#{mod_map[n['module_id']]['num']} {esc(mod_map[n['module_id']]['title'])}</h3><span class="badge badge-pyq">{mod_map[n['module_id']]['share_pct']}%</span></div>
+      <ul class="vault-list">{"".join(f"<li>{fmt_math_html(f)}</li>" for f in n['formula_card'])}</ul>
     </div>""" for n in NOTES_DEEP)
-    vault_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Formula Lock Vault</title><style>{PORTAL_CSS} :root{{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;}} body{{background:#fff;color:#000;font-size:9.5pt;}} .formula-list li{{padding:4px 8px;font-size:0.78rem;}}</style></head>
+    vault_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Formula Lock Vault</title><style>{PORTAL_CSS}{vault_css}</style></head>
     <body><main class="container">
-      <div class="no-print" style="margin-bottom:12px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
-      <h1>IIT JAM 2027 Physics (PH) — Formula Lock Vault</h1>
-      <p class="lead">Final-48-hour rapid revision sheet across all 8 priority-ordered modules. Organizing Institute: IIT Kharagpur · Exam: Sunday, Feb 14, 2027.</p>
-      <div class="grid-2">{v_blocks}</div>
+      <div class="no-print" style="margin-bottom:10px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
+      <div class="vault-head">
+        <h1>IIT JAM 2027 Physics (PH) — Formula Lock Vault</h1>
+        <div class="vault-meta">IIT Kharagpur · Feb 14, 2027 · 8 Priority Modules</div>
+      </div>
+      <div class="vault-grid">{v_blocks}</div>
+      <div class="vault-foot"><span>One-page final revision sheet · All formulas verified against 2018–2026 JAM PH syllabus</span><span>jam.vlkrie.de</span></div>
     </main></body></html>"""
     (portal_dir / "formula-vault-printable.html").write_text(vault_print, encoding="utf-8")
 
