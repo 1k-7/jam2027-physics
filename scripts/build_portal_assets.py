@@ -14,10 +14,10 @@ PORTAL_CSS = r"""
   --surface-hover: #f9fafb;
   --border: #e5e7eb;
   --border-strong: #d1d5db;
-  --ink: #111827;
-  --ink-2: #374151;
-  --ink-muted: #6b7280;
-  --ink-subtle: #9ca3af;
+  --ink: #0a0a0a;
+  --ink-2: #111827;
+  --ink-muted: #374151;
+  --ink-subtle: #52525b;
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
   --accent-soft: #eff6ff;
@@ -704,6 +704,7 @@ sub { bottom: -0.22em; }
   border: 1px solid var(--border);
   background: var(--surface);
 }
+.sync-chip[hidden] { display: none !important; }
 .sync-chip::before {
   content: "";
   width: 6px;
@@ -717,36 +718,100 @@ sub { bottom: -0.22em; }
 .auth-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 11px;
+  justify-content: center;
+  height: 32px;
+  padding: 0 13px;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.14s ease, background 0.14s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
-.auth-trigger:hover { background: var(--surface-2); border-color: var(--ink-subtle); }
-.auth-trigger svg { width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; }
+.auth-trigger:hover {
+  background: var(--surface-2);
+  border-color: var(--ink-subtle);
+}
+.auth-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
 .auth-trigger.is-user {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  overflow: hidden;
-  justify-content: center;
-  border: 1px solid var(--border-strong);
-  background: var(--ink);
-  color: var(--surface);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  width: 40px;
+  height: 40px;
+  padding: 2.5px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid #c7cdd6;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
 }
-.auth-trigger.is-user:hover { opacity: 0.9; }
-.auth-trigger.is-user img {
+[data-theme="dark"] .auth-trigger.is-user {
+  border-color: #464e5c;
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+}
+.auth-trigger.is-user:hover {
+  background: var(--bg);
+  border-color: #94a3b8;
+  transform: translateY(-0.5px);
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] .auth-trigger.is-user:hover {
+  border-color: #6b7688;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+}
+.auth-trigger.is-user:active {
+  transform: translateY(0);
+}
+.mobile-header .auth-trigger.is-user {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+}
+.mobile-header .auth-trigger:not(.is-user) {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #27303f 0%, #111827 100%);
+  color: #f9fafb;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] .avatar-inner {
+  background: linear-gradient(160deg, #e5e7eb 0%, #cbd5e1 100%);
+  color: #0c0d10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.avatar-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -868,21 +933,29 @@ sub { bottom: -0.22em; }
   margin-bottom: 14px;
 }
 .auth-pfp-preview {
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
+  padding: 3px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--ink);
-  color: var(--surface);
+  border: 1.5px solid #c7cdd6;
+  background: var(--surface);
+  box-shadow:
+    0 2px 5px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
-  font-weight: 700;
-  overflow: hidden;
   flex-shrink: 0;
 }
-.auth-pfp-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-theme="dark"] .auth-pfp-preview {
+  border-color: #464e5c;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+}
+.auth-pfp-preview .avatar-inner { font-size: 1.2rem; }
 .auth-pfp-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .auth-msg {
   font-size: 0.8rem;
@@ -962,48 +1035,44 @@ sub { bottom: -0.22em; }
   .est-row { grid-template-columns: 1fr 1fr; gap: 6px; }
   .page-head { margin-bottom: 16px; }
 }
-@media (max-width: 480px) {
-  .auth-trigger:not(.is-user) .auth-trigger-lbl { display: none; }
-  .auth-trigger:not(.is-user) { padding: 0 9px; }
-}
 
-/* ── Print Styles (High-Contrast, Dark-Mode Safe) ─────────────────────────── */
+/* ── Print Styles (Pure-Black High-Contrast, Dark-Mode Safe) ──────────────── */
 @page { margin: 13mm 11mm; }
 @media print {
   :root, [data-theme="dark"], html, body {
     --bg: #ffffff !important;
     --surface: #ffffff !important;
-    --surface-2: #f1f5f9 !important;
-    --surface-hover: #f8fafc !important;
-    --border: #cbd5e1 !important;
-    --border-strong: #64748b !important;
-    --ink: #0a0a0a !important;
-    --ink-2: #111827 !important;
-    --ink-muted: #27272a !important;
-    --ink-subtle: #3f3f46 !important;
-    --accent: #1e3a8a !important;
-    --accent-hover: #1e3a8a !important;
+    --surface-2: #f3f4f6 !important;
+    --surface-hover: #f9fafb !important;
+    --border: #94a3b8 !important;
+    --border-strong: #475569 !important;
+    --ink: #000000 !important;
+    --ink-2: #000000 !important;
+    --ink-muted: #000000 !important;
+    --ink-subtle: #111111 !important;
+    --accent: #0f2e7a !important;
+    --accent-hover: #0f2e7a !important;
     --accent-soft: #eff6ff !important;
-    --accent-border: #93c5fd !important;
-    --simple-accent: #14532d !important;
-    --simple-bg: #f3faf5 !important;
-    --std-accent: #1e3a8a !important;
-    --std-bg: #f3f7ff !important;
-    --trap-accent: #78350f !important;
+    --accent-border: #60a5fa !important;
+    --simple-accent: #0f4c24 !important;
+    --simple-bg: #f4faf6 !important;
+    --std-accent: #0f2e7a !important;
+    --std-bg: #f4f7ff !important;
+    --trap-accent: #6c2e0a !important;
     --trap-bg: #fffaf0 !important;
-    --short-accent: #1f2937 !important;
+    --short-accent: #000000 !important;
     --short-bg: #f3f4f6 !important;
-    --ok: #14532d !important;
+    --ok: #0f4c24 !important;
     --ok-soft: #f0fdf4 !important;
-    --ok-border: #86efac !important;
-    --bad: #991b1b !important;
+    --ok-border: #4ade80 !important;
+    --bad: #7f1d1d !important;
     --bad-soft: #fef2f2 !important;
-    --bad-border: #fca5a5 !important;
-    --warn: #78350f !important;
+    --bad-border: #f87171 !important;
+    --warn: #6c2e0a !important;
     --warn-soft: #fefce8 !important;
-    --warn-border: #fcd34d !important;
+    --warn-border: #fbbf24 !important;
     background: #ffffff !important;
-    color: #0a0a0a !important;
+    color: #000000 !important;
     font-size: 9.8pt;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -1013,31 +1082,34 @@ sub { bottom: -0.22em; }
   .container { max-width: 100%; padding: 0; }
   .tab-panel { display: block !important; }
   .sol-box { display: block !important; }
-  h1, h2, h3, h4, .kpi-val, .est-big { color: #0a0a0a !important; }
-  p, li, td, th, .q-text, .sol-steps, .sol-steps li, .box-simple, .box-std, .box-trap, .box-short, .formula-list li, .notice-honest {
-    color: #111827 !important;
+  h1, h2, h3, h4, p, li, span, div, td, th, strong, code, .kpi-val, .est-big,
+  .q-text, .q-sub, .q-id, .sol-steps, .sol-steps li, .opt-btn,
+  .box-simple, .box-std, .box-trap, .box-short, .formula-list li,
+  .notice-honest, .lead, .muted, .kpi-sub, .kpi-lbl, .dl-meta, .mastery-head {
+    color: #000000 !important;
   }
-  .lead, .muted, .kpi-sub, .kpi-lbl, .q-sub, .q-id, .dl-meta, .mastery-head {
-    color: #27272a !important;
-  }
-  .badge { color: #111827 !important; border-color: #94a3b8 !important; }
-  .badge-pyq { color: #1e3a8a !important; border-color: #93c5fd !important; }
-  .badge-easy { color: #14532d !important; border-color: #86efac !important; }
-  .badge-medium, .badge-exp { color: #78350f !important; border-color: #fcd34d !important; }
-  .badge-hard { color: #991b1b !important; border-color: #fca5a5 !important; }
+  .box-simple .box-lbl { color: #0f4c24 !important; }
+  .box-std .box-lbl { color: #0f2e7a !important; }
+  .box-trap .box-lbl { color: #6c2e0a !important; }
+  .box-short .box-lbl { color: #000000 !important; }
+  .badge { color: #000000 !important; border-color: #64748b !important; background: #f3f4f6 !important; }
+  .badge-pyq { color: #0f2e7a !important; border-color: #60a5fa !important; background: #eff6ff !important; }
+  .badge-easy { color: #0f4c24 !important; border-color: #4ade80 !important; background: #f0fdf4 !important; }
+  .badge-medium, .badge-exp { color: #6c2e0a !important; border-color: #fbbf24 !important; background: #fefce8 !important; }
+  .badge-hard { color: #7f1d1d !important; border-color: #f87171 !important; background: #fef2f2 !important; }
   .card, .q-card, .kpi, .mastery-item, .dl-card {
     background: #ffffff !important;
-    border-color: #94a3b8 !important;
+    border-color: #64748b !important;
     box-shadow: none !important;
     break-inside: avoid;
   }
   .box-simple, .box-std, .box-trap, .box-short, .notice-honest {
-    border-color: #94a3b8 !important;
+    border-color: #64748b !important;
   }
   .q-meta { justify-content: flex-start !important; gap: 6px !important; }
-  table th { background: #f1f5f9 !important; color: #0a0a0a !important; border-color: #94a3b8 !important; }
-  table td { background: #ffffff !important; color: #111827 !important; border-color: #cbd5e1 !important; }
-  svg[role="img"] { background: #fff !important; border-color: #94a3b8 !important; opacity: 1 !important; }
+  table th { background: #e5e7eb !important; color: #000000 !important; border-color: #64748b !important; }
+  table td { background: #ffffff !important; color: #000000 !important; border-color: #94a3b8 !important; }
+  svg[role="img"] { background: #fff !important; border-color: #64748b !important; opacity: 1 !important; }
 }
 """
 
@@ -1999,7 +2071,7 @@ PORTAL_JS = r"""
   renderBlackbook();
 
   // ── Multi-User 16-Digit Account, PFP & Cloud Progress Sync ────────────────
-  const USER_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const AUTH_HINT_KEY = "jam2027_auth_hint_v1";
   const authModal = document.getElementById("authModal");
   const syncChip = document.getElementById("syncChip");
 
@@ -2013,6 +2085,29 @@ PORTAL_JS = r"""
   let syncTimer = null;
   let syncBusy = false;
   let suppressSync = false;
+
+  function saveAuthHint(u) {
+    try {
+      if (u) {
+        localStorage.setItem(AUTH_HINT_KEY, JSON.stringify({
+          display_name: u.display_name || "",
+          avatar_url: u.avatar_url || null,
+          id_last4: u.id_last4 || ""
+        }));
+      } else {
+        localStorage.removeItem(AUTH_HINT_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function loadAuthHint() {
+    try {
+      const raw = localStorage.getItem(AUTH_HINT_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      return p && typeof p === "object" ? p : null;
+    } catch (e) { return null; }
+  }
 
   function initialsOf(name, last4) {
     const clean = String(name || "").trim();
@@ -2035,23 +2130,24 @@ PORTAL_JS = r"""
     syncChip.textContent = label;
   }
 
-  function updateAuthTriggers() {
+  function updateAuthTriggers(userOverride) {
+    if (userOverride === undefined) saveAuthHint(authUser);
+    const u = userOverride !== undefined ? userOverride : authUser;
     document.querySelectorAll("[data-auth-trigger]").forEach(btn => {
-      if (authUser) {
+      if (u) {
         btn.classList.add("is-user");
-        const label = authUser.display_name || ("ID •••• " + authUser.id_last4);
+        const label = u.display_name || ("ID •••• " + u.id_last4);
         btn.setAttribute("title", label);
         btn.setAttribute("aria-label", "Account: " + label);
-        if (authUser.avatar_url) {
-          btn.innerHTML = `<img src="${esc(authUser.avatar_url)}" alt="${esc(label)}">`;
-        } else {
-          btn.textContent = initialsOf(authUser.display_name, authUser.id_last4);
-        }
+        const inner = u.avatar_url
+          ? `<img src="${esc(u.avatar_url)}" alt="${esc(label)}">`
+          : esc(initialsOf(u.display_name, u.id_last4));
+        btn.innerHTML = `<span class="avatar-inner">${inner}</span>`;
       } else {
         btn.classList.remove("is-user");
         btn.setAttribute("title", "Sign in");
         btn.setAttribute("aria-label", "Sign in");
-        btn.innerHTML = USER_ICON_SVG + '<span class="auth-trigger-lbl">Sign in</span>';
+        btn.textContent = "Sign in";
       }
     });
     if (!authUser) setSyncStatus("", "");
@@ -2269,7 +2365,7 @@ PORTAL_JS = r"""
         ${msgHtml}
         ${mergeHtml}
         <div class="auth-pfp-row">
-          <div class="auth-pfp-preview">${avInner}</div>
+          <div class="auth-pfp-preview"><span class="avatar-inner">${avInner}</span></div>
           <div class="auth-pfp-actions">
             <label class="btn btn-sm" style="cursor:pointer;">
               Upload photo
@@ -2356,7 +2452,7 @@ PORTAL_JS = r"""
           ${msgHtml}
           <form id="signupForm">
             <div class="auth-pfp-row">
-              <div class="auth-pfp-preview" id="signupPfpPreview">${avPrev}</div>
+              <div class="auth-pfp-preview" id="signupPfpPreview"><span class="avatar-inner">${avPrev}</span></div>
               <div class="auth-pfp-actions">
                 <label class="btn btn-sm" style="cursor:pointer;">
                   Add photo
@@ -2629,19 +2725,30 @@ PORTAL_JS = r"""
   }
 
   async function initAuthSession() {
-    updateAuthTriggers();
+    const hint = apiAvailable ? loadAuthHint() : null;
+    updateAuthTriggers(hint || null);
     if (!apiAvailable) return;
     try {
       const r = await apiFetch("/api/auth/me");
-      if (!r.ok || !r.data || typeof r.data.authenticated !== "boolean") { apiAvailable = false; return; }
+      if (!r.ok || !r.data || typeof r.data.authenticated !== "boolean") {
+        apiAvailable = false;
+        authUser = null;
+        updateAuthTriggers();
+        return;
+      }
       if (r.data.authenticated && r.data.user) {
         authUser = r.data.user;
         applyCloudProgress(r.data.progress);
         updateAuthTriggers();
         setSyncStatus("ok", "Synced");
+      } else {
+        authUser = null;
+        updateAuthTriggers();
       }
     } catch (e) {
       apiAvailable = false;
+      authUser = null;
+      updateAuthTriggers();
     }
   }
   initAuthSession();

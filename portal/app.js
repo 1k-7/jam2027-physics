@@ -956,7 +956,7 @@
   renderBlackbook();
 
   // ── Multi-User 16-Digit Account, PFP & Cloud Progress Sync ────────────────
-  const USER_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const AUTH_HINT_KEY = "jam2027_auth_hint_v1";
   const authModal = document.getElementById("authModal");
   const syncChip = document.getElementById("syncChip");
 
@@ -970,6 +970,29 @@
   let syncTimer = null;
   let syncBusy = false;
   let suppressSync = false;
+
+  function saveAuthHint(u) {
+    try {
+      if (u) {
+        localStorage.setItem(AUTH_HINT_KEY, JSON.stringify({
+          display_name: u.display_name || "",
+          avatar_url: u.avatar_url || null,
+          id_last4: u.id_last4 || ""
+        }));
+      } else {
+        localStorage.removeItem(AUTH_HINT_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function loadAuthHint() {
+    try {
+      const raw = localStorage.getItem(AUTH_HINT_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      return p && typeof p === "object" ? p : null;
+    } catch (e) { return null; }
+  }
 
   function initialsOf(name, last4) {
     const clean = String(name || "").trim();
@@ -992,23 +1015,24 @@
     syncChip.textContent = label;
   }
 
-  function updateAuthTriggers() {
+  function updateAuthTriggers(userOverride) {
+    if (userOverride === undefined) saveAuthHint(authUser);
+    const u = userOverride !== undefined ? userOverride : authUser;
     document.querySelectorAll("[data-auth-trigger]").forEach(btn => {
-      if (authUser) {
+      if (u) {
         btn.classList.add("is-user");
-        const label = authUser.display_name || ("ID •••• " + authUser.id_last4);
+        const label = u.display_name || ("ID •••• " + u.id_last4);
         btn.setAttribute("title", label);
         btn.setAttribute("aria-label", "Account: " + label);
-        if (authUser.avatar_url) {
-          btn.innerHTML = `<img src="${esc(authUser.avatar_url)}" alt="${esc(label)}">`;
-        } else {
-          btn.textContent = initialsOf(authUser.display_name, authUser.id_last4);
-        }
+        const inner = u.avatar_url
+          ? `<img src="${esc(u.avatar_url)}" alt="${esc(label)}">`
+          : esc(initialsOf(u.display_name, u.id_last4));
+        btn.innerHTML = `<span class="avatar-inner">${inner}</span>`;
       } else {
         btn.classList.remove("is-user");
         btn.setAttribute("title", "Sign in");
         btn.setAttribute("aria-label", "Sign in");
-        btn.innerHTML = USER_ICON_SVG + '<span class="auth-trigger-lbl">Sign in</span>';
+        btn.textContent = "Sign in";
       }
     });
     if (!authUser) setSyncStatus("", "");
@@ -1226,7 +1250,7 @@
         ${msgHtml}
         ${mergeHtml}
         <div class="auth-pfp-row">
-          <div class="auth-pfp-preview">${avInner}</div>
+          <div class="auth-pfp-preview"><span class="avatar-inner">${avInner}</span></div>
           <div class="auth-pfp-actions">
             <label class="btn btn-sm" style="cursor:pointer;">
               Upload photo
@@ -1313,7 +1337,7 @@
           ${msgHtml}
           <form id="signupForm">
             <div class="auth-pfp-row">
-              <div class="auth-pfp-preview" id="signupPfpPreview">${avPrev}</div>
+              <div class="auth-pfp-preview" id="signupPfpPreview"><span class="avatar-inner">${avPrev}</span></div>
               <div class="auth-pfp-actions">
                 <label class="btn btn-sm" style="cursor:pointer;">
                   Add photo
@@ -1586,19 +1610,30 @@
   }
 
   async function initAuthSession() {
-    updateAuthTriggers();
+    const hint = apiAvailable ? loadAuthHint() : null;
+    updateAuthTriggers(hint || null);
     if (!apiAvailable) return;
     try {
       const r = await apiFetch("/api/auth/me");
-      if (!r.ok || !r.data || typeof r.data.authenticated !== "boolean") { apiAvailable = false; return; }
+      if (!r.ok || !r.data || typeof r.data.authenticated !== "boolean") {
+        apiAvailable = false;
+        authUser = null;
+        updateAuthTriggers();
+        return;
+      }
       if (r.data.authenticated && r.data.user) {
         authUser = r.data.user;
         applyCloudProgress(r.data.progress);
         updateAuthTriggers();
         setSyncStatus("ok", "Synced");
+      } else {
+        authUser = null;
+        updateAuthTriggers();
       }
     } catch (e) {
       apiAvailable = false;
+      authUser = null;
+      updateAuthTriggers();
     }
   }
   initAuthSession();

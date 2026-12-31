@@ -435,7 +435,6 @@ def portal_body_html(meta, svgs, standalone=False):
           <div class="dl-card"><div class="dl-title">Keyboard Navigation</div><div class="dl-meta">Press <code>1–8</code> tabs, <code>/</code> search, <code>T</code> theme</div></div>
         </div>"""
     )
-    user_svg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
     return f"""
 <div class="app-shell">
   <!-- Desktop Sidebar -->
@@ -467,7 +466,7 @@ def portal_body_html(meta, svgs, standalone=False):
       <div class="mobile-actions">
         <button type="button" class="btn btn-sm" data-theme-toggle>{theme_svg}<span class="theme-lbl">Dark</span></button>
         <button type="button" class="btn btn-sm" onclick="window.print()" aria-label="Print">{print_svg}</button>
-        <button type="button" class="auth-trigger" data-auth-trigger aria-label="Account" title="Sign in">{user_svg}<span class="auth-trigger-lbl">Sign in</span></button>
+        <button type="button" class="auth-trigger" data-auth-trigger aria-label="Sign in" title="Sign in">Sign in</button>
       </div>
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation">{nav_html}</nav>
@@ -479,7 +478,7 @@ def portal_body_html(meta, svgs, standalone=False):
       <div class="top-bar-left"><span id="topBarTitle">Overview</span></div>
       <div class="top-bar-right">
         <span id="syncChip" class="sync-chip" hidden></span>
-        <button type="button" class="auth-trigger" data-auth-trigger aria-label="Account" title="Sign in">{user_svg}<span class="auth-trigger-lbl">Sign in</span></button>
+        <button type="button" class="auth-trigger" data-auth-trigger aria-label="Sign in" title="Sign in">Sign in</button>
       </div>
     </div>
     <main class="container">
@@ -795,7 +794,7 @@ def build_portals_and_printable(meta, questions, svgs):
           {svg_html}{c_html}{t_html}
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list">{f_html}</ul></div>
         </section>""")
-    notes_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Deep Dual-Mode Notes Book</title><style>{PORTAL_CSS} .sol-box{{display:block!important;}} body{{background:#fff;}}</style></head>
+    notes_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Deep Dual-Mode Notes Book</title><style>{PORTAL_CSS} :root{{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;}} .sol-box{{display:block!important;}} body{{background:#fff;color:#000;}}</style></head>
     <body><main class="container">
       <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
       <h1>IIT JAM 2027 Physics (PH) — Deep Dual-Mode Notes Book</h1>
@@ -819,7 +818,7 @@ def build_portals_and_printable(meta, questions, svgs):
               <p><strong>{esc(q['subtopic'])}:</strong> {fmt_math_html(q['question'])}</p>
               {f'<ul>{opts}</ul>' if opts else ''}
               {svg_h}
-              <p><strong>Answer:</strong> <span style="color:#14532d;font-weight:700">{esc(q['answer'])}</span></p>
+              <p><strong>Answer:</strong> <span style="color:#000000;font-weight:700">{esc(q['answer'])}</span></p>
               <div class="dual-grid"><div class="box-simple"><span class="box-lbl">Simple explanation</span>{fmt_math_html(q.get('simple_exp', q['why_core']))}</div><div class="box-std"><span class="box-lbl">Standard formulation</span>{fmt_math_html(q.get('standard_exp', q['why_core']))}</div></div>
               <ol class="sol-steps">{steps}</ol>
               {f'<ul style="font-size:0.84rem;">{elim}</ul>' if elim else ''}
@@ -827,7 +826,7 @@ def build_portals_and_printable(meta, questions, svgs):
               <div class="box-short"><span class="box-lbl">Shortcut</span>{fmt_math_html(q['shortcut'])}</div>
             </div>""")
         q_blocks.append(f'<section style="page-break-before:always;"><h2>#{m["num"]} {esc(m["title"])} ({len(qs)} Core Questions)</h2>{"".join(items)}</section>')
-    qbank_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Core Question Bank ({len(questions)} Solved)</title><style>{PORTAL_CSS} body{{background:#fff;}}</style></head>
+    qbank_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Core Question Bank ({len(questions)} Solved)</title><style>{PORTAL_CSS} :root{{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;}} body{{background:#fff;color:#000;}}</style></head>
     <body><main class="container">
       <div class="no-print" style="margin-bottom:16px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
       <h1>IIT JAM 2027 Physics (PH) — Core Solved Question Bank ({len(questions)} Q)</h1>
@@ -841,7 +840,7 @@ def build_portals_and_printable(meta, questions, svgs):
       <h3 style="margin-bottom:4px;">#{mod_map[n['module_id']]['num']} {esc(mod_map[n['module_id']]['title'])} <span class="badge badge-pyq">{mod_map[n['module_id']]['share_pct']}%</span></h3>
       <ul class="formula-list">{"".join(f"<li>{fmt_math_html(f)}</li>" for f in n['formula_card'])}</ul>
     </div>""" for n in NOTES_DEEP)
-    vault_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Formula Lock Vault</title><style>{PORTAL_CSS} body{{background:#fff;font-size:9.5pt;}} .formula-list li{{padding:4px 8px;font-size:0.78rem;}}</style></head>
+    vault_print = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JAM 2027 Physics Formula Lock Vault</title><style>{PORTAL_CSS} :root{{--ink:#000;--ink-2:#000;--ink-muted:#000;--ink-subtle:#111;}} body{{background:#fff;color:#000;font-size:9.5pt;}} .formula-list li{{padding:4px 8px;font-size:0.78rem;}}</style></head>
     <body><main class="container">
       <div class="no-print" style="margin-bottom:12px;"><button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button></div>
       <h1>IIT JAM 2027 Physics (PH) — Formula Lock Vault</h1>
