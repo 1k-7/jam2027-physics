@@ -7,15 +7,31 @@ physics.yourdomain.com {
     encode zstd gzip
     file_server
 
+    # Block dotfiles (.git, .env, etc.) and internal scripts/configs (allow ACME)
+    @blocked {
+        path /.* /.*/ /scripts/* /deploy/* /_headers
+        not path /.well-known/*
+    }
+    respond @blocked 404
+
     header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
         X-Content-Type-Options nosniff
         X-Frame-Options SAMEORIGIN
         Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
     }
 
     @exports path /exports/*.pdf /exports/*.zip
-    header @exports Content-Disposition attachment
+    header @exports {
+        Content-Disposition attachment
+        Cache-Control "public, max-age=86400"
+    }
 
-    @static path *.css *.js *.svg
+    @html path / *.html
+    header @html Cache-Control "public, max-age=300, must-revalidate"
+
+    @static path *.css *.js *.svg *.png *.ico *.json
     header @static Cache-Control "public, max-age=604800"
 }
