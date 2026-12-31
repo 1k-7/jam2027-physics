@@ -1,0 +1,773 @@
+
+(function() {
+  const D = window.JAM_DATA;
+  const MOD_MAP = {};
+  D.modules.forEach(m => MOD_MAP[m.id] = m);
+
+  // LocalStorage state (safe migration from v1)
+  const LS_KEY = "jam2027_ph_progress_v1";
+  let state = { solved: {}, bookmarked: {}, blackbook: {} };
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { solved: parsed.solved || {}, bookmarked: parsed.bookmarked || {}, blackbook: parsed.blackbook || {} };
+    }
+  } catch (e) {}
+  function saveState() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    updateProgressChip();
+    renderMasteryBars();
+  }
+  function addToBlackbook(q, reasonTag) {
+    if (!q) return;
+    if (!state.blackbook[q.id]) {
+      state.blackbook[q.id] = {
+        tag: reasonTag || "Conceptual Gap",
+        note: "",
+        ts: new Date().toISOString().slice(0, 10),
+        module_id: q.module_id,
+        subtopic: q.subtopic,
+        source: q.source
+      };
+      saveState();
+      renderBlackbook();
+    }
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Countdown to Feb 14, 2027
+  function updateCountdown() {
+    const target = new Date("2027-02-14T09:30:00+05:30").getTime();
+    const diff = target - Date.now();
+    const el = document.getElementById("countdownChip");
+    if (!el) return;
+    if (diff <= 0) { el.textContent = "Exam Day / Post-Exam"; return; }
+    const days = Math.floor(diff / 86400000);
+    el.textContent = `JAM 2027: ${days} Days Left (Feb 14)`;
+  }
+  function updateProgressChip() {
+    const el = document.getElementById("progressChip");
+    if (!el) return;
+    const sc = Object.keys(state.solved).length;
+    const bc = Object.keys(state.bookmarked).length;
+    const mc = Object.keys(state.blackbook).length;
+    el.textContent = `Mastered: ${sc}/${D.questions.length} · Saved: ${bc} · Errors: ${mc}`;
+  }
+
+  // Per-module mastery bars
+  function renderMasteryBars() {
+    const el = document.getElementById("masteryGrid");
+    if (!el) return;
+    el.innerHTML = D.modules.map(m => {
+      const qs = D.questions.filter(q => q.module_id === m.id);
+      const done = qs.filter(q => !!state.solved[q.id]).length;
+      const pct = qs.length ? Math.round((done / qs.length) * 100) : 0;
+      const errs = qs.filter(q => !!state.blackbook[q.id]).length;
+      return `<div class="mastery-item">
+        <div class="mastery-head"><span>#${m.num} ${esc(m.short)}</span><span>${done}/${qs.length} (${pct}%)</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:0.74rem;color:#64748b;margin-top:4px;">Weightage ${m.share_pct}% · ${esc(m.difficulty)}${errs ? ` · <span style="color:#b91c1c;font-weight:600">${errs} flagged</span>` : ""}</div>
+      </div>`;
+    }).join("");
+  }
+
+  // Tabs
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = document.getElementById("tab-" + btn.dataset.tab);
+      if (panel) panel.classList.add("active");
+      if (btn.dataset.tab === "blackbook") renderBlackbook();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // ── Populate Overview ──────────────────────────────────────────────────────
+  function renderOverview() {
+    renderMasteryBars();
+    // 9-year chapter heatmap table
+    const tb = document.getElementById("heatmapBody");
+    if (tb) {
+      let rows = "";
+      D.modules.forEach(m => {
+        m.chapters.forEach(c => {
+          const share = ((c.total / 540) * 100).toFixed(1);
+          rows += `<tr><td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem;color:#64748b">${esc(m.short)}</span></td>`;
+          c.years.forEach(v => {
+            const cls = v === 0 ? "heat-0" : v === 1 ? "heat-1" : v === 2 ? "heat-2" : v === 3 ? "heat-3" : v === 4 ? "heat-4" : "heat-5";
+            rows += `<td class="num ${cls}">${v === 0 ? "·" : v}</td>`;
+          });
+          rows += `<td class="num"><strong>${c.total}</strong></td><td class="num">${share}%</td></tr>`;
+        });
+      });
+      tb.innerHTML = rows;
+    }
+
+    // AIR targets
+    const at = document.getElementById("airBody");
+    if (at) {
+      at.innerHTML = D.air_targets.map(r =>
+        `<tr><td><strong>${esc(r.band)}</strong></td><td class="num">${esc(r.easy_paper)}</td><td class="num">${esc(r.mod_paper)}</td><td class="num">${esc(r.hard_paper)}</td><td>${esc(r.outcome)}</td></tr>`
+      ).join("");
+    }
+
+    // 45-day sprint
+    const sp = document.getElementById("sprintBody");
+    if (sp) {
+      sp.innerHTML = D.sprint_plan.map(s =>
+        `<tr><td><strong>${esc(s.days)}</strong></td><td>${esc(s.phase)}</td><td>${esc(s.modules)}</td><td>${esc(s.focus)}</td><td>${esc(s.daily_target)}</td></tr>`
+      ).join("");
+    }
+  }
+
+  // ── Core Question Bank ─────────────────────────────────────────────────────
+  function populateModSelect(id, includeAll = true) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    let html = includeAll ? `<option value="all">All 8 Modules</option>` : "";
+    D.modules.forEach(m => {
+      html += `<option value="${m.id}">#${m.num} ${esc(m.short)} (${m.share_pct}%)</option>`;
+    });
+    sel.innerHTML = html;
+  }
+
+  function renderQCard(q, idx) {
+    const m = MOD_MAP[q.module_id] || { short: q.module_id };
+    const isPyq = q.source.toLowerCase().includes("official pyq");
+    const isBook = !!state.bookmarked[q.id];
+    const isSolved = !!state.solved[q.id];
+    const diffCls = q.difficulty === "Easy" ? "badge-easy" : q.difficulty === "Hard" ? "badge-hard" : "badge-medium";
+    const tierCls = q.tier === "T1" ? "badge-t1" : "badge-t2";
+    const svgHtml = q.svg_key && D.svgs[q.svg_key] ? `<div>${D.svgs[q.svg_key]}</div>` : "";
+
+    let interactionHtml = "";
+    if (q.qtype === "MCQ" || q.qtype === "MSQ") {
+      const multi = q.qtype === "MSQ";
+      interactionHtml = `<div class="opt-list" data-qid="${q.id}" data-type="${q.qtype}" data-ans="${esc(q.answer)}">` +
+        q.options.map(opt => {
+          const letter = opt.charAt(1);
+          return `<button type="button" class="opt-btn" data-opt="${letter}">${esc(opt)}</button>`;
+        }).join("") +
+        `</div>` +
+        (multi ? `<div class="nat-row"><button type="button" class="btn btn-primary btn-sm" data-check-msq="${q.id}">Check MSQ Answer</button><span style="font-size:0.78rem;color:#64748b">Select ALL correct options (no partial marks).</span></div>` : "") +
+        `<div class="feedback" id="fb-${q.id}"></div>`;
+    } else {
+      interactionHtml = `<div class="nat-row">
+        <input type="text" class="nat-input" id="nat-${q.id}" placeholder="Enter number..." aria-label="Numeric answer">
+        <button type="button" class="btn btn-primary btn-sm" data-check-nat="${q.id}">Check NAT</button>
+        <span style="font-size:0.78rem;color:#64748b">No negative marking in Section C!</span>
+      </div><div class="feedback" id="fb-${q.id}"></div>`;
+    }
+
+    const elimHtml = q.eliminations && Object.keys(q.eliminations).length
+      ? `<div style="margin-top:8px;font-size:0.84rem;"><strong>Why Wrong Options Fail:</strong><ul style="margin:4px 0 0;padding-left:18px;">` +
+        Object.entries(q.eliminations).map(([k,v]) => `<li><strong>(${esc(k)})</strong> ${esc(v)}</li>`).join("") + `</ul></div>`
+      : "";
+
+    return `<article class="q-card" id="card-${q.id}">
+      <div class="q-meta">
+        <div>
+          <span class="q-id">${esc(q.id)}</span>
+          <span class="badge ${isPyq ? 'badge-pyq' : 'badge-exp'}">${esc(q.source)}</span>
+          <span class="badge">${esc(m.short)}</span>
+          <span class="badge ${tierCls}">${esc(q.tier)}</span>
+          <span class="badge ${diffCls}">${esc(q.difficulty)}</span>
+          <span class="badge">${esc(q.qtype)} · ${q.marks}M</span>
+        </div>
+        <span style="font-size:0.75rem;color:#64748b">Relevance: ${"★".repeat(q.relevance)}${"☆".repeat(5-q.relevance)}</span>
+      </div>
+      <div style="font-size:0.78rem;color:#475569;font-weight:600;margin-bottom:4px;">${esc(q.subtopic)}</div>
+      <div class="q-text">${esc(q.question)}</div>
+      ${interactionHtml}
+      <div class="q-actions">
+        <button type="button" class="btn btn-sm" data-toggle-sol="${q.id}">Show Detailed Solution &amp; Reasoning</button>
+        <button type="button" class="btn btn-sm ${isSolved ? 'btn-ok' : ''}" data-mark-solved="${q.id}">${isSolved ? "✓ Mastered" : "Mark Mastered"}</button>
+        <button type="button" class="btn btn-sm" data-bookmark="${q.id}">${isBook ? "★ Saved" : "☆ Save"}</button>
+        <button type="button" class="btn btn-sm ${state.blackbook[q.id] ? 'btn-danger' : ''}" data-bb="${q.id}">${state.blackbook[q.id] ? "⚑ In Blackbook" : "⚐ Log Mistake"}</button>
+      </div>
+      <div class="sol-box" id="sol-${q.id}">
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:#0f172a;">Verified Answer: <span style="color:#059669">${esc(q.answer)}</span></div>
+        <div class="box-simple"><span class="box-lbl">Core Intuition (Why This Works)</span>${esc(q.why_core)}</div>
+        ${svgHtml}
+        <div style="margin-top:8px;font-size:0.86rem;"><strong>Step-by-Step Reasoning:</strong>
+          <ol class="sol-steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+        </div>
+        ${elimHtml}
+        <div class="box-trap"><span class="box-lbl">⚠ Exam Trap to Avoid</span>${esc(q.trap)}</div>
+        <div class="box-short"><span class="box-lbl">⚡ AIR-1 Speed Shortcut</span>${esc(q.shortcut)}</div>
+      </div>
+    </article>`;
+  }
+
+  function renderQBank() {
+    const mod = document.getElementById("fMod").value;
+    const diff = document.getElementById("fDiff").value;
+    const type = document.getElementById("fType").value;
+    const src = document.getElementById("fSrc").value;
+    const status = document.getElementById("fStatus").value;
+    const search = document.getElementById("fSearch").value.trim().toLowerCase();
+
+    const filtered = D.questions.filter(q => {
+      if (mod !== "all" && q.module_id !== mod) return false;
+      if (diff !== "all" && q.difficulty !== diff) return false;
+      if (type !== "all" && q.qtype !== type) return false;
+      if (src === "pyq" && !q.source.toLowerCase().includes("official pyq")) return false;
+      if (src === "exp" && q.source.toLowerCase().includes("official pyq")) return false;
+      if (status === "solved" && !state.solved[q.id]) return false;
+      if (status === "unsolved" && state.solved[q.id]) return false;
+      if (status === "saved" && !state.bookmarked[q.id]) return false;
+      if (status === "blackbook" && !state.blackbook[q.id]) return false;
+      if (search && !(q.question + " " + q.subtopic + " " + q.source + " " + q.why_core).toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    document.getElementById("qCount").textContent = `Showing ${filtered.length} of ${D.questions.length} Core Questions`;
+    document.getElementById("qList").innerHTML = filtered.length
+      ? filtered.map((q, i) => renderQCard(q, i)).join("")
+      : `<div class="card">No questions match those filters. Try clearing search or filters.</div>`;
+    bindQEvents(document.getElementById("qList"));
+  }
+
+  function parseNumericAnswer(s) {
+    const m = String(s).match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+  function checkNatValue(userStr, targetStr) {
+    const u = parseFloat(userStr);
+    if (isNaN(u)) return false;
+    const rm = String(targetStr).match(/range\s*(-?\d+(?:\.\d+)?)[–-](-?\d+(?:\.\d+)?)/i);
+    if (rm) {
+      return u >= parseFloat(rm[1]) && u <= parseFloat(rm[2]);
+    }
+    const t = parseNumericAnswer(targetStr);
+    if (isNaN(t)) return false;
+    const tol = Math.max(0.02, Math.abs(t) * 0.025);
+    return Math.abs(u - t) <= tol;
+  }
+
+  function bindQEvents(root) {
+    if (!root) return;
+    root.querySelectorAll(".opt-list").forEach(list => {
+      const qid = list.dataset.qid;
+      const type = list.dataset.type;
+      const ansSet = new Set(list.dataset.ans.split(",").map(x => x.trim()));
+      const fb = root.querySelector("#fb-" + qid);
+      list.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (type === "MCQ") {
+            list.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct","wrong","selected"));
+            const ok = ansSet.has(btn.dataset.opt);
+            btn.classList.add(ok ? "correct" : "wrong");
+            if (!ok) {
+              list.querySelectorAll(".opt-btn").forEach(b => { if (ansSet.has(b.dataset.opt)) b.classList.add("correct"); });
+              addToBlackbook(D.questions.find(x => x.id === qid), "Misread / Trap");
+            }
+            if (fb) {
+              fb.className = "feedback " + (ok ? "ok" : "bad");
+              fb.textContent = ok ? "✓ Correct! Open solution below to lock in the reasoning & shortcut." : `✗ Incorrect (Correct: ${list.dataset.ans}). Auto-logged to Mistake Blackbook!`;
+            }
+          } else {
+            btn.classList.toggle("selected");
+          }
+        });
+      });
+    });
+    root.querySelectorAll("[data-check-msq]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.checkMsq;
+        const list = root.querySelector(`.opt-list[data-qid="${qid}"]`);
+        const ans = list.dataset.ans.split(",").map(x => x.trim()).sort().join(",");
+        const picked = Array.from(list.querySelectorAll(".opt-btn.selected")).map(b => b.dataset.opt).sort().join(",");
+        const fb = root.querySelector("#fb-" + qid);
+        const ok = picked === ans;
+        if (!ok) addToBlackbook(D.questions.find(x => x.id === qid), "Conceptual Gap");
+        list.querySelectorAll(".opt-btn").forEach(b => {
+          const isCorr = ans.split(",").includes(b.dataset.opt);
+          b.classList.remove("correct","wrong");
+          if (isCorr) b.classList.add("correct");
+          else if (b.classList.contains("selected")) b.classList.add("wrong");
+        });
+        if (fb) {
+          fb.className = "feedback " + (ok ? "ok" : "bad");
+          fb.textContent = ok ? `✓ Exact match (${ans}) — +2 marks!` : `✗ You picked [${picked || "none"}]; exact key is [${ans}] (auto-logged to Blackbook).`;
+        }
+      });
+    });
+    root.querySelectorAll("[data-check-nat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.checkNat;
+        const q = D.questions.find(x => x.id === qid);
+        const val = root.querySelector("#nat-" + qid).value;
+        const fb = root.querySelector("#fb-" + qid);
+        const ok = checkNatValue(val, q.answer);
+        if (!ok) addToBlackbook(q, "Algebra / Unit Error");
+        if (fb) {
+          fb.className = "feedback " + (ok ? "ok" : "bad");
+          fb.textContent = ok ? `✓ Spot on! Key: ${q.answer}` : `✗ Not quite. Key: ${q.answer} — auto-logged to Mistake Blackbook!`;
+        }
+      });
+    });
+    root.querySelectorAll("[data-toggle-sol]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = root.querySelector("#sol-" + btn.dataset.toggleSol);
+        const open = box.classList.toggle("open");
+        btn.textContent = open ? "Hide Solution" : "Show Detailed Solution & Reasoning";
+      });
+    });
+    root.querySelectorAll("[data-mark-solved]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.markSolved;
+        if (state.solved[id]) delete state.solved[id];
+        else state.solved[id] = 1;
+        saveState();
+        btn.classList.toggle("btn-ok", !!state.solved[id]);
+        btn.textContent = state.solved[id] ? "✓ Mastered" : "Mark Mastered";
+      });
+    });
+    root.querySelectorAll("[data-bookmark]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.bookmark;
+        if (state.bookmarked[id]) delete state.bookmarked[id];
+        else state.bookmarked[id] = 1;
+        saveState();
+        btn.textContent = state.bookmarked[id] ? "★ Saved" : "☆ Save";
+      });
+    });
+    root.querySelectorAll("[data-bb]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.bb;
+        if (state.blackbook[id]) {
+          delete state.blackbook[id];
+          saveState();
+          btn.classList.remove("btn-danger");
+          btn.textContent = "⚐ Log Mistake";
+        } else {
+          addToBlackbook(D.questions.find(x => x.id === id), "Formula Recall");
+          btn.classList.add("btn-danger");
+          btn.textContent = "⚑ In Blackbook";
+        }
+        renderBlackbook();
+      });
+    });
+  }
+
+  // ── Dual-Mode Notes Book ───────────────────────────────────────────────────
+  let activeMod = D.modules[0].id;
+  function renderNotesSidebar() {
+    const sb = document.getElementById("notesSidebar");
+    sb.innerHTML = `<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:#64748b;padding:4px 10px 6px;">Priority Order (High → Low)</div>` +
+      D.modules.map(m =>
+        `<button type="button" class="mod-nav-item ${m.id === activeMod ? 'active' : ''}" data-mod="${m.id}">
+          #${m.num} ${esc(m.short)}<br><span style="font-size:0.71rem;color:#64748b">${m.share_pct}% · ${esc(m.difficulty)}</span>
+        </button>`
+      ).join("");
+    sb.querySelectorAll(".mod-nav-item").forEach(b => {
+      b.addEventListener("click", () => {
+        activeMod = b.dataset.mod;
+        renderNotesSidebar();
+        renderNotesContent();
+      });
+    });
+  }
+  function renderNotesContent() {
+    const n = D.notes.find(x => x.module_id === activeMod);
+    const m = MOD_MAP[activeMod];
+    const mode = document.getElementById("notesMode").value;
+    const area = document.getElementById("notesContent");
+    area.className = mode === "simple" ? "mode-simple-only" : mode === "standard" ? "mode-std-only" : "";
+    const svgs = (n.svg_keys || []).map(k => D.svgs[k] || "").join("");
+    const conceptsHtml = n.concepts.map((c, idx) => `
+      <div class="card">
+        <h3>${idx+1}. ${esc(c.topic)}</h3>
+        <div class="dual-grid">
+          <div class="box-simple"><span class="box-lbl">🟢 Ultra-Simple Intuition</span>${esc(c.simple)}</div>
+          <div class="box-std"><span class="box-lbl">🔵 Standard Exam Wording</span>${esc(c.standard)}</div>
+        </div>
+        <div class="box-trap"><span class="box-lbl">⚠ JAM Trap / Edge Case</span>${esc(c.trap)}</div>
+      </div>`).join("");
+    const tablesHtml = (n.tables || []).map(t => `
+      <div class="card">
+        <h3>${esc(t.caption)}</h3>
+        <div class="table-wrap"><table>
+          <thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div>
+      </div>`).join("");
+    area.innerHTML = `
+      <div class="card">
+        <div style="margin-bottom:6px;">
+          <span class="badge badge-t1">Priority #${m.num} (${esc(m.priority)})</span>
+          <span class="badge badge-pyq">${m.share_pct}% Weightage · ${m.total_q_9yr} Q (2018–26)</span>
+          <span class="badge">${esc(m.difficulty)}</span>
+        </div>
+        <h2>${esc(m.title)}</h2>
+        <p style="margin:6px 0 8px;color:#334155;">${esc(n.summary)}</p>
+        <p style="margin:0;font-size:0.8rem;color:#64748b;"><strong>Official Syllabus:</strong> ${esc(m.syllabus)}</p>
+        <p style="margin:4px 0 0;font-size:0.8rem;color:#64748b;"><strong>Best Textbook:</strong> ${esc(m.recommended_book)}</p>
+      </div>
+      ${svgs ? `<div class="card"><h3>Visual Reference Diagrams</h3>${svgs}</div>` : ""}
+      ${conceptsHtml}
+      ${tablesHtml}
+      <div class="card">
+        <h3>⚡ Formula Lock Card — ${esc(m.short)}</h3>
+        <ul class="formula-list">${n.formula_card.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      </div>`;
+  }
+
+  // ── 10,000-Drill Deterministic Browser Generator (1,250 per module!) ───────
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const ri = (r, a, b) => Math.floor(r() * (b - a + 1)) + a;
+  const rf = (r, a, b, d=2) => +(a + r() * (b - a)).toFixed(d);
+  const rc = (r, arr) => arr[Math.floor(r() * arr.length)];
+  const rad = deg => deg * Math.PI / 180;
+
+  const DRILL_TEMPLATES = {
+    mechanics: [
+      r => { const w=rf(r,0.5,15,1), b=ri(r,1,16), a=w/(2*b); return {sub:"Polar Coordinates",diff:"Easy",q:`Constant θ̇ = ${w} rad/s, r(t) = r₀ e^(${2*b}βt). For a_r = r̈ − rθ̇² = 0, β = ____ rad/s. (4 dp)`,ans:a.toFixed(4),sol:`r̈ = (${2*b}β)²r ⇒ ${2*b}β = ${w} ⇒ β = ${a.toFixed(4)}.`}; },
+      r => { const e=rf(r,0.05,0.88,2), a=ri(r,1,80), ans=(1+e)/(1-e); return {sub:"Kepler Orbits",diff:"Easy",q:`Elliptical orbit with a = ${a} AU and eccentricity e = ${e}. Speed ratio v_p / v_a = ____. (3 dp)`,ans:ans.toFixed(3),sol:`L conserved ⇒ v_p/v_a = (1+e)/(1−e) = ${(1+e).toFixed(2)}/${(1-e).toFixed(2)} = ${ans.toFixed(3)}.`}; },
+      r => { const rho=rf(r,0.2,4.5,2), H=rf(r,0.5,8,1), v=rf(r,0.5,6,1), F=rho*(9.8*H+v*v); return {sub:"Variable Mass",diff:"Medium",q:`Chain (ρ = ${rho} kg/m) lifted vertically at const v = ${v} m/s. Force at height H = ${H} m (g = 9.8) is ____ N. (2 dp)`,ans:F.toFixed(2),sol:`F = ρ(gH + v²) = ${rho}(${(9.8*H).toFixed(2)} + ${(v*v).toFixed(2)}) = ${F.toFixed(2)} N.`}; },
+      r => { const H=rf(r,1,25,2), h1=rf(r,0.15*H,0.85*H,2), D=2*Math.sqrt(h1*(H-h1)); return {sub:"Fluid Mechanics",diff:"Easy",q:`Water tank height H = ${H} m, hole at h₁ = ${h1} m above ground. Horizontal jet range D = ____ m. (2 dp)`,ans:D.toFixed(2),sol:`D = 2√[h₁(H−h₁)] = 2√[${h1}×${(H-h1).toFixed(2)}] = ${D.toFixed(2)} m.`}; },
+      r => { const M=rf(r,1,20,1), R=rf(r,0.2,2.5,2), d=rf(r,0.1*R,2*R,3), I=0.4*M*R*R+M*d*d; return {sub:"Rigid Body MOI",diff:"Easy",q:`Solid sphere M = ${M} kg, R = ${R} m. Moment of inertia about axis d = ${d} m from center is ____ kg·m². (3 dp)`,ans:I.toFixed(3),sol:`I = (2/5)MR² + Md² = ${I.toFixed(3)} kg·m².`}; },
+      r => { const h=ri(r,100,5000), R=(6400+h)*1e3, vc=Math.sqrt(6.67e-11*6e24/R)/1e3, dv=(Math.SQRT2-1)*vc; return {sub:"Gravitation",diff:"Medium",q:`Circular orbit at h = ${h} km above Earth (R = 6400 km). Minimum Δv to escape into parabolic orbit = ____ km/s. (2 dp)`,ans:dv.toFixed(2),sol:`v_c = √(GM/r) = ${vc.toFixed(3)} km/s ⇒ Δv = (√2−1)v_c = ${dv.toFixed(2)} km/s.`}; },
+      r => { const m=rf(r,0.2,5,2), w=rf(r,0.5,12,1), v=rf(r,2,40,1), ang=rc(r,[30,45,60,90]), fc=2*m*w*v*Math.sin(rad(ang)); return {sub:"Coriolis Force",diff:"Easy",q:`Mass m=${m} kg moves at v=${v} m/s at ${ang}° to spin axis (ω=${w} rad/s). |F_cor| = ____ N. (2 dp)`,ans:fc.toFixed(2),sol:`|F_cor| = 2mωv sin${ang}° = ${fc.toFixed(2)} N.`}; }
+    ],
+    optics_waves: [
+      r => { const lam=ri(r,450,700), d=ri(r,5,40), deg=ri(r,5,60), dn=(rad(deg)*lam*1e-9)/(Math.PI*d*1e-2)*1e7; return {sub:"Optical Rotation",diff:"Easy",q:`λ = ${lam} nm through d = ${d} cm crystal rotates polarization by ${deg}°. |n_L − n_R| × 10⁷ = ____. (2 dp)`,ans:dn.toFixed(2),sol:`Δn = θ(rad)λ/(πd) = ${dn.toFixed(2)}×10⁻⁷.`}; },
+      r => { const dnu=rf(r,0.5,40,2), d=3e8/(2*dnu*1e9)*100; return {sub:"Michelson",diff:"Easy",q:`Spectral linewidth Δν = ${dnu} GHz. Min mirror shift d for fringes to vanish = ____ cm. (3 dp)`,ans:d.toFixed(3),sol:`d = c/(2Δν) = ${d.toFixed(3)} cm.`}; },
+      r => { const D=rf(r,1,10,2), lam=ri(r,400,700), th=1.22*(lam*1e-9)/(D*1e-3)*3437.7468; return {sub:"Rayleigh Criterion",diff:"Easy",q:`Circular aperture D = ${D} mm at λ = ${lam} nm. Angular resolution in arcminutes = ____. (3 dp)`,ans:th.toFixed(3),sol:`θ = 1.22λ/D × 3437.75 = ${th.toFixed(3)} arcmin.`}; },
+      r => { const m0=rf(r,0.2,5,2), k=rf(r,1,20,1), b=rf(r,Math.sqrt(4*k*m0)+0.5,Math.sqrt(4*k*m0)+8,2), dm=b*b/(4*k)-m0; return {sub:"Damped SHM",diff:"Easy",q:`Oscillator m₀ = ${m0} kg, k = ${k} N/m, drag b = ${b} kg/s. Extra mass Δm for critical damping = ____ kg. (3 dp)`,ans:dm.toFixed(3),sol:`m_tot = b²/(4k) = ${(b*b/(4*k)).toFixed(3)} kg ⇒ Δm = ${dm.toFixed(3)} kg.`}; },
+      r => { const N=ri(r,2,6), deg=ri(r,10,75), ans=0.5*Math.pow(Math.cos(rad(deg)),2*(N-1)); return {sub:"Malus's Law",diff:"Easy",q:`Unpolarized light passes through ${N} polarizers each rotated ${deg}°. Transmitted I/I₀ = ____. (4 dp)`,ans:ans.toFixed(4),sol:`I/I₀ = ½ (cos²${deg}°)^(${N-1}) = ${ans.toFixed(4)}.`}; },
+      r => { const f=rf(r,5,60,1); return {sub:"Thin Lens",diff:"Easy",q:`Minimum distance between real object and real image for convex lens f = ${f} cm is ____ cm. (1 dp)`,ans:(4*f).toFixed(1),sol:`D_min = 4f = ${(4*f).toFixed(1)} cm.`}; },
+      r => { const f0=ri(r,300,1200), vs=rf(r,10,80,1), ap=r()>0.5, f=f0*340/(ap?340-vs:340+vs); return {sub:"Doppler Effect",diff:"Easy",q:`Source f₀=${f0} Hz ${ap?'approaching':'receding'} at ${vs} m/s (c=340 m/s). Observed f = ____ Hz. (1 dp)`,ans:f.toFixed(1),sol:`f = f₀c/(c${ap?'−':'+'}v_s) = ${f.toFixed(1)} Hz.`}; },
+      r => { const N=rc(r,[500,1000,1500,2000,2500,3000,4000,5000]), m=ri(r,1,3), lam=rc(r,[450,500,546,589,600,633,656]), dl=lam/(m*N)*1000; return {sub:"Grating Resolving Power",diff:"Easy",q:`Grating N=${N} slits, order m=${m}, λ=${lam} nm. Min Δλ = λ/(mN) = ____ pm. (2 dp)`,ans:dl.toFixed(2),sol:`R = ${m*N} ⇒ Δλ = ${dl.toFixed(2)} pm.`}; }
+    ],
+    em: [
+      r => { const er=rf(r,1.5,12,1), q=ri(r,1,25), ans=1/(5*er); return {sub:"Dielectric Energy",diff:"Medium",q:`Uniformly charged dielectric sphere (q = ${q} μC, εᵣ = ${er}). Ratio U_in / U_out = ____. (4 dp)`,ans:ans.toFixed(4),sol:`U_in/U_out = 1/(5εᵣ) = ${ans.toFixed(4)}.`}; },
+      r => { const P=rf(r,1,100,1), A=rf(r,10,500,1), I=(P*1e-3)/(A*1e-12), E0=Math.sqrt(2*I/(3e8*8.854e-12))/1e3; return {sub:"EM Waves",diff:"Easy",q:`Laser P = ${P} mW focused to area ${A} μm². Peak field E₀ = ____ kV/m. (1 dp)`,ans:E0.toFixed(1),sol:`E₀ = √(2I/(cε₀)) = ${E0.toFixed(1)} kV/m.`}; },
+      r => { const R=ri(r,10,200), L=ri(r,10,300), C=ri(r,5,100), w=ri(r,100,1000), XL=w*L*1e-3, XC=1/(w*C*1e-6), Z=Math.hypot(R,XL-XC); return {sub:"AC LCR",diff:"Medium",q:`Series LCR: R=${R} Ω, L=${L} mH, C=${C} μF at ω=${w} rad/s. Impedance Z = ____ Ω. (2 dp)`,ans:Z.toFixed(2),sol:`X_L=${XL.toFixed(2)}, X_C=${XC.toFixed(2)} ⇒ Z = ${Z.toFixed(2)} Ω.`}; },
+      r => { const er=rf(r,1.5,20,1), f=rf(r,0.1,50,2), s=2*Math.PI*f*1e6*8.854e-12*er*1e3; return {sub:"Displacement Current",diff:"Easy",q:`Medium εᵣ = ${er} has |J_c| = |J_d| at f = ${f} MHz. Conductivity σ = ____ mS/m. (3 dp)`,ans:s.toFixed(3),sol:`σ = 2πfε₀εᵣ = ${s.toFixed(3)} mS/m.`}; },
+      r => { const V=rf(r,0.5,24,1), R=rf(r,1,50,1), L=rf(r,0.5,5,1), D=rf(r,0.05,Math.min(0.45,L-0.05),2), fl=(D/L)*(V*V/R); return {sub:"Poynting Theorem",diff:"Medium",q:`Wire (L=${L} m, R=${R} Ω) across ${V} V. Virtual sphere D=${D} m centered on wire. Poynting flux = ____ W. (3 dp)`,ans:fl.toFixed(3),sol:`(D/L)(V²/R) = ${fl.toFixed(3)} W.`}; },
+      r => { const n1=rf(r,1,1.8,2), n2=rf(r,1.2,2.8,2), R=Math.pow((n1-n2)/(n1+n2),2)*100; return {sub:"Fresnel",diff:"Easy",q:`Normal incidence n₁=${n1} → n₂=${n2}. Reflected intensity % = ____ %. (2 dp)`,ans:R.toFixed(2),sol:`R = [(n₁−n₂)/(n₁+n₂)]² × 100 = ${R.toFixed(2)}%.`}; },
+      r => { const V=rc(r,[6,10,12,15,20,24]), R=rf(r,2,20,1), L=rf(r,0.2,4,2), k=rf(r,0.3,3,2), tau=L/R, t=+(k*tau).toFixed(4), I=(V/R)*(1-Math.exp(-t/tau)); return {sub:"RL Transient",diff:"Easy",q:`Series RL (V=${V}V, R=${R}Ω, L=${L}H) switched ON at t=0. Current at t=${t} s = ____ A. (3 dp)`,ans:I.toFixed(3),sol:`τ=${tau.toFixed(4)} s ⇒ I = (V/R)(1−e^(−t/τ)) = ${I.toFixed(3)} A.`}; }
+    ],
+    math_methods: [
+      r => { const N=rc(r,[20,40,50,100,200]), t=ri(r,30,180), dt=rc(r,[0.1,0.2,0.5,1]), eg=rf(r,0.5,5,2), el=eg+2*(dt/t)*100; return {sub:"Error Analysis",diff:"Easy",q:`${N} swings take t=${t} s (LC=${dt} s). %error(g)=${eg}%. Max %error in pendulum length l = ____ %. (2 dp)`,ans:el.toFixed(2),sol:`%l = %g + 2(Δt/t×100) = ${eg} + ${(2*dt/t*100).toFixed(2)} = ${el.toFixed(2)}%.`}; },
+      r => { const a=ri(r,-5,6),b=ri(r,-4,5),c=ri(r,-4,5),d=ri(r,-5,6), tr=a+d, det=a*d-b*c, B=2+tr+(tr*tr-2*det); return {sub:"Eigenvalues & Trace",diff:"Easy",q:`A = [[${a},${b}],[${c},${d}]]. Sum of eigenvalues of B = I + A + A² is ____. (Integer)`,ans:String(B),sol:`Tr(B) = 2 + Tr(A) + Tr(A)² − 2det(A) = ${B}.`}; },
+      r => { const k=ri(r,1,15), V=ri(r,2,40); return {sub:"Divergence Thm",diff:"Easy",q:`F = ${k}(xî+yĵ+zk̂). Outward flux from closed volume V = ${V} m³ is ____. (Integer)`,ans:String(3*k*V),sol:`∇·F = ${3*k} ⇒ flux = ${3*k}×${V} = ${3*k*V}.`}; },
+      r => { const a=ri(r,1,9),b=ri(r,1,9),R=ri(r,1,5), ans=(a+b)*Math.PI*R*R; return {sub:"Green's Thm",diff:"Easy",q:`Anticlockwise ∮[(−${a}y+sin x)dx+(${b}x+cos y)dy] on x²+y²=${R*R}. (2 dp)`,ans:ans.toFixed(2),sol:`(∂Q/∂x−∂P/∂y)·Area = (${a+b})·π(${R}²) = ${ans.toFixed(2)}.`}; },
+      r => { const g=ri(r,1,4),w=ri(r,1,4),val=(1/w)*Math.exp(-g*Math.PI/(2*w)); return {sub:"2nd-Order ODE",diff:"Medium",q:`y'' + ${2*g}y' + ${g*g+w*w}y = 0, y(0)=0, y'(0)=1. Value of y(π/${2*w}) = ____. (4 dp)`,ans:val.toFixed(4),sol:`y(x) = (1/${w})e^(−${g}x)sin(${w}x) ⇒ ${val.toFixed(4)}.`}; },
+      r => { const a=ri(r,1,8),b=ri(r,0,6),c=ri(r,0,6); let d=ri(r,1,8); if(a*d===b*c) d++; const det=a*d-b*c; return {sub:"Determinants",diff:"Easy",q:`A = [[${a},${b}],[${c},${d}]]. Compute det(A⁻¹). (4 dp)`,ans:(1/det).toFixed(4),sol:`det(A) = ${det} ⇒ det(A⁻¹) = ${(1/det).toFixed(4)}.`}; },
+      r => { const p=ri(r,1,3), q=ri(r,1,3), ea=rf(r,0.5,4,1), eb=rf(r,0.5,4,1), pct=Math.hypot(p*ea,q*eb); return {sub:"Error Quadrature",diff:"Easy",q:`Z = A^${p}/B^${q}, δA/A=${ea}%, δB/B=${eb}%. RMS δZ/Z = ____ %. (2 dp)`,ans:pct.toFixed(2),sol:`√[(${p}×${ea})²+(${q}×${eb})²] = ${pct.toFixed(2)}%.`}; }
+    ],
+    thermo: [
+      r => { const C1=ri(r,300,1200),T1=ri(r,500,1000),C2=ri(r,1500,5000),T2=ri(r,250,350), Tf=(C1*T1+C2*T2)/(C1+C2), dS=C1*Math.log(Tf/T1)+C2*Math.log(Tf/T2); return {sub:"Entropy Mixing",diff:"Medium",q:`Body (C₁=${C1} J/K, ${T1} K) mixed with water (C₂=${C2} J/K, ${T2} K). ΔS_tot = ____ J/K. (2 dp)`,ans:dS.toFixed(2),sol:`T_f = ${Tf.toFixed(2)} K ⇒ ΔS = ${dS.toFixed(2)} J/K.`}; },
+      r => { const TL=ri(r,150,380),TH=TL+ri(r,100,500),P=ri(r,100,900),dt=rf(r,0.2,2,1), QH=(P*dt)/(1-TL/TH); return {sub:"Carnot Engine",diff:"Easy",q:`Carnot engine (${TL} K to ${TH} K), power ${P} W, cycle ${dt} s. Heat absorbed Q_H = ____ J. (1 dp)`,ans:QH.toFixed(1),sol:`W=${(P*dt).toFixed(1)} J, η=${(1-TL/TH).toFixed(4)} ⇒ Q_H = ${QH.toFixed(1)} J.`}; },
+      r => { const vr=rf(r,0.5,5,1), rr=rf(r,0.8,3,2), ans=vr/(rr*rr); return {sub:"Mean Free Path",diff:"Easy",q:`Same N: V₂/V₁ = ${vr}, radius ratio r₂/r₁ = ${rr}. Compute λ₂/λ₁. (3 dp)`,ans:ans.toFixed(3),sol:`λ ∝ V/r² ⇒ ${vr}/${rr}² = ${ans.toFixed(3)}.`}; },
+      r => { const e=rf(r,1,40,1), T=ri(r,50,600), ans=-e*Math.tanh(e/(0.08617*T)); return {sub:"Partition Function",diff:"Medium",q:`Two-level system ±${e} meV at T = ${T} K (k_B = 0.08617 meV/K). ⟨e⟩ = ____ meV. (2 dp)`,ans:ans.toFixed(2),sol:`⟨e⟩ = −ε tanh(ε/k_BT) = ${ans.toFixed(2)} meV.`}; },
+      r => { const T1=ri(r,150,900), f=ri(r,2,6); return {sub:"MB Speeds",diff:"Easy",q:`Temperature (K) where v_rms is ${f}× its value at ${T1} K is ____. (Integer)`,ans:String(T1*f*f),sol:`T₂ = ${f}²×${T1} = ${T1*f*f} K.`}; },
+      r => { const T=ri(r,320,420), dv=rf(r,0.5,2.5,2), dp=rf(r,1,15,1), L=rf(r,1.2,3,2), dT=T*dv*dp*1e3/(L*1e6); return {sub:"Clausius–Clapeyron",diff:"Medium",q:`Liquid boils at ${T} K (L=${L} MJ/kg, Δv=${dv} m³/kg). ΔP = ${dp} kPa ⇒ ΔT = ____ K. (3 dp)`,ans:dT.toFixed(3),sol:`ΔT = TΔvΔP/L = ${dT.toFixed(3)} K.`}; },
+      r => { const a=rf(r,0.5,6,2), b=rf(r,0.02,0.12,3), Tc=8*a/(27*0.0821*b); return {sub:"van der Waals",diff:"Easy",q:`vdW gas: a=${a} L²·atm/mol², b=${b} L/mol. Critical T_c = ____ K. (1 dp)`,ans:Tc.toFixed(1),sol:`T_c = 8a/(27Rb) = ${Tc.toFixed(1)} K.`}; }
+    ],
+    quantum_modern: [
+      r => { const k=ri(r,1,8), c=ri(r,2,18), dE=-(c*c)/(2*k); return {sub:"1D SHO",diff:"Easy",q:`SHO potential changes from ½(${k})x² to ½(${k})x² + ${c}x. Ground energy shift ΔE₀ = ____. (2 dp)`,ans:dE.toFixed(2),sol:`ΔE₀ = −c²/(2k) = −${c*c}/${2*k} = ${dE.toFixed(2)}.`}; },
+      r => { const L=rf(r,4,25,1), n1=ri(r,1,3), n2=n1+ri(r,1,3), E1=37.6/(L*L), dE=(n2*n2-n1*n1)*E1, lam=1242/dE; return {sub:"1D Box",diff:"Easy",q:`Electron in ${L} Å box drops n=${n2} → ${n1}. Emitted λ = ____ nm. (1 dp)`,ans:lam.toFixed(1),sol:`ΔE = ${dE.toFixed(3)} eV ⇒ λ = 1242/ΔE = ${lam.toFixed(1)} nm.`}; },
+      r => { const E=rf(r,10,50,1), U=rf(r,0.5,0.6*E,2), r2=Math.sqrt(1-U/E), R=Math.pow((1-r2)/(1+r2),2); return {sub:"Step Potential",diff:"Medium",q:`Particle E = ${E} eV hits step V₀ = ${U} eV. Exact reflection R = ____. (4 dp)`,ans:R.toFixed(4),sol:`k₂/k₁ = ${r2.toFixed(4)} ⇒ R = [(1−k₂/k₁)/(1+k₂/k₁)]² = ${R.toFixed(4)}.`}; },
+      r => { const d=rf(r,1,20,1), tau=rf(r,1,5,2), k=(d*1e3)/(3e8*tau*1e-6), b=k/Math.sqrt(1+k*k); return {sub:"Special Relativity",diff:"Easy",q:`Particle (τ₀=${tau} μs) travels ${d} km in lab frame. Min v/c = ____. (4 dp)`,ans:b.toFixed(4),sol:`γβ = d/(cτ₀) = ${k.toFixed(3)} ⇒ β = ${b.toFixed(4)}.`}; },
+      r => { const l1=ri(r,200,550), l0=l1+ri(r,40,350), K=1242*(1/l1-1/l0); return {sub:"Photoelectric",diff:"Easy",q:`λ = ${l1} nm on metal with λ₀ = ${l0} nm. Max K_e = ____ eV. (3 dp)`,ans:K.toFixed(3),sol:`K = 1242(1/${l1} − 1/${l0}) = ${K.toFixed(3)} eV.`}; },
+      r => { const l=rf(r,0.05,1.5,3), deg=rc(r,[30,60,90,120,150,180]), ls=l+0.02426*(1-Math.cos(rad(deg))); return {sub:"Compton",diff:"Easy",q:`X-rays λ = ${l} Å scatter at ${deg}°. Scattered λ' = ____ Å. (4 dp)`,ans:ls.toFixed(4),sol:`λ' = ${l} + 0.02426(1−cos ${deg}°) = ${ls.toFixed(4)} Å.`}; },
+      r => { const A=rc(r,[16,27,40,56,64,108,125,197,208,216,235,238]), r0=rc(r,[1.2,1.25,1.3]), R=r0*Math.cbrt(A); return {sub:"Nuclear Radius",diff:"Easy",q:`R = ${r0} A^(1/3) fm for mass number A = ${A}. Radius R = ____ fm. (2 dp)`,ans:R.toFixed(2),sol:`R = ${r0} × ${Math.cbrt(A).toFixed(4)} = ${R.toFixed(2)} fm.`}; }
+    ],
+    electronics: [
+      r => { const Vz=ri(r,5,24), Rs=rc(r,[100,150,220,330,470,680]), Rl=rc(r,[470,680,1000,1200,2200]), Vm=Vz*(1+Rs/Rl); return {sub:"Zener Regulator",diff:"Easy",q:`Zener: V_Z=${Vz}V, R_S=${Rs}Ω, R_L=${Rl}Ω. V_i,min (turn-on) = ____ V. (2 dp)`,ans:Vm.toFixed(2),sol:`V_i,min = V_Z(1+R_S/R_L) = ${Vm.toFixed(2)} V.`}; },
+      r => { const Vz=ri(r,5,20), Rs=rc(r,[100,125,220,330,470]), Rl=rc(r,[470,680,1000,1200]), Izm=ri(r,20,100), Vm=Vz*(1+Rs/Rl)+Izm*1e-3*Rs; return {sub:"Zener Regulator",diff:"Easy",q:`Zener: V_Z=${Vz}V, R_S=${Rs}Ω, R_L=${Rl}Ω, I_ZM=${Izm} mA. Max safe V_i,max = ____ V. (2 dp)`,ans:Vm.toFixed(2),sol:`V_i,max = V_i,min + I_ZM R_S = ${Vm.toFixed(2)} V.`}; },
+      r => { const Ad=rc(r,[1000,2000,4000,5000,10000]), V1=ri(r,80,300), V2=V1-ri(r,10,70), c=rc(r,[50,100,200,500,1000]), Vo=(Ad*(V1-V2)+(Ad/c)*0.5*(V1+V2))*1e-3; return {sub:"Op-Amp CMRR",diff:"Easy",q:`Op-Amp: A_d=${Ad}, CMRR=${c}, V₁=${V1} μV, V₂=${V2} μV. V_out = ____ mV. (2 dp)`,ans:Vo.toFixed(2),sol:`A_d(V_d + V_cm/CMRR) = ${Vo.toFixed(2)} mV.`}; },
+      r => { const R1=rc(r,[100,120,220,470,1000]), Rf=R1*ri(r,2,15), Vi=rf(r,0.1,2,2), Vo=-(Rf/R1)*Vi; return {sub:"Ideal Op-Amp",diff:"Easy",q:`Inverting Op-Amp: R₁=${R1}Ω, R_f=${Rf}Ω, V_in=${Vi}V. V_out = ____ V. (2 dp)`,ans:Vo.toFixed(2),sol:`V_out = −(R_f/R₁)V_in = ${Vo.toFixed(2)} V.`}; },
+      r => { const I=rf(r,1,100,1), eta=rc(r,[1,2]), rac=eta*26/I; return {sub:"Diode r_ac",diff:"Easy",q:`Forward Si diode (η=${eta}, V_T=26 mV) at I=${I} mA. Dynamic r_ac = ____ Ω. (2 dp)`,ans:rac.toFixed(2),sol:`r_ac = ηV_T/I = ${rac.toFixed(2)} Ω.`}; },
+      r => { const a=ri(r,12,120), b=ri(r,5,80); return {sub:"Binary Math",diff:"Easy",q:`Decimal value of ${a.toString(2)}₂ − ${b.toString(2)}₂ = ____. (Integer)`,ans:String(a-b),sol:`${a} − ${b} = ${a-b}.`}; },
+      r => { const beta=rc(r,[50,80,100,120,150,200]), vcc=rc(r,[9,10,12,15]), vbb=rc(r,[3,5,6]), rcVal=rf(r,0.5,4.7,1), rb=(vbb-0.7)/(((vcc-0.2)/rcVal)/beta); return {sub:"BJT Saturation",diff:"Medium",q:`NPN BJT (β=${beta}, V_CC=${vcc}V, R_C=${rcVal}kΩ, V_BB=${vbb}V). Max R_B for saturation = ____ kΩ. (1 dp)`,ans:rb.toFixed(1),sol:`R_B,max = βR_C(V_BB−0.7)/(V_CC−0.2) = ${rb.toFixed(1)} kΩ.`}; }
+    ],
+    solid_state: [
+      r => { const p=rc(r,[15,16,17,18]), nd=rf(r,1,9,1), ni=rf(r,1,2.5,2), ans=(ni*ni)/nd; return {sub:"Mass-Action",diff:"Easy",q:`n-type Si: N_d=${nd}×10^${p} cm⁻³, n_i=${ni}×10¹⁰ cm⁻³. Hole density p = ____ ×10^${20-p} cm⁻³. (2 dp)`,ans:ans.toFixed(2),sol:`p = n_i²/N_d = ${ans.toFixed(2)}×10^${20-p}.`}; },
+      r => { const a=rf(r,3,7,2), hkl=rc(r,[[1,0,0],[1,1,0],[1,1,1],[2,0,0],[2,2,0]]), d=a/Math.hypot(...hkl); let lam=rf(r,0.5,2.2,2); if(lam/(2*d)>=0.98) lam=+(d*0.6).toFixed(2); const th=Math.asin(lam/(2*d))*180/Math.PI; return {sub:"Bragg's Law",diff:"Easy",q:`Cubic a=${a} Å, plane (${hkl.join('')}), λ=${lam} Å. 1st-order Bragg angle θ = ____°. (2 dp)`,ans:th.toFixed(2),sol:`d=${d.toFixed(3)} Å ⇒ θ = arcsin(λ/2d) = ${th.toFixed(2)}°.`}; },
+      r => { const a=rf(r,2.8,6.5,2), lam=rf(r,0.4,1.8,2), hkl=rc(r,[[1,0,0],[1,1,0],[1,1,1]]), d=a/Math.hypot(...hkl), nm=Math.floor(2*d/lam); return {sub:"XRD Max Order",diff:"Easy",q:`X-rays λ=${lam} Å on (${hkl.join('')}) of cubic a=${a} Å. Max order n_max = ____. (Integer)`,ans:String(nm),sol:`⌊2d/λ⌋ = ⌊${(2*d/lam).toFixed(2)}⌋ = ${nm}.`}; },
+      r => { const a=rf(r,2.5,6,1),b=rf(r,2.5,6,1),c=rf(r,2.5,6,1), hkl=rc(r,[[1,0,1],[1,1,0],[0,1,1],[1,1,1]]), d=1/Math.sqrt((hkl[0]/a)**2+(hkl[1]/b)**2+(hkl[2]/c)**2); return {sub:"Orthorhombic d",diff:"Easy",q:`Orthorhombic a=${a}, b=${b}, c=${c} Å. Spacing d_${hkl.join('')} = ____ Å. (3 dp)`,ans:d.toFixed(3),sol:`1/d² = h²/a²+k²/b²+l²/c² ⇒ d = ${d.toFixed(3)} Å.`}; },
+      r => { const f=ri(r,2,12), nR=f*f*f; return {sub:"Fermi Energy",diff:"Easy",q:`3D metals have n_A/n_B = ${nR}. Compute E_F(A)/E_F(B). (1 dp)`,ans:(f*f).toFixed(1),sol:`E_F ∝ n^(2/3) ⇒ ${nR}^(2/3) = ${f*f}.0.`}; },
+      r => { const st=rc(r,[["SC",1],["BCC",2],["FCC",4]]), M=rf(r,20,200,2), rho=rf(r,1.5,19,2), a=Math.cbrt((st[1]*M)/(6.023e23*rho)*1e24); return {sub:"Crystal Density",diff:"Easy",q:`${st[0]} metal (M=${M} g/mol, ρ=${rho} g/cm³). Lattice constant a = ____ Å. (2 dp)`,ans:a.toFixed(2),sol:`a = [nM/(N_Aρ)]^(1/3) = ${a.toFixed(2)} Å.`}; },
+      r => { const z1=rc(r,[24,26,27,28,29,30]), z2=rc(r,[34,38,40,42,47,50,74]), l1=rf(r,1.1,2.3,3), l2=l1*Math.pow((z1-1)/(z2-1),2); return {sub:"Moseley's Law",diff:"Easy",q:`Z₁=${z1} has K_α=${l1} Å. Predicted K_α for Z₂=${z2} = ____ Å. (3 dp)`,ans:l2.toFixed(3),sol:`λ₂ = ${l1}×(${z1-1}/${z2-1})² = ${l2.toFixed(3)} Å.`}; }
+    ]
+  };
+
+  let drillCache = {};
+  let drillPage = 1;
+  const DRILL_PAGE_SIZE = 20;
+  function getModuleDrills(modId) {
+    if (drillCache[modId]) return drillCache[modId];
+    const tpls = DRILL_TEMPLATES[modId];
+    const seed = modId.split("").reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 7);
+    const rng = mulberry32(seed);
+    const seen = new Set();
+    const out = [];
+    let att = 0;
+    while (out.length < 1250 && att < 45000) {
+      const item = tpls[att % tpls.length](rng);
+      att++;
+      if (seen.has(item.q)) continue;
+      seen.add(item.q);
+      out.push({ id: `D-${modId.slice(0,3).toUpperCase()}-${String(out.length+1).padStart(4,"0")}`, ...item });
+    }
+    drillCache[modId] = out;
+    return out;
+  }
+  function renderDrills() {
+    const modId = document.getElementById("dMod").value;
+    const kw = document.getElementById("dSearch").value.trim().toLowerCase();
+    const all = getModuleDrills(modId).filter(d => !kw || (d.q + " " + d.sub).toLowerCase().includes(kw));
+    const totalPages = Math.max(1, Math.ceil(all.length / DRILL_PAGE_SIZE));
+    if (drillPage > totalPages) drillPage = totalPages;
+    const start = (drillPage - 1) * DRILL_PAGE_SIZE;
+    const slice = all.slice(start, start + DRILL_PAGE_SIZE);
+    document.getElementById("dCount").textContent = `${all.length.toLocaleString()} unique verified drills in ${MOD_MAP[modId].short} (Page ${drillPage}/${totalPages})`;
+    document.getElementById("dList").innerHTML = slice.map(d => `
+      <div class="q-card">
+        <div class="q-meta">
+          <div><span class="q-id">${d.id}</span> <span class="badge badge-drill">Verified Drill</span> <span class="badge">${esc(d.sub)}</span> <span class="badge badge-easy">${d.diff}</span></div>
+        </div>
+        <div class="q-text">${esc(d.q)}</div>
+        <div class="nat-row">
+          <input type="text" class="nat-input" id="dn-${d.id}" placeholder="Your answer...">
+          <button type="button" class="btn btn-primary btn-sm" data-dc="${d.id}" data-da="${esc(d.ans)}">Check</button>
+          <button type="button" class="btn btn-sm" data-ds="${d.id}">Show Solution</button>
+        </div>
+        <div class="feedback" id="dfb-${d.id}"></div>
+        <div class="sol-box" id="dsol-${d.id}">
+          <div style="font-weight:700;color:#059669;margin-bottom:4px;">Answer: ${esc(d.ans)}</div>
+          <div style="font-size:0.87rem;">${esc(d.sol)}</div>
+        </div>
+      </div>`).join("");
+    document.getElementById("dPageInfo").textContent = `Page ${drillPage} / ${totalPages}`;
+    document.getElementById("dList").querySelectorAll("[data-dc]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.dc, ans = btn.dataset.da;
+        const ok = checkNatValue(document.getElementById("dn-"+id).value, ans);
+        const fb = document.getElementById("dfb-"+id);
+        fb.className = "feedback " + (ok ? "ok" : "bad");
+        fb.textContent = ok ? `✓ Correct! (${ans})` : `✗ Key: ${ans}`;
+      });
+    });
+    document.getElementById("dList").querySelectorAll("[data-ds]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById("dsol-"+btn.dataset.ds);
+        el.classList.toggle("open");
+      });
+    });
+  }
+
+  // ── Timed Mock Test Engine ─────────────────────────────────────────────────
+  let mockTimer = null, mockSecs = 0, mockItems = [];
+  function startMock() {
+    const n = parseInt(document.getElementById("mockLen").value, 10);
+    const mod = document.getElementById("mockMod").value;
+    let pool = mod === "all" ? [...D.questions] : D.questions.filter(q => q.module_id === mod);
+    pool.sort(() => Math.random() - 0.5);
+    mockItems = pool.slice(0, Math.min(n, pool.length));
+    mockSecs = mockItems.length * 180;
+    if (mockTimer) clearInterval(mockTimer);
+    renderMock();
+    tickMock();
+    mockTimer = setInterval(tickMock, 1000);
+  }
+  function tickMock() {
+    const el = document.getElementById("mockClock");
+    if (!el) return;
+    if (mockSecs <= 0) { clearInterval(mockTimer); el.textContent = "00:00 (Time Up!)"; return; }
+    const m = Math.floor(mockSecs / 60), s = mockSecs % 60;
+    el.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    mockSecs--;
+  }
+  function renderMock() {
+    document.getElementById("mockArea").innerHTML = `
+      <div class="timer-bar">
+        <div><strong>Active JAM Sprint:</strong> ${mockItems.length} Questions (Real negative marking in MCQ only!)</div>
+        <div class="timer-clock" id="mockClock">--:--</div>
+        <button type="button" class="btn btn-primary btn-sm" id="mockGradeBtn">Submit &amp; Score</button>
+      </div>
+      <div id="mockScore"></div>` +
+      mockItems.map((q, i) => `
+        <div class="q-card" data-mq="${q.id}">
+          <div class="q-meta"><span class="q-id">Q${i+1} · ${q.id}</span> <span class="badge badge-pyq">${esc(q.qtype)} · ${q.marks}M</span> <span class="badge">${esc(q.source)}</span></div>
+          <div class="q-text">${esc(q.question)}</div>
+          ${q.qtype === "NAT"
+            ? `<input type="text" class="nat-input" data-mnat="${q.id}" placeholder="Numeric answer">`
+            : `<div class="opt-list">${q.options.map(o => `<label style="display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border:1px solid #dfdace;border-radius:6px;cursor:pointer;font-size:0.86rem;"><input type="${q.qtype==='MSQ'?'checkbox':'radio'}" name="m-${q.id}" value="${o.charAt(1)}"> ${esc(o)}</label>`).join("")}</div>`}
+        </div>`).join("");
+    document.getElementById("mockGradeBtn").addEventListener("click", gradeMock);
+  }
+  function gradeMock() {
+    if (mockTimer) clearInterval(mockTimer);
+    let score = 0, maxScore = 0, right = 0, wrong = 0, skip = 0;
+    const rows = mockItems.map((q, i) => {
+      maxScore += q.marks;
+      let ok = false, attempted = false, picked = "";
+      if (q.qtype === "NAT") {
+        picked = (document.querySelector(`[data-mnat="${q.id}"]`).value || "").trim();
+        attempted = picked.length > 0;
+        if (attempted) ok = checkNatValue(picked, q.answer);
+      } else {
+        const vals = Array.from(document.querySelectorAll(`input[name="m-${q.id}"]:checked`)).map(x => x.value).sort();
+        attempted = vals.length > 0;
+        picked = vals.join(",");
+        const target = q.answer.split(",").map(x => x.trim()).sort().join(",");
+        if (attempted) ok = picked === target;
+      }
+      let delta = 0;
+      if (!attempted) skip++;
+      else if (ok) { right++; delta = q.marks; }
+      else { wrong++; if (q.qtype === "MCQ") delta = -(q.marks / 3); addToBlackbook(q, "Mock Error"); }
+      score += delta;
+      return `<tr><td>Q${i+1} (${q.id})</td><td>${q.qtype}</td><td>${esc(picked || "—")}</td><td>${esc(q.answer)}</td><td style="font-weight:700;color:${delta>0?'#059669':delta<0?'#dc2626':'#64748b'}">${delta>0?'+'+delta.toFixed(2):delta.toFixed(2)}</td></tr>`;
+    }).join("");
+    document.getElementById("mockScore").innerHTML = `
+      <div class="card" style="border-color:#93c5fd;background:#eff6ff;">
+        <h3>Mock Scorecard: ${score.toFixed(2)} / ${maxScore} marks (${((score/maxScore)*100).toFixed(1)}%)</h3>
+        <p style="margin:4px 0 8px;font-size:0.86rem;">✓ Correct: <strong>${right}</strong> &nbsp;|&nbsp; ✗ Wrong: <strong>${wrong}</strong> (auto-logged to Blackbook) &nbsp;|&nbsp; ○ Skipped: <strong>${skip}</strong></p>
+        <div class="table-wrap"><table><thead><tr><th>Q</th><th>Type</th><th>Yours</th><th>Key</th><th>Marks</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </div>`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ── AIR Rank Score Estimator ───────────────────────────────────────────────
+  function bandFor(score, cutoffs) {
+    if (score >= cutoffs[0]) return "AIR 1–15 (IISc / IITB)";
+    if (score >= cutoffs[1]) return "AIR 16–50 (Top 3 IITs)";
+    if (score >= cutoffs[2]) return "AIR 51–150 (Old IITs)";
+    if (score >= cutoffs[3]) return "AIR 151–400 (IITs)";
+    if (score >= cutoffs[4]) return "AIR 401–1000 (NIT / New IIT)";
+    return "Below NIT / Borderline";
+  }
+  function updateEstimator() {
+    const get = id => { const el = document.getElementById(id); return el ? Number(el.value) : 0; };
+    const m1a=get("e_m1a"), m1p=get("e_m1p"), m2a=get("e_m2a"), m2p=get("e_m2p");
+    const msa=get("e_msa"), msp=get("e_msp"), n1a=get("e_n1a"), n1p=get("e_n1p"), n2a=get("e_n2a"), n2p=get("e_n2p");
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("v_m1a", m1a); set("v_m1p", m1p+"%"); set("v_m2a", m2a); set("v_m2p", m2p+"%");
+    set("v_msa", msa); set("v_msp", msp+"%"); set("v_n1a", n1a); set("v_n1p", n1p+"%"); set("v_n2a", n2a); set("v_n2p", n2p+"%");
+    const scoreOf = (n, acc, m, neg) => {
+      const ok = n * (acc/100);
+      return ok * m - (n - ok) * neg;
+    };
+    const net = scoreOf(m1a,m1p,1,1/3) + scoreOf(m2a,m2p,2,2/3) + scoreOf(msa,msp,2,0) + scoreOf(n1a,n1p,1,0) + scoreOf(n2a,n2p,2,0);
+    const totalAtt = m1a + m2a + msa + n1a + n2a;
+    const negLoss = (m1a*(1-m1p/100)*(1/3)) + (m2a*(1-m2p/100)*(2/3));
+    const el = document.getElementById("estResult");
+    if (!el) return;
+    el.innerHTML = `
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">Projected Net Score</div><div class="est-big">${net.toFixed(1)} / 100</div><div style="font-size:0.76rem;color:#94a3b8">${totalAtt}/60 attempted · −${negLoss.toFixed(1)} neg penalty</div></div>
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">If Easy Paper (like 2022)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:#93c5fd">${bandFor(net,[74,64,56,46,36])}</div></div>
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">If Moderate Paper (like 2024)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:#6ee7b7">${bandFor(net,[66,57,49,39,30])}</div></div>
+      <div><div style="font-size:0.74rem;text-transform:uppercase;color:#cbd5e1">If Hard Paper (like 2025/26)</div><div style="font-weight:700;font-size:1.05rem;margin-top:4px;color:#fde68a">${bandFor(net,[56,47,39,30,22])}</div></div>`;
+  }
+
+  // ── Mistake Blackbook ──────────────────────────────────────────────────────
+  const BB_TAGS = ["Formula Recall", "Algebra / Unit Error", "Sign / Unit Error", "Conceptual Gap", "Misread / Trap", "Mock Error"];
+  function renderBlackbook() {
+    const el = document.getElementById("bbList");
+    const cnt = document.getElementById("bbCount");
+    const filterEl = document.getElementById("bbTagFilter");
+    if (!el) return;
+    const tagFilter = filterEl ? filterEl.value : "all";
+    const entries = Object.entries(state.blackbook).filter(([, v]) => tagFilter === "all" || v.tag === tagFilter);
+    if (cnt) cnt.textContent = `${entries.length} mistake${entries.length === 1 ? "" : "s"} logged (stored locally in your browser)`;
+    if (!entries.length) {
+      el.innerHTML = `<div class="card">Your Mistake Blackbook is clean for this filter! Any wrong attempt in QBank or Mock Test is auto-logged here so you never repeat the same mistake twice.</div>`;
+      return;
+    }
+    el.innerHTML = entries.map(([qid, info]) => {
+      const q = D.questions.find(x => x.id === qid) || {};
+      const m = MOD_MAP[info.module_id] || { short: info.module_id || "" };
+      return `<div class="q-card">
+        <div class="q-meta">
+          <div><span class="q-id">${esc(qid)}</span> <span class="badge badge-t1">${esc(info.tag)}</span> <span class="badge">${esc(m.short)}</span> <span class="badge">${esc(info.ts || "")}</span></div>
+          <button type="button" class="btn btn-sm btn-danger" data-bb-del="${esc(qid)}">Remove</button>
+        </div>
+        <div style="font-size:0.84rem;font-weight:600;margin-bottom:4px;">${esc(info.subtopic || q.subtopic || "")} — ${esc(info.source || q.source || "")}</div>
+        <div style="font-size:0.88rem;margin-bottom:6px;color:#334155;">${esc(q.question || "")}</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem;">
+          <label>Root Cause: <select data-bb-tag="${esc(qid)}">${BB_TAGS.map(t => `<option ${t===info.tag?'selected':''}>${esc(t)}</option>`).join("")}</select></label>
+          <span style="color:#059669;font-weight:600;">Key: ${esc(q.answer || "")}</span>
+        </div>
+        <textarea class="bb-note" rows="2" placeholder="Write your personal takeaway / rule so you never fall for this trap again..." data-bb-note="${esc(qid)}">${esc(info.note || "")}</textarea>
+      </div>`;
+    }).join("");
+    el.querySelectorAll("[data-bb-del]").forEach(btn => btn.addEventListener("click", () => {
+      delete state.blackbook[btn.dataset.bbDel]; saveState(); renderBlackbook();
+    }));
+    el.querySelectorAll("[data-bb-tag]").forEach(sel => sel.addEventListener("change", () => {
+      if (state.blackbook[sel.dataset.bbTag]) { state.blackbook[sel.dataset.bbTag].tag = sel.value; saveState(); renderBlackbook(); }
+    }));
+    el.querySelectorAll("[data-bb-note]").forEach(ta => ta.addEventListener("input", () => {
+      if (state.blackbook[ta.dataset.bbNote]) { state.blackbook[ta.dataset.bbNote].note = ta.value; saveState(); }
+    }));
+  }
+
+  // ── Formula Vault ──────────────────────────────────────────────────────────
+  function renderVault() {
+    const el = document.getElementById("vaultGrid");
+    el.innerHTML = D.notes.map(n => {
+      const m = MOD_MAP[n.module_id];
+      return `<div class="card">
+        <h3>#${m.num} ${esc(m.title)} <span class="badge badge-pyq">${m.share_pct}%</span></h3>
+        <ul class="formula-list">${n.formula_card.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      </div>`;
+    }).join("");
+  }
+
+  // Wire up controls
+  populateModSelect("fMod", true);
+  populateModSelect("dMod", false);
+  populateModSelect("mockMod", true);
+  ["fMod","fDiff","fType","fSrc","fStatus"].forEach(id => document.getElementById(id).addEventListener("change", renderQBank));
+  document.getElementById("fSearch").addEventListener("input", renderQBank);
+  document.getElementById("notesMode").addEventListener("change", renderNotesContent);
+  document.getElementById("dMod").addEventListener("change", () => { drillPage = 1; renderDrills(); });
+  document.getElementById("dSearch").addEventListener("input", () => { drillPage = 1; renderDrills(); });
+  document.getElementById("dPrev").addEventListener("click", () => { if (drillPage > 1) { drillPage--; renderDrills(); window.scrollTo({top:0,behavior:'smooth'}); } });
+  document.getElementById("dNext").addEventListener("click", () => { drillPage++; renderDrills(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById("startMockBtn").addEventListener("click", startMock);
+  ["e_m1a","e_m1p","e_m2a","e_m2p","e_msa","e_msp","e_n1a","e_n1p","e_n2a","e_n2p"].forEach(id => {
+    const el = document.getElementById(id); if (el) el.addEventListener("input", updateEstimator);
+  });
+  const bbf = document.getElementById("bbTagFilter"); if (bbf) bbf.addEventListener("change", renderBlackbook);
+  const bbe = document.getElementById("bbExportBtn");
+  if (bbe) bbe.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state.blackbook, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "jam2027_mistake_blackbook.json"; a.click();
+  });
+  const bbc = document.getElementById("bbClearBtn");
+  if (bbc) bbc.addEventListener("click", () => {
+    if (confirm("Clear all logged mistakes from your Blackbook?")) { state.blackbook = {}; saveState(); renderBlackbook(); }
+  });
+
+  updateCountdown();
+  updateProgressChip();
+  renderOverview();
+  renderQBank();
+  renderNotesSidebar();
+  renderNotesContent();
+  renderDrills();
+  renderVault();
+  updateEstimator();
+  renderBlackbook();
+})();

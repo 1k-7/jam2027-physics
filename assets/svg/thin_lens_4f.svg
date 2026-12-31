@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 175" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Convex lens minimum 4f distance"><title>Convex lens minimum 4f distance</title><rect width="440" height="175" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
+    <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Thin Convex Lens: Minimum Object–Image Distance D_min = 4f (at 2f–2f)</text>
+    <line x1="30" y1="108" x2="410" y2="108" stroke="#334155" stroke-width="1.3"/>
+    <ellipse cx="220" cy="108" rx="7" ry="48" fill="rgba(2,132,199,0.18)" stroke="#0284c7" stroke-width="2"/>
+    <!-- 2f object and image -->
+    <line x1="90" y1="108" x2="90" y2="70" stroke="#1d4ed8" stroke-width="2.6"/>
+    <line x1="350" y1="108" x2="350" y2="146" stroke="#dc2626" stroke-width="2.6"/>
+    <polyline fill="none" stroke="#b45309" stroke-width="1.6" points="90,70 220,70 350,146"/>
+    <polyline fill="none" stroke="#b45309" stroke-width="1.6" points="90,70 350,146"/>
+    <circle cx="155" cy="108" r="3" fill="#1e293b"/><text x="155" y="122" text-anchor="middle" font-size="9">F</text>
+    <circle cx="285" cy="108" r="3" fill="#1e293b"/><text x="285" y="122" text-anchor="middle" font-size="9">F'</text>
+    <text x="90" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">u = −2f</text>
+    <text x="350" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">v = +2f</text>
+    <line x1="90" y1="158" x2="350" y2="158" stroke="#059669" stroke-width="1.8"/>
+    <text x="220" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">D_min = 4f  |  Newton's form: x_o · x_i = f²  |  Combo: 1/f = 1/f₁ + 1/f₂ − d/(f₁f₂)</text>
+    </svg>

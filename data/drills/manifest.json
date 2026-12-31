@@ -1,0 +1,50 @@
+[
+  {
+    "module_id": "mechanics",
+    "slug": "01_mechanics_and_properties",
+    "count": 1250,
+    "file": "01_mechanics_and_properties_drills.json"
+  },
+  {
+    "module_id": "optics_waves",
+    "slug": "02_oscillations_waves_optics",
+    "count": 1250,
+    "file": "02_oscillations_waves_optics_drills.json"
+  },
+  {
+    "module_id": "em",
+    "slug": "03_electricity_and_magnetism",
+    "count": 1250,
+    "file": "03_electricity_and_magnetism_drills.json"
+  },
+  {
+    "module_id": "math_methods",
+    "slug": "04_mathematical_methods",
+    "count": 1250,
+    "file": "04_mathematical_methods_drills.json"
+  },
+  {
+    "module_id": "thermo",
+    "slug": "05_kinetic_theory_thermodynamics",
+    "count": 1250,
+    "file": "05_kinetic_theory_thermodynamics_drills.json"
+  },
+  {
+    "module_id": "quantum_modern",
+    "slug": "06_quantum_and_modern_physics",
+    "count": 1250,
+    "file": "06_quantum_and_modern_physics_drills.json"
+  },
+  {
+    "module_id": "electronics",
+    "slug": "07_devices_and_electronics",
+    "count": 1250,
+    "file": "07_devices_and_electronics_drills.json"
+  },
+  {
+    "module_id": "solid_state",
+    "slug": "08_solid_state_physics",
+    "count": 1250,
+    "file": "08_solid_state_physics_drills.json"
+  }
+]

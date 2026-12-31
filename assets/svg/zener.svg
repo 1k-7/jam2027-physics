@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 175" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Zener diode voltage regulator circuit"><title>Zener diode voltage regulator circuit</title><rect width="440" height="175" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
+    <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Zener Voltage Regulator: ON-State Bounds (V_in,min &amp; V_in,max)</text>
+    <line x1="40" y1="62" x2="115" y2="62" stroke="#1e293b" stroke-width="2"/>
+    <rect x="115" y="50" width="58" height="24" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+    <text x="144" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">R_S</text>
+    <line x1="173" y1="62" x2="335" y2="62" stroke="#1e293b" stroke-width="2"/>
+    <line x1="40" y1="140" x2="335" y2="140" stroke="#1e293b" stroke-width="2"/>
+    <!-- Zener branch -->
+    <line x1="230" y1="62" x2="230" y2="92" stroke="#1e293b" stroke-width="2"/>
+    <polygon points="218,112 242,112 230,92" fill="#059669" stroke="#1e293b" stroke-width="1.5"/>
+    <polyline fill="none" stroke="#1e293b" stroke-width="2" points="214,88 218,92 242,92 246,96"/>
+    <line x1="230" y1="112" x2="230" y2="140" stroke="#1e293b" stroke-width="2"/>
+    <text x="200" y="106" text-anchor="end" font-size="9.5" font-weight="700" fill="#059669">V_Z</text>
+    <!-- Load branch -->
+    <line x1="335" y1="62" x2="335" y2="80" stroke="#1e293b" stroke-width="2"/>
+    <rect x="323" y="80" width="24" height="44" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+    <text x="335" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">R_L</text>
+    <line x1="335" y1="124" x2="335" y2="140" stroke="#1e293b" stroke-width="2"/>
+    <text x="36" y="106" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">V_i</text>
+    <circle cx="40" cy="62" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+    <circle cx="40" cy="140" r="3.5" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="358" y="106" font-size="10" font-weight="700" fill="#b45309">V_L = V_Z</text>
+    <text x="220" y="162" text-anchor="middle" font-size="9.5" fill="#475569">V_i,min = V_Z(1 + R_S/R_L)  |  V_i,max = V_Z + R_S(V_Z/R_L + I_ZM)</text>
+    </svg>

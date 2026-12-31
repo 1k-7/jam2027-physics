@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Fundamental vector calculus theorems comparison"><title>Fundamental vector calculus theorems comparison</title><rect width="440" height="170" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
+    <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">The Three Fundamental Integral Theorems (One Unified Idea!)</text>
+    <rect x="18" y="40" width="128" height="104" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+    <text x="82" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Green's (2D)</text>
+    <text x="82" y="84" text-anchor="middle" font-size="9.5" fill="#1e293b">∮(Pdx + Qdy)</text>
+    <text x="82" y="102" text-anchor="middle" font-size="9.5" fill="#1e293b">= ∬(∂Q/∂x − ∂P/∂y)dA</text>
+    <text x="82" y="128" text-anchor="middle" font-size="8.5" fill="#475569">Area = ½∮(xdy−ydx)</text>
+    <rect x="156" y="40" width="128" height="104" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="1.4"/>
+    <text x="220" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Stokes' (3D Loop)</text>
+    <text x="220" y="84" text-anchor="middle" font-size="9.5" fill="#1e293b">∮ F · dr</text>
+    <text x="220" y="102" text-anchor="middle" font-size="9.5" fill="#1e293b">= ∬(∇×F) · dS</text>
+    <text x="220" y="128" text-anchor="middle" font-size="8.5" fill="#475569">Pick flattest surface S!</text>
+    <rect x="294" y="40" width="128" height="104" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+    <text x="358" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">Gauss Div (3D Vol)</text>
+    <text x="358" y="84" text-anchor="middle" font-size="9.5" fill="#1e293b">∯ F · dS</text>
+    <text x="358" y="102" text-anchor="middle" font-size="9.5" fill="#1e293b">= ∭(∇·F) dV</text>
+    <text x="358" y="128" text-anchor="middle" font-size="8.5" fill="#475569">∯ r·n̂ dS = 3V!</text>
+    <text x="220" y="160" text-anchor="middle" font-size="9.5" fill="#64748b">Closed-boundary integral of a field = interior integral of its derivative (curl / divergence).</text>
+    </svg>

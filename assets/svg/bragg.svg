@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 190" width="100%" style="max-width:440px;height:auto;display:block;margin:0.6rem auto;" role="img" aria-label="Bragg X-ray diffraction geometry"><title>Bragg X-ray diffraction geometry</title><rect width="440" height="190" rx="10" fill="#fcfcfa" stroke="#e2e0d8" stroke-width="1.2"/>
+    <text x="16" y="21" font-size="12.5" font-weight="700" fill="#1b2430" font-family="Inter,sans-serif">Bragg Diffraction: 2d sin θ = nλ (Path Difference = AB + BC)</text>
+    <line x1="60" y1="88" x2="380" y2="88" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="60" y1="138" x2="380" y2="138" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Atoms -->
+    <g fill="#1d4ed8">
+      <circle cx="110" cy="88" r="5"/><circle cx="165" cy="88" r="5"/><circle cx="220" cy="88" r="5"/><circle cx="275" cy="88" r="5"/><circle cx="330" cy="88" r="5"/>
+      <circle cx="110" cy="138" r="5"/><circle cx="165" cy="138" r="5"/><circle cx="220" cy="138" r="5"/><circle cx="275" cy="138" r="5"/><circle cx="330" cy="138" r="5"/>
+    </g>
+    <!-- Incident & reflected rays -->
+    <polyline fill="none" stroke="#dc2626" stroke-width="2" points="105,36 220,88 335,36"/>
+    <polyline fill="none" stroke="#0f766e" stroke-width="2" points="55,62 220,138 385,62"/>
+    <line x1="220" y1="88" x2="220" y2="138" stroke="#1e293b" stroke-dasharray="3,2"/>
+    <line x1="220" y1="88" x2="184" y2="122" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="220" y1="88" x2="256" y2="122" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="155" y="133" font-size="9.5" font-weight="700" fill="#b45309">d sinθ</text>
+    <text x="250" y="133" font-size="9.5" font-weight="700" fill="#b45309">d sinθ</text>
+    <text x="226" y="114" font-size="10" font-weight="700" fill="#1e293b">d</text>
+    <text x="180" y="83" font-size="10" fill="#dc2626">θ</text>
+    <text x="254" y="83" font-size="10" fill="#dc2626">θ</text>
+    <text x="220" y="172" text-anchor="middle" font-size="9.5" fill="#475569">Cubic spacing: d_hkl = a / √(h²+k²+l²) | SC: all | BCC: h+k+l even | FCC: h,k,l all even or all odd</text>
+    </svg>
