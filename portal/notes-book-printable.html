@@ -1011,6 +1011,76 @@ sub { bottom: -0.22em; }
 .auth-hint { font-size: 0.75rem; color: var(--ink-muted); line-height: 1.45; margin: 6px 0 0; }
 .auth-backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+/* ── Inline Related Notes Drawer (Lazy-Rendered from Normalized Index) ────── */
+.notes-drawer {
+  display: none;
+  margin-top: 10px;
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.notes-drawer.open { display: block; }
+.notes-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.note-ref-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+.note-ref-item:last-child { margin-bottom: 0; }
+.note-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.note-ref-title {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.note-ref-formulas {
+  margin-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 7px;
+  font-size: 0.8rem;
+}
+.note-ref-formulas summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  user-select: none;
+}
+.note-ref-svgs {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+.btn-notes-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* ── Responsive Breakpoints ───────────────────────────────────────────────── */
 @media (max-width: 1180px) {
   .mastery-grid, .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1069,7 +1139,7 @@ sub { bottom: -0.22em; }
     color: #000000 !important;
     font-size: 10pt;
   }
-  .sidebar, .mobile-header, .top-bar, .auth-backdrop, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
+  .sidebar, .mobile-header, .top-bar, .auth-backdrop, .notes-drawer, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
   .app-shell { display: block; }
   .container { max-width: 100%; padding: 0; }
   .tab-panel { display: block !important; }
@@ -1976,6 +2046,14 @@ sub { bottom: -0.22em; }
               <div class="box-std"><span class="box-lbl">Standard formulation</span>Specific heat of metals at low T: C<sub>V</sub> = γT + βT<sup>d</sup> (in 3D: γT + βT<sup>3</sup>; in 2D: γT + βT<sup>2</sup> — JAM 2023 Q6!). 2D hexagonal close packing: unit hexagon (side 2r, area 6√3 r<sup>2</sup>) contains 1 center + 6×(1/3) vertices = 3 circles ⇒ APF<sub>2D</sub> = 3πr<sup>2</sup> / (6√3 r<sup>2</sup>) = π/(2√3) ≈ 0.9069 ≈ 0.91! (JAM 2025 Q50!). Monoclinic unit cell volume: V = abc sin β (JAM 2021 Q47!).</div>
             </div>
             <div class="box-trap"><span class="box-lbl">Common pitfall</span>Always check dimensionality in Debye T<sup>d</sup> law AND in Fermi energy (1D: E<sub>F</sub> ∝ n<sup>2</sup>, 2D: E<sub>F</sub> ∝ n, 3D: E<sub>F</sub> ∝ n<sup>2/3</sup>)!</div>
+          </div>
+          <div class="card">
+            <h3>5. Hall Effect, Superconductivity &amp; Reciprocal Lattice</h3>
+            <div class="dual-grid">
+              <div class="box-simple"><span class="box-lbl">Simple explanation</span>Push a current sideways in a magnetic field and charges pile up on one edge — the SIGN of that sideways voltage tells you whether electrons (−) or holes (+) carry the current! Below T<sub>c</sub>, a superconductor has zero resistance AND pushes magnetic fields completely out (Meissner effect). The reciprocal lattice is the &#x27;momentum-space twin&#x27; of the real crystal: sparse real grids make wide reciprocal grids, and BCC swaps with FCC!</div>
+              <div class="box-std"><span class="box-lbl">Standard formulation</span>Hall coefficient: R<sub>H</sub> = E<sub>y</sub>/(J<sub>x</sub> B<sub>z</sub>) = 1/(nq) (negative for electrons q = −e, positive for holes q = +e); carrier density n = 1/(|R<sub>H</sub>| e). Type-I superconductor critical field: H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)<sup>2</sup>]; Meissner effect gives B = 0 (χ = −1, perfect diamagnet). Reciprocal lattice vectors: b<sub>1</sub> = 2π(a<sub>2</sub> × a<sub>3</sub>)/[a<sub>1</sub>·(a<sub>2</sub> × a<sub>3</sub>)] (cyclic); volume V* = (2π)<sup>3</sup>/V. Duals: SC ↔ SC (side 2π/a), BCC ↔ FCC (side 4π/a), HCP ↔ HCP. Diffraction condition: Δk = G (Laue) ⇔ 2d sin θ = nλ (Bragg).</div>
+            </div>
+            <div class="box-trap"><span class="box-lbl">Common pitfall</span>In a superconductor, H<sub>c</sub>(T) falls parabolically with (T/T<sub>c</sub>)<sup>2</sup> — NOT linearly with T/T<sub>c</sub>! And BCC&#x27;s reciprocal lattice is FCC (and vice versa), never itself.</div>
           </div><div class="card"><h3>Cubic Crystal Structures Master Table (Guaranteed 2–4 Marks!)</h3><table><thead><tr><th>Structure</th><th>Atoms/Cell (n)</th><th>Radius r(a)</th><th>Coord. #</th><th>APF</th><th>Allowed XRD (hkl)</th><th>h²+k²+l²</th></tr></thead><tbody><tr><td>Simple Cubic (SC)</td><td>1</td><td>a/2</td><td>6</td><td>52.4% (π/6)</td><td>All h, k, l</td><td>1, 2, 3, 4, 5, 6…</td></tr><tr><td>Body-Centered (BCC)</td><td>2</td><td>a√3/4</td><td>8</td><td>68.0% (√3π/8)</td><td>h+k+l = even</td><td>2, 4, 6, 8, 10…</td></tr><tr><td>Face-Centered (FCC)</td><td>4</td><td>a√2/4</td><td>12</td><td>74.0% (√2π/6)</td><td>All even or all odd</td><td>3, 4, 8, 11, 12…</td></tr><tr><td>Diamond Cubic</td><td>8</td><td>a√3/8</td><td>4</td><td>34.0%</td><td>FCC &amp; h+k+l≠4n+2</td><td>3, 8, 11, 16…</td></tr></tbody></table></div>
           <div class="card"><h3>Formula Reference</h3><ul class="formula-list"><li>ρ = nM / (N<sub>A</sub> a<sup>3</sup>)  |  d<sub>hkl</sub> = a / <span class="m-sqrt"><span class="m-sqrt-sym">√</span><span class="m-sqrt-body">h<sup>2</sup>+k<sup>2</sup>+l<sup>2</sup></span></span>  |  2d sin θ = nλ</li><li>SC: APF 52% | BCC: 68% (h+k+l even) | FCC: 74% (all even/odd)</li><li>np = n<sub>i</sub><sup>2</sup>  |  p ≈ n<sub>i</sub><sup>2</sup>/N<sub>d</sub>  |  E<sub>F</sub>(3D metal) ∝ n<sup>2/3</sup></li><li>Intrinsic ln σ slope = −E<sub>g</sub>/(2k<sub>B</sub>)  |  n<sub>max</sub> = ⌊2d/λ⌋</li></ul></div>
         </section>

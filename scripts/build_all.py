@@ -28,6 +28,7 @@ from explanations_dual_m56 import DUAL_M56
 from explanations_dual_m78 import DUAL_M78
 from build_notes import NOTES_MODULES
 from build_notes_deep import DEEP_NOTES_ADDENDUM
+from build_note_refs import CONCEPT_SVG_MAP, DRILL_NOTE_REFS, make_note_id, resolve_core_note_refs
 from build_questions_part1 import QUESTIONS_PART1
 from build_questions_part2 import QUESTIONS_PART2
 from build_questions_part3 import QUESTIONS_PART3
@@ -40,23 +41,36 @@ ARTIFACT_PATH = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_r
 
 def merge_deep_notes():
     merged = deepcopy(NOTES_MODULES)
+    valid_ids = set()
     for n in merged:
         add = DEEP_NOTES_ADDENDUM.get(n["module_id"])
-        if not add:
-            continue
-        existing_svgs = list(n.get("svg_keys", []))
-        for sk in add.get("extra_svgs", []):
-            if sk not in existing_svgs:
-                existing_svgs.append(sk)
-        n["svg_keys"] = existing_svgs
-        n["concepts"] = list(n["concepts"]) + list(add.get("extra_concepts", []))
-    return merged
+        if add:
+            existing_svgs = list(n.get("svg_keys", []))
+            for sk in add.get("extra_svgs", []):
+                if sk not in existing_svgs:
+                    existing_svgs.append(sk)
+            n["svg_keys"] = existing_svgs
+            n["concepts"] = list(n["concepts"]) + list(add.get("extra_concepts", []))
+        # Assign stable canonical IDs (e.g. MECH-1, OPT-6, SSP-5) — stored ONCE!
+        tagged = []
+        for idx, c in enumerate(n["concepts"], 1):
+            cc = deepcopy(c)
+            cid = make_note_id(n["module_id"], idx)
+            cc["id"] = cid
+            if cid in CONCEPT_SVG_MAP:
+                cc["svg_keys"] = CONCEPT_SVG_MAP[cid]
+            valid_ids.add(cid)
+            tagged.append(cc)
+        n["concepts"] = tagged
+    return merged, valid_ids
 
-NOTES_DEEP = merge_deep_notes()
+NOTES_DEEP, VALID_NOTE_IDS = merge_deep_notes()
 ALL_QUESTIONS = (
     QUESTIONS_PART1 + QUESTIONS_PART2 + QUESTIONS_PART3
     + QUESTIONS_PART4 + QUESTIONS_PART5 + QUESTIONS_PART6
 )
+for _q in ALL_QUESTIONS:
+    _q["note_refs"] = resolve_core_note_refs(_q, VALID_NOTE_IDS)
 
 def esc(s):
     return html.escape(str(s if s is not None else ""))
@@ -724,6 +738,7 @@ def build_portals_and_printable(meta, questions, svgs):
         "years": meta["years"],
         "sprint_plan": meta["sprint_plan"],
         "notes": NOTES_DEEP,
+        "drill_note_refs": DRILL_NOTE_REFS,
         "questions": questions,
         "svgs": svgs,
     }

@@ -4,6 +4,82 @@
   const MOD_MAP = {};
   D.modules.forEach(m => MOD_MAP[m.id] = m);
 
+  // Normalized O(1) Note Index: each concept stored ONCE, referenced by ID across all 10,224 Qs!
+  const NOTE_INDEX = {};
+  (D.notes || []).forEach(n => {
+    const m = MOD_MAP[n.module_id];
+    (n.concepts || []).forEach(c => {
+      if (c.id) {
+        NOTE_INDEX[c.id] = {
+          id: c.id,
+          module_id: n.module_id,
+          module_num: m ? m.num : 0,
+          module_short: m ? m.short : n.module_id,
+          module_title: m ? m.title : n.module_id,
+          topic: c.topic,
+          simple: c.simple,
+          standard: c.standard,
+          trap: c.trap,
+          svg_keys: c.svg_keys || [],
+          formula_card: n.formula_card || []
+        };
+      }
+    });
+  });
+  const DRILL_NOTE_MAP = D.drill_note_refs || {};
+
+  function getUniqueRefs(refs) {
+    const seen = new Set();
+    return (refs || []).filter(r => r && NOTE_INDEX[r] && !seen.has(r) && seen.add(r));
+  }
+
+  function renderNoteDrawerHtml(rawRefs, fallbackModId) {
+    const refs = getUniqueRefs(rawRefs);
+    if (!refs.length) {
+      return `<div class="muted">No linked theory note found for this item.</div>`;
+    }
+    const primaryMod = NOTE_INDEX[refs[0]].module_id || fallbackModId;
+    const label = refs.length === 1 ? "1 related topic" : `${refs.length} related topics`;
+    const items = refs.map((rid, idx) => {
+      const c = NOTE_INDEX[rid];
+      const isCross = fallbackModId && c.module_id !== fallbackModId;
+      const svgHtml = (c.svg_keys || []).map(k => D.svgs[k] || "").join("");
+      const fHtml = c.formula_card.length
+        ? `<details class="note-ref-formulas"><summary>Key formulas — #${c.module_num} ${esc(c.module_short)} (${c.formula_card.length})</summary><ul class="formula-list" style="margin-top:6px;">${c.formula_card.map(f => `<li>${fmtMath(f)}</li>`).join("")}</ul></details>`
+        : "";
+      return `<div class="note-ref-item">
+        <div class="note-ref-head">
+          <div class="note-ref-title">${idx + 1}. ${fmtMath(c.topic)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="badge ${isCross ? 'badge-exp' : 'badge-pyq'}">#${c.module_num} ${esc(c.module_short)}</span>
+            <button type="button" class="btn btn-sm" data-open-mod="${esc(c.module_id)}">Full module →</button>
+          </div>
+        </div>
+        <div class="dual-grid">
+          <div class="box-simple"><span class="box-lbl">Simple explanation</span>${fmtMath(c.simple)}</div>
+          <div class="box-std"><span class="box-lbl">Standard formulation</span>${fmtMath(c.standard)}</div>
+        </div>
+        <div class="box-trap"><span class="box-lbl">Common pitfall</span>${fmtMath(c.trap)}</div>
+        ${svgHtml ? `<div class="note-ref-svgs">${svgHtml}</div>` : ""}
+        ${fHtml}
+      </div>`;
+    }).join("");
+    return `<div class="notes-drawer-head">
+      <span>Related Theory · ${label}</span>
+      <button type="button" class="btn btn-sm" data-open-mod="${esc(primaryMod)}">Open Study Notes →</button>
+    </div>${items}`;
+  }
+
+  function wireNoteJumpButtons(container) {
+    container.querySelectorAll("[data-open-mod]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (typeof window.__openNotesModule === "function") {
+          window.__openNotesModule(btn.dataset.openMod);
+        }
+      });
+    });
+  }
+
   // LocalStorage state (safe migration from v1)
   const LS_KEY = "jam2027_ph_progress_v1";
   let state = { solved: {}, bookmarked: {}, blackbook: {} };
@@ -282,11 +358,13 @@
       ${interactionHtml}
       <div class="q-actions">
         <button type="button" class="btn btn-sm" data-toggle-sol="${q.id}">Show solution</button>
+        <button type="button" class="btn btn-sm" data-toggle-notes="${q.id}">View notes${(q.note_refs && q.note_refs.length > 1) ? ` (${q.note_refs.length})` : ""}</button>
         ${svgHtml ? `<button type="button" class="btn btn-sm" data-toggle-diag="${q.id}">Show diagram</button>` : ""}
         <button type="button" class="btn btn-sm ${isSolved ? 'btn-ok' : ''}" data-mark-solved="${q.id}">${isSolved ? "Mastered" : "Mark Mastered"}</button>
         <button type="button" class="btn btn-sm" data-bookmark="${q.id}">${isBook ? "Saved" : "Save"}</button>
         <button type="button" class="btn btn-sm ${state.blackbook[q.id] ? 'btn-danger' : ''}" data-bb="${q.id}">${state.blackbook[q.id] ? "Flagged" : "Log mistake"}</button>
       </div>
+      <div class="notes-drawer" id="qnotes-${q.id}"></div>
       <div class="sol-box" id="sol-${q.id}">
         <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;color:var(--ink);">Verified Answer: <span style="color:var(--ok)">${fmtMath(q.answer)}</span></div>
         <div class="dual-grid">
@@ -416,7 +494,25 @@
       btn.addEventListener("click", () => {
         const box = root.querySelector("#sol-" + btn.dataset.toggleSol);
         const open = box.classList.toggle("open");
-        btn.textContent = open ? "Hide solution" : "Show Detailed Solution & Reasoning";
+        btn.textContent = open ? "Hide solution" : "Show solution";
+      });
+    });
+    root.querySelectorAll("[data-toggle-notes]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.toggleNotes;
+        const box = root.querySelector("#qnotes-" + id);
+        if (!box) return;
+        const q = D.questions.find(x => x.id === id);
+        const refs = q ? (q.note_refs || []) : [];
+        if (!box.dataset.rendered) {
+          box.innerHTML = renderNoteDrawerHtml(refs, q ? q.module_id : "");
+          wireNoteJumpButtons(box);
+          box.dataset.rendered = "1";
+        }
+        const open = box.classList.toggle("open");
+        btn.classList.toggle("btn-notes-active", open);
+        const suffix = refs.length > 1 ? ` (${refs.length})` : "";
+        btn.textContent = open ? "Hide notes" : `View notes${suffix}`;
       });
     });
     root.querySelectorAll("[data-toggle-diag]").forEach(btn => {
@@ -466,6 +562,13 @@
 
   // ── Dual-Mode Notes Book ───────────────────────────────────────────────────
   let activeMod = D.modules[0].id;
+  window.__openNotesModule = function(modId) {
+    if (!MOD_MAP[modId]) return;
+    activeMod = modId;
+    renderNotesSidebar();
+    renderNotesContent();
+    switchTab("notes");
+  };
   function renderNotesSidebar() {
     const sb = document.getElementById("notesSidebar");
     sb.innerHTML = `<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);padding:4px 10px 6px;">Priority Order (High → Low)</div>` +
@@ -723,7 +826,10 @@
     const start = (drillPage - 1) * DRILL_PAGE_SIZE;
     const slice = all.slice(start, start + DRILL_PAGE_SIZE);
     document.getElementById("dCount").textContent = `${all.length.toLocaleString()} unique verified drills in ${MOD_MAP[modId].short} (Page ${drillPage}/${totalPages})`;
-    document.getElementById("dList").innerHTML = slice.map(d => `
+    document.getElementById("dList").innerHTML = slice.map(d => {
+      const nRefs = DRILL_NOTE_MAP[d.sub] || [];
+      const nSuffix = nRefs.length > 1 ? ` (${nRefs.length})` : "";
+      return `
       <div class="q-card">
         <div class="q-meta">
           <div><span class="q-id">${d.id}</span> <span class="badge badge-drill">Verified Drill</span> <span class="badge">${fmtMath(d.sub)}</span> <span class="badge badge-easy">${d.diff}</span></div>
@@ -733,8 +839,10 @@
           <input type="text" class="nat-input" id="dn-${d.id}" placeholder="Your answer...">
           <button type="button" class="btn btn-primary btn-sm" data-dc="${d.id}" data-da="${esc(d.ans)}">Check</button>
           <button type="button" class="btn btn-sm" data-ds="${d.id}">Show Solution</button>
+          <button type="button" class="btn btn-sm" data-toggle-dnotes="${d.id}" data-dsub="${esc(d.sub)}" data-dmod="${esc(modId)}">View Notes${nSuffix}</button>
         </div>
         <div class="feedback" id="dfb-${d.id}"></div>
+        <div class="notes-drawer" id="dnotes-${d.id}"></div>
         <div class="sol-box" id="dsol-${d.id}">
           <div style="font-weight:700;color:var(--ok);margin-bottom:6px;">Answer: ${fmtMath(d.ans)}</div>
           <div class="dual-grid">
@@ -743,7 +851,8 @@
           </div>
           ${DRILL_SVG_MAP[d.sub] && D.svgs[DRILL_SVG_MAP[d.sub]] ? D.svgs[DRILL_SVG_MAP[d.sub]] : ""}
         </div>
-      </div>`).join("");
+      </div>`;
+    }).join("");
     document.getElementById("dPageInfo").textContent = `Page ${drillPage} / ${totalPages}`;
     document.getElementById("dList").querySelectorAll("[data-dc]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -757,7 +866,27 @@
     document.getElementById("dList").querySelectorAll("[data-ds]").forEach(btn => {
       btn.addEventListener("click", () => {
         const el = document.getElementById("dsol-"+btn.dataset.ds);
-        el.classList.toggle("open");
+        const open = el.classList.toggle("open");
+        btn.textContent = open ? "Hide Solution" : "Show Solution";
+      });
+    });
+    document.getElementById("dList").querySelectorAll("[data-toggle-dnotes]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.toggleDnotes;
+        const sub = btn.dataset.dsub;
+        const mod = btn.dataset.dmod;
+        const box = document.getElementById("dnotes-" + id);
+        if (!box) return;
+        const refs = DRILL_NOTE_MAP[sub] || [];
+        if (!box.dataset.rendered) {
+          box.innerHTML = renderNoteDrawerHtml(refs, mod);
+          wireNoteJumpButtons(box);
+          box.dataset.rendered = "1";
+        }
+        const open = box.classList.toggle("open");
+        btn.classList.toggle("btn-notes-active", open);
+        const suffix = refs.length > 1 ? ` (${refs.length})` : "";
+        btn.textContent = open ? "Hide Notes" : `View Notes${suffix}`;
       });
     });
   }

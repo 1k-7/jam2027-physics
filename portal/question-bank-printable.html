@@ -1011,6 +1011,76 @@ sub { bottom: -0.22em; }
 .auth-hint { font-size: 0.75rem; color: var(--ink-muted); line-height: 1.45; margin: 6px 0 0; }
 .auth-backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+/* ── Inline Related Notes Drawer (Lazy-Rendered from Normalized Index) ────── */
+.notes-drawer {
+  display: none;
+  margin-top: 10px;
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.notes-drawer.open { display: block; }
+.notes-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.note-ref-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+.note-ref-item:last-child { margin-bottom: 0; }
+.note-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.note-ref-title {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.note-ref-formulas {
+  margin-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 7px;
+  font-size: 0.8rem;
+}
+.note-ref-formulas summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  user-select: none;
+}
+.note-ref-svgs {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+.btn-notes-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* ── Responsive Breakpoints ───────────────────────────────────────────────── */
 @media (max-width: 1180px) {
   .mastery-grid, .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1069,7 +1139,7 @@ sub { bottom: -0.22em; }
     color: #000000 !important;
     font-size: 10pt;
   }
-  .sidebar, .mobile-header, .top-bar, .auth-backdrop, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
+  .sidebar, .mobile-header, .top-bar, .auth-backdrop, .notes-drawer, .filter-bar, .notes-sidebar, .q-actions, .pagination, .no-print { display: none !important; }
   .app-shell { display: block; }
   .container { max-width: 100%; padding: 0; }
   .tab-panel { display: block !important; }

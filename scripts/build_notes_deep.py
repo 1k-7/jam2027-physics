@@ -96,6 +96,12 @@ DEEP_NOTES_ADDENDUM = {
                 "simple": "At super-cold temperatures, a metal stores heat in TWO ways: free electrons (linear in T!) and crystal vibrations/phonons (T³ in 3D, T² in 2D!). In 2D, circles packed in a honeycomb/hexagonal grid fill ~90.7% of the area — the tightest circle packing possible!",
                 "standard": "Specific heat of metals at low T: C_V = γT + βT^d (in 3D: γT + βT³; in 2D: γT + βT² — JAM 2023 Q6!). 2D hexagonal close packing: unit hexagon (side 2r, area 6√3 r²) contains 1 center + 6×(1/3) vertices = 3 circles ⇒ APF_2D = 3πr² / (6√3 r²) = π/(2√3) ≈ 0.9069 ≈ 0.91! (JAM 2025 Q50!). Monoclinic unit cell volume: V = abc sin β (JAM 2021 Q47!).",
                 "trap": "Always check dimensionality in Debye T^d law AND in Fermi energy (1D: E_F ∝ n², 2D: E_F ∝ n, 3D: E_F ∝ n^{2/3})!"
+            },
+            {
+                "topic": "Hall Effect, Superconductivity & Reciprocal Lattice",
+                "simple": "Push a current sideways in a magnetic field and charges pile up on one edge — the SIGN of that sideways voltage tells you whether electrons (−) or holes (+) carry the current! Below T_c, a superconductor has zero resistance AND pushes magnetic fields completely out (Meissner effect). The reciprocal lattice is the 'momentum-space twin' of the real crystal: sparse real grids make wide reciprocal grids, and BCC swaps with FCC!",
+                "standard": "Hall coefficient: R_H = E_y/(J_x B_z) = 1/(nq) (negative for electrons q = −e, positive for holes q = +e); carrier density n = 1/(|R_H| e). Type-I superconductor critical field: H_c(T) = H_c(0)[1 − (T/T_c)²]; Meissner effect gives B = 0 (χ = −1, perfect diamagnet). Reciprocal lattice vectors: b₁ = 2π(a₂ × a₃)/[a₁·(a₂ × a₃)] (cyclic); volume V* = (2π)³/V. Duals: SC ↔ SC (side 2π/a), BCC ↔ FCC (side 4π/a), HCP ↔ HCP. Diffraction condition: Δk = G (Laue) ⇔ 2d sin θ = nλ (Bragg).",
+                "trap": "In a superconductor, H_c(T) falls parabolically with (T/T_c)² — NOT linearly with T/T_c! And BCC's reciprocal lattice is FCC (and vice versa), never itself."
             }
         ]
     }
